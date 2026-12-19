@@ -45,6 +45,8 @@ system:
       damage:
         parts:
           - formula: (1+@augments.damage)d8
+            types:
+              - bludgeoning
       duration:
         units: inst
       flags:

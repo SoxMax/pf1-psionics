@@ -19,6 +19,10 @@ const ADDED_SETTING = "skillsPackAdded";
  * `pf1.utils.packs.skills` is left null (PF1 code reading it would throw). So the old cache is put
  * back and the GM is asked to reload, once per world.
  *
+ * Caveat: once the pack id is in PF1's `pf1.skills.packs` setting, disabling or
+ * uninstalling this module breaks PF1 skill loading (PF1 calls getIndex on an
+ * undefined pack) until the GM removes "pf1-psionics.skills" in PF1's Skill Presets.
+ *
  * Call from `init`.
  */
 export function registerSkillsPack() {
@@ -40,6 +44,7 @@ export function registerSkillsPack() {
       config.packs.push(SKILLS_PACK);
       await settings.set("pf1", "skills", config);
       console.log(`${MODULE_ID} | Added ${SKILLS_PACK} to PF1 skill sources`);
+      // Connected non-GM clients' caches are nulled by the setting onChange and recover on reload.
       pf1.utils.packs.skills ??= await pf1.utils.packs.generateSkillCache();
     }
     await settings.set(MODULE_ID, ADDED_SETTING, true);

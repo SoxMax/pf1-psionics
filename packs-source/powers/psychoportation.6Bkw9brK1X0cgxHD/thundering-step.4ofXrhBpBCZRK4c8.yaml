@@ -22,6 +22,8 @@ system:
       damage:
         parts:
           - formula: 3d6
+            types:
+              - sonic
       duration:
         units: inst
       name: Use

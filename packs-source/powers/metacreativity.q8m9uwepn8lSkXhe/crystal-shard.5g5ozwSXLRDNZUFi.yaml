@@ -37,6 +37,8 @@ system:
       damage:
         parts:
           - formula: (1+@augments.damage)d6
+            types:
+              - piercing
       duration:
         units: inst
       effect: Ray
@@ -84,6 +86,8 @@ system:
       damage:
         parts:
           - formula: 1d3
+            types:
+              - piercing
       duration:
         units: inst
       effect: Ray

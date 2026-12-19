@@ -31,6 +31,8 @@ system:
       damage:
         parts:
           - formula: (3 + @augments.dc)d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

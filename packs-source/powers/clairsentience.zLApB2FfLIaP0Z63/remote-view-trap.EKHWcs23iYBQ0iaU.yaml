@@ -22,6 +22,8 @@ system:
       damage:
         parts:
           - formula: 8d6
+            types:
+              - electric
       duration:
         units: hour
         value: '@cl'
