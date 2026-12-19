@@ -362,6 +362,22 @@ export function definePowerModel() {
 
     // LABELS AND DESCRIPTION
 
+    /**
+     * Manifesting time, e.g. "Standard Action", "2 Full-Round Actions", "1 Minute".
+     * Same wording as PF1's `parseActivationLabel`, but always from the standard activation types:
+     * `manifestTime.units` holds those keys (see the power sheet), also under unchained action economy.
+     * @returns {string}
+     */
+    getManifestTimeLabel() {
+      const { value, units } = this.manifestTime ?? {};
+      if (!units) return "";
+      const label = _loc(pf1.config.abilityActivationTypes[units] ?? units);
+      const plural = pf1.config.abilityActivationTypesPlurals[units];
+      if (value > 1 && plural) return `${value} ${_loc(plural)}`;
+      const showCount = ["minute", "hour", "action"].includes(units) && value;
+      return showCount ? `${value} ${label}` : label;
+    }
+
     /** @inheritDoc */
     getLabels(labels, options) {
       super.getLabels(labels, options);
@@ -370,6 +386,8 @@ export function definePowerModel() {
       labels.discipline = _loc(pf1.config.psionics.disciplines[this.discipline] ?? this.discipline);
       labels.subdiscipline = pf1.utils.i18n.join([...(this.subdiscipline.names ?? [])]);
       labels.descriptors = pf1.utils.i18n.join([...(this.descriptors.names ?? [])], "conjunction", false);
+
+      labels.manifestTime = this.getManifestTimeLabel();
 
       const displayLabels = pf1.config.psionics.displays;
       const displays = Object.keys(displayLabels).filter((key) => this.display[key]);

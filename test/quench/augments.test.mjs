@@ -25,8 +25,9 @@ async function psionActor() {
  * Energy Ray: level 1 (1 PP), 1d6 fire, augment "Damage" = +1d6 and +1 PP per use.
  * @param {any} actor
  * @param {object} [augment] Metadata merged over `{ cost: 1 }`
+ * @param {object} [conditional] Merged over the augment conditional's data
  */
-function energyRay(actor, augment = {}) {
+function energyRay(actor, augment = {}, conditional = {}) {
   return createOwnedItem(actor, {
     name: "Energy Ray",
     type: `${MODULE_ID}.power`,
@@ -57,6 +58,7 @@ function energyRay(actor, augment = {}) {
                 },
                 chgmod0000000001: { _id: "chgmod0000000001", target: "charges", formula: "1 * @augments.damage" },
               },
+              ...conditional,
             },
             [OTHER_ID]: {
               _id: OTHER_ID,
@@ -267,6 +269,33 @@ export function registerAugmentTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.available, 18);
         });
 
+        it("a use cancelled after our configure check keeps focus and PP (regression)", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          const item = await energyRay(actor, { requiresFocus: true });
+          await actor.psionics.focus.restore();
+          // Registered after the module's listener, so it runs after the focus check
+          /** @type {any} */
+          let vetoed;
+          const vetoId = Hooks.on(/** @type {any} */ ("pf1.action.configure"), (/** @type {any} */ actionUse) => {
+            if (actionUse.item !== item || !getUseState(actionUse)?.configured) return;
+            vetoed = actionUse;
+            return false;
+          });
+          let result;
+          try {
+            result = await useWithCount(item, 1);
+          }
+          finally {
+            Hooks.off(/** @type {any} */ ("pf1.action.configure"), vetoId);
+          }
+          assert.isTrue(result === undefined, "the use is cancelled");
+          assert.isTrue(vetoed !== undefined, "the veto listener ran");
+          await getUseState(vetoed)?.focusExpended; // settle any focus update before reading it
+          assert.strictEqual(actor.psionics.focus.current, 1);
+          assert.strictEqual(actor.psionics.powerPoints.available, 20);
+        });
+
         it("an unused focus augment leaves focus alone", async function () {
           this.timeout(20000);
           const actor = await psionActor();
@@ -278,6 +307,25 @@ export function registerAugmentTests(quench) {
       });
 
       describe("action dialog", () => {
+        it("a default-on augment conditional starts disabled at count 0", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          const item = await energyRay(actor, {}, { default: true });
+          const usePromise = item.use({ actionId: ACTION_ID, chatMessage: false });
+          /** @type {any} */
+          const app = await waitFor(() => [...foundry.applications.instances.values()].find(
+            (/** @type {any} */ a) => a instanceof pf1.applications.ActionDialog && a.item === item && a.rendered,
+          ));
+          try {
+            await waitFor(() => app.element.querySelector(`input[type="number"][name="conditionals.${AUGMENT_ID}"]`));
+            assert.isFalse(app.conditionals[AUGMENT_ID].enabled);
+          }
+          finally {
+            await app.close();
+            await usePromise;
+          }
+        });
+
         it("replaces the checkbox with a counter that survives re-renders and drives the use", async function () {
           this.timeout(30000);
           const actor = await psionActor();

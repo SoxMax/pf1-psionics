@@ -11,9 +11,9 @@
       </div>
     {{/unless}}
   </div>
-  {{#if (or labels.activation labels.displays)}}
+  {{#if (or labels.manifestTime labels.displays)}}
   <div class="casting">
-    {{#if labels.activation}}<label>{{localize "PF1.CastingTime"}}</label> <span>{{{labels.activation}}}</span><br>{{/if}}
+    {{#if labels.manifestTime}}<label>{{localize "PF1-Psionics.Powers.ManifestTime"}}</label> <span class="manifest-time">{{{labels.manifestTime}}}</span><br>{{/if}}
     {{#if labels.displays}}<label>{{localize "PF1-Psionics.Powers.Display.Plural"}}</label> <span>{{{labels.displays}}}</span>{{/if}}
   </div>
   {{/if}}

@@ -207,8 +207,8 @@ Design:
 - **Notes**: augment effect/footer notes are added at the post-dialog `pf1.action.configure`
   (PF1 v12 delays effect note enrichment to chat message creation, #4298), only for augments with
   count > 0. See Action use for the double-fire guard.
-- **Focus**: `requiresFocus` checked and focus expended at the post-dialog
-  `pf1.action.configure`.
+- **Focus**: `requiresFocus` checked at the post-dialog `pf1.action.configure`; focus expended
+  at `pf1.action.finished` (successful uses only).
 - **Roll data**: `@augments.<tag>` (count). `@augment.totalCost` kept (sum of augment PP); other
   `@augment.*` (10 uses) rewritten in content during conversion.
 - **Editing**: PF1's ActionSheet Conditionals tab edits the mechanics. A `renderActionSheet` hook
@@ -378,7 +378,11 @@ Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBo
      `prepareChargeCost()`.
   Mitigation: act only when the use carries the init mark, i.e. the post-dialog call. Ignore the
   early call. On the post-dialog call: reject if PP cost > manifester level (rule) or focus is
-  required but unavailable; expend focus; add augment notes.
+  required but unavailable; add augment notes.
+- Focus is **expended at `pf1.action.finished`** (fires only after a successful use), once per use
+  and only when a used augment requires it. A later `pf1.action.configure` listener or a script call
+  (`shared.reject`) can still cancel the use after the check, so
+  expending at configure would lose focus without spending PP (controller ruling, Task 11).
 - Cache applied augment counts on the chat message at `pf1.action.message.configure` (see
   Augments → applied buffs).
 - PP spending happens through PF1's normal charge flow → `PowerModel.addCharges`.

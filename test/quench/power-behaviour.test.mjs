@@ -224,6 +224,17 @@ export function registerPowerBehaviourTests(quench) {
           assert.strictEqual(labels.pr, "yes");
         });
 
+        it("the manifest time label uses the power's manifest time", async function () {
+          this.timeout(15000);
+          const actor = await psionActor();
+          const item = await power(actor);
+          assert.strictEqual(item.getLabels().manifestTime, pf1.config.abilityActivationTypes.standard);
+          await item.update({ "system.manifestTime": { value: 2, units: "full" } });
+          assert.strictEqual(item.getLabels().manifestTime, `2 ${pf1.config.abilityActivationTypesPlurals.full}`);
+          await item.update({ "system.manifestTime": { value: 1, units: "minute" } });
+          assert.strictEqual(item.getLabels().manifestTime, `1 ${pf1.config.abilityActivationTypes.minute}`);
+        });
+
         it("the description header names discipline and power resistance", async function () {
           this.timeout(15000);
           const actor = await psionActor();
@@ -246,6 +257,11 @@ export function registerPowerBehaviourTests(quench) {
             const html = messages.map((m) => m.content).join("");
             assert.include(html, "Telepathy");
             assert.include(html, "Power Resistance");
+            // Regression: the header showed the action's activation ("Nonaction") as casting time
+            const header = new globalThis.DOMParser().parseFromString(html, "text/html").querySelector("header.power");
+            const headerText = header.textContent.replace(/\s+/g, " ");
+            assert.include(headerText, `Manifesting Time ${pf1.config.abilityActivationTypes.standard}`);
+            assert.notInclude(headerText, pf1.config.abilityActivationTypes.nonaction);
           }
           finally {
             for (const m of messages) await m.delete();

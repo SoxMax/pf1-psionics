@@ -13,7 +13,8 @@ import { getAugments, augmentTotals, clampAugmentCount } from "./augments.mjs";
  * @property {boolean} configured The post-dialog configure call has run
  * @property {number} chargeCostBonusBase `rollData.chargeCostBonus` at init, for the PP offset
  * @property {number} ppOffset PP offset chosen in the dialog
- * @property {Promise<boolean> | null} focusExpended Pending focus update, when focus was expended
+ * @property {boolean} focusRequired A used augment requires focus (checked at configure)
+ * @property {Promise<boolean> | null} focusExpended Pending focus update, once focus is expended
  */
 
 const POWER_TYPE = `${MODULE_ID}.power`;
@@ -107,6 +108,7 @@ export function onActionInit(actionUse) {
     configured: false,
     chargeCostBonusBase: rollData.chargeCostBonus ?? 0,
     ppOffset: 0,
+    focusRequired: false,
     focusExpended: null,
   };
   actionUse.shared[MODULE_ID] = state;
@@ -119,7 +121,8 @@ export function onActionInit(actionUse) {
  * second call has the init mark; the first is ignored. `configured` guards against a repeat.
  *
  * Refuses the use when the PP cost exceeds the manifester level, or a used augment requires
- * focus the actor does not have. Otherwise expends focus and adds the used augments' notes.
+ * focus the actor does not have. Otherwise adds the used augments' notes. Focus itself is
+ * expended at `pf1.action.finished`: a later listener or script call can still cancel the use.
  * @param {any} actionUse
  * @returns {boolean | void} false to refuse the use
  */
@@ -145,19 +148,35 @@ export function onActionConfigure(actionUse) {
     return false;
   }
 
-  const focus = actionUse.actor?.psionics?.focus;
   if (totals.focusRequired) {
-    const hasFocus = focus?.canExpend() === true;
+    const hasFocus = actionUse.actor?.psionics?.focus?.canExpend() === true;
     if (!hasFocus) {
       console.debug(`${MODULE_ID} | Refused: augment requires psionic focus`);
       ui.notifications.error("PF1-Psionics.Error.NotEnoughFocus", { localize: true });
       return false;
     }
-    // The hook is synchronous; PF1 cannot await this. Kept for callers (and tests) that need it.
-    state.focusExpended = focus.expend();
+    state.focusRequired = true;
   }
 
   addAugmentNotes(actionUse, augments, counts);
+}
+
+/**
+ * `pf1.action.finished`: fires only after a successful use. Expends focus once when a used
+ * augment requires it.
+ * @param {any} actionUse
+ */
+export function onActionFinished(actionUse) {
+  const state = getUseState(actionUse);
+  if (!state?.configured || !state.focusRequired || state.focusExpended) return;
+
+  const focus = actionUse.actor?.psionics?.focus;
+  if (!focus) return;
+  // The hook is not awaited by PF1; the promise is kept for callers (and tests) that need it.
+  state.focusExpended = focus.expend().catch((/** @type {any} */ err) => {
+    console.error(`${MODULE_ID} | Failed to expend psionic focus`, err);
+    return false;
+  });
 }
 
 /**
@@ -203,4 +222,5 @@ export function registerActionUseHooks() {
   Hooks.on(/** @type {any} */ ("pf1.action.init"), onActionInit);
   Hooks.on(/** @type {any} */ ("pf1.action.configure"), onActionConfigure);
   Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigureAugments);
+  Hooks.on(/** @type {any} */ ("pf1.action.finished"), onActionFinished);
 }
