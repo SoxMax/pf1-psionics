@@ -80,3 +80,11 @@
 .energy-controls {
   flex: 0 0 60px;
 }
+
+/* Manifester sheet */
+.pf1.item.type-pf1-psionics\.manifester .manifester-sidebar .value[data-derived] {
+  font-weight: bold;
+}
+.pf1.item.type-pf1-psionics\.manifester .manifester-rolls .form-fields {
+  gap: 6px;
+}

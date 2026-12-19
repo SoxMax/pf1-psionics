@@ -114,7 +114,23 @@
       "CLFormula": "Manifester Level Bonus",
       "ConcentrationFormula": "Concentration Bonus",
       "DCFormula": "Base Power DC",
-      "PowerPointsFormula": "Power Points Bonus"
+      "PowerPointsFormula": "Power Points Bonus",
+      "Identifier": "Identifier",
+      "IdentifierHint": "Used in formulas and change targets, e.g. @psionics.manifesters.psion.cl.total",
+      "Class": "Manifesting Class",
+      "ClassCustom": "Class tag",
+      "Ability": "Manifesting Ability",
+      "Progression": "Power Point Progression",
+      "Progressions": {
+        "high": "High",
+        "med": "Medium",
+        "low": "Low"
+      },
+      "AutoPowerPoints": "Calculate Power Points from table",
+      "Talents": "Has Talents",
+      "Derived": "Derived Values",
+      "PowerPointsMax": "Maximum Power Points",
+      "SheetTitle": "Manifester"
     },
     "Manifesters": {
       "BrowsePowers": "Browse Powers",

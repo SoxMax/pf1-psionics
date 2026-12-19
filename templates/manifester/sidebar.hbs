@@ -1,0 +1,21 @@
+<section class="sidebar manifester-sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+  </header>
+
+  <h5>{{localize "PF1-Psionics.Manifester.Derived"}}</h5>
+  <label class="property">
+    <span class="label">{{localize "PF1.CasterLevel.Label"}}</span>
+    <span class="value" data-derived="cl">{{system.cl.total}}</span>
+  </label>
+  <label class="property">
+    <span class="label">{{localize "PF1.Concentration.Label"}}</span>
+    <span class="value" data-derived="concentration">{{system.concentration.total}}</span>
+  </label>
+  <label class="property">
+    <span class="label">{{localize "PF1-Psionics.Manifester.PowerPointsMax"}}</span>
+    <span class="value" data-derived="pp">{{system.powerPoints.max}}</span>
+  </label>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

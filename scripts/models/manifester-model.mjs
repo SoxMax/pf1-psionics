@@ -1,6 +1,6 @@
 import { MODULE_ID } from "../const.mjs";
 import { basePowerPoints } from "./power-points.mjs";
-import { addManifesterPoints } from "../actor/psionics-actor.mjs";
+import { addManifesterPoints, manifesterKey } from "../actor/psionics-actor.mjs";
 
 /** @type {any} */
 let ManifesterModel;
@@ -85,6 +85,32 @@ export function defineManifesterModel() {
      */
     static migrateData(source, ...args) {
       return super.migrateData(source, ...args);
+    }
+
+    /**
+     * Give a new manifester an identifier that is unique on its actor.
+     * Blank identifier -> slug of the name (same rule as `manifesterKey`); on collision
+     * with another manifester, a number suffix is added (`psion`, `psion2`, ...).
+     * Done here so the actor's identifier map never has two manifesters under one key.
+     */
+    async _preCreate(data, options, user) {
+      const result = await super._preCreate(data, options, user);
+      if (result === false) return false;
+
+      const actor = this.actor;
+      if (!actor) return;
+
+      const taken = new Set(
+        actor.itemTypes[`${MODULE_ID}.manifester`]
+          .filter((other) => other.id !== this.parent.id)
+          .map((other) => manifesterKey(other)),
+      );
+
+      const base = this.identifier || pf1.utils.createTag(this.parent.name);
+      let unique = base;
+      for (let n = 2; taken.has(unique); n++) unique = `${base}${n}`;
+
+      if (unique !== this.identifier) this.parent.updateSource({ "system.identifier": unique });
     }
 
     prepareBaseData() {

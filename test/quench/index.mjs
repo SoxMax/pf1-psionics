@@ -5,6 +5,7 @@ import { registerManifesterModelTests } from "./manifester-model.test.mjs";
 import { registerActorPsionicsTests } from "./actor-psionics.test.mjs";
 import { registerManifesterRollsTests } from "./manifester-rolls.test.mjs";
 import { registerTransparencyTests } from "./transparency.test.mjs";
+import { registerManifesterSheetTests } from "./manifester-sheet.test.mjs";
 
 // fvtt-types does not know the quenchReady hook name.
 Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quench) => {
@@ -14,5 +15,6 @@ Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quench) => {
   registerActorPsionicsTests(quench);
   registerManifesterRollsTests(quench);
   registerTransparencyTests(quench);
+  registerManifesterSheetTests(quench);
   console.log(`${MODULE_ID} | Quench batches registered`);
 });

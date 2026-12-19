@@ -2,6 +2,7 @@ import { MODULE_ID } from "./const.mjs";
 import { registerConfig } from "./config.mjs";
 import { definePowerModel } from "./models/power-model.mjs";
 import { defineManifesterModel } from "./models/manifester-model.mjs";
+import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerActorPsionics } from "./actor/psionics-actor.mjs";
 import * as api from "./api.mjs";
 
@@ -25,6 +26,8 @@ Hooks.once("init", () => {
 
   const ManifesterModel = defineManifesterModel();
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.manifester`] = ManifesterModel;
+
+  registerManifesterSheet();
 
   const module = /** @type {any} */ (game.modules.get(MODULE_ID));
   module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };

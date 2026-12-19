@@ -1,0 +1,18 @@
+<header class="sheet-header manifester-header flexrow">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+
+  <img class="profile" src="{{item.img}}" data-edit="img" data-action="editImage">
+
+  <div class="header-details flexrow">
+    <h1 class="item-name">
+      <input name="name" type="text" value="{{item.name}}" placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+    </h1>
+
+    {{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
+
+    <ul class="summary">
+      <li>{{localize "PF1.CasterLevel.Abbr"}}: <span data-derived="cl-summary">{{system.cl.total}}</span></li>
+      <li>{{localize "PF1-Psionics.Manifester.PowerPointsMax"}}: <span data-derived="pp-summary">{{system.powerPoints.max}}</span></li>
+    </ul>
+  </div>
+</header>
