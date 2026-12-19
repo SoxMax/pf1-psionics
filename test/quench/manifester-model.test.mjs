@@ -70,6 +70,19 @@ export function registerManifesterModelTests(quench) {
           assert.strictEqual(m.system.powerPoints.max, POINTS_PER_LEVEL.high[5] + 7 + 4);
         });
 
+        it("ignores dice in formulas so values are stable across prepares", async () => {
+          const actor = await psionActor();
+          const m = await createOwnedItem(actor, manifesterData({ cl: { formula: "1d4" }, powerPoints: { formula: "1d4" } }));
+          const base = POINTS_PER_LEVEL.high[5] + Math.floor(5 * 3 * 0.5);
+          assert.strictEqual(m.system.cl.total, 5);
+          assert.strictEqual(m.system.powerPoints.max, base);
+          actor.reset();
+          actor.reset();
+          const again = actor.items.get(m.id);
+          assert.strictEqual(again.system.cl.total, 5);
+          assert.strictEqual(again.system.powerPoints.max, base);
+        });
+
         it("energy drain lowers CL", async () => {
           const actor = await psionActor({ system: { attributes: { energyDrain: 2 } } });
           const m = await createOwnedItem(actor, manifesterData());

@@ -140,12 +140,13 @@ export function defineManifesterModel() {
     /**
      * @param {string} formula
      * @param {Record<string, any>} rollData
-     * @returns {number} 0 for empty or non-deterministic formulas
+     * @returns {number} 0 for empty or non-deterministic (dice) formulas, as in 0.x
      */
     _rollFormula(formula, rollData) {
       if (!formula) return 0;
-      const total = RollPF.safeRollSync(formula, rollData).total;
-      return Number.isFinite(total) ? total : 0;
+      const roll = /** @type {any} */ (RollPF).safeRollSync(formula, rollData, undefined, undefined, { minimize: true });
+      if (!roll.isDeterministic) return 0;
+      return Number.isFinite(roll.total) ? roll.total : 0;
     }
 
     /**
