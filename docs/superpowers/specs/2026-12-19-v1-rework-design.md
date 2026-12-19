@@ -486,6 +486,15 @@ Registered wrappers:
   `pf1.change.targets` hook cannot add new apply paths; module targets `pf1-psionics.*`, and in
   Task 7 manifester `cl`/`concentration` paths, must be returned from the system method.
 
+- `pf1.models.components.Action.prototype.getDC`, `WRAPPER` (Task 9). PF1 v12 `Action#getDC` has a
+  spell branch (`item.type === "spell"`: profile DC formula + school bonus) and a generic branch that
+  is only `save.dc + dcBonus`; powers hit the generic one. Roll data cannot fix it: the branch
+  evaluates `action.save.dc` itself and `Action#getRollData` stores the result as `rollData.dc`; no
+  hook or model method is consulted. The wrapper returns PF1's result for every non-power item and,
+  for powers, replaces it with `PowerModel#getDC` (manifester `dc.formula` + action offset + `dcBonus`
+  + `magic.school.all.dc` + equivalent-school `dc`). libWrapper requires WRAPPER to chain, so the
+  generic result is computed first and discarded for powers.
+
 If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.json`.
 
 ### Testing & verification

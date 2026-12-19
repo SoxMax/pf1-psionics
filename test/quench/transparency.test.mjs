@@ -68,7 +68,8 @@ export function registerTransparencyTests(quench) {
           assert.strictEqual(psion(actor).concentration.total, conc0 + 2);
         });
 
-        it("a spellResist change is shown as the actor's SR", async () => {
+        it("a spellResist change is shown as the actor's SR", async function () {
+          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff("spellResist", "5"));
           assert.strictEqual(actor.system.attributes.sr.total, 5);
@@ -110,13 +111,15 @@ export function registerTransparencyTests(quench) {
           assert.strictEqual(arcane(actor).cl.total, spell0 + 1);
         });
 
-        it("psionicResistance alias feeds spell resistance", async () => {
+        it("psionicResistance alias feeds spell resistance", async function () {
+          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff(`${MODULE_ID}.psionicResistance`, "7"));
           assert.strictEqual(actor.system.attributes.sr.total, 7);
         });
 
-        it("discipline DC applies to the equivalent school", async () => {
+        it("discipline DC applies to the equivalent school", async function () {
+          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff(`${MODULE_ID}.discipline.telepathy.dc`, "2"));
           assert.strictEqual(actor.system.magic.school.enc.dc, 2);

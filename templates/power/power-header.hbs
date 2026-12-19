@@ -1,0 +1,34 @@
+<header class="statistics spell power">
+  <div class="type">
+    <div class="detail">
+      <label>{{localize "PF1-Psionics.Discipline.Singular"}}</label> <span class="value">{{{labels.discipline}}}</span>{{#if labels.subdiscipline}} <span class="subschool">{{{labels.subdiscipline}}}</span>{{/if}}{{#if labels.descriptors}} <span class="descriptors">{{{labels.descriptors}}}</span>{{/if~}}
+    </div>
+    {{~#unless chatcard}}
+      {{~#if learnedAt.class}}<div class="detail"><label>{{localize "PF1.Level"}}</label> <span class="value">{{{learnedAt.class}}}</span></div>{{/if}}
+    {{else}}
+      <div class="detail">
+        <label>{{localize "PF1.Level"}}</label> <span class="value">{{system.level}}</span>
+      </div>
+    {{/unless}}
+  </div>
+  {{#if (or labels.activation labels.displays)}}
+  <div class="casting">
+    {{#if labels.activation}}<label>{{localize "PF1.CastingTime"}}</label> <span>{{{labels.activation}}}</span><br>{{/if}}
+    {{#if labels.displays}}<label>{{localize "PF1-Psionics.Powers.Display.Plural"}}</label> <span>{{{labels.displays}}}</span>{{/if}}
+  </div>
+  {{/if}}
+  <div class="effects">
+    {{#if labels.range}}<label>{{localize "PF1.Range.Label"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
+    {{#if labels.targets}}<label>{{localize "PF1.Target.one"}}</label> <span class="value">{{{labels.targets}}}</span><br>{{/if}}
+    {{#if labels.area}}<label>{{localize "PF1.Area.Label"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
+    {{#if labels.effect}}<label>{{localize "PF1.Effect.one"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
+    {{#if labels.duration}}<label>{{localize "PF1.Duration"}}</label> <span class="value"{{#if labels.durationFormula}} data-tooltip aria-label="{{localize "PF1.Formula"}}: {{labels.durationFormula}}"{{/if}}>{{#if labels.variableDuration}}≈{{/if}}{{{labels.duration}}}</span><br>{{/if}}
+    <div class="resist">
+      {{#if labels.useDCandSR}}
+      <div class="detail"><label>{{localize "PF1.SavingThrow.one"}}</label> <span class="value">{{{labels.saveType}}}</span></div>
+      {{/if}}
+      <div class="detail"><label>{{localize "PF1-Psionics.PowerResistance.Label"}}</label> <span class="value">{{{labels.pr}}}</span></div>
+      {{~#if labels.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
+    </div>
+  </div>
+</header>

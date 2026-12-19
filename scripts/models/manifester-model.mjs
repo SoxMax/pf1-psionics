@@ -478,10 +478,18 @@ export function defineManifesterModel() {
      */
     getRollData(options) {
       const result = { ...this.actor?.getRollData(options) };
+      this.augmentRollData(result);
+      return result;
+    }
+
+    /**
+     * Add the manifester's own values (`@cl`, `@ablMod`, `@class`) to roll data. Powers use this too.
+     * @param {Record<string, any>} result
+     */
+    augmentRollData(result) {
       this._addClassRollData(result);
       result.cl = this.cl.total;
       result.ablMod = result.abilities?.[this.ability]?.mod ?? 0;
-      return result;
     }
   };
 
