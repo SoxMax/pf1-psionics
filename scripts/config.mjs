@@ -1,4 +1,5 @@
 import { MODULE_ID } from "./const.mjs";
+import { DISCIPLINE_TO_SCHOOL } from "./data/disciplines.mjs";
 
 /**
  * Register `pf1.config.psionics`. Call from the `init` hook
@@ -95,7 +96,10 @@ export function registerConfig() {
     filters: baseActorFilters(),
   };
 
+  // Discipline DC/CL targets apply to the equivalent spell school (transparency.mjs); a discipline
+  // without one (psychoportation) would offer a target that changes nothing, so it gets none.
   for (const discipline of Object.keys(disciplines)) {
+    if (!DISCIPLINE_TO_SCHOOL[discipline]) continue;
     const name = discipline.charAt(0).toUpperCase() + discipline.slice(1);
     pf1.config.buffTargets[`${MODULE_ID}.discipline.${discipline}.dc`] = {
       label: `PF1-Psionics.Discipline.DC.${name}`,

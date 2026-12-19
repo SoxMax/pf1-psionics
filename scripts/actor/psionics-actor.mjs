@@ -177,29 +177,39 @@ function registerChangeTargetsWrapper() {
     "WRAPPER",
   );
 
-  // Second wrapper, same family: per-manifester buff targets are dynamic (like PF1's
+  // Second wrapper, same family: per-manifester targets are dynamic (like PF1's
   // `cl.profile.<id>`), and the only place PF1 collects dynamic targets is the static
-  // `getChangeTargetOptions` (no hook). Wrapping the base class covers every actor type,
-  // because BaseCharacterModel calls `super.getChangeTargetOptions`.
+  // `getChangeTargetOptions` (no hook). It serves both the change (buff) target selector and the
+  // context note target selector (`options.type`). Wrapping the base class covers every actor
+  // type, because BaseCharacterModel calls `super.getChangeTargetOptions`.
   libWrapper.register(
     MODULE_ID,
     "pf1.models.actor.abstract.BaseActorModel.getChangeTargetOptions",
     function (/** @type {any} */ wrapped, /** @type {any[]} */ ...args) {
       wrapped(...args);
-      addManifesterTargetOptions(args[0], args[1]?.actor);
+      const [targets, options] = args;
+      if (options?.type === "buffs") addManifesterTargetOptions(targets, options?.actor);
+      else if (options?.type === "contextNotes") addManifesterNoteTargetOptions(targets, options?.actor);
     },
     "WRAPPER",
   );
 }
 
 /**
- * Add `cl.manifester.<id>` / `concentration.manifester.<id>` selector entries for an actor.
+ * @param {any} [actor]
+ * @returns {any[]} the actor's manifester items
+ */
+function actorManifesters(actor) {
+  return actor?.itemTypes?.[MANIFESTER_TYPE] ?? [];
+}
+
+/**
+ * Change (buff) targets: `cl.manifester.<id>` / `concentration.manifester.<id>` for an actor.
  * @param {Record<string, any>} targets Buff target options; extended in place
  * @param {any} [actor] Without an actor there are no manifesters to list
  */
 export function addManifesterTargetOptions(targets, actor) {
-  if (!actor) return;
-  for (const item of actor.itemTypes?.[MANIFESTER_TYPE] ?? []) {
+  for (const item of actorManifesters(actor)) {
     const id = item.system.identifier;
     targets[`cl.manifester.${id}`] = {
       label: `${game.i18n.localize("PF1.CasterLevel.Label")} (${item.name})`,
@@ -212,6 +222,28 @@ export function addManifesterTargetOptions(targets, actor) {
       category: "psionics",
       valid: true,
       untyped: false,
+    };
+  }
+}
+
+/**
+ * Context note targets read by one manifester's CL and concentration rolls:
+ * `pf1-psionics.cl.<id>` / `pf1-psionics.concentration.<id>` (see `ManifesterModel#_buildRollOptions`).
+ * @param {Record<string, any>} targets Context note target options; extended in place
+ * @param {any} [actor]
+ */
+export function addManifesterNoteTargetOptions(targets, actor) {
+  for (const item of actorManifesters(actor)) {
+    const id = item.system.identifier;
+    targets[`${MODULE_ID}.cl.${id}`] = {
+      label: `${game.i18n.localize("PF1-Psionics.ManifesterLevel")} (${item.name})`,
+      category: "spell",
+      valid: true,
+    };
+    targets[`${MODULE_ID}.concentration.${id}`] = {
+      label: `${game.i18n.localize("PF1.Concentration.Label")} (${item.name})`,
+      category: "spell",
+      valid: true,
     };
   }
 }

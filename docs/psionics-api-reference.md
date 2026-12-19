@@ -93,7 +93,11 @@ what the Quench tests do).
 Registered in `pf1.config.buffTargets`: `pf1-psionics.powerPoints`, `pf1-psionics.focus`,
 `pf1-psionics.manifesterLevel`, `pf1-psionics.concentration`, `pf1-psionics.psionicDC`,
 `pf1-psionics.psionicResistance` (alias of spell resistance), and per-discipline
-`pf1-psionics.discipline.<discipline>.{dc,cl}`. Per-manifester `cl.manifester.<id>` and
-`concentration.manifester.<id>` appear in the selector for actors that have the manifester. PF1's
+`pf1-psionics.discipline.<discipline>.{dc,cl}` (not for psychoportation, which has no equivalent
+school). Per-manifester `cl.manifester.<id>` and `concentration.manifester.<id>` appear in the
+change target selector for actors that have the manifester; the context note selector offers
+`pf1-psionics.cl.<id>` and `pf1-psionics.concentration.<id>` instead (read by that manifester's
+CL and concentration rolls, along with `pf1-psionics.cl`, `pf1-psionics.concentration` and PF1's
+`spell.cl.<id>` / `spell.concentration.<id>`). PF1's
 own `cl` and `concentration` targets already reach manifesters (see
 [Psionics-Magic-Transparency.md](Psionics-Magic-Transparency.md)).

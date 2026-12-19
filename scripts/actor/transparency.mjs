@@ -1,6 +1,9 @@
 import { MODULE_ID } from "../const.mjs";
 import { DISCIPLINE_TO_SCHOOL } from "../data/disciplines.mjs";
 
+/** `pf1-psionics.discipline.<discipline>.<dc|cl>` */
+const DISCIPLINE_TARGET = new RegExp(`^${MODULE_ID}\\.discipline\\.([^.]+)\\.(dc|cl)$`);
+
 /**
  * Psionics-Magic Transparency: which derived paths a change target also applies to.
  * Pure (no Foundry globals) so it can be unit tested.
@@ -45,7 +48,7 @@ export function psionicChangeTargets(target, actor) {
       return ["system.attributes.sr.total"];
   }
 
-  const disciplineMatch = new RegExp(`^${MODULE_ID}\\.discipline\\.([^.]+)\\.(dc|cl)$`).exec(target);
+  const disciplineMatch = DISCIPLINE_TARGET.exec(target);
   if (disciplineMatch) {
     const [, discipline, kind] = disciplineMatch;
     const school = /** @type {Record<string, string|null>} */ (DISCIPLINE_TO_SCHOOL)[discipline];

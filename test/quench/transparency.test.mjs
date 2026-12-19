@@ -130,9 +130,14 @@ export function registerTransparencyTests(quench) {
         const targets = () => pf1.utils.internal.getBuffTargets("buffs", {});
 
         it("registers static targets in the psionics category", () => {
-          for (const key of ["manifesterLevel", "concentration", "psionicDC", "discipline.telepathy.dc", "discipline.psychoportation.cl"]) {
+          for (const key of ["manifesterLevel", "concentration", "psionicDC", "discipline.telepathy.dc", "discipline.psychokinesis.cl"]) {
             assert.strictEqual(pf1.config.buffTargets[`${MODULE_ID}.${key}`]?.category, "psionics", key);
           }
+        });
+
+        it("offers no discipline targets for psychoportation (no equivalent school)", () => {
+          assert.isUndefined(pf1.config.buffTargets[`${MODULE_ID}.discipline.psychoportation.dc`]);
+          assert.isUndefined(pf1.config.buffTargets[`${MODULE_ID}.discipline.psychoportation.cl`]);
         });
 
         it("offers per-manifester targets for an actor's manifesters", async () => {
@@ -141,6 +146,17 @@ export function registerTransparencyTests(quench) {
           assert.isDefined(options["cl.manifester.psion"]);
           assert.isDefined(options["concentration.manifester.psion"]);
           assert.isUndefined(targets()["cl.manifester.psion"]);
+        });
+
+        it("offers per-manifester note targets, not change targets, for context notes", async () => {
+          const actor = await mixedCaster();
+          const options = pf1.utils.internal.getBuffTargets("contextNotes", { actor });
+          assert.isDefined(options[`${MODULE_ID}.cl.psion`]);
+          assert.isDefined(options[`${MODULE_ID}.concentration.psion`]);
+          assert.isUndefined(options["cl.manifester.psion"]);
+          assert.isUndefined(options["concentration.manifester.psion"]);
+          const buffs = pf1.utils.internal.getBuffTargets("buffs", { actor });
+          assert.isUndefined(buffs[`${MODULE_ID}.cl.psion`]);
         });
 
         it("registers the psionic context-note targets", () => {

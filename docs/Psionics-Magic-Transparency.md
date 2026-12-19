@@ -20,7 +20,7 @@ Existing PF1 items and buffs need no edits.
 | `pf1-psionics.manifesterLevel` | manifesters and spellbooks |
 | `pf1-psionics.concentration` | manifesters and spellbooks |
 | `pf1-psionics.psionicDC` | `system.magic.school.all.dc` (all spell and power DCs) |
-| `pf1-psionics.discipline.<d>.dc` / `.cl` | the equivalent PF1 school's `dc` / `cl` |
+| `pf1-psionics.discipline.<d>.dc` / `.cl` | the equivalent PF1 school's `dc` / `cl` (no targets for psychoportation, which has no school) |
 | `pf1-psionics.psionicResistance` | `system.attributes.sr.total` |
 
 Disciplines map to schools in `scripts/data/disciplines.mjs` (`DISCIPLINE_TO_SCHOOL`).

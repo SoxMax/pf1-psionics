@@ -484,7 +484,9 @@ registration site. All are `WRAPPER` type. Final list (ten registrations, matche
    `pf1.change.targets` hook cannot add apply paths. Module (`pf1-psionics.*`) and transparency
    (`cl`/`concentration` onto manifesters) paths can only be returned from this method.
 2. `pf1.models.actor.abstract.BaseActorModel.getChangeTargetOptions` (static, same file). The only
-   collection point for dynamic selector entries (`cl.manifester.<id>`); no hook exists.
+   collection point for dynamic selector entries; no hook exists. For `type: "buffs"` it adds the
+   change targets `cl.manifester.<id>` / `concentration.manifester.<id>`; for `type: "contextNotes"`
+   the note targets the manifester rolls read, `pf1-psionics.cl.<id>` / `pf1-psionics.concentration.<id>`.
 3. `pf1.models.components.Action.prototype.getDC` (`scripts/models/power-model.mjs`). PF1's
    `Action#getDC` has a spell branch (profile DC formula + school bonus) and a generic branch that
    is only `save.dc + dcBonus`; powers hit the generic one. No hook or model method is consulted.
