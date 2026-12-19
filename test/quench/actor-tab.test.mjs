@@ -119,8 +119,8 @@ export function registerActorTabTests(quench) {
       });
 
       describe("Psionics tab", function () {
-        // First render loads templates over the network; some tests render two sheets
-        this.timeout(30000);
+        // First render loads templates over the network; a test renders at most two sheets (~5 s idle)
+        this.timeout(20000);
 
         it("is added after the skills/spells tabs, with one sub-tab per manifester", async () => {
           const actor = await psionActor({ wilder: true });
@@ -210,21 +210,27 @@ export function registerActorTabTests(quench) {
           });
         });
 
-        it("renders with leftover 0.x flags", async () => {
-          const legacyFlags = {
-            spellbooks: { primary: { inUse: true, class: "psion", cl: { formula: "" } } },
-            manifesters: { primary: { cl: { total: 5 } } },
-            powerPoints: { current: 5, temporary: 1, maximum: 30 },
-            focus: { current: 1, maximum: 1 },
-            activeEnergy: "fire",
-            unknownKey: { nested: true },
-          };
+        // One sheet per test: this used to be one test rendering two sheets back to back, the
+        // slowest in the batch, and it timed out once under heavy load (reported twice: the mocha
+        // timeout, then the late rejection). No ordering race was found; each half takes ~2 s.
+        const legacyFlags = {
+          spellbooks: { primary: { inUse: true, class: "psion", cl: { formula: "" } } },
+          manifesters: { primary: { cl: { total: 5 } } },
+          powerPoints: { current: 5, temporary: 1, maximum: 30 },
+          focus: { current: 1, maximum: 1 },
+          activeEnergy: "fire",
+          unknownKey: { nested: true },
+        };
+
+        it("renders with leftover 0.x flags on a non-psionic actor", async () => {
           const plain = await createTestActor({ flags: { [MODULE_ID]: legacyFlags } });
           await withSheet(plain, async (_sheet, el) => {
             assert.exists(el.querySelector('nav[data-group="primary"]'));
             assert.notInclude(navTabs(el, "primary"), "psionics");
           });
+        });
 
+        it("renders with leftover 0.x flags on a psion", async () => {
           const psion = await psionActor();
           await psion.update({ flags: { [MODULE_ID]: legacyFlags } });
           await withSheet(psion, async (_sheet, el) => {

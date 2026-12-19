@@ -26,6 +26,8 @@ function identifierFromName(name) {
 
 const _loc = (/** @type {string} */ key) => game.i18n.localize(key);
 
+/** `item.uuid|formula` pairs already warned about, so a bad formula is reported once, not every prep. */
+const warnedFormulas = new Set();
 
 /**
  * Build the ManifesterModel class (one item per manifesting class).
@@ -254,13 +256,31 @@ export function defineManifesterModel() {
     /**
      * @param {string} formula
      * @param {Record<string, any>} rollData
-     * @returns {number} 0 for empty or non-deterministic (dice) formulas, as in 0.x
+     * @returns {number} 0 for empty, invalid (warned once) or non-deterministic (dice) formulas
      */
     _rollFormula(formula, rollData) {
       if (!formula) return 0;
       const roll = /** @type {any} */ (RollPF).safeRollSync(formula, rollData, undefined, undefined, { minimize: true });
+      if (roll.err) {
+        this._warnInvalidFormula(formula, roll.err);
+        return 0;
+      }
       if (!roll.isDeterministic) return 0;
       return Number.isFinite(roll.total) ? roll.total : 0;
+    }
+
+    /**
+     * Report an invalid formula once per item and formula (preparation runs it often). Items
+     * without an id (the temporary copy prepared before creation) are reported once created.
+     * @param {string} formula
+     * @param {Error} error
+     */
+    _warnInvalidFormula(formula, error) {
+      if (!this.parent?.id) return;
+      const key = `${this.parent.uuid}|${formula}`;
+      if (warnedFormulas.has(key)) return;
+      warnedFormulas.add(key);
+      console.warn(`${MODULE_ID} | Invalid formula "${formula}" on manifester "${this.parent?.name}" counts as 0:`, error?.message ?? error);
     }
 
     /**

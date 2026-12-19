@@ -83,6 +83,27 @@ export function registerManifesterModelTests(quench) {
           assert.strictEqual(again.system.powerPoints.max, base);
         });
 
+        it("counts an invalid formula as 0 and warns once per item and formula", async () => {
+          const warnings = [];
+          const original = console.warn;
+          console.warn = (...args) => {
+            if (String(args[0]).includes("Invalid formula")) warnings.push(args);
+            return original.apply(console, args);
+          };
+          try {
+            const actor = await psionActor();
+            const m = await createOwnedItem(actor, manifesterData({ cl: { formula: "2 +* )" } }));
+            actor.reset();
+            actor.reset();
+            assert.strictEqual(actor.items.get(m.id).system.cl.total, 5);
+            assert.lengthOf(warnings, 1);
+            assert.include(String(warnings[0][0]), "2 +* )");
+          }
+          finally {
+            console.warn = original;
+          }
+        });
+
         it("energy drain lowers CL", async () => {
           const actor = await psionActor({ system: { attributes: { energyDrain: 2 } } });
           const m = await createOwnedItem(actor, manifesterData());

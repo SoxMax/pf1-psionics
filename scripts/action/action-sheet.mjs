@@ -43,7 +43,7 @@ export function onRenderActionSheet(app, element) {
 
   pruneOrphans(app.action);
   injectNewAugmentButton(app, element);
-  injectPanels(app, element);
+  injectPanels(app, element).catch((err) => console.error(`${MODULE_ID} | Failed to render augment panels`, err));
 }
 
 /** Uuids of actions whose orphan prune is in flight; renders landing meanwhile must not repeat it. */
@@ -86,7 +86,7 @@ function injectNewAugmentButton(app, element) {
     <i class="fa-solid fa-brain fa-fw" inert></i> ${game.i18n.localize("PF1-Psionics.Augments.New")}</a>`;
   item.querySelector("a")?.addEventListener("click", (event) => {
     event.preventDefault();
-    addAugment(app.action);
+    addAugment(app.action).catch((err) => console.error(`${MODULE_ID} | Failed to add augment`, err));
   });
   addConditional.before(item);
 }
@@ -121,7 +121,8 @@ async function injectPanels(app, element) {
     // The panel's inputs have no `name`: the sheet's form handler must not see them
     panel.addEventListener("change", (event) => {
       event.stopPropagation();
-      onPanelChange(app.action, augment.id, /** @type {HTMLInputElement} */ (event.target));
+      onPanelChange(app.action, augment.id, /** @type {HTMLInputElement} */ (event.target))
+        .catch((err) => console.error(`${MODULE_ID} | Failed to save augment ${augment.id}`, err));
     });
     row.append(panel);
   }
