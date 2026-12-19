@@ -167,6 +167,10 @@ export function defineManifesterModel() {
       const bonus = this._rollFormula(this.cl.formula, rollData);
       const energyDrain = rollData.attributes?.energyDrain ?? 0;
       this.cl.total = Math.max(0, this.classLevel + bonus - energyDrain);
+
+      // Concentration is computed in `_finalizeData`; changes targeting `concentration.total`
+      // accumulate here first (starting from 0) and are kept as the bonus on top of the base.
+      this.concentration.total = 0;
     }
 
     /**
@@ -182,7 +186,8 @@ export function defineManifesterModel() {
       const abilityMod = actor.system?.abilities?.[this.ability]?.mod ?? 0;
 
       const concentrationBonus = this._rollFormula(this.concentration.formula, rollData);
-      this.concentration.total = this.cl.total + abilityMod + concentrationBonus;
+      // `concentration.total` currently holds the change sum (see `_prepareDependentData`)
+      this.concentration.total += this.cl.total + abilityMod + concentrationBonus;
 
       const tablePoints = basePowerPoints({
         progression: this.progression,

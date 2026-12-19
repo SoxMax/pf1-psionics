@@ -62,7 +62,7 @@ export function registerManifesterRollsTests(quench) {
       });
 
       describe("change parts", () => {
-        /** Make actor.getPathChanges return fake changes (manifester paths are not change targets until Task 7). */
+        /** Make actor.getPathChanges return fake changes (isolates the label logic; real changes are covered in transparency.test.mjs). */
         function fakeChanges(actor, changes) {
           actor.getPathChanges = () => changes;
         }

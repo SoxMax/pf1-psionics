@@ -76,6 +76,47 @@ export function registerConfig() {
     filters: baseActorFilters(),
   };
 
+  // Transparency targets: `transparency.mjs` maps these to derived paths.
+  const transparencyTargets = {
+    manifesterLevel: { label: "PF1-Psionics.ManifesterLevel", sort: 261200, untyped: true },
+    concentration: { label: "PF1.Concentration.Label", sort: 261100 },
+    psionicDC: { label: "PF1-Psionics.PsionicDC", sort: 261300, untyped: true },
+  };
+  for (const [key, target] of Object.entries(transparencyTargets)) {
+    pf1.config.buffTargets[`${MODULE_ID}.${key}`] = { ...target, category: "psionics", filters: baseActorFilters() };
+  }
+
+  // Alias for 0.x items. New content targets `spellResist`; hidden from the selector.
+  pf1.config.buffTargets[`${MODULE_ID}.psionicResistance`] = {
+    label: "PF1-Psionics.PsionicResistance",
+    category: "defense",
+    sort: 190500,
+    internal: true,
+    filters: baseActorFilters(),
+  };
+
+  for (const discipline of Object.keys(disciplines)) {
+    const name = discipline.charAt(0).toUpperCase() + discipline.slice(1);
+    pf1.config.buffTargets[`${MODULE_ID}.discipline.${discipline}.dc`] = {
+      label: `PF1-Psionics.Discipline.DC.${name}`,
+      category: "psionics",
+      sort: 262000,
+      untyped: true,
+      filters: baseActorFilters(),
+    };
+    pf1.config.buffTargets[`${MODULE_ID}.discipline.${discipline}.cl`] = {
+      label: `PF1-Psionics.Discipline.CL.${name}`,
+      category: "psionics",
+      sort: 263000,
+      untyped: true,
+      filters: baseActorFilters(),
+    };
+  }
+
+  // Context-note targets used by the manifester CL / concentration rolls.
+  pf1.config.contextNoteTargets[`${MODULE_ID}.cl`] = { label: "PF1.CasterLevel.Label", category: "spell" };
+  pf1.config.contextNoteTargets[`${MODULE_ID}.concentration`] = { label: "PF1.Concentration.Label", category: "spell" };
+
   pf1.config.psionics = {
     disciplines,
     subdisciplines,

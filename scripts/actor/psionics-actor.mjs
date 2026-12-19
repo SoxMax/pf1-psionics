@@ -1,6 +1,7 @@
 import { MODULE_ID } from "../const.mjs";
 import { PowerPoints } from "./power-points.mjs";
 import { Focus } from "./focus.mjs";
+import { psionicChangeTargets } from "./transparency.mjs";
 
 /**
  * Actor-level psionics data, `actor.system.psionics` (runtime only, never persisted).
@@ -30,7 +31,7 @@ const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
  * @param {any} item
  * @returns {string} identifier, or a slug of the name when blank
  */
-function manifesterKey(item) {
+export function manifesterKey(item) {
   return item.system.identifier || pf1.utils.createTag(item.name);
 }
 
@@ -92,12 +93,18 @@ export function addManifesterPoints(actor, amount) {
 
 /**
  * Map module buff targets to derived paths.
+ * Transparency paths (`transparency.mjs`) are added here too, de-duplicated.
  * @param {string} target
- * @param {string[]} results
+ * @param {string[]} results Paths from PF1; extended in place
+ * @param {any} [actor]
  */
-export function addChangeTargets(target, results) {
+export function addChangeTargets(target, results, actor) {
   if (target === `${MODULE_ID}.powerPoints`) results.push("system.psionics.powerPoints.maximum");
   else if (target === `${MODULE_ID}.focus`) results.push("system.psionics.focus.maximum");
+
+  for (const path of psionicChangeTargets(target, actor)) {
+    if (!results.includes(path)) results.push(path);
+  }
 }
 
 /**
@@ -149,11 +156,49 @@ function registerChangeTargetsWrapper() {
     "pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets",
     function (/** @type {any} */ wrapped, /** @type {any[]} */ ...args) {
       const results = wrapped(...args);
-      addChangeTargets(args[0], results);
+      addChangeTargets(args[0], results, this.parent);
       return results;
     },
     "WRAPPER",
   );
+
+  // Second wrapper, same family: per-manifester buff targets are dynamic (like PF1's
+  // `cl.profile.<id>`), and the only place PF1 collects dynamic targets is the static
+  // `getChangeTargetOptions` (no hook). Wrapping the base class covers every actor type,
+  // because BaseCharacterModel calls `super.getChangeTargetOptions`.
+  libWrapper.register(
+    MODULE_ID,
+    "pf1.models.actor.abstract.BaseActorModel.getChangeTargetOptions",
+    function (/** @type {any} */ wrapped, /** @type {any[]} */ ...args) {
+      wrapped(...args);
+      addManifesterTargetOptions(args[0], args[1]?.actor);
+    },
+    "WRAPPER",
+  );
+}
+
+/**
+ * Add `cl.manifester.<id>` / `concentration.manifester.<id>` selector entries for an actor.
+ * @param {Record<string, any>} targets Buff target options; extended in place
+ * @param {any} [actor] Without an actor there are no manifesters to list
+ */
+export function addManifesterTargetOptions(targets, actor) {
+  if (!actor) return;
+  for (const item of actor.itemTypes?.[MANIFESTER_TYPE] ?? []) {
+    const id = manifesterKey(item);
+    targets[`cl.manifester.${id}`] = {
+      label: `${game.i18n.localize("PF1.CasterLevel.Label")} (${item.name})`,
+      category: "psionics",
+      valid: true,
+      untyped: true,
+    };
+    targets[`concentration.manifester.${id}`] = {
+      label: `${game.i18n.localize("PF1.Concentration.Label")} (${item.name})`,
+      category: "psionics",
+      valid: true,
+      untyped: false,
+    };
+  }
 }
 
 /** Define `actor.psionics` once, on the PF1 actor prototype. Call from `init`. */

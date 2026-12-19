@@ -340,7 +340,8 @@ Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBo
 
 ### Psionics–Magic Transparency (`transparency.mjs`)
 
-One `pf1.change.targets` handler:
+`psionicChangeTargets(target, actor)` (pure) is called from the `getChangeTargets` libWrapper in
+`psionics-actor.mjs` (the `pf1.change.targets` hook cannot add apply paths, see libWrapper usage):
 
 - `cl` → also every manifester `cl.total`; `concentration` → every manifester `concentration.total`.
 - New per-manifester targets `cl.manifester.<id>`, `concentration.manifester.<id>` (mirroring
@@ -468,7 +469,13 @@ hook/override route fails:
 1. ~~`ActionUse.handleConditionals`~~: not needed. The spike showed that dialog-set counts reach
    PF1's conditional processing through the form (see Spike results).
 2. `ActionDialog._prepareContext` — only to enable PF1's spell CL/SL/concentration UI for powers.
-3. Actor sheet tab/part plumbing — only if `_getTabsConfig`/`_preparePartContext` can't be extended
+3. `BaseActorModel.prototype.getChangeTargets` (WRAPPER, Task 5/7): PF1 builds `changeOverrides` only
+   from this method and `Change.applyChange` skips paths without an override, so module and
+   transparency apply paths (`pf1-psionics.*`, `cl`/`concentration` onto manifesters) can only be
+   added here. Same wrapper carries PP/focus and transparency paths.
+3b. `BaseActorModel.getChangeTargetOptions` (static, WRAPPER, Task 7): the only collection point for
+   dynamic selector entries (`cl.manifester.<id>`); no hook exists.
+4. Actor sheet tab/part plumbing — only if `_getTabsConfig`/`_preparePartContext` can't be extended
    by subclass or direct prototype override.
 
 Registered wrappers:
