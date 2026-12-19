@@ -233,6 +233,25 @@ export function registerPowerBehaviourTests(quench) {
           assert.include(html, "Power Resistance");
         });
 
+        it("a real use posts a chat card with the power header", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          const item = await power(actor, { discipline: "telepathy" });
+          await actor.psionics.powerPoints.setCurrent(10);
+          const before = new Set(game.messages.map((m) => m.id));
+          await item.use({ skipDialog: true, chatMessage: true });
+          const messages = game.messages.filter((m) => !before.has(m.id));
+          try {
+            assert.isAbove(messages.length, 0);
+            const html = messages.map((m) => m.content).join("");
+            assert.include(html, "Telepathy");
+            assert.include(html, "Power Resistance");
+          }
+          finally {
+            for (const m of messages) await m.delete();
+          }
+        });
+
         it("displayCard produces a chat card for the power", async function () {
           this.timeout(15000);
           const actor = await psionActor();

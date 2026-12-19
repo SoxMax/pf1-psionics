@@ -1,6 +1,6 @@
 import { MODULE_ID } from "./const.mjs";
 import { registerConfig } from "./config.mjs";
-import { definePowerModel, registerPowerDC, preloadPowerTemplates } from "./models/power-model.mjs";
+import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessageConfigure } from "./models/power-model.mjs";
 import { defineManifesterModel } from "./models/manifester-model.mjs";
 import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerActorPsionics } from "./actor/psionics-actor.mjs";
@@ -23,6 +23,7 @@ Hooks.once("init", () => {
 
   const PowerModel = definePowerModel();
   registerPowerDC();
+  Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigure);
   preloadPowerTemplates();
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
 

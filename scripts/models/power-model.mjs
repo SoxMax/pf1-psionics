@@ -20,6 +20,26 @@ export function preloadPowerTemplates() {
 }
 
 /**
+ * `pf1.action.message.configure`: PF1 removes the header description from the chat cards of
+ * non-spell items. Put the power header back. The hook is synchronous, so the header is
+ * rendered from the preloaded template with synchronously built data.
+ * @param {any} actionUse PF1 ActionUse
+ */
+export function onActionMessageConfigure(actionUse) {
+  if (actionUse.item?.type !== POWER_TYPE) return;
+  const templateData = actionUse.shared.templateData;
+  if (!templateData) return;
+
+  const labels = actionUse.item.getLabels({ actionId: actionUse.action?.id, rollData: actionUse.shared.rollData });
+  templateData.headerDescription = pf1.utils.handlebars.renderCachedTemplate(HEADER_TEMPLATE, {
+    system: actionUse.item.system,
+    labels,
+    learnedAt: {},
+    chatcard: true,
+  });
+}
+
+/**
  * Register the `Action.prototype.getDC` wrapper. Call from `init` (libWrapper is ready then).
  *
  * libWrapper justification: PF1 v12 `Action#getDC` has a spell branch (`item.type === "spell"`,
@@ -258,7 +278,7 @@ export function definePowerModel() {
       const dcBonus = rollData.dcBonus ?? 0;
       const manifester = this.getManifester();
       if (!manifester) {
-        const level = this.level ?? 1;
+        const [level] = this.getMinimumLevels(); // same level as the unlinked roll data `@sl`
         return 10 + level + Math.floor(level / 2) + dcBonus;
       }
 
@@ -332,7 +352,10 @@ export function definePowerModel() {
       const powerPoints = this.parent.actor?.psionics.powerPoints;
       if (!powerPoints) return;
 
-      if (value < 0) await powerPoints.spend(-value);
+      if (value < 0) {
+        const spent = await powerPoints.spend(-value);
+        if (!spent) return; // not enough points; PF1 checks the cost first, so this is a race only
+      }
       else await powerPoints.add(value);
       return this.parent;
     }
