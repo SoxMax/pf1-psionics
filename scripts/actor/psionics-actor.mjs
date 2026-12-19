@@ -141,6 +141,28 @@ export function onRestConfigure(actor, options, operations) {
 }
 
 /**
+ * `preUpdateActor`: keep PP and focus edits in range, whatever the source (sheet text boxes,
+ * relative input, macros). PP current and temporary never go below 0; PP current may exceed the
+ * maximum (like HP). Focus current stays within [0, focus maximum].
+ * @param {any} actor
+ * @param {any} changed Expanded update data
+ */
+export function onPreUpdateActor(actor, changed) {
+  const flags = changed.flags?.[MODULE_ID];
+  if (!flags) return;
+
+  const pp = flags.powerPoints;
+  if (typeof pp?.current === "number") pp.current = Math.max(0, pp.current);
+  if (typeof pp?.temporary === "number") pp.temporary = Math.max(0, pp.temporary);
+
+  const focus = flags.focus;
+  if (typeof focus?.current === "number") {
+    const maximum = actor.psionics.focus.maximum;
+    focus.current = Math.min(maximum, Math.max(0, focus.current));
+  }
+}
+
+/**
  * Register the `getChangeTargets` wrapper. Call from `init` (libWrapper is ready then).
  *
  * libWrapper justification: PF1 v12 builds `actor.changeOverrides` only from
@@ -218,4 +240,5 @@ export function registerActorPsionics() {
   Hooks.on(/** @type {any} */ ("pf1.actor.prepareDerivedData"), onPrepareDerivedData);
   registerChangeTargetsWrapper();
   Hooks.on(/** @type {any} */ ("pf1.rest.configure"), onRestConfigure);
+  Hooks.on("preUpdateActor", onPreUpdateActor);
 }

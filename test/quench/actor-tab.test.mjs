@@ -80,12 +80,22 @@ function powerData(name, system = {}) {
 async function withSheet(actor, fn) {
   const sheet = actor.sheet;
   await sheet.render({ force: true });
+  await waitForInputUnlock(sheet);
   try {
     await fn(sheet, sheet.element);
   }
   finally {
     await sheet.close();
   }
+}
+
+/**
+ * PF1 makes the form inert for `INPUT_LOCKOUT` ms after the first render and then clears it in
+ * a timeout that throws if the sheet was already closed. Wait it out before using or closing.
+ * @param {any} sheet
+ */
+async function waitForInputUnlock(sheet) {
+  await waitFor(() => sheet.form && !sheet.form.inert);
 }
 
 /** Activate a tab through its nav link, the way a user does. */
@@ -151,6 +161,7 @@ export function registerActorTabTests(quench) {
           const power = await createOwnedItem(actor, powerData("Editable Power"));
           const sheet = actor.sheet;
           await sheet.render({ force: true, editMode: true });
+          await waitForInputUnlock(sheet);
           try {
             assert.isTrue(sheet.isEdit);
             const tab = sheet.element.querySelector('.tab[data-group="manifesters"][data-tab="psion"]');
@@ -276,6 +287,33 @@ export function registerActorTabTests(quench) {
             await waitFor(() => actor.getFlag(MODULE_ID, "activeEnergy") === "sonic");
           });
         });
+
+        it("clamps PP below zero and focus above its maximum", async () => {
+          const actor = await psionActor();
+          await actor.psionics.powerPoints.setCurrent(4);
+          assert.strictEqual(actor.psionics.focus.maximum, 1);
+          await withSheet(actor, async (sheet) => {
+            await clickTab(sheet, "primary", "psionics");
+            const typeInto = async (name, text) => {
+              const span = await waitFor(() => sheet.element.querySelector(`span[name="${name}"]`));
+              span.dispatchEvent(new globalThis.MouseEvent("click", { bubbles: true }));
+              const input = await waitFor(() => sheet.element.querySelector(`input[name="${name}"]`));
+              input.value = text;
+              input.dispatchEvent(new Event("change", { bubbles: true }));
+            };
+            await typeInto(`flags.${MODULE_ID}.powerPoints.current`, "-50");
+            await waitFor(() => actor.getFlag(MODULE_ID, "powerPoints.current") === 0);
+            await typeInto(`flags.${MODULE_ID}.focus.current`, "3");
+            await waitFor(() => actor.getFlag(MODULE_ID, "focus.current") === 1);
+          });
+
+          // Direct updates are clamped too; PP above the maximum is allowed (like HP)
+          await actor.update({ [`flags.${MODULE_ID}.powerPoints.temporary`]: -2 });
+          assert.strictEqual(actor.getFlag(MODULE_ID, "powerPoints.temporary"), 0);
+          const above = actor.psionics.powerPoints.maximum + 5;
+          await actor.update({ [`flags.${MODULE_ID}.powerPoints.current`]: above });
+          assert.strictEqual(actor.getFlag(MODULE_ID, "powerPoints.current"), above);
+        });
       });
 
       describe("manifester sub-tab", function () {
@@ -384,6 +422,32 @@ export function registerActorTabTests(quench) {
             const toPsion = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Dropped Power" && i !== toWilder));
             assert.strictEqual(toPsion.system.manifester, "psion");
           });
+        });
+      });
+
+      describe("NPC lite sheet", function () {
+        this.timeout(20000);
+
+        it("has no psionics tab and accepts a dropped power", async () => {
+          const actor = await psionActor({ type: "npc" });
+          const source = /** @type {any} */ (await Item.create(/** @type {any} */ (powerData("Lite Drop", { manifester: "" }))));
+          worldItems.push(source);
+          const sheet = new pf1.applications.actor.NPCLiteSheetPF({ document: actor });
+          await sheet.render({ force: true });
+          await waitForInputUnlock(sheet);
+          try {
+            assert.notInclude(navTabs(sheet.element, "primary"), "psionics");
+            assert.notExists(sheet.element.querySelector('[data-application-part="psionics"]'));
+
+            const dataTransfer = new globalThis.DataTransfer();
+            dataTransfer.setData("text/plain", JSON.stringify(source.toDragData()));
+            await sheet._onDrop(new globalThis.DragEvent("drop", { dataTransfer, bubbles: true }));
+            const created = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Lite Drop"));
+            assert.strictEqual(created.system.manifester, "");
+          }
+          finally {
+            await sheet.close();
+          }
         });
       });
 

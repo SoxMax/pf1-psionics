@@ -11,12 +11,10 @@ import { manifesterKey } from "../actor/psionics-actor.mjs";
  * - Combat tab: `showInCombat` powers in the `combat.power` sheet section (config.mjs).
  * - Drops: a dropped power is linked to the manifester sub-tab being viewed.
  *
- * Extension mechanism (no libWrapper): the methods of `PsionicsSheetOverrides` are copied onto
- * the concrete sheet classes as own methods. Neither concrete class defines them itself today
- * (checked at install), so this is the same as a subclass override: `super` inside them is
- * bound to `BaseCharacterSheetPF.prototype` and resolved at call time, so PF1's methods (and any
- * libWrapper wrappers other modules put on them) still run first. Subclassing and registering a
- * new sheet would replace the user's sheet choice and hide the tab from other modules' subclasses.
+ * Extension mechanism: libWrapper `WRAPPER`s on `BaseCharacterSheetPF.prototype` (see
+ * `registerSheetWrappers` for the justification). Each wrapper only acts on sheets whose class has
+ * the `psionics` PART (character and NPC sheets); other subclasses such as `NPCLiteSheetPF`, which
+ * have their own PARTS and TABS, get PF1's result unchanged.
  */
 
 const POWER_TYPE = `${MODULE_ID}.power`;
@@ -25,16 +23,6 @@ const TEMPLATE_DIR = `modules/${MODULE_ID}/templates/actor`;
 const PART_ID = "psionics";
 const TAB_GROUP = "manifesters";
 const COMBAT_SECTION = "combat.power";
-
-/** Method names installed on the concrete sheet classes. */
-const OVERRIDES = [
-  "_getTabsConfig",
-  "_configureRenderParts",
-  "_preparePartContext",
-  "_alterDropItemData",
-  "_getExistingEquivalentItem",
-  "_applySectionFilter",
-];
 
 /**
  * @param {any} actor
@@ -226,75 +214,97 @@ function onRollConcentration(event, target) {
 }
 
 /**
- * Build the override holder. PF1 classes only exist after the system's init.
- * @returns {any}
+ * @param {any} sheet
+ * @returns {boolean} whether this sheet class shows the Psionics tab at all
  */
-function defineOverrides() {
-  const BaseCharacterSheetPF = pf1.applications.actor.abstract.BaseCharacterSheetPF;
+function hasPart(sheet) {
+  return PART_ID in sheet.constructor.PARTS;
+}
 
-  return class PsionicsSheetOverrides extends BaseCharacterSheetPF {
-    _getTabsConfig(group) {
-      const config = super._getTabsConfig(group);
-      if (group === "primary") addPrimaryTab(this.actor, config);
-      else if (group === TAB_GROUP) addManifesterTabs(this.actor, config);
-      return config;
-    }
+/**
+ * Wrap a `BaseCharacterSheetPF` prototype method (own or inherited from `ActorSheetPF`).
+ * @param {string} method
+ * @param {(this: any, wrapped: Function, ...args: any[]) => any} fn
+ */
+function wrapSheetMethod(method, fn) {
+  libWrapper.register(MODULE_ID, `pf1.applications.actor.abstract.BaseCharacterSheetPF.prototype.${method}`, fn, "WRAPPER");
+}
 
-    _configureRenderParts(options) {
-      const parts = super._configureRenderParts(options);
-      const part = parts[PART_ID];
-      if (!part) return parts; // e.g. limited sheet
+/**
+ * libWrapper justification: PF1 v12 AppV2 actor sheets expose no hook for adding a primary tab, a
+ * tab group, a template part or a drop target. Tabs come only from `_getTabsConfig`, parts from
+ * `_configureRenderParts`/`_preparePartContext`, drop linking from `_alterDropItemData` and
+ * `_getExistingEquivalentItem`, and section membership from `_applySectionFilter`. Assigning
+ * methods onto PF1's sheet prototypes would silently break (or be broken by) other modules that
+ * libWrap the same methods; libWrapper chains with them. All six are WRAPPERs on the shared base
+ * class, so character and NPC sheets (and subclasses with the part) are covered.
+ */
+function registerSheetWrappers() {
+  wrapSheetMethod("_getTabsConfig", function (wrapped, group) {
+    const config = wrapped(group);
+    if (!config || !hasPart(this)) return config;
+    if (group === "primary") addPrimaryTab(this.actor, config);
+    else if (group === TAB_GROUP) addManifesterTabs(this.actor, config);
+    return config;
+  });
 
-      if (!hasPsionicsTab(this.actor)) {
-        delete parts[PART_ID];
-        return parts;
-      }
+  wrapSheetMethod("_configureRenderParts", function (wrapped, options) {
+    const parts = wrapped(options);
+    const part = parts[PART_ID];
+    if (!part) return parts; // sheet without the part, or limited view
 
-      for (const item of sortedManifesters(this.actor)) {
-        part.scrollable.push(`.tab.manifester[data-tab="${manifesterKey(item)}"] .item-groups-list`);
-      }
+    if (!hasPsionicsTab(this.actor)) {
+      delete parts[PART_ID];
       return parts;
     }
 
-    async _preparePartContext(partId, context, options) {
-      context = await super._preparePartContext(partId, context, options);
-      if (partId === PART_ID) preparePsionicsContext(this, context);
-      return context;
+    for (const item of sortedManifesters(this.actor)) {
+      part.scrollable.push(`.tab.manifester[data-tab="${manifesterKey(item)}"] .item-groups-list`);
     }
+    return parts;
+  });
 
-    /** Link a dropped power to the viewed manifester sub-tab, as PF1 does for spells and profiles. */
-    _alterDropItemData(itemData, source) {
-      super._alterDropItemData(itemData, source);
-      if (itemData.type !== POWER_TYPE) return;
+  wrapSheetMethod("_preparePartContext", async function (wrapped, partId, context, options) {
+    context = await wrapped(partId, context, options);
+    if (partId === PART_ID && hasPart(this)) preparePsionicsContext(this, context);
+    return context;
+  });
 
-      itemData.system ??= {};
-      // Falls back to the initial (highest level) manifester when the viewed one is gone
-      itemData.system.manifester = this.getCurrentTab(TAB_GROUP) ?? "";
-    }
+  // Link a dropped power to the viewed manifester sub-tab, as PF1 does for spells and profiles
+  wrapSheetMethod("_alterDropItemData", function (wrapped, itemData, source) {
+    wrapped(itemData, source);
+    if (itemData.type !== POWER_TYPE || !hasPart(this)) return;
 
-    /** Same power from the same source counts as existing only on the viewed manifester (PF1 does this for spells). */
-    _getExistingEquivalentItem(event, dropped) {
-      if (dropped.type !== POWER_TYPE) return super._getExistingEquivalentItem(event, dropped);
+    itemData.system ??= {};
+    // Falls back to the initial (highest level) manifester when the viewed one is gone
+    itemData.system.manifester = this.getCurrentTab(TAB_GROUP) ?? "";
+  });
 
-      const originUuid = pf1.utils.internal.uniformUuid(dropped._stats.compendiumSource);
-      if (!originUuid) return null;
+  // The same power from the same source counts as existing only on the viewed manifester
+  // (PF1 does this for spells and profiles)
+  wrapSheetMethod("_getExistingEquivalentItem", function (wrapped, event, dropped) {
+    const result = wrapped(event, dropped);
+    if (dropped.type !== POWER_TYPE || !hasPart(this)) return result;
 
-      const manifesterId = this.getCurrentTab(TAB_GROUP);
-      const matches = this.actor.itemTypes[POWER_TYPE].filter(
-        (i) => i.system.manifester === manifesterId
-          && i.name === dropped.name
-          && pf1.utils.internal.uniformUuid(i._stats.compendiumSource) === originUuid,
-      );
-      return matches.length === 1 ? matches[0] : null;
-    }
+    const originUuid = pf1.utils.internal.uniformUuid(dropped._stats.compendiumSource);
+    if (!originUuid) return null;
 
-    /** The combat power section only takes powers flagged `showInCombat`. */
-    _applySectionFilter(item, section) {
-      const matches = super._applySectionFilter(item, section);
-      if (section.path !== COMBAT_SECTION) return matches;
-      return matches && item.system?.showInCombat === true;
-    }
-  };
+    const manifesterId = this.getCurrentTab(TAB_GROUP);
+    const matches = this.actor.itemTypes[POWER_TYPE].filter(
+      (i) => i.system.manifester === manifesterId
+        && i.name === dropped.name
+        && pf1.utils.internal.uniformUuid(i._stats.compendiumSource) === originUuid,
+    );
+    return matches.length === 1 ? matches[0] : null;
+  });
+
+  // The module's combat power section only takes powers flagged `showInCombat`. Not gated on the
+  // part: it only changes the module's own `combat.power` section, wherever a sheet renders it.
+  wrapSheetMethod("_applySectionFilter", function (wrapped, item, section) {
+    const matches = wrapped(item, section);
+    if (section.path !== COMBAT_SECTION) return matches;
+    return matches && item.system?.showInCombat === true;
+  });
 }
 
 /**
@@ -302,22 +312,13 @@ function defineOverrides() {
  * `registerConfig` (the sheet sections must exist before PF1's `setup` hook).
  */
 export function registerActorPsionicsTab() {
-  const Overrides = defineOverrides();
   const { CharacterSheetPF, NPCSheetPF, abstract } = pf1.applications.actor;
 
-  // `_prepareContext` builds `context.tabs.<group>` for every TABS key of the base class
+  // Data additions. `_prepareContext` builds `context.tabs.<group>` for every TABS key; sheets
+  // with their own TABS (NPC lite) do not get the group, and `_getTabsConfig` returns null for it.
   abstract.BaseCharacterSheetPF.TABS[TAB_GROUP] ??= { tabs: [] };
 
   for (const cls of [CharacterSheetPF, NPCSheetPF]) {
-    const conflicts = OVERRIDES.filter((name) => Object.hasOwn(cls.prototype, name));
-    if (conflicts.length) {
-      console.error(`${MODULE_ID} | ${cls.name} defines ${conflicts.join(", ")}; Psionics tab not installed on it`);
-      continue;
-    }
-    for (const name of OVERRIDES) {
-      Object.defineProperty(cls.prototype, name, Object.getOwnPropertyDescriptor(Overrides.prototype, name));
-    }
-
     cls.PARTS[PART_ID] = {
       template: `${TEMPLATE_DIR}/psionics-tab.hbs`,
       templates: [`${TEMPLATE_DIR}/manifester-body.hbs`],
@@ -330,4 +331,6 @@ export function registerActorPsionicsTab() {
       rollManifesterConcentration: onRollConcentration,
     };
   }
+
+  registerSheetWrappers();
 }

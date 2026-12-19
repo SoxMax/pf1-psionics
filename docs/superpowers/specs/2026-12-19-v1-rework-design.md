@@ -479,16 +479,7 @@ hook/override route fails:
    added here. Same wrapper carries PP/focus and transparency paths.
 3b. `BaseActorModel.getChangeTargetOptions` (static, WRAPPER, Task 7): the only collection point for
    dynamic selector entries (`cl.manifester.<id>`); no hook exists.
-4. ~~Actor sheet tab/part plumbing~~: not needed (Task 14). `sheets/actor-psionics-tab.mjs` defines a
-   `PsionicsSheetOverrides extends BaseCharacterSheetPF` holder and copies its methods
-   (`_getTabsConfig`, `_configureRenderParts`, `_preparePartContext`, `_alterDropItemData`,
-   `_getExistingEquivalentItem`, `_applySectionFilter`) onto `CharacterSheetPF.prototype` and
-   `NPCSheetPF.prototype` as own methods. Neither class defines them (checked at install; on a
-   conflict the tab is skipped with a console error), so this is a plain subclass-style override:
-   `super` is bound to `BaseCharacterSheetPF.prototype` and resolved per call, so PF1's code and any
-   other module's wrappers on the base methods still run. The `psionics` PART is added to both
-   classes' own `PARTS`, `TABS.manifesters` to the base class, and two roll actions to both classes'
-   `DEFAULT_OPTIONS.actions`.
+4. Actor sheet tab/part plumbing (Task 14): registered, see below.
 
 Registered wrappers:
 
@@ -506,6 +497,23 @@ Registered wrappers:
   for powers, replaces it with `PowerModel#getDC` (manifester `dc.formula` + action offset + `dcBonus`
   + `magic.school.all.dc` + equivalent-school `dc`). libWrapper requires WRAPPER to chain, so the
   generic result is computed first and discarded for powers.
+
+- `pf1.applications.actor.abstract.BaseCharacterSheetPF.prototype.{_getTabsConfig,
+  _configureRenderParts, _preparePartContext, _alterDropItemData, _getExistingEquivalentItem,
+  _applySectionFilter}`, `WRAPPER` (Task 14, `sheets/actor-psionics-tab.mjs`). PF1 v12 AppV2 actor
+  sheets expose no extension hook for adding tabs, parts or drop targets: primary tabs and the
+  `manifesters` group come only from `_getTabsConfig`, the `psionics` part from
+  `_configureRenderParts`/`_preparePartContext`, linking a dropped power to the viewed manifester
+  from `_alterDropItemData` (plus `_getExistingEquivalentItem` so the replace prompt is per
+  manifester), and `showInCombat` filtering of the module's `combat.power` section from
+  `_applySectionFilter`. Assigning methods onto PF1's concrete sheet prototypes would conflict
+  silently with other modules wrapping them; libWrapper chains safely. `_alterDropItemData` and
+  `_applySectionFilter` are inherited from `ActorSheetPF`; libWrapper wraps them on the base class
+  without touching `ActorSheetPF`. All wrappers except `_applySectionFilter` act only when the
+  sheet class has the `psionics` PART (character and NPC sheets; not `NPCLiteSheetPF`, which has
+  its own PARTS/TABS). `_applySectionFilter` only touches the module's own section. Data additions,
+  not wrappers: `CharacterSheetPF.PARTS.psionics`, `NPCSheetPF.PARTS.psionics`,
+  `BaseCharacterSheetPF.TABS.manifesters`, two roll actions in both classes' `DEFAULT_OPTIONS`.
 
 If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.json`.
 
