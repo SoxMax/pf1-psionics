@@ -23,10 +23,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "lint": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" \"tools/packs.mjs\"",
-    "lint:fix": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" \"tools/packs.mjs\" --fix",
+    "lint": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/i18n-audit.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" \"tools/packs.mjs\"",
+    "lint:fix": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/i18n-audit.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" \"tools/packs.mjs\" --fix",
     "typecheck": "tsc -p jsconfig.json --noEmit",
-    "test:quench": "node tools/run-quench.mjs"
+    "test:quench": "node tools/run-quench.mjs",
+    "i18n:audit": "node tools/i18n-audit.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
@@ -38,13 +39,13 @@
     "js-yaml": "^4.1.0",
     "listr2": "^9.0.3",
     "picocolors": "^1.1.1",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.6.0",
     "typescript-eslint": "^8.0.0",
     "vitest": "^1.0.0",
-    "yargs": "^18.0.0",
-    "typescript": "^5.6.0",
-    "playwright-core": "^1.50.0"
+    "yargs": "^18.0.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   }
 }

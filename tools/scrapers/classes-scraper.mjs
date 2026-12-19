@@ -35,6 +35,7 @@ import {
   parseSourceInfo,
   toV12,
   toV12Class,
+  CORE_VERSION,
 } from './common.mjs';
 import { createTag } from '../convert/transforms.mjs';
 
@@ -609,7 +610,7 @@ function buildClassAbility(name, level, className, description, sources = []) {
     _id: id,
     _key: `!items!${id}`,
     _stats: {
-      coreVersion: '14.371'
+      coreVersion: CORE_VERSION
     },
     img: 'icons/magic/symbols/runes-star-magenta.webp',
     name: name,
@@ -702,7 +703,7 @@ function buildClassItem(classData, abilities, featureLevels) {
     _id: id,
     _key: `!items!${id}`,
     _stats: {
-      coreVersion: '14.371'
+      coreVersion: CORE_VERSION
     },
     img: 'icons/magic/perception/third-eye-blue-red.webp',
     name: classData.name,

@@ -52,10 +52,8 @@ Hooks.once("init", () => {
 
   const module = /** @type {any} */ (game.modules.get(MODULE_ID));
   module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };
-});
 
-// Quench test registration (only when Quench is installed and active)
-Hooks.once("init", () => {
+  // Quench test registration (only when Quench is installed and active)
   if (game.modules.get("quench")?.active) {
     import("../test/quench/index.mjs").catch((err) => {
       console.warn(`${MODULE_ID} | Quench tests not loaded:`, err);

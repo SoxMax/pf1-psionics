@@ -1,309 +1,99 @@
-# PF1-Psionics API Reference
+# PF1-Psionics API Reference (1.0)
 
-This document describes how to use the pf1-psionics module API to interact with power points and psionic focus programmatically.
+Targets PF1 12.x on Foundry 14. Everything here is available to macros and other modules.
 
-## Accessing the API
-
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-```
-
-The API provides:
-- `api.powerPoints` - Static API for power point operations
-- `api.psionicFocus` - Static API for psionic focus operations
-- `api.PowerPointsHelper` - Helper class (for advanced use)
-- `api.PsionicFocusHelper` - Helper class (for advanced use)
-- `api.PsionicsHelper` - Main helper class (for advanced use)
-
-Additionally, a namespaced helper is attached directly to actors:
-- `actor.psionics.powerPoints` - PowerPointsHelper instance for the actor
-- `actor.psionics.focus` - PsionicFocusHelper instance for the actor
-
----
-
-## Power Points API
-
-### Quick Reference
-
-| Method | Description |
-|--------|-------------|
-| `spend(actor, amount)` | Spend points (drains temporary first) |
-| `canSpend(actor, amount)` | Check if enough points available |
-| `add(actor, amount)` | Add points (clamped to maximum) |
-| `addTemporary(actor, amount)` | Add temporary points |
-| `restore(actor)` | Restore to maximum |
-| `getAvailable(actor)` | Get current + temporary |
-| `getCurrent(actor)` | Get current points only |
-| `getTemporary(actor)` | Get temporary points only |
-| `getMaximum(actor)` | Get maximum points |
-| `setCurrent(actor, value)` | Set current to specific value |
-| `setTemporary(actor, value)` | Set temporary to specific value |
-
-### Usage Examples
-
-#### Spending Power Points
-
-Power points are spent with temporary points being drained first, then current points.
+## Entry points
 
 ```javascript
 const api = game.modules.get("pf1-psionics").api;
-const actor = canvas.tokens.controlled[0]?.actor;
-
-// Check if the actor can afford the cost
-const cost = 5;
-if (api.powerPoints.canSpend(actor, cost)) {
-  await api.powerPoints.spend(actor, cost);
-  ui.notifications.info(`Spent ${cost} power points!`);
-} else {
-  ui.notifications.warn("Not enough power points!");
-}
+api.powerPoints   // static power point helpers (actor or actor id first)
+api.focus         // static psionic focus helpers
+api.models        // { PowerModel, ManifesterModel } (the item data model classes)
 ```
 
-Or using the actor helper directly:
+On an actor (`ActorPF`):
+
+| Property | Meaning |
+|----------|---------|
+| `actor.psionics.powerPoints` | Power point pool helper (below) |
+| `actor.psionics.focus` | Psionic focus helper (below) |
+| `actor.psionics.manifesters` | Manifester models by identifier (prepared: `cl.total`, `concentration.total`, ...); the items are in `actor.itemTypes["pf1-psionics.manifester"]` |
+
+Item types are namespaced: `pf1-psionics.power` and `pf1-psionics.manifester`.
+
+## Power points
+
+Stored in actor flags (`flags.pf1-psionics.powerPoints.{current,temporary}`); the maximum is derived
+from manifesters and buffs and is never stored. Temporary points are spent first.
+
+| Static (`api.powerPoints.*(actor, ...)`) | Instance (`actor.psionics.powerPoints`) | Description |
+|---|---|---|
+| `get(actor)` | | The helper instance |
+| `spend(actor, n)` | `spend(n)` | Spend `n` (temporary first); resolves false if too few |
+| `canSpend(actor, n)` | `canSpend(n)` | Enough available points? |
+| `add(actor, n)` | `add(n)` | Add to current (clamped to maximum) |
+| `addTemporary(actor, n)` | `addTemporary(n)` | Add temporary points |
+| `setCurrent(actor, n)` / `setTemporary(actor, n)` | same | Set directly |
+| `restore(actor)` | `restore()` | Fill to maximum |
+| `getAvailable/getCurrent/getTemporary/getMaximum(actor)` | `available/current/temporary/maximum` | Reads |
 
 ```javascript
 const actor = canvas.tokens.controlled[0]?.actor;
-
-if (actor.psionics.powerPoints.canSpend(5)) {
-  await actor.psionics.powerPoints.spend(5);
-}
+if (api.powerPoints.canSpend(actor, 5)) await api.powerPoints.spend(actor, 5);
 ```
 
-#### Checking Available Points
+Resting (`actor.performRest()`) refills power points and focus.
 
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-const actor = game.actors.getName("My Psion");
+## Psionic focus
 
-// Total available (current + temporary)
-const available = api.powerPoints.getAvailable(actor);
+Characters with a power point maximum have one focus (more through buffs targeting "Psionic Focus").
 
-// Or via actor helper
-const available2 = actor.psionics.powerPoints.available;
+| Static (`api.focus.*(actor)`) | Instance (`actor.psionics.focus`) | Description |
+|---|---|---|
+| `isFocused`, `canExpend` | `isFocused`, `canExpend()` | Is a focus available to spend |
+| `expend(actor)` | `expend()` | Spend focus; resolves false when unfocused |
+| `gain(actor)` | `gain()` | Regain focus; resolves false when already full |
+| `restore(actor)` | `restore()` | Fill to maximum |
+| `getCurrent/getMaximum(actor)` | `current/maximum` | Reads |
 
-console.log(`Available power points: ${available}`);
-```
+## Manifesters and rolls
 
-#### Adding Temporary Power Points
+A manifester item is one manifesting class. Its model (`manifester.system`) exposes:
 
-Temporary power points are spent before current points.
+- `rollCasterLevel({ event, token })` and `rollConcentration({ event, token })`: manifester level
+  and concentration checks, posted to chat.
 
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-const actor = game.actors.getName("My Psion");
+Consumers can hook the rolls exactly like PF1's spellcasting-profile rolls, with the manifester as
+the second argument:
 
-// Add 10 temporary power points (e.g., from a buff)
-await api.powerPoints.addTemporary(actor, 10);
+| Hook | Arguments | Notes |
+|------|-----------|-------|
+| `pf1.roll.cl.configure` | `(actor, manifester, rollOptions)` | Return `false` to cancel |
+| `pf1.roll.cl` | `(actor, manifester, result)` | After the roll |
+| `pf1.roll.concentration.configure` | `(actor, manifester, rollOptions)` | Return `false` to cancel |
+| `pf1.roll.concentration` | `(actor, manifester, result)` | After the roll |
 
-// Or via actor helper
-await actor.psionics.powerPoints.addTemporary(10);
-```
+## Using powers and augments
 
-#### Restoring Power Points (Rest)
+Powers are used through PF1's normal `item.use()`. Augments are PF1 action conditionals marked as
+augments (`flags.pf1-psionics.augments.<conditionalId>`: `cost`, `maxUses`, `requiresFocus`,
+notes). Per use, the count of each augment is available:
 
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-const actor = game.actors.getName("My Psion");
+- as `@augments.<tag>` in every action formula (damage, DC, duration, charges, notes, `@Apply` links);
+  `@augment.totalCost` is the summed PP cost;
+- on the chat message as `message.flags["pf1-psionics"].augments` (`{ tag: count }`), which also
+  feeds `message.getRollData().augments`, so `@Apply[...;level=@augments.amplify]` links resolve.
 
-// Restore to maximum, clear temporary
-await api.powerPoints.restore(actor);
+To set counts from code with the dialog skipped, hook `pf1.action.init` and call
+`setAugmentCount(actionUse, conditionalId, count)` from `scripts/action/action-use.mjs` (this is
+what the Quench tests do).
 
-// Or via actor helper
-await actor.psionics.powerPoints.restore();
-```
+## Buff targets
 
-#### Getting All Power Point Info
-
-```javascript
-const actor = game.actors.getName("My Psion");
-
-console.log({
-  current: actor.psionics.powerPoints.current,
-  temporary: actor.psionics.powerPoints.temporary,
-  maximum: actor.psionics.powerPoints.maximum,
-  available: actor.psionics.powerPoints.available,  // current + temporary
-  inUse: actor.psionics.powerPoints.inUse           // true if maximum > 0
-});
-```
-
----
-
-## Psionic Focus API
-
-### Quick Reference
-
-| Method | Description |
-|--------|-------------|
-| `expend(actor)` | Expend psionic focus |
-| `gain(actor)` | Regain psionic focus |
-| `restore(actor)` | Restore focus to maximum |
-| `isFocused(actor)` | Check if currently focused |
-| `canExpend(actor)` | Check if can expend focus |
-| `getCurrent(actor)` | Get current focus value |
-| `getMaximum(actor)` | Get maximum focus value |
-
-### Usage Examples
-
-#### Expending Psionic Focus
-
-Many psionic feats require expending psionic focus.
-
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-const actor = canvas.tokens.controlled[0]?.actor;
-
-if (api.psionicFocus.isFocused(actor)) {
-  await api.psionicFocus.expend(actor);
-  ui.notifications.info("Expended psionic focus!");
-} else {
-  ui.notifications.warn("Not psionically focused!");
-}
-```
-
-Or using the actor helper:
-
-```javascript
-const actor = canvas.tokens.controlled[0]?.actor;
-
-if (actor.psionics.focus.isFocused) {
-  await actor.psionics.focus.expend();
-}
-```
-
-#### Regaining Psionic Focus
-
-Regaining focus normally requires a full-round action and concentration check.
-
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-const actor = game.actors.getName("My Psion");
-
-// Attempt to regain focus
-const success = await api.psionicFocus.gain(actor);
-if (success) {
-  ui.notifications.info("Regained psionic focus!");
-} else {
-  ui.notifications.warn("Already focused!");
-}
-```
-
-#### Checking Focus Status
-
-```javascript
-const actor = game.actors.getName("My Psion");
-
-console.log({
-  current: actor.psionics.focus.current,      // Current focus (0 or 1 typically)
-  maximum: actor.psionics.focus.maximum,      // Maximum focus
-  isFocused: actor.psionics.focus.isFocused,  // true if current > 0
-  inUse: actor.psionics.focus.inUse           // true if maximum > 0 (has PP)
-});
-```
-
----
-
-## Macro Examples
-
-### Manifest Power with Cost
-
-```javascript
-// Macro: Manifest a power with a specific cost
-const actor = canvas.tokens.controlled[0]?.actor;
-if (!actor) {
-  ui.notifications.error("Select a token first!");
-  return;
-}
-
-const powerCost = 7; // Base cost + augments
-
-if (!actor.psionics.powerPoints.canSpend(powerCost)) {
-  ui.notifications.error(`Not enough power points! Need ${powerCost}, have ${actor.psionics.powerPoints.available}`);
-  return;
-}
-
-await actor.psionics.powerPoints.spend(powerCost);
-ui.notifications.info(`Manifested power for ${powerCost} PP. Remaining: ${actor.psionics.powerPoints.available}`);
-```
-
-### Toggle Psionic Focus
-
-```javascript
-// Macro: Toggle psionic focus (expend if focused, gain if not)
-const actor = canvas.tokens.controlled[0]?.actor;
-if (!actor) {
-  ui.notifications.error("Select a token first!");
-  return;
-}
-
-if (!actor.psionics.focus.inUse) {
-  ui.notifications.warn("This character cannot use psionic focus.");
-  return;
-}
-
-if (actor.psionics.focus.isFocused) {
-  await actor.psionics.focus.expend();
-  ui.notifications.info("Expended psionic focus.");
-} else {
-  await actor.psionics.focus.gain();
-  ui.notifications.info("Regained psionic focus.");
-}
-```
-
-### Show Psionic Resources
-
-```javascript
-// Macro: Display current psionic resources
-const actor = canvas.tokens.controlled[0]?.actor;
-if (!actor) {
-  ui.notifications.error("Select a token first!");
-  return;
-}
-
-const pp = actor.psionics.powerPoints;
-const focus = actor.psionics.focus;
-
-const content = `
-  <h2>Psionic Resources: ${actor.name}</h2>
-  <h3>Power Points</h3>
-  <ul>
-    <li><b>Current:</b> ${pp.current} / ${pp.maximum}</li>
-    <li><b>Temporary:</b> ${pp.temporary}</li>
-    <li><b>Available:</b> ${pp.available}</li>
-  </ul>
-  <h3>Psionic Focus</h3>
-  <ul>
-    <li><b>Status:</b> ${focus.isFocused ? "Focused ✓" : "Not Focused ✗"}</li>
-    <li><b>Maximum:</b> ${focus.maximum}</li>
-  </ul>
-`;
-
-ChatMessage.create({
-  user: game.user.id,
-  speaker: ChatMessage.getSpeaker({ actor }),
-  content
-});
-```
-
----
-
-## Data Storage
-
-Power points and focus are stored in actor flags:
-
-```javascript
-// Power Points
-actor.flags["pf1-psionics"].powerPoints = {
-  current: 25,      // Current PP (editable)
-  temporary: 0,     // Temporary PP (editable)
-  maximum: 50       // Derived from manifesters (read-only)
-};
-
-// Psionic Focus
-actor.flags["pf1-psionics"].focus = {
-  current: 1,       // Current focus (0 or 1)
-  maximum: 1        // Derived (1 if has PP, 0 otherwise)
-};
-```
-
-The `maximum` values are calculated during actor data preparation from the manifester configurations.
-
+Registered in `pf1.config.buffTargets`: `pf1-psionics.powerPoints`, `pf1-psionics.focus`,
+`pf1-psionics.manifesterLevel`, `pf1-psionics.concentration`, `pf1-psionics.psionicDC`,
+`pf1-psionics.psionicResistance` (alias of spell resistance), and per-discipline
+`pf1-psionics.discipline.<discipline>.{dc,cl}`. Per-manifester `cl.manifester.<id>` and
+`concentration.manifester.<id>` appear in the selector for actors that have the manifester. PF1's
+own `cl` and `concentration` targets already reach manifesters (see
+[Psionics-Magic-Transparency.md](Psionics-Magic-Transparency.md)).

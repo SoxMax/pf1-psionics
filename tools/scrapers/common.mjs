@@ -501,6 +501,9 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
         // Keep an id the scraper chose on purpose (class links and manifester ids derive from it),
         // otherwise generate a new Foundry-compatible ID
         const presetId = /^[A-Za-z0-9]{16}$/.test(item._id ?? '') && !existingIds.has(item._id);
+        if (item._id && !presetId && /^[A-Za-z0-9]{16}$/.test(item._id)) {
+          console.warn(`  ⚠️  Preset id ${item._id} for "${item.name}" collides with an existing id; generating a new one`);
+        }
         item._id = presetId ? item._id : generateFoundryId(existingIds);
         existingIds.add(item._id);
         stats.written++;

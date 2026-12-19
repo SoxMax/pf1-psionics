@@ -465,57 +465,40 @@ imports stay consistent.
 
 ### libWrapper usage
 
-No hard limit. Every wrapper needs a written justification (why no hook, data model method,
-`PARTS`/`TABS` entry, supplement or subclass override can do the job), recorded in this section and
-in a comment at the registration site. Prefer `WRAPPER` type. Known candidates, each only if the
-hook/override route fails:
+Every wrapper has a written justification (why no hook, data model method, `PARTS`/`TABS` entry,
+supplement or subclass override can do the job), recorded here and in a comment at the
+registration site. All are `WRAPPER` type. Final list (nine registrations, matches
+`grep -rn "libWrapper.register" scripts` plus the `wrapSheetMethod` helper):
 
-1. ~~`ActionUse.handleConditionals`~~: not needed. The spike showed that dialog-set counts reach
-   PF1's conditional processing through the form (see Spike results).
-2. `ActionDialog._prepareContext` — only to enable PF1's spell CL/SL/concentration UI for powers.
-3. `BaseActorModel.prototype.getChangeTargets` (WRAPPER, Task 5/7): PF1 builds `changeOverrides` only
-   from this method and `Change.applyChange` skips paths without an override, so module and
-   transparency apply paths (`pf1-psionics.*`, `cl`/`concentration` onto manifesters) can only be
-   added here. Same wrapper carries PP/focus and transparency paths.
-3b. `BaseActorModel.getChangeTargetOptions` (static, WRAPPER, Task 7): the only collection point for
-   dynamic selector entries (`cl.manifester.<id>`); no hook exists.
-4. Actor sheet tab/part plumbing (Task 14): registered, see below.
+1. `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`
+   (`scripts/actor/psionics-actor.mjs`). PF1 builds `actor.changeOverrides` only from
+   `system.getChangeTargets()` and `Change.applyChange` skips paths without an override, so the
+   `pf1.change.targets` hook cannot add apply paths. Module (`pf1-psionics.*`) and transparency
+   (`cl`/`concentration` onto manifesters) paths can only be returned from this method.
+2. `pf1.models.actor.abstract.BaseActorModel.getChangeTargetOptions` (static, same file). The only
+   collection point for dynamic selector entries (`cl.manifester.<id>`); no hook exists.
+3. `pf1.models.components.Action.prototype.getDC` (`scripts/models/power-model.mjs`). PF1's
+   `Action#getDC` has a spell branch (profile DC formula + school bonus) and a generic branch that
+   is only `save.dc + dcBonus`; powers hit the generic one. No hook or model method is consulted.
+   The wrapper returns PF1's result for non-powers and, for powers, `PowerModel#getDC` (manifester
+   `dc.formula` + action offset + `dcBonus` + `magic.school.all.dc` + equivalent-school `dc`).
+4. to 9. `pf1.applications.actor.abstract.BaseCharacterSheetPF.prototype.{_getTabsConfig,
+   _configureRenderParts, _preparePartContext, _alterDropItemData, _getExistingEquivalentItem,
+   _applySectionFilter}` (`scripts/sheets/actor-psionics-tab.mjs`). PF1 v12 AppV2 actor sheets
+   expose no hook for adding tabs, parts or drop targets: primary tabs and the `manifesters` group
+   come only from `_getTabsConfig`, the `psionics` part from
+   `_configureRenderParts`/`_preparePartContext`, linking a dropped power to the viewed manifester
+   from `_alterDropItemData` (plus `_getExistingEquivalentItem` so the replace prompt is per
+   manifester), and `showInCombat` filtering of the module's `combat.power` section from
+   `_applySectionFilter`. Assigning methods onto PF1's sheet prototypes would conflict silently with
+   other modules wrapping them; libWrapper chains safely. All act only on sheets with the
+   `psionics` PART (character, NPC; not `NPCLiteSheetPF`), except `_applySectionFilter`, which
+   only touches the module's own section. Data additions, not wrappers:
+   `CharacterSheetPF.PARTS.psionics`, `NPCSheetPF.PARTS.psionics`,
+   `BaseCharacterSheetPF.TABS.manifesters`, two roll actions in both classes' `DEFAULT_OPTIONS`.
 
-Registered wrappers:
-
-- `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`, `WRAPPER` (Task 5).
-  PF1 v12 builds `actor.changeOverrides` only from `system.getChangeTargets()` (actor.mjs ~506) and
-  `Change.applyChange` skips paths without an override (change.mjs ~491), so the
-  `pf1.change.targets` hook cannot add new apply paths; module targets `pf1-psionics.*`, and in
-  Task 7 manifester `cl`/`concentration` paths, must be returned from the system method.
-
-- `pf1.models.components.Action.prototype.getDC`, `WRAPPER` (Task 9). PF1 v12 `Action#getDC` has a
-  spell branch (`item.type === "spell"`: profile DC formula + school bonus) and a generic branch that
-  is only `save.dc + dcBonus`; powers hit the generic one. Roll data cannot fix it: the branch
-  evaluates `action.save.dc` itself and `Action#getRollData` stores the result as `rollData.dc`; no
-  hook or model method is consulted. The wrapper returns PF1's result for every non-power item and,
-  for powers, replaces it with `PowerModel#getDC` (manifester `dc.formula` + action offset + `dcBonus`
-  + `magic.school.all.dc` + equivalent-school `dc`). libWrapper requires WRAPPER to chain, so the
-  generic result is computed first and discarded for powers.
-
-- `pf1.applications.actor.abstract.BaseCharacterSheetPF.prototype.{_getTabsConfig,
-  _configureRenderParts, _preparePartContext, _alterDropItemData, _getExistingEquivalentItem,
-  _applySectionFilter}`, `WRAPPER` (Task 14, `sheets/actor-psionics-tab.mjs`). PF1 v12 AppV2 actor
-  sheets expose no extension hook for adding tabs, parts or drop targets: primary tabs and the
-  `manifesters` group come only from `_getTabsConfig`, the `psionics` part from
-  `_configureRenderParts`/`_preparePartContext`, linking a dropped power to the viewed manifester
-  from `_alterDropItemData` (plus `_getExistingEquivalentItem` so the replace prompt is per
-  manifester), and `showInCombat` filtering of the module's `combat.power` section from
-  `_applySectionFilter`. Assigning methods onto PF1's concrete sheet prototypes would conflict
-  silently with other modules wrapping them; libWrapper chains safely. `_alterDropItemData` and
-  `_applySectionFilter` are inherited from `ActorSheetPF`; libWrapper wraps them on the base class
-  without touching `ActorSheetPF`. All wrappers except `_applySectionFilter` act only when the
-  sheet class has the `psionics` PART (character and NPC sheets; not `NPCLiteSheetPF`, which has
-  its own PARTS/TABS). `_applySectionFilter` only touches the module's own section. Data additions,
-  not wrappers: `CharacterSheetPF.PARTS.psionics`, `NPCSheetPF.PARTS.psionics`,
-  `BaseCharacterSheetPF.TABS.manifesters`, two roll actions in both classes' `DEFAULT_OPTIONS`.
-
-If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.json`.
+Not needed: `ActionUse.handleConditionals` (spike) and `ActionDialog._prepareContext` (hooks
+suffice). `lib-wrapper` stays in `module.json` `relationships.requires`.
 
 ### Testing & verification
 
@@ -529,16 +512,7 @@ If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.j
 - **Quench is installed** in the dev Foundry instance (user decision) as the first plan step; it is
   not currently installed. If no Quench release works on Foundry v14, fall back to an in-Foundry
   test script run from console/macro with the same checks.
-- lib-wrapper is not installed in the dev instance either; install it only if a justified wrapper
-  is added. Registered wrappers:
-
-- `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`, `WRAPPER` (Task 5).
-  PF1 v12 builds `actor.changeOverrides` only from `system.getChangeTargets()` (actor.mjs ~506) and
-  `Change.applyChange` skips paths without an override (change.mjs ~491), so the
-  `pf1.change.targets` hook cannot add new apply paths; module targets `pf1-psionics.*`, and in
-  Task 7 manifester `cl`/`concentration` paths, must be returned from the system method.
-
-If 1.0 ends with zero wrappers, drop the dependency.
+- lib-wrapper is required (see libWrapper usage) and installed in the dev instance.
 - Each phase is verified live in Foundry (dev world `patfhinderdev`, Foundry 14.371 / PF1 12.0;
   Playwright MCP when available) before being marked done.
 - CI: lint + vitest on Node 20 (unchanged).
@@ -617,8 +591,7 @@ buffs):** native `@Apply` plus a hook that evaluates each `dflags.<name>` / `bfl
 entry against `context.rollData`. The hook resolves `<name>` case-insensitively against the source
 buff's declared flags and writes the canonical camelCase key. Unknown keys are written as given,
 with a `console.warn`. Content formulas and link keys stay camelCase. Conversion declares each
-referenced dictionary flag on the buff with default 0. My original suggestion to lowercase flag
-names in content was overruled. The Task 13 Quench test covers the new-buff path (timing), the
+referenced dictionary flag on the buff with default 0. The Task 13 Quench test covers the new-buff path (timing), the
 existing-buff path, and default actor resolution. If the timing breaks, fall back to a ported
 `@PsionicApply` (same syntax, v12 APIs).
 

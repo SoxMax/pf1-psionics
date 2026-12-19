@@ -5,8 +5,12 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const MAP = "/home/cobrien/Applications/Foundry/v14/userdata/Data/systems/pf1/pf1.mjs.map";
+// Module root is <Data>/modules/pf1-psionics; the PF1 system sits in <Data>/systems/pf1.
+// Override with PF1_SOURCE_MAP when the module lives elsewhere.
+const MODULE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MAP = process.env.PF1_SOURCE_MAP ?? path.resolve(MODULE_ROOT, "../../systems/pf1/pf1.mjs.map");
 const outDir = path.resolve(process.argv[2] ?? "/tmp/pf1src");
 
 const map = JSON.parse(fs.readFileSync(MAP, "utf8"));
@@ -17,7 +21,7 @@ map.sources.forEach((source, i) => {
   // Strip leading "../" segments and any scheme so output stays under outDir.
   const relative = source.replace(/^[a-z-]+:\/\//, "").replace(/^(\.\.\/)+/, "").replace(/^\/+/, "");
   const target = path.join(outDir, relative);
-  if (!target.startsWith(outDir)) return;
+  if (path.relative(outDir, target).startsWith("..")) return;
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, content);
   count++;
