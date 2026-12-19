@@ -80,6 +80,26 @@ export function registerAugmentBuffTests(quench) {
       });
 
       describe("@Apply with augment flags", () => {
+        it("compendium-sourced buff keeps canonical camelCase keys", async function () {
+          this.timeout(30000);
+          const actor = await createTestActor();
+          const CC = /** @type {any} */ (foundry.documents.collections.CompendiumCollection);
+          const pack = await CC.createCompendium({ type: "Item", label: "Quench Buffs", name: "quench-buffs", packageType: "world" });
+          try {
+            const [entry] = await /** @type {any} */ (Item.implementation).createDocuments([foundry.utils.deepClone(BUFF_DATA)], { pack: pack.collection });
+            const link = await applyLink(entry, { amplify: 2, duration: 1 }, ";as=speaker");
+            await messages.at(-1).update({ speaker: { actor: actor.id } });
+            await click(link);
+            const applied = await waitFor(() => actor.itemTypes.buff.find((b) => b.name === BUFF_DATA.name));
+            await waitFor(() => applied.system.flags.dictionary.augmentBonus === 2);
+            assert.strictEqual(applied.system.flags.dictionary.augmentDuration, 10);
+            assert.notProperty(applied.system.flags.dictionary, "augmentbonus");
+          }
+          finally {
+            await pack.deleteCompendium();
+          }
+        });
+
         it("new buff: level and camelCase dFlags come from the counts", async function () {
           this.timeout(20000);
           const actor = await createTestActor();

@@ -40,9 +40,14 @@ export function onApplyBuff(itemData, context) {
   const entries = Object.entries(dataset).filter(([key]) => key.startsWith("dflags.") || key.startsWith("bflags."));
   if (entries.length === 0) return;
 
-  const source = /** @type {any} */ (dataset.uuid ? fromUuidSync(dataset.uuid) : null);
-  const declaredDictionary = Object.keys(source?.system?.flags?.dictionary ?? {});
-  const declaredBoolean = [...(source?.system?.flags?.boolean ?? [])];
+  // Declared flags come from the buff being applied: PF1 builds itemData from the source item
+  // (compendium or world), and an existing buff carries them in its own data. A compendium UUID
+  // resolves to an index entry only, so the source is not read here.
+  const declaringFlags = context.existing?.system?.flags ?? itemData.system?.flags ?? {};
+  const declaredDictionary = Object.keys(declaringFlags.dictionary ?? {});
+  const declaredBoolean = [...(declaringFlags.boolean ?? [])];
+
+  // `@augments.*` is absent from the roll data under `vars=target` (the target's data is used)
   const rollData = context.rollData ?? context.actor?.getRollData();
 
   itemData.system ??= {};
@@ -50,8 +55,8 @@ export function onApplyBuff(itemData, context) {
   const flags = itemData.system.flags;
 
   // Boolean flags are a full set on update, so start from what the buff already has
-  const currentBooleans = context.existing?.system?.flags?.boolean ?? flags.boolean ?? source?.system?.flags?.boolean ?? [];
-  const booleans = new Set(currentBooleans);
+  const booleansOnBuff = declaringFlags.boolean ?? [];
+  const booleans = new Set(booleansOnBuff);
   let booleansChanged = false;
 
   for (const [key, formula] of entries) {
@@ -60,7 +65,7 @@ export function onApplyBuff(itemData, context) {
     const declared = isDictionary ? declaredDictionary : declaredBoolean;
     const canonical = matchKey(name, declared);
     if (!canonical) {
-      console.warn(`${MODULE_ID} | @Apply ${source?.name ?? dataset.uuid}: flag "${name}" is not declared on the buff, writing it as given`);
+      console.warn(`${MODULE_ID} | @Apply ${dataset.name ?? dataset.uuid}: flag "${name}" is not declared on the buff, writing it as given`);
     }
     const flagName = canonical ?? name;
     const value = RollPF.safeRollSync(String(formula), rollData).total;
