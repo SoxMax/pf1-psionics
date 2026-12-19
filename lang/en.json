@@ -2,7 +2,8 @@
   "TYPES": {
     "Item": {
       "pf1-psionics": {
-        "power": "Power"
+        "power": "Power",
+        "manifester": "Manifester"
       }
     }
   },
@@ -107,6 +108,13 @@
     "Subdiscipline": {
       "Singular": "Psionic Subdiscipline",
       "Plural": "Psionic Subdisciplines"
+    },
+    "Manifester": {
+      "ClassOffset": "Class Level Offset",
+      "CLFormula": "Manifester Level Bonus",
+      "ConcentrationFormula": "Concentration Bonus",
+      "DCFormula": "Base Power DC",
+      "PowerPointsFormula": "Power Points Bonus"
     },
     "Manifesters": {
       "BrowsePowers": "Browse Powers",
