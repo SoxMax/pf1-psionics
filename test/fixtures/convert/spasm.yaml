@@ -1,0 +1,136 @@
+_id: g7MPVMIyeypl2ynw
+_key: '!items!g7MPVMIyeypl2ynw'
+_stats:
+  coreVersion: '13.351'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Spasm
+folder: KOobADbbBkVCSjkN
+img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+name: Spasm
+system:
+  actions:
+    - _id: sic3wAuo6tCdgpfL
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      damage:
+        parts:
+          - formula: 5d6
+      augments:
+        - _id: Kx1tTmZ9gP5dDn6w
+          cost: 1
+          effectNotes: []
+          effects:
+            damageBonus: 1d6
+            dcBonus: 0.5
+          footerNotes: []
+          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+          maxUses: null
+          name: Damage
+          requiresFocus: false
+        - _id: Ly2uUnA0hQ6eEo7x
+          cost: 2
+          effectNotes: []
+          effects:
+            dcBonus: 0.5
+          footerNotes:
+            - 'Affects [[@augments.targets]] additional target(s) per augment'
+          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+          maxUses: null
+          name: Targets
+          requiresFocus: false
+        - _id: Mz3vVoB1iR7fFp8y
+          cost: 2
+          effectNotes: []
+          effects:
+            dcBonus: 0.5
+          footerNotes:
+            - 'Range becomes Medium (100 ft. + 10 ft./level)'
+          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+          maxUses: 1
+          name: Range
+          requiresFocus: false
+      duration:
+        units: inst
+      name: Use
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        description: Fortitude OR Will (see text)
+        harmless: false
+        type: fort
+      target:
+        value: One living creature
+  description:
+    value: >-
+      <p>If the target fails its saving throw (Fortitude if this is a
+      psychometabolism power, Will if this is a telepathy power), they begin to
+      spasm uncontrollably, hurting themselves and making movement hard. The
+      target takes 5d6 damage from their spasms, and during their next turn,
+      their speed is halved.
+
+      </p>
+
+      <p>If the target succeeds on their save, they take a –1 penalty to their
+      next d20 roll and a 5 foot penalty to their speed as the focus required to
+      keep their body from spasming distracts them.
+
+      </p>
+
+      <p><strong>Augment: </strong>This power may be augmented in one or more of
+      the following ways.
+
+      </p><ol><li>For every 1 power point you spend on augmenting this power, it
+      deals 1d6 more damage.</li><li>For every 2 additional power points you
+      spend, you can choose another target.</li><li>If you spend 2 additional
+      power points, the range becomes Medium (100 ft. + 10ft/lvl.).</li></ol>
+
+      <p>For every 2 power points spent on the above augments, increase the save
+      DC by 1
+
+      </p>
+  descriptors:
+    - mind-affecting
+  discipline: psychometabolism
+  display:
+    auditory: false
+    material: false
+    mental: false
+    olfactory: false
+    visual: true
+  filePathFields:
+    img:
+      - IMAGE
+  htmlFields:
+    - description.value
+  known: false
+  learnedAt:
+    class:
+      cryptic: 3
+      dread: 3
+      psion: 3
+      thug: 3
+      wilder: 3
+  level: 3
+  manifestTime:
+    units: standard
+    value: 1
+  prepared: false
+  sources:
+    - date: '2010-01-01'
+      pages: 13–14
+      publisher: Dreamscarred Press
+      title: 'Psionics Augmented: Feats and Powers'
+  sr: false
+  uses:
+    autoDeductChargesCost: max(0, @sl * 2 - 1)
+type: pf1-psionics.power

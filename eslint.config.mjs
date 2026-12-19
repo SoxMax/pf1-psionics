@@ -72,6 +72,12 @@ export default [
     languageOptions: { globals: { setTimeout: "readonly", clearTimeout: "readonly", quench: "readonly" } },
   },
 
+  // Conversion tools and their tests (Node)
+  {
+    files: ["tools/convert/**/*.mjs", "test/unit/convert.test.mjs"],
+    languageOptions: { globals: { structuredClone: "readonly" } },
+  },
+
   // TypeScript configuration (if you add TypeScript files in the future)
   ...tseslint.configs.recommended.map(config => ({
     ...config,

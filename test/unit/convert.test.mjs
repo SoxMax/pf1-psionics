@@ -1,0 +1,469 @@
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import yaml from "js-yaml";
+import {
+  convertPower,
+  convertNativeItem,
+  convertDocument,
+  manifesterForClass,
+  rewriteLinks,
+  createTag,
+} from "../../tools/convert/transforms.mjs";
+import { getSkillId, replaceSkillPaths } from "../../tools/convert/skill-ids.mjs";
+
+const FIXTURES = path.join(import.meta.dirname, "../fixtures/convert");
+const load = (name) => yaml.load(fs.readFileSync(path.join(FIXTURES, `${name}.yaml`), "utf8"));
+
+const ctx = {
+  buffUuidsByName: {
+    "Expansion, Karak's": "Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw",
+  },
+};
+
+const actionsOf = (doc) => Object.values(doc.system.actions);
+const modifiersOf = (conditional) => Object.values(conditional.modifiers);
+const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+describe("createTag (PF1 v12 pf1.utils.createTag)", () => {
+  it("camel-cases words", () => {
+    expect(createTag("Wizard of Oz 2")).toBe("wizardOfOz2");
+    expect(createTag("Hit Dice")).toBe("hitDice");
+  });
+  it("drops punctuation and leading digits", () => {
+    // PF1's doc comment says "dartagnan", but its code returns this: after the apostrophe is
+    // removed the string already looks like a tag and is returned unchanged
+    expect(createTag("d'Artagnan")).toBe("dArtagnan");
+    expect(createTag("Expansion, Karak's")).toBe("expansionKaraks");
+    // PF1 trims before stripping leading digits, so the leftover space splits off an empty first word
+    expect(createTag("2 Targets")).toBe("Targets");
+  });
+  it("keeps something that already looks like a tag", () => {
+    expect(createTag("damage")).toBe("damage");
+    expect(createTag("hitDice")).toBe("hitDice");
+  });
+});
+
+describe("skill ids (PF1 OLD_SKILL_DATA + module ids)", () => {
+  it("renames legacy ids", () => {
+    expect(getSkillId("dip")).toBe("diplomacy");
+    expect(getSkillId("kpl")).toBe("knowledge.planes");
+    expect(getSkillId("crf.alchemy")).toBe("craft.alchemy");
+    expect(getSkillId("crf.alchemy", { path: true })).toBe("craft.subSkills.alchemy");
+    expect(getSkillId("piloting")).toBe("piloting");
+  });
+  it("renames the module's psionic skills", () => {
+    expect(getSkillId("kps")).toBe("knowledge.psionics");
+    expect(getSkillId("ahp")).toBe("autohypnosis");
+  });
+  it("rewrites formula paths", () => {
+    expect(replaceSkillPaths("@skills.kps.rank + @skill.per.mod")).toBe(
+      "@skills.knowledge.subSkills.psionics.rank + @skill.perception.mod",
+    );
+  });
+});
+
+describe("convertPower: actions", () => {
+  it("does not mutate its input", () => {
+    const input = load("mindlink");
+    const before = structuredClone(input);
+    convertPower(input, ctx);
+    expect(input).toEqual(before);
+  });
+
+  it("turns the actions array into a record keyed by the original _id, sorted 0, 100000, ...", () => {
+    const { doc } = convertPower(load("energy-ray"), ctx);
+    expect(isRecord(doc.system.actions)).toBe(true);
+    const ids = Object.keys(doc.system.actions);
+    expect(ids.slice(0, 2)).toEqual(["cuz2rDTlH2QViFrl", "AUqmpmwwu9rq4heT"]);
+    expect(actionsOf(doc).map((action) => action.sort)).toEqual(ids.map((_, i) => i * 100000));
+    for (const [id, action] of Object.entries(doc.system.actions)) {
+      expect(action._id).toBe(id);
+      expect(action.augments).toBeUndefined();
+    }
+  });
+
+  it("turns existing conditionals (and their modifiers) into records", () => {
+    const { doc } = convertPower(load("energy-ray"), ctx);
+    const electricity = doc.system.actions.AUqmpmwwu9rq4heT;
+    const metal = electricity.conditionals.EmGj02tumWqDtLpE;
+    expect(metal.name).toBe("vs metal armor");
+    expect(isRecord(metal.modifiers)).toBe(true);
+    expect(metal.modifiers["78oJJtrSBfvdr1zU"]).toMatchObject({ formula: "3", target: "attack" });
+  });
+
+  it("converts measureTemplate to areaTemplate with v12 type names", () => {
+    const power = load("mindlink");
+    const action = power.system.actions[0];
+    action.measureTemplate = { size: "10", type: "rect" };
+    const { doc } = convertPower(power, ctx);
+    const converted = actionsOf(doc)[0];
+    expect(converted.measureTemplate).toBeUndefined();
+    expect(converted.areaTemplate).toEqual({ size: "10", type: "rectangle" });
+
+    action.measureTemplate = { size: "60", type: "ray" };
+    expect(actionsOf(convertPower(power, ctx).doc)[0].areaTemplate.type).toBe("line");
+  });
+
+  it("moves action uses.autoDeductChargesCost to uses.cost", () => {
+    const power = load("mindlink");
+    power.system.actions[0].uses = { autoDeductChargesCost: "max(0, @sl * 2 - 1) + 2" };
+    const { doc } = convertPower(power, ctx);
+    expect(actionsOf(doc)[0].uses).toEqual({ cost: "max(0, @sl * 2 - 1) + 2" });
+  });
+});
+
+describe("convertPower: augments -> conditionals", () => {
+  it("makes each augment a conditional keyed by its _id, with a charges modifier and metadata", () => {
+    const { doc } = convertPower(load("mindlink"), ctx);
+    const action = doc.system.actions.Dzu6GNs5NxnfkOHb;
+    const targets = action.conditionals.y6DFaRKb15k9aeT3;
+    expect(targets.name).toBe("Targets");
+    expect(modifiersOf(targets)).toEqual([
+      expect.objectContaining({ target: "charges", formula: "1 * @augments.targets" }),
+    ]);
+    const unwilling = action.conditionals.ewsKpFdjggB2SQSq;
+    expect(modifiersOf(unwilling)).toEqual([
+      expect.objectContaining({ target: "charges", formula: "4 * @augments.unwilling" }),
+    ]);
+
+    expect(action.flags["pf1-psionics"].augments.y6DFaRKb15k9aeT3).toEqual({
+      cost: 1,
+      maxUses: null,
+      requiresFocus: false,
+      effectNotes: [],
+      footerNotes: ["+[[@augments.targets]] targets, 15 ft. max distance between targets"],
+      tag: "targets",
+    });
+    expect(action.flags["pf1-psionics"].augments.ewsKpFdjggB2SQSq.maxUses).toBe(1);
+  });
+
+  it("modifier ids are valid and unique and the conditional _id matches its key", () => {
+    const { doc } = convertPower(load("spasm"), ctx);
+    for (const action of actionsOf(doc)) {
+      for (const [id, conditional] of Object.entries(action.conditionals)) {
+        expect(conditional._id).toBe(id);
+        for (const [modId, modifier] of Object.entries(conditional.modifiers)) {
+          expect(modifier._id).toBe(modId);
+          expect(modId).toMatch(/^[a-zA-Z0-9]{16}$/);
+        }
+      }
+    }
+  });
+
+  it("damage 1d6 per augment becomes (@augments.<tag>)d6, dc 0.5 becomes floor(0.5 * @augments.<tag>)", () => {
+    const { doc, warnings } = convertPower(load("spasm"), ctx);
+    const action = actionsOf(doc)[0];
+    const damage = action.conditionals.Kx1tTmZ9gP5dDn6w;
+    const byTarget = Object.fromEntries(modifiersOf(damage).map((m) => [m.target, m]));
+    expect(byTarget.damage).toMatchObject({ formula: "(@augments.damage)d6", subTarget: "allDamage" });
+    expect(byTarget.dc.formula).toBe("floor(0.5 * @augments.damage)");
+    expect(byTarget.charges.formula).toBe("1 * @augments.damage");
+    // Spasm's damage part has no type: warn so the type can be filled in by hand
+    expect(warnings.some((w) => w.startsWith("damage-type-missing:"))).toBe(true);
+  });
+
+  it("a damage modifier takes the action's first damage part types", () => {
+    const power = load("energy-ray");
+    power.system.actions[0].augments[0].effects = { damageBonus: "2d6" };
+    const { doc } = convertPower(power, ctx);
+    const conditional = doc.system.actions.cuz2rDTlH2QViFrl.conditionals.TNQHtin5kCvA3HXH;
+    const damage = modifiersOf(conditional).find((m) => m.target === "damage");
+    expect(damage.formula).toBe("(2 * @augments.damage)d6");
+    expect(damage.damageType).toEqual(["cold"]);
+  });
+
+  it("flat damage and whole-number DC bonuses scale with the count", () => {
+    const power = load("energy-ray");
+    power.system.actions[0].augments[0].effects = { damageBonus: "10", dcBonus: 2 };
+    const { doc } = convertPower(power, ctx);
+    const conditional = doc.system.actions.cuz2rDTlH2QViFrl.conditionals.TNQHtin5kCvA3HXH;
+    const formulas = Object.fromEntries(modifiersOf(conditional).map((m) => [m.target, m.formula]));
+    expect(formulas).toEqual({ damage: "10 * @augments.damage", dc: "2 * @augments.damage", charges: "1 * @augments.damage" });
+  });
+
+  it("warns when an augment's damage is already in the action formula (0.x added both)", () => {
+    const power = load("energy-ray");
+    power.system.actions[0].augments[0].effects = { damageBonus: "1d6" };
+    const { warnings } = convertPower(power, ctx);
+    expect(warnings.some((w) => w.startsWith("augment-double-count:"))).toBe(true);
+  });
+
+  it("Energy Ray: empty augment effects give only the charges modifier; stray system.augments is dropped", () => {
+    const { doc } = convertPower(load("energy-ray"), ctx);
+    const conditional = doc.system.actions.cuz2rDTlH2QViFrl.conditionals.TNQHtin5kCvA3HXH;
+    expect(modifiersOf(conditional).map((m) => m.target)).toEqual(["charges"]);
+    expect(doc.system.augments).toBeUndefined();
+  });
+
+  it("durationMultiplier produces a warning (manual rewrite)", () => {
+    const { warnings } = convertPower(load("borrowed-future-self"), ctx);
+    expect(warnings.some((w) => w.startsWith("augment-duration-multiplier:"))).toBe(true);
+  });
+
+  it("special moves into the augment's effect notes with a warning", () => {
+    const { doc, warnings } = convertPower(load("unearthly-terror"), ctx);
+    const metadata = Object.values(actionsOf(doc)[0].flags["pf1-psionics"].augments);
+    const notes = metadata.flatMap((m) => m.effectNotes);
+    expect(notes.some((note) => note.includes("@Condition[frightened;duration=@cl]"))).toBe(true);
+    expect(warnings.some((w) => w.startsWith("augment-special:"))).toBe(true);
+  });
+
+  it("an explicit augment tag wins over the name", () => {
+    const power = load("mindlink");
+    power.system.actions[0].augments[1].tag = "extra";
+    const { doc } = convertPower(power, ctx);
+    const action = doc.system.actions.Dzu6GNs5NxnfkOHb;
+    expect(action.flags["pf1-psionics"].augments.y6DFaRKb15k9aeT3.tag).toBe("extra");
+    expect(modifiersOf(action.conditionals.y6DFaRKb15k9aeT3)[0].formula).toBe("1 * @augments.extra");
+  });
+
+  it("an invalid augment _id gets a generated 16-character id", () => {
+    const power = load("mindlink");
+    power.system.actions[0].augments[0]._id = "bad id!";
+    const { doc } = convertPower(power, ctx);
+    const ids = Object.keys(doc.system.actions.Dzu6GNs5NxnfkOHb.conditionals);
+    expect(ids).not.toContain("bad id!");
+    for (const id of ids) expect(id).toMatch(/^[a-zA-Z0-9]{16}$/);
+  });
+
+  it("is deterministic (same input, same generated ids)", () => {
+    const power = load("mindlink");
+    power.system.actions[0].augments[0]._id = "";
+    expect(convertPower(power, ctx).doc).toEqual(convertPower(power, ctx).doc);
+  });
+
+  it("rewrites @augment.<tag> to @augments.<tag> when the power has that augment", () => {
+    const { doc, warnings } = convertPower(load("telepathic-lash"), ctx);
+    const action = actionsOf(doc)[0];
+    expect(action.save.dc).toContain("3 * @augments.stunned");
+    expect(JSON.stringify(doc)).not.toMatch(/@augment\./);
+    expect(warnings.filter((w) => w.startsWith("augment-ref:"))).toEqual([]);
+  });
+
+  it("warns on @augment.<x> it cannot map, keeps @augment.totalCost", () => {
+    const power = load("mindlink");
+    power.system.actions[0].duration.value = "10 * @cl + @augment.dcBonus + @augment.totalCost";
+    const { doc, warnings } = convertPower(power, ctx);
+    expect(actionsOf(doc)[0].duration.value).toBe("10 * @cl + @augment.dcBonus + @augment.totalCost");
+    expect(warnings.filter((w) => w.startsWith("augment-ref:"))).toHaveLength(1);
+  });
+});
+
+describe("convertPower: item fields", () => {
+  it("sr -> pr, uses.autoDeductChargesCost -> uses.cost, junk dropped", () => {
+    const { doc } = convertPower(load("mindlink"), ctx);
+    const system = doc.system;
+    expect(system.pr).toBe(true);
+    expect(system.sr).toBeUndefined();
+    expect(system.uses).toEqual({ cost: "max(0, @sl * 2 - 1)" });
+    for (const key of ["filePathFields", "htmlFields", "known", "prepared", "augments"]) {
+      expect(system[key]).toBeUndefined();
+    }
+  });
+
+  it("normalizes descriptors to PF1 keys and keeps unknown ones with a warning", () => {
+    const power = load("mindlink");
+    power.system.descriptors = ["mind-affecting", "network"];
+    const { doc, warnings } = convertPower(power, ctx);
+    expect(doc.system.descriptors).toEqual(["mindAffecting", "network"]);
+    expect(warnings.some((w) => w.startsWith("descriptor-unknown:") && w.includes("network"))).toBe(true);
+  });
+
+  it("drops an empty manifester and fixes display.olefactory", () => {
+    const power = load("mindlink");
+    power.system.manifester = "";
+    power.system.display = { olefactory: true };
+    const { doc } = convertPower(power, ctx);
+    expect("manifester" in doc.system).toBe(false);
+    expect(doc.system.display).toEqual({ olfactory: true });
+  });
+});
+
+describe("links", () => {
+  it("@PsionicApply -> @Apply with the buff UUID and the options text unchanged", () => {
+    const { doc } = convertPower(load("expansion-karaks-power"), ctx);
+    const footer = actionsOf(doc)[0].notes.footer[0];
+    expect(footer).toBe(
+      "@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration, 10, 1)]",
+    );
+  });
+
+  it("keeps an @PsionicApply it cannot resolve and warns", () => {
+    const warnings = [];
+    const text = "@PsionicApply[Nope;level=@cl]{Click}";
+    expect(rewriteLinks(text, ctx, warnings)).toBe(text);
+    expect(warnings).toEqual([expect.stringMatching(/^apply-unresolved:.*Nope/)]);
+  });
+
+  it("native @Apply naming one of our buffs gets the UUID; other native links stay", () => {
+    expect(rewriteLinks("@Apply[Expansion, Karak's;level=@cl]", ctx, [])).toBe(
+      "@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw;level=@cl]",
+    );
+    const warnings = [];
+    expect(rewriteLinks("@Apply[Haste;level=@cl]", ctx, warnings)).toBe("@Apply[Haste;level=@cl]");
+    expect(rewriteLinks("@Apply[Compendium.pf1.buffs.Item.abc]", ctx, warnings)).toBe("@Apply[Compendium.pf1.buffs.Item.abc]");
+    expect(warnings).toEqual([]);
+  });
+
+  it("keeps the label of an @PsionicApply", () => {
+    expect(rewriteLinks("@PsionicApply[Expansion, Karak's]{Grow}", ctx, [])).toBe(
+      "@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw]{Grow}",
+    );
+  });
+
+  it("@PsionicCondition -> @Condition", () => {
+    const { doc } = convertPower(load("blinding-flash"), ctx);
+    const text = JSON.stringify(doc);
+    expect(text).toContain("@Condition[blind;duration=1+@augments.duration]");
+    expect(text).not.toContain("@Psionic");
+  });
+
+  it("@PsionicBrowse -> @Browse with a clean label", () => {
+    const { doc } = convertNativeItem(load("medic-powers"), ctx);
+    expect(doc.system.description.value).toContain(
+      "@Browse[psionicPowers;subdiscipline=healing]{healing subdiscipline}",
+    );
+  });
+});
+
+describe("convertNativeItem", () => {
+  it("buff changes list -> record with the same _ids, skill.dip -> skill.diplomacy", () => {
+    const { doc } = convertNativeItem(load("broker-buff"), ctx);
+    expect(isRecord(doc.system.changes)).toBe(true);
+    expect(doc.system.changes.hw19qoAk).toMatchObject({
+      _id: "hw19qoAk",
+      formula: "2 + @item.dFlags.augmentBonus",
+      target: "skill.diplomacy",
+      type: "insight",
+    });
+  });
+
+  it("changeFlags map -> array of true keys", () => {
+    const buff = load("broker-buff");
+    buff.system.changeFlags.seeInDarkness = true;
+    buff.system.changeFlags.noEncumbrance = true;
+    const { doc } = convertNativeItem(buff, ctx);
+    expect(doc.system.changeFlags).toEqual(["seeInDarkness", "noMediumEncumbrance", "noHeavyEncumbrance"]);
+  });
+
+  it("drops an all-false changeFlags map", () => {
+    const { doc } = convertNativeItem(load("broker-buff"), ctx);
+    expect(doc.system.changeFlags).toBeUndefined();
+  });
+
+  it("declares every dictionary flag the buff references, keeping existing values", () => {
+    const buff = load("expansion-karaks-buff");
+    delete buff.system.flags.dictionary.augmentDuration;
+    buff.system.contextNotes = [{ target: "misc", text: "+[[@item.dFlags.augmentDamage]]" }];
+    const { doc } = convertNativeItem(buff, ctx);
+    expect(doc.system.flags.dictionary).toEqual({ augmentBonus: "0", augmentDuration: 0, augmentDamage: 0 });
+  });
+
+  it("rewrites a bare @augmentBonus to @item.dFlags.augmentBonus with a warning", () => {
+    const { doc, warnings } = convertNativeItem(load("claws-of-the-beast-buff"), ctx);
+    const action = Object.values(doc.system.actions)[0];
+    expect(action.damage.parts[0].formula).toBe("sizeRoll(1, 4, @size+@item.dFlags.augmentBonus)");
+    expect(warnings.some((w) => w.startsWith("bare-dflag:"))).toBe(true);
+  });
+
+  it("contextNotes and scriptCalls -> records", () => {
+    const buff = load("expansion-karaks-buff");
+    buff.system.contextNotes = [{ target: "skill.per", text: "+2 @skills.kps.rank" }];
+    const { doc } = convertNativeItem(buff, ctx);
+    const notes = Object.entries(doc.system.contextNotes);
+    expect(notes).toHaveLength(1);
+    expect(notes[0][0]).toMatch(/^[a-zA-Z0-9]{8,16}$/);
+    expect(notes[0][1]).toEqual({ target: "skill.perception", text: "+2 @skills.knowledge.subSkills.psionics.rank" });
+    expect(doc.system.scriptCalls.Ui39azRc).toMatchObject({ _id: "Ui39azRc", category: "toggle" });
+  });
+
+  it("race trait: old skill target renamed, all-false class skills dropped, featType dropped", () => {
+    const trait = load("keen-senses");
+    trait.system.featType = "racial";
+    const { doc } = convertNativeItem(trait, ctx);
+    expect(doc.system.changes.LX9bONWs.target).toBe("skill.perception");
+    expect(doc.system.classSkills).toBeUndefined();
+    expect(doc.system.featType).toBeUndefined();
+  });
+
+  it("class skills map -> array of new ids", () => {
+    const trait = load("keen-senses");
+    trait.system.classSkills.kps = true;
+    trait.system.classSkills.crf = true;
+    trait.system.classSkills.ahp = true;
+    const { doc } = convertNativeItem(trait, ctx);
+    expect(doc.system.classSkills).toEqual(["autohypnosis", "craft", "knowledge.psionics"]);
+  });
+
+  it("psionicResistance change target -> spellResist; sub-skill targets follow getSkillId", () => {
+    const trait = load("keen-senses");
+    trait.system.changes.push(
+      { _id: "aaaaaaaa", formula: "10 + @attributes.hd.total", operator: "add", target: "pf1-psionics.psionicResistance", type: "untyped" },
+      { _id: "bbbbbbbb", formula: "2", operator: "add", target: "skill.crf.subSkills.alchemy", type: "racial" },
+    );
+    const { doc } = convertNativeItem(trait, ctx);
+    expect(doc.system.changes.aaaaaaaa.target).toBe("spellResist");
+    expect(doc.system.changes.bbbbbbbb.target).toBe("skill.craft.alchemy");
+  });
+
+  it("flags.boolean map -> array of true keys", () => {
+    const buff = load("broker-buff");
+    buff.system.flags.boolean = { stacking: true, off: false };
+    const { doc } = convertNativeItem(buff, ctx);
+    expect(doc.system.flags.boolean).toEqual(["stacking"]);
+  });
+
+  it("item attackNotes/effectNotes -> notes record", () => {
+    const trait = load("keen-senses");
+    trait.system.attackNotes = ["hit"];
+    trait.system.effectNotes = ["effect"];
+    const { doc } = convertNativeItem(trait, ctx);
+    expect(doc.system.attackNotes).toBeUndefined();
+    expect(doc.system.effectNotes).toBeUndefined();
+    expect(Object.values(doc.system.notes)).toEqual([
+      { text: "hit", type: "footer" },
+      { text: "effect", type: "effect" },
+    ]);
+  });
+
+  it("psion class: manifesting removed, classAssociations -> supplements", () => {
+    const { doc } = convertNativeItem(load("psion-class"), ctx);
+    expect(doc.system.manifesting).toBeUndefined();
+    expect(doc.system.links.classAssociations).toBeUndefined();
+    expect(doc.system.links.supplements).toEqual([
+      { level: 1, uuid: "Compendium.pf1-psionics.classes.Item.DagZqeZyWB9hu4S0" },
+      { level: 1, uuid: "Compendium.pf1-psionics.classes.Item.kCywUn5mg5xjqiJ0" },
+      { level: 1, uuid: "Compendium.pf1-psionics.classes.Item.vex5zB9t1i7cZaia" },
+    ]);
+    expect(doc.system.classSkills).toBeUndefined();
+  });
+});
+
+describe("manifesterForClass", () => {
+  it("builds the manifester item from 0.x system.manifesting", () => {
+    const manifester = manifesterForClass(load("psion-class"));
+    expect(manifester).toMatchObject({
+      type: "pf1-psionics.manifester",
+      name: "Psion Manifesting",
+      system: { class: "psion", progression: "high", ability: "int", identifier: "psion", talents: true },
+    });
+    expect(manifester._id).toMatch(/^[a-zA-Z0-9]{16}$/);
+    expect(manifester._key).toBe(`!items!${manifester._id}`);
+  });
+
+  it("returns null for a class that does not manifest", () => {
+    const soulknife = load("psion-class");
+    soulknife.system.manifesting = { progression: "none" };
+    expect(manifesterForClass(soulknife)).toBeNull();
+  });
+});
+
+describe("convertDocument", () => {
+  it("dispatches powers and native items, leaves folders alone", () => {
+    expect(convertDocument(load("mindlink"), ctx).doc.system.pr).toBe(true);
+    expect(isRecord(convertDocument(load("broker-buff"), ctx).doc.system.changes)).toBe(true);
+    const folder = { _id: "pBiB2BsHL0SvoKHh", _key: "!folders!pBiB2BsHL0SvoKHh", name: "Psion", type: "Item" };
+    expect(convertDocument(folder, ctx)).toEqual({ doc: folder, warnings: [] });
+  });
+});

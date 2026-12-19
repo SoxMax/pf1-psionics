@@ -1,0 +1,128 @@
+_id: 3yLkMbSVKFsES3c3
+_key: '!items!3yLkMbSVKFsES3c3'
+_stats:
+  coreVersion: '13.351'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Mindlink
+folder: vmC9cd7m69t9cDF3
+img: icons/skills/social/diplomacy-handshake-gray.webp
+name: Mindlink
+system:
+  actions:
+    - _id: Dzu6GNs5NxnfkOHb
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      augments:
+        - _id: ewsKpFdjggB2SQSq
+          cost: 4
+          effectNotes: []
+          effects: {}
+          footerNotes: []
+          img: icons/skills/social/diplomacy-handshake-gray.webp
+          maxUses: 1
+          name: Unwilling
+          requiresFocus: false
+        - _id: y6DFaRKb15k9aeT3
+          cost: 1
+          effectNotes: []
+          effects: {}
+          footerNotes:
+            - >-
+              +[[@augments.targets]] targets, 15 ft. max distance between
+              targets
+          img: icons/skills/social/diplomacy-handshake-gray.webp
+          maxUses: null
+          name: Targets
+          requiresFocus: false
+      duration:
+        units: minute
+        value: 10 * @cl
+      img: icons/skills/social/diplomacy-handshake-gray.webp
+      name: Use
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels); see text
+      save:
+        description: None; see text
+        harmless: true
+        type: will
+      target:
+        value: >-
+          You and one other willing creature within range that has an
+          Intelligence score of 3 or higher
+  description:
+    value: >-
+      <p>You forge a telepathic bond with your target. You can communicate
+      telepathically through the bond even if you do not share a common
+      language. No special power or influence is established as a result of the
+      bond. Once the bond is formed, it works over any distance (although not
+      from one plane to another).
+
+      </p>
+
+      <p><strong>Augment:</strong> You can augment this power in one or both of
+      the following ways.
+
+      </p><ol><li>If you spend 4 additional power points, you can attempt to
+      create a telepathic bond with a creature that is not willing (Will save
+      negates).</li><li>For every additional power point you spend, this power
+      can affect an additional target. Any additional target cannot be more than
+      15 feet from another target of the power.</li></ol>
+  descriptors:
+    - mind-affecting
+  discipline: telepathy
+  display:
+    auditory: false
+    material: false
+    mental: true
+    olfactory: false
+    visual: false
+  filePathFields:
+    img:
+      - IMAGE
+  htmlFields:
+    - description.value
+  known: false
+  learnedAt:
+    class:
+      dread: 1
+      empath: 1
+      telepath: 1
+      thug: 1
+      voyager: 1
+  level: 1
+  manifestTime:
+    units: standard
+    value: 1
+  prepared: false
+  sources:
+    - date: '2010-08-01'
+      pages: '129'
+      publisher: Dreamscarred Press
+      title: Psionics Unleashed
+    - date: '2013-12-24'
+      pages: '224'
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
+    - date: '2010-01-01'
+      pages: '48'
+      publisher: Dreamscarred Press
+      title: 'Psionics Augmented: Mythic Psionics'
+  sr: true
+  uses:
+    autoDeductChargesCost: max(0, @sl * 2 - 1)
+type: pf1-psionics.power
