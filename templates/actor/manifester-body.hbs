@@ -68,9 +68,7 @@
 
       {{#if @root.edit}}
       <div class="item-controls">
-        {{#if @root.psionics.canBrowse}}
-        <a data-action="browse" data-source="psionics.power" data-category="psionicPowers" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-search" inert></i></a>
-        {{/if}}
+        <a data-action="browse" data-source="psionics.power" data-category="psionicPowers" data-filters="level={{level}}{{#if ../classId}};class={{../classId}}{{/if}}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-search" inert></i></a>
       </div>
       {{/if}}
     </li>

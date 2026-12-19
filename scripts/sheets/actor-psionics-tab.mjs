@@ -153,6 +153,8 @@ function preparePsionicsContext(sheet, context) {
       id,
       name: item.name,
       itemId: item.id,
+      // Class identifier for the browse button's class filter; "_hd" (racial HD) is no class
+      classId: model.class && model.class !== "_hd" ? model.class : "",
       cl: model.cl,
       concentration: model.concentration,
       powerPoints: model.powerPoints,
@@ -175,8 +177,6 @@ function preparePsionicsContext(sheet, context) {
     activeEnergyChoices,
     sr: actor.system.attributes?.sr?.total ?? 0,
     manifesters,
-    // The psionic compendium browser is registered by a later feature; hide the button until then
-    canBrowse: !!pf1.applications.compendiums?.psionicPowers,
   };
 }
 

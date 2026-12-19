@@ -9,6 +9,7 @@ import { registerActorPsionics } from "./actor/psionics-actor.mjs";
 import { registerActionUseHooks } from "./action/action-use.mjs";
 import { registerActionDialogHooks, preloadActionDialogTemplates } from "./action/action-dialog.mjs";
 import { registerActionSheetHooks, preloadActionSheetTemplates } from "./action/action-sheet.mjs";
+import { registerPsionicBrowser } from "./browser/psionic-browser.mjs";
 import { registerEnrichers } from "./enrichers.mjs";
 import * as api from "./api.mjs";
 
@@ -45,6 +46,7 @@ Hooks.once("init", () => {
   registerManifesterSheet();
   registerPowerSheet();
   registerActorPsionicsTab();
+  registerPsionicBrowser();
 
   const module = /** @type {any} */ (game.modules.get(MODULE_ID));
   module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };
