@@ -2,6 +2,8 @@ import { MODULE_ID } from "./const.mjs";
 import { registerConfig } from "./config.mjs";
 import { definePowerModel } from "./models/power-model.mjs";
 import { defineManifesterModel } from "./models/manifester-model.mjs";
+import { registerActorPsionics } from "./actor/psionics-actor.mjs";
+import * as api from "./api.mjs";
 
 // Registered at top level: PF1 fires `pf1.register.scriptCalls` during its own
 // init (before this module's init hook), but all scripts are loaded by then.
@@ -16,6 +18,7 @@ Hooks.once("init", () => {
   console.log(`${MODULE_ID} | 1.0 loaded`);
 
   registerConfig();
+  registerActorPsionics();
 
   const PowerModel = definePowerModel();
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
@@ -24,7 +27,7 @@ Hooks.once("init", () => {
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.manifester`] = ManifesterModel;
 
   const module = /** @type {any} */ (game.modules.get(MODULE_ID));
-  module.api = { ...module.api, models: { PowerModel, ManifesterModel } };
+  module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };
 });
 
 // Quench test registration (only when Quench is installed and active)

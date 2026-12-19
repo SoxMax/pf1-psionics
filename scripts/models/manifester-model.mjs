@@ -1,5 +1,6 @@
 import { MODULE_ID } from "../const.mjs";
 import { basePowerPoints } from "./power-points.mjs";
+import { addManifesterPoints } from "../actor/psionics-actor.mjs";
 
 /** @type {any} */
 let ManifesterModel;
@@ -186,6 +187,7 @@ export function defineManifesterModel() {
       });
       const ppBonus = this._rollFormula(this.powerPoints.formula, rollData);
       this.powerPoints.max = Math.max(0, tablePoints + ppBonus);
+      addManifesterPoints(actor, this.powerPoints.max);
 
       const cl = this.cl.total;
       this.range = {

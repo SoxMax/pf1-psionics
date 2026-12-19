@@ -55,6 +55,27 @@ export function registerConfig() {
     visual: "PF1-Psionics.Powers.Display.Visual",
   };
 
+  const baseActorFilters = () => ({ actor: { exclude: ["haunt", "vehicle", "trap"] } });
+
+  pf1.config.buffTargetCategories.psionics = {
+    label: "PF1-Psionics.TabName",
+    filters: baseActorFilters(),
+  };
+
+  pf1.config.buffTargets[`${MODULE_ID}.focus`] = {
+    label: "PF1-Psionics.Focus.Singular",
+    category: "psionics",
+    sort: 260000,
+    filters: baseActorFilters(),
+  };
+
+  pf1.config.buffTargets[`${MODULE_ID}.powerPoints`] = {
+    label: "PF1-Psionics.PowerPoints.Singular",
+    category: "psionics",
+    sort: 261000,
+    filters: baseActorFilters(),
+  };
+
   pf1.config.psionics = {
     disciplines,
     subdisciplines,
