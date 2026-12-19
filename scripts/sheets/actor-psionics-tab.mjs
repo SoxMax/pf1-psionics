@@ -1,5 +1,4 @@
 import { MODULE_ID } from "../const.mjs";
-import { manifesterKey } from "../actor/psionics-actor.mjs";
 
 /**
  * Psionics tab on PF1 character and NPC sheets.
@@ -8,6 +7,8 @@ import { manifesterKey } from "../actor/psionics-actor.mjs";
  *   primary tab, so the part shows up as soon as the primary tab exists.
  * - `manifesters` TABS group (one sub-tab per manifester item), like PF1's `spellcasting` group.
  * - Header: PP pool, psionic focus, active energy, SR (= power resistance, see transparency).
+ * - Unlinked powers: powers whose `system.manifester` matches no manifester (deleted or renamed
+ *   manifester, dropped on an actor without manifesters) are listed in their own section.
  * - Combat tab: `showInCombat` powers in the `combat.power` sheet section (config.mjs).
  * - Drops: a dropped power is linked to the manifester sub-tab being viewed.
  *
@@ -34,16 +35,32 @@ function sortedManifesters(actor) {
 }
 
 /**
- * Whether the actor gets the Psionics tab: any manifester, any power points or any focus.
- * PP/focus without a manifester covers Wild Talent, racial PP and psionic-feat-only characters.
+ * The manifester a sheet opens on: the highest manifester level (as PF1 does for spellcasting
+ * profiles).
+ * @param {any} actor
+ * @returns {any} manifester item, or undefined
+ */
+function initialManifester(actor) {
+  let best;
+  for (const item of sortedManifesters(actor)) {
+    if (!best || item.system.cl.total > best.system.cl.total) best = item;
+  }
+  return best;
+}
+
+/**
+ * Whether the actor gets the Psionics tab: any manifester, power, power points or focus.
+ * PP/focus without a manifester covers Wild Talent, racial PP and psionic-feat-only characters;
+ * powers without a manifester must stay reachable (see the unlinked section).
  * @param {any} actor
  * @returns {boolean}
  */
 export function hasPsionicsTab(actor) {
   const hasManifester = sortedManifesters(actor).length > 0;
+  const hasPower = (actor.itemTypes?.[POWER_TYPE]?.length ?? 0) > 0;
   const hasPowerPoints = actor.psionics.powerPoints.maximum > 0;
   const hasFocus = actor.psionics.focus.maximum > 0;
-  return hasManifester || hasPowerPoints || hasFocus;
+  return hasManifester || hasPower || hasPowerPoints || hasFocus;
 }
 
 /**
@@ -62,18 +79,29 @@ function addPrimaryTab(actor, config) {
 }
 
 /**
- * One sub-tab per manifester; the initial one is the highest manifester level (as PF1 does for
- * spellcasting profiles).
+ * One sub-tab per manifester; the initial one is the highest manifester level.
  * @param {any} actor
  * @param {{tabs: any[], initial?: string}} config
  */
 function addManifesterTabs(actor, config) {
-  let best;
   for (const item of sortedManifesters(actor)) {
-    if (!best || item.system.cl.total > best.system.cl.total) best = item;
-    config.tabs.push({ id: manifesterKey(item), label: item.name });
+    config.tabs.push({ id: item.system.identifier, label: item.name });
   }
-  config.initial = best ? manifesterKey(best) : undefined;
+  config.initial = initialManifester(actor)?.system.identifier;
+}
+
+/**
+ * Manifester identifier a power dropped on the sheet is linked to: the viewed sub-tab when it is
+ * still a manifester of the actor, else the initial (highest level) manifester, else "" (the
+ * power then shows in the unlinked section). PF1 validates its spellcasting tab the same way.
+ * @param {any} sheet
+ * @returns {string}
+ */
+function dropTargetManifester(sheet) {
+  const ids = sortedManifesters(sheet.actor).map((item) => item.system.identifier);
+  const viewed = sheet.getCurrentTab(TAB_GROUP);
+  if (ids.includes(viewed)) return viewed;
+  return initialManifester(sheet.actor)?.system.identifier ?? "";
 }
 
 /**
@@ -142,7 +170,7 @@ function preparePsionicsContext(sheet, context) {
 
   const manifesters = [];
   for (const item of sortedManifesters(actor)) {
-    const id = manifesterKey(item);
+    const id = item.system.identifier;
     const model = item.system;
     const linked = powers.filter((p) => p.system.manifester === id);
     const category = `psionics-${id}`;
@@ -170,6 +198,13 @@ function preparePsionicsContext(sheet, context) {
     activeEnergyChoices[key] = game.i18n.localize(label);
   }
 
+  // Powers linked to no manifester of the actor; sorted by level, then sheet order
+  const manifesterIds = new Set(manifesters.map((m) => m.id));
+  const unlinked = powers
+    .filter((p) => !manifesterIds.has(p.system.manifester))
+    .sort((a, b) => a.system.level - b.system.level);
+  for (const power of unlinked) power.levelLabel = game.i18n.localize(pf1.config.psionics.powerLevels[power.system.level] ?? "");
+
   context.psionics = {
     powerPoints: actor.psionics.powerPoints.toObject(),
     focus: actor.psionics.focus.toObject(),
@@ -177,6 +212,7 @@ function preparePsionicsContext(sheet, context) {
     activeEnergyChoices,
     sr: actor.system.attributes?.sr?.total ?? 0,
     manifesters,
+    unlinked,
   };
 }
 
@@ -188,7 +224,7 @@ function preparePsionicsContext(sheet, context) {
 function manifesterFromTarget(sheet, target) {
   const tab = /** @type {HTMLElement | null} */ (target.closest("[data-manifester-id]"));
   const id = tab?.dataset.manifesterId;
-  return sortedManifesters(sheet.actor).find((item) => manifesterKey(item) === id);
+  return sortedManifesters(sheet.actor).find((item) => item.system.identifier === id);
 }
 
 /**
@@ -259,8 +295,9 @@ function registerSheetWrappers() {
     }
 
     for (const item of sortedManifesters(this.actor)) {
-      part.scrollable.push(`.tab.manifester[data-tab="${manifesterKey(item)}"] .item-groups-list`);
+      part.scrollable.push(`.tab.manifester[data-tab="${item.system.identifier}"] .item-groups-list`);
     }
+    part.scrollable.push(".unlinked-powers");
     return parts;
   });
 
@@ -276,8 +313,7 @@ function registerSheetWrappers() {
     if (itemData.type !== POWER_TYPE || !hasPart(this)) return;
 
     itemData.system ??= {};
-    // Falls back to the initial (highest level) manifester when the viewed one is gone
-    itemData.system.manifester = this.getCurrentTab(TAB_GROUP) ?? "";
+    itemData.system.manifester = dropTargetManifester(this);
   });
 
   // The same power from the same source counts as existing only on the viewed manifester
@@ -289,7 +325,7 @@ function registerSheetWrappers() {
     const originUuid = pf1.utils.internal.uniformUuid(dropped._stats.compendiumSource);
     if (!originUuid) return null;
 
-    const manifesterId = this.getCurrentTab(TAB_GROUP);
+    const manifesterId = dropTargetManifester(this);
     const matches = this.actor.itemTypes[POWER_TYPE].filter(
       (i) => i.system.manifester === manifesterId
         && i.name === dropped.name
@@ -321,7 +357,7 @@ export function registerActorPsionicsTab() {
   for (const cls of [CharacterSheetPF, NPCSheetPF]) {
     cls.PARTS[PART_ID] = {
       template: `${TEMPLATE_DIR}/psionics-tab.hbs`,
-      templates: [`${TEMPLATE_DIR}/manifester-body.hbs`],
+      templates: [`${TEMPLATE_DIR}/manifester-body.hbs`, `${TEMPLATE_DIR}/power-row.hbs`],
       scrollable: [],
     };
 

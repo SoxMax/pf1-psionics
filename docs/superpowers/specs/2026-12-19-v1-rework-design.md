@@ -396,12 +396,17 @@ Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBo
 - **ManifesterSheet**: AppV2 item sheet for manifester config.
 - **Actor Psionics tab**: at init add `psionics` PART to `CharacterSheetPF` and `NPCSheetPF`;
   add a `manifesters` TABS group; extend `_getTabsConfig` (primary: insert `psionics` after
-  `spells` when the actor has a manifester **or** PP max > 0 **or** focus max > 0 — so Wild Talent,
+  `spells` when the actor has a manifester **or** a power **or** PP max > 0 **or** focus max > 0 — so Wild Talent,
   racial PP and psionic-feat-only characters see their PP/focus *(builder call)*; `manifesters`: one
   tab per manifester) and
   `_preparePartContext("psionics")`. Templates use PF1's `data-action` handlers (`useItem`,
   `editItem`, `toggleItemSummary`, `toggleFilter`, `browse`, …), `draggable`, and PF1's item search
   so nearly no listener code is needed. Header shows PP pool, focus, active energy, SR/PR.
+  Powers whose `system.manifester` matches no manifester identifier (deleted/renamed manifester,
+  dropped on an actor without one) are listed in an "Unlinked Powers" section, usable and
+  editable. Manifester identifiers are never blank (slug of the name in `_preCreate`/`_preUpdate`)
+  and renaming one relinks its powers. A drop links to the viewed manifester sub-tab if it still
+  exists, else the initial (highest level) manifester, else `""`.
   Prefer a supported override over libWrapper; if PF1's static methods can only be extended by
   wrapping, use the smallest possible `WRAPPER` and list it below.
 - **Combat tab**: add `pf1.config.sheetSections.combat` entry for powers with `showInCombat`.

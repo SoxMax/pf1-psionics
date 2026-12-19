@@ -1,6 +1,6 @@
 import { MODULE_ID } from "../const.mjs";
 import { basePowerPoints } from "./power-points.mjs";
-import { addManifesterPoints, manifesterKey } from "../actor/psionics-actor.mjs";
+import { addManifesterPoints } from "../actor/psionics-actor.mjs";
 
 /** @type {any} */
 let ManifesterModel;
@@ -16,7 +16,16 @@ function uniqueKey(base, taken) {
   return unique;
 }
 
+/**
+ * @param {string} name Item name
+ * @returns {string} identifier made from the name, never blank
+ */
+function identifierFromName(name) {
+  return pf1.utils.createTag(name ?? "") || "manifester";
+}
+
 const _loc = (/** @type {string} */ key) => game.i18n.localize(key);
+
 
 /**
  * Build the ManifesterModel class (one item per manifesting class).
@@ -107,15 +116,20 @@ export function defineManifesterModel() {
       return new Set(
         this.actor.itemTypes[`${MODULE_ID}.manifester`]
           .filter((other) => other.id !== exceptId)
-          .map((other) => manifesterKey(other)),
+          .map((other) => other.system.identifier),
       );
     }
 
     /**
-     * Give a new manifester an identifier that is unique on its actor.
-     * Blank identifier -> slug of the name (same rule as `manifesterKey`); on collision
-     * with another manifester, a number suffix is added (`psion`, `psion2`, ...).
-     * Done here so the actor's identifier map never has two manifesters under one key.
+     * Give a new manifester a non-blank identifier, unique on its actor.
+     * Blank identifier -> slug of the name; on collision with another manifester of the actor,
+     * a number suffix is added (`psion`, `psion2`, ...). Done here so the actor's identifier map
+     * never has two manifesters under one key, and every lookup (sub-tabs, power links, change
+     * targets, roll paths) can use `system.identifier` as is.
+     *
+     * The schema field itself stays `blank: true`: Foundry validates the source when the document
+     * is constructed, before `_preCreate`, so a non-blank field would reject an item created
+     * without an identifier (e.g. from the Items directory) instead of letting us fill it in.
      *
      * Siblings in the same `createEmbeddedDocuments` call are not on the actor yet. Foundry
      * passes the same operation object (`options`) to every sibling's `_preCreate`, so
@@ -126,31 +140,61 @@ export function defineManifesterModel() {
       const result = await super._preCreate(data, options, user);
       if (result === false) return false;
 
-      const actor = this.actor;
-      if (!actor) return;
+      let identifier = this.identifier || identifierFromName(this.parent.name);
+      if (this.actor) {
+        const batch = (options._psionicsIdentifiers ??= new Set());
+        const taken = this._takenIdentifiers(this.parent.id);
+        for (const id of batch) taken.add(id);
+        identifier = uniqueKey(identifier, taken);
+        batch.add(identifier);
+      }
 
-      const batch = (options._psionicsIdentifiers ??= new Set());
-      const taken = this._takenIdentifiers(this.parent.id);
-      for (const id of batch) taken.add(id);
-
-      const unique = uniqueKey(this.identifier || pf1.utils.createTag(this.parent.name), taken);
-      batch.add(unique);
-
-      if (unique !== this.identifier) this.parent.updateSource({ "system.identifier": unique });
+      if (identifier !== this.identifier) this.parent.updateSource({ "system.identifier": identifier });
     }
 
     /**
-     * Editing the identifier to one another manifester already uses gets a number suffix.
+     * An identifier edited to blank becomes the slug of the name; one another manifester already
+     * uses gets a number suffix. A changed identifier on an actor is remembered in `options` so
+     * `_onUpdate` can move the linked powers along.
      */
     async _preUpdate(changed, options, user) {
       const result = await super._preUpdate(changed, options, user);
       if (result === false) return false;
 
-      const wanted = changed.system?.identifier;
-      if (!wanted || !this.actor) return;
+      const system = changed.system;
+      if (!system || !("identifier" in system)) return;
 
-      const unique = uniqueKey(wanted, this._takenIdentifiers(this.parent.id));
-      if (unique !== wanted) foundry.utils.setProperty(changed, "system.identifier", unique);
+      let identifier = system.identifier || identifierFromName(changed.name ?? this.parent.name);
+      if (this.actor) identifier = uniqueKey(identifier, this._takenIdentifiers(this.parent.id));
+      system.identifier = identifier;
+
+      const previous = this.identifier;
+      if (this.actor && previous && identifier !== previous) {
+        options._psionicsRenamed ??= {};
+        options._psionicsRenamed[this.parent.id] = { from: previous, to: identifier };
+      }
+    }
+
+    /**
+     * After an identifier change, relink the actor's powers that pointed at the old identifier.
+     * Only the user who made the change sends the update.
+     */
+    _onUpdate(changed, options, userId) {
+      super._onUpdate(changed, options, userId);
+
+      const renamed = options._psionicsRenamed?.[this.parent.id];
+      const actor = this.actor;
+      if (!renamed || !actor || userId !== game.user.id) return;
+
+      const updates = actor.itemTypes[`${MODULE_ID}.power`]
+        .filter((power) => power.system.manifester === renamed.from)
+        .map((power) => ({ _id: power.id, "system.manifester": renamed.to }));
+      if (!updates.length) return;
+
+      console.log(`${MODULE_ID} | Relinking ${updates.length} power(s) from manifester "${renamed.from}" to "${renamed.to}"`);
+      actor.updateEmbeddedDocuments("Item", updates).catch((/** @type {any} */ err) => {
+        console.error(`${MODULE_ID} | Failed to relink powers to manifester "${renamed.to}"`, err);
+      });
     }
 
     prepareBaseData() {

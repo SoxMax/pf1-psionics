@@ -28,15 +28,8 @@ import { psionicChangeTargets } from "./transparency.mjs";
 const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
 
 /**
- * @param {any} item
- * @returns {string} identifier, or a slug of the name when blank
- */
-export function manifesterKey(item) {
-  return item.system.identifier || pf1.utils.createTag(item.name);
-}
-
-/**
- * Rebuild the identifier -> manifester system map.
+ * Rebuild the identifier -> manifester system map. Identifiers are never blank and unique per
+ * actor (`ManifesterModel#_preCreate` / `_preUpdate`).
  * Runs in both hooks: item system objects can be replaced between the two on some update paths.
  * @param {any} actor
  */
@@ -44,7 +37,7 @@ function buildManifesterMap(actor) {
   const map = {};
   for (const item of actor.items) {
     if (item.type !== MANIFESTER_TYPE) continue;
-    map[manifesterKey(item)] = item.system;
+    map[item.system.identifier] = item.system;
   }
   actor.system.psionics.manifesters = map;
 }
@@ -207,7 +200,7 @@ function registerChangeTargetsWrapper() {
 export function addManifesterTargetOptions(targets, actor) {
   if (!actor) return;
   for (const item of actor.itemTypes?.[MANIFESTER_TYPE] ?? []) {
-    const id = manifesterKey(item);
+    const id = item.system.identifier;
     targets[`cl.manifester.${id}`] = {
       label: `${game.i18n.localize("PF1.CasterLevel.Label")} (${item.name})`,
       category: "psionics",

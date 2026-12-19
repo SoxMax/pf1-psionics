@@ -164,6 +164,40 @@ export function registerManifesterSheetTests(quench) {
           const item = /** @type {any} */ (new Item.implementation(/** @type {any} */ (manifesterData())));
           assert.strictEqual(item.system.identifier, "psion");
         });
+
+        it("never stores a blank identifier: world item creation and an edit to blank use the name", async function () {
+          this.timeout(15000);
+          const world = /** @type {any} */ (await Item.create(/** @type {any} */ (manifesterData({ identifier: "" }))));
+          try {
+            assert.strictEqual(world.system.identifier, pf1.utils.createTag("Psion Manifesting"));
+          }
+          finally {
+            await world.delete();
+          }
+
+          const actor = await psionActor();
+          const m = await createOwnedItem(actor, manifesterData());
+          await m.update({ "system.identifier": "" });
+          const expected = pf1.utils.createTag("Psion Manifesting");
+          assert.strictEqual(actor.items.get(m.id).system.identifier, expected);
+          assert.hasAllKeys(actor.system.psionics.manifesters, [expected]);
+        });
+
+        it("renaming the identifier relinks the actor's powers", async function () {
+          this.timeout(15000);
+          const actor = await psionActor();
+          const m = await createOwnedItem(actor, manifesterData());
+          const power = await createOwnedItem(actor, { name: "Linked", type: `${MODULE_ID}.power`, system: { manifester: "psion" } });
+          const other = await createOwnedItem(actor, { name: "Elsewhere", type: `${MODULE_ID}.power`, system: { manifester: "wilder" } });
+          await m.update({ "system.identifier": "mind" });
+          const start = Date.now();
+          while (actor.items.get(power.id).system.manifester !== "mind" && Date.now() - start < 5000) {
+            await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
+          }
+          assert.strictEqual(actor.items.get(power.id).system.manifester, "mind");
+          assert.strictEqual(actor.items.get(power.id).system.getManifester(), actor.items.get(m.id).system);
+          assert.strictEqual(actor.items.get(other.id).system.manifester, "wilder");
+        });
       });
     },
     { displayName: "PF1 Psionics: Manifester sheet" },

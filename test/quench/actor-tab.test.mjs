@@ -425,6 +425,88 @@ export function registerActorTabTests(quench) {
         });
       });
 
+      describe("unlinked powers", function () {
+        this.timeout(20000);
+
+        /**
+         * Drop a world item on a sheet, as PF1's drop handler sees it.
+         * @param {any} sheet
+         * @param {any} source
+         */
+        const drop = (sheet, source) => {
+          const dataTransfer = new globalThis.DataTransfer();
+          dataTransfer.setData("text/plain", JSON.stringify(source.toDragData()));
+          return sheet._onDrop(new globalThis.DragEvent("drop", { dataTransfer, bubbles: true }));
+        };
+        const unlinkedRow = (el, item) => el.querySelector(`.tab[data-tab="psionics"] .unlinked-powers .item[data-item-id="${item.id}"]`);
+
+        it("a power of a deleted manifester is listed as unlinked, usable and editable", async () => {
+          const actor = await psionActor({ wilder: true });
+          await actor.psionics.powerPoints.setCurrent(10);
+          const power = await createOwnedItem(actor, powerData("Orphan Power", { manifester: "wilder" }));
+          const wilder = actor.itemTypes[`${MODULE_ID}.manifester`].find((i) => i.system.identifier === "wilder");
+          await wilder.delete();
+
+          await withSheet(actor, async (sheet, el) => {
+            assert.sameMembers(navTabs(el, "manifesters"), ["psion"]);
+            assert.notExists(el.querySelector(`.tab.manifester .item[data-item-id="${power.id}"]`));
+            await clickTab(sheet, "primary", "psionics");
+            const row = unlinkedRow(sheet.element, power);
+            assert.exists(row, "unlinked row");
+            row.querySelector('[data-action="useItem"]').click();
+            /** @type {any} */
+            const dialog = await waitFor(() => [...foundry.applications.instances.values()].find(
+              (/** @type {any} */ app) => app instanceof pf1.applications.ActionDialog && app.item === power && app.rendered,
+            ));
+            await dialog.close();
+          });
+
+          const sheet = actor.sheet;
+          await sheet.render({ force: true, editMode: true });
+          await waitForInputUnlock(sheet);
+          try {
+            const row = unlinkedRow(sheet.element, power);
+            for (const action of ["editItem", "dupeItem", "deleteItem"]) {
+              assert.exists(row.querySelector(`[data-action="${action}"]`), action);
+            }
+          }
+          finally {
+            await sheet.close();
+          }
+        });
+
+        it("a power dropped on an actor without manifesters shows the tab and the power", async () => {
+          const actor = await createTestActor();
+          await createOwnedItem(actor, { name: "Fighter", type: "class", system: { tag: "fighter", level: 3 } });
+          const source = /** @type {any} */ (await Item.create(/** @type {any} */ (powerData("Lone Power", { manifester: "psion" }))));
+          worldItems.push(source);
+          await withSheet(actor, async (sheet) => {
+            assert.notInclude(navTabs(sheet.element, "primary"), "psionics");
+            await drop(sheet, source);
+            const created = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Lone Power"));
+            assert.strictEqual(created.system.manifester, "");
+            await waitFor(() => navTabs(sheet.element, "primary").includes("psionics"));
+            await clickTab(sheet, "primary", "psionics");
+            await waitFor(() => unlinkedRow(sheet.element, created));
+          });
+        });
+
+        it("a drop with a stale remembered sub-tab links to a valid manifester", async () => {
+          const actor = await psionActor({ wilder: true });
+          const source = /** @type {any} */ (await Item.create(/** @type {any} */ (powerData("Stale Drop", { manifester: "" }))));
+          worldItems.push(source);
+          await withSheet(actor, async (sheet) => {
+            await clickTab(sheet, "primary", "psionics");
+            await clickTab(sheet, "manifesters", "wilder");
+            await actor.itemTypes[`${MODULE_ID}.manifester`].find((i) => i.system.identifier === "wilder").delete();
+            sheet.tabGroups.manifesters = "wilder"; // remembered, but gone
+            await drop(sheet, source);
+            const created = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Stale Drop"));
+            assert.strictEqual(created.system.manifester, "psion");
+          });
+        });
+      });
+
       describe("NPC lite sheet", function () {
         this.timeout(20000);
 

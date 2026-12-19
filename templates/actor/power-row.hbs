@@ -1,0 +1,34 @@
+{{! One power row. Context: prepared power render data; `valid` = level allowed for the manifester, `levelLabel` = shown after the name (unlinked section). }}
+<li class="item flexrow{{#unless valid}} invalid{{/unless}} draggable" data-item-id="{{id}}">
+  <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
+  <div class="item-name" data-action="toggleItemSummary">
+    <h4>{{name}}{{#if levelLabel}} <span class="power-level">({{levelLabel}})</span>{{/if}}</h4>
+  </div>
+
+  <div class="item-detail power-cost">
+    {{#if atWill}}{{localize "PF1.SpellPrepAtWill"}}{{else}}{{ppCost}}{{/if}}
+  </div>
+
+  <div class="item-detail item-actions">
+    <div class="item-action">
+      <a class="item-control item-action action roll {{#unless @root.play}}disabled{{/unless}}"
+        {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip-html="{{localize "PF1-Psionics.Powers.Use"}}
+          {{#if labels.range}}<br>{{labels.range}}{{/if}}
+          {{#if labels.save}}<br>{{labels.save}}{{/if}}">
+        <i class="fa-solid fa-dice-d20" inert></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="item-detail power-activation"><span>{{labels.manifestTime}}</span></div>
+
+  <div class="item-detail power-discipline"><span>{{labels.discipline}}</span></div>
+
+  {{#if @root.edit}}
+  <div class="item-controls">
+    <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+    <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+  </div>
+  {{/if}}
+</li>

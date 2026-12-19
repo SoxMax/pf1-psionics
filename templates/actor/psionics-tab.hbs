@@ -68,4 +68,26 @@
   </section>
   {{/each}}
   {{/if}}
+
+  {{! Powers linked to no manifester of this actor (deleted/renamed manifester, or none at all) }}
+  {{#if psionics.unlinked.length}}
+  <section class="unlinked-powers">
+    <ol class="item-list" data-list="power-unlinked" data-type="pf1-psionics.power">
+      <li class="flexrow item-list-header">
+        <div class="item-name">
+          <h3>{{localize "PF1-Psionics.Powers.Unlinked.Label"}}</h3>
+          <i class="fa-solid fa-link-slash" data-tooltip="PF1-Psionics.Powers.Unlinked.Hint"></i>
+        </div>
+        <div class="item-detail power-cost"><i class="pf-icon pf-battery-pack" data-tooltip="PF1-Psionics.PowerPoints.Cost"></i></div>
+        <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
+        <div class="item-detail power-activation"><i class="pf-icon pf-hourglass" data-tooltip="PF1-Psionics.Powers.ManifestTime"></i></div>
+        <div class="item-detail power-discipline"><i class="pf-icon pf-spell-book" data-tooltip="PF1-Psionics.Discipline.Singular"></i></div>
+        {{#if @root.edit}}<div class="item-controls"></div>{{/if}}
+      </li>
+      {{#each psionics.unlinked}}
+      {{> "modules/pf1-psionics/templates/actor/power-row.hbs" valid=true}}
+      {{/each}}
+    </ol>
+  </section>
+  {{/if}}
 </section>

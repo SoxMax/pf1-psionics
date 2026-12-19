@@ -116,7 +116,7 @@
 }
 .pf1.sheet.actor .tab.psionics.active {
   display: grid;
-  grid: "psionics-header" min-content "manifester-nav" min-content "manifester" 1fr / 1fr;
+  grid: "psionics-header" min-content "manifester-nav" min-content "manifester" 1fr "unlinked" auto / 1fr;
 }
 .pf1.sheet.actor .tab.psionics > .psionics-header {
   grid-area: psionics-header;
@@ -158,6 +158,15 @@
 .pf1.sheet.actor .tab.psionics .tab.manifester header.summary .controls {
   flex: 0;
   margin-left: 3px;
+}
+.pf1.sheet.actor .tab.psionics > .unlinked-powers {
+  grid-area: unlinked;
+  max-height: 14em;
+  overflow-y: auto;
+}
+.pf1.sheet.actor .tab.psionics .item-name .power-level {
+  font-size: var(--font-size-12);
+  font-weight: normal;
 }
 .pf1.sheet.actor .tab.psionics .item-list.invalid {
   background: rgba(255, 200, 100, 0.15);
