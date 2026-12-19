@@ -27,14 +27,24 @@ existing world, re-add psionic classes and powers from the compendiums.
 
 ### Authoring augments
 
-On a power's action, open the Conditionals tab and add a conditional for the augment (for example
-"Amplify"), then mark it as an augment in the Augments section and set its power point cost, an
-optional maximum number of uses and a focus requirement. In the action's formulas, use the number of
-times the augment was chosen as `@augments.<tag>`, where the tag is the augment name in lowercase
-(`@augments.amplify`): for example damage `(@augments.amplify)d6` or a duration formula
-`@cl * ifelse(@augments.duration, 10, 1)`. When the power is used, the use dialog shows a counter for
-each augment, and the total cost is added to the power's power point cost. In the chat card's notes,
-`@Apply[<buff uuid>;level=@cl;dFlags.augmentBonus=@augments.amplify]` passes the counts into the buff.
+Augments are made with the **New Augment** button, not by converting a plain conditional.
+
+1. Open the power, open its action, go to the **Conditionals** tab and click **New Augment**. This
+   creates an augment conditional with a power point `charges` modifier (`1 * @augments.<tag>`) and
+   an augment panel under it. The panel header shows the augment's tag, `@augments.<tag>`; the tag
+   is fixed when the augment is created.
+2. In the panel, set the **Power Point Cost** (per use), **Maximum Uses**, **Requires Psionic Focus**,
+   and one-per-line **Effect Notes** and **Footer Notes**. Changing the cost rewrites the charges
+   formula only while it still has the generated `<n> * @augments.<tag>` shape; if you customized
+   it, the panel warns and leaves the formula alone.
+3. Rename the conditional and add its effects as ordinary conditional modifiers, using per-use
+   formulas with the tag: for example damage `(@augments.<tag>)d6`, or a DC modifier
+   `@augments.<tag>`. Duration, range and notes can reference `@augments.<tag>` too.
+4. In notes, an `@Apply` link can hand counts to a buff:
+   `@Apply[<buff uuid>;level=@cl;dFlags.augmentBonus=@augments.<tag>]`.
+
+When the power is used, the use dialog shows a counter for each augment, and the total cost is added
+to the power's power point cost.
 
 ## Uninstalling / disabling
 
