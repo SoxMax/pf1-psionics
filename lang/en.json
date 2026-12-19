@@ -225,6 +225,12 @@
         "NoLimit": "No Limit",
         "RequiresCondition": "Special Requirement",
         "RequiresConditionPlaceholder": "e.g., 'Only against undead' or 'Only outdoors'"
+      },
+      "Panel": {
+        "Title": "Augment",
+        "NotesPlaceholder": "One note per line",
+        "PerUseHint": "Formulas on this augment must include @augments.{tag} to scale with each use.",
+        "DuplicateTag": "Another augment also uses @augments.{tag}; they share one count. Give each augment its own tag."
       }
     },
     "Error": {

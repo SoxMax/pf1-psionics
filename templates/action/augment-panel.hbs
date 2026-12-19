@@ -1,0 +1,27 @@
+<div class="psionics-augment-panel" data-conditional="{{id}}">
+  <header><i class="fa-solid fa-brain fa-fw" inert></i> {{localize "PF1-Psionics.Augments.Panel.Title"}}
+    <code class="psionics-augment-tag">@augments.{{tag}}</code>
+  </header>
+  <div class="psionics-augment-fields">
+    <label>{{localize "PF1-Psionics.Augments.Cost"}}
+      <input type="number" data-field="cost" value="{{cost}}" min="0" step="1">
+    </label>
+    <label>{{localize "PF1-Psionics.Augments.MaxUses"}}
+      <input type="number" data-field="maxUses" value="{{maxUses}}" min="0" step="1" placeholder="{{localize "PF1-Psionics.Augments.Unlimited"}}">
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" data-field="requiresFocus" {{checked requiresFocus}}>
+      {{localize "PF1-Psionics.Augments.RequiresFocus"}}
+    </label>
+  </div>
+  <label>{{localize "PF1-Psionics.Augments.EffectNotes"}}
+    <textarea data-field="effectNotes" rows="2" placeholder="{{localize "PF1-Psionics.Augments.Panel.NotesPlaceholder"}}">{{effectNotes}}</textarea>
+  </label>
+  <label>{{localize "PF1-Psionics.Augments.FooterNotes"}}
+    <textarea data-field="footerNotes" rows="2" placeholder="{{localize "PF1-Psionics.Augments.Panel.NotesPlaceholder"}}">{{footerNotes}}</textarea>
+  </label>
+  <p class="psionics-augment-hint"><i class="fa-solid fa-circle-info" inert></i> {{localize "PF1-Psionics.Augments.Panel.PerUseHint" tag=tag}}</p>
+  {{#if duplicate}}
+  <p class="psionics-augment-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Panel.DuplicateTag" tag=tag}}</p>
+  {{/if}}
+</div>

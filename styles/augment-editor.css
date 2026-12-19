@@ -206,3 +206,45 @@ section.augments .augment-special {
   display: flex;
   align-items: center;
 }
+
+/* Augment panel (Action Sheet, Conditionals tab) */
+.psionics-augment-panel {
+    margin: 0.25em 0 0.5em;
+    padding: 0.5em;
+    border: 1px solid var(--color-border-light-tertiary, #999);
+    border-radius: 4px;
+}
+
+.psionics-augment-panel header {
+    font-weight: bold;
+    margin-bottom: 0.25em;
+}
+
+.psionics-augment-panel .psionics-augment-fields {
+    display: flex;
+    gap: 0.75em;
+    align-items: end;
+}
+
+.psionics-augment-panel label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.psionics-augment-panel label.checkbox {
+    flex-direction: row;
+    align-items: center;
+}
+
+.psionics-augment-panel .psionics-augment-hint {
+    margin: 0.25em 0 0;
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.psionics-augment-panel .psionics-augment-warning {
+    margin: 0.25em 0 0;
+    font-weight: bold;
+    color: var(--color-level-error, #b00);
+}
