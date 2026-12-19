@@ -5,6 +5,8 @@ import { defineManifesterModel } from "./models/manifester-model.mjs";
 import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerPowerSheet } from "./sheets/power-sheet.mjs";
 import { registerActorPsionics } from "./actor/psionics-actor.mjs";
+import { registerActionUseHooks } from "./action/action-use.mjs";
+import { registerActionDialogHooks, preloadActionDialogTemplates } from "./action/action-dialog.mjs";
 import * as api from "./api.mjs";
 
 // Registered at top level: PF1 fires `pf1.register.scriptCalls` during its own
@@ -26,6 +28,9 @@ Hooks.once("init", () => {
   registerPowerDC();
   Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigure);
   preloadPowerTemplates();
+  registerActionUseHooks();
+  registerActionDialogHooks();
+  preloadActionDialogTemplates();
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
 
   const ManifesterModel = defineManifesterModel();

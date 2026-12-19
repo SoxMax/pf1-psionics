@@ -1,0 +1,206 @@
+import { MODULE_ID } from "../const.mjs";
+import { getAugments, augmentTotals, clampAugmentCount } from "./augments.mjs";
+
+/**
+ * Augments, power point offset and psionic focus during a power's action use.
+ *
+ * No ActionUse wrapper: augments are PF1 conditionals, so PF1's own `handleConditionals()` applies
+ * their modifiers (damage, DC, the `charges` cost modifier...). This file only keeps the counts in
+ * roll data (`@augments.<tag>`), checks the rules and adds the notes.
+ *
+ * @typedef {object} UseState Per-use state, `actionUse.shared["pf1-psionics"]`
+ * @property {boolean} initialized Set at `pf1.action.init`; marks the post-dialog configure call
+ * @property {boolean} configured The post-dialog configure call has run
+ * @property {number} chargeCostBonusBase `rollData.chargeCostBonus` at init, for the PP offset
+ * @property {number} ppOffset PP offset chosen in the dialog
+ * @property {Promise<boolean> | null} focusExpended Pending focus update, when focus was expended
+ */
+
+const POWER_TYPE = `${MODULE_ID}.power`;
+
+/**
+ * @param {any} actionUse
+ * @returns {UseState | undefined} undefined when the use is not a power's, or not initialized yet
+ */
+export function getUseState(actionUse) {
+  return actionUse?.shared?.[MODULE_ID];
+}
+
+/**
+ * Augment counts by tag, from roll data.
+ * @param {any} actionUse
+ * @returns {Record<string, number>}
+ */
+export function getAugmentCounts(actionUse) {
+  return { ...(actionUse.shared.rollData?.augments ?? {}) };
+}
+
+/**
+ * Set an augment's count for this use. The action dialog's counter calls this, and so can
+ * macros or tests at `pf1.action.init` when the dialog is skipped.
+ *
+ * Sets `@augments.<tag>` and `@augment.totalCost`, and enables the conditional in
+ * `shared.config.conditionals` (count > 0 is truthy, see `injectAugmentCounters`). When the
+ * config has no conditionals yet, it is first filled with the conditional defaults, which is
+ * what PF1 would have used when skipping the dialog.
+ *
+ * @param {any} actionUse PF1 ActionUse
+ * @param {string} conditionalId
+ * @param {number} count Clamped to 0..maxUses
+ * @returns {number} The count that was set
+ */
+export function setAugmentCount(actionUse, conditionalId, count) {
+  const augments = getAugments(actionUse.action);
+  const augment = augments.find((a) => a.id === conditionalId);
+  if (!augment) throw new Error(`No augment with conditional id "${conditionalId}"`);
+
+  const { rollData, config } = actionUse.shared;
+  const clamped = clampAugmentCount(count, augment.maxUses);
+  rollData.augments ??= {};
+  rollData.augments[augment.tag] = clamped;
+  rollData.augment ??= {};
+  rollData.augment.totalCost = augmentTotals(augments, rollData.augments).totalCost;
+
+  if (!config.conditionals) {
+    config.conditionals = {};
+    for (const conditional of actionUse.action.conditionals) {
+      config.conditionals[conditional.id] = conditional.default === true;
+    }
+  }
+  config.conditionals[conditionalId] = clamped;
+
+  return clamped;
+}
+
+/**
+ * Set the power point offset for this use: `chargeCostBonus` = init-time base + offset.
+ * Assigned, never added, so repeated changes and re-renders do not stack. PF1's
+ * `handleConditionals()` adds the augment `charges` modifiers on top later.
+ * @param {any} actionUse PF1 ActionUse
+ * @param {number} offset Whole number
+ * @returns {number} The offset that was set
+ */
+export function setPowerPointOffset(actionUse, offset) {
+  const state = getUseState(actionUse);
+  if (!state) throw new Error("Not a power use, or not initialized");
+  const value = Math.trunc(Number(offset)) || 0;
+  state.ppOffset = value;
+  actionUse.shared.rollData.chargeCostBonus = state.chargeCostBonusBase + value;
+  return value;
+}
+
+/**
+ * `pf1.action.init`: seed roll data so formulas referencing augments never fail, and mark the use.
+ * @param {any} actionUse
+ */
+export function onActionInit(actionUse) {
+  if (actionUse.item?.type !== POWER_TYPE) return;
+  const rollData = actionUse.shared.rollData;
+
+  rollData.augments = {};
+  for (const augment of getAugments(actionUse.action)) rollData.augments[augment.tag] = 0;
+  rollData.augment = { totalCost: 0 };
+
+  /** @type {UseState} */
+  const state = {
+    initialized: true,
+    configured: false,
+    chargeCostBonusBase: rollData.chargeCostBonus ?? 0,
+    ppOffset: 0,
+    focusExpended: null,
+  };
+  actionUse.shared[MODULE_ID] = state;
+}
+
+/**
+ * `pf1.action.configure`. PF1 fires this hook twice per use: first from the ActionUse
+ * constructor (`_configure()`, before `pf1.action.init`, roll data and the dialog), then as a
+ * vetoable `Hooks.call` late in `process()`, after conditionals and the charge cost. Only the
+ * second call has the init mark; the first is ignored. `configured` guards against a repeat.
+ *
+ * Refuses the use when the PP cost exceeds the manifester level, or a used augment requires
+ * focus the actor does not have. Otherwise expends focus and adds the used augments' notes.
+ * @param {any} actionUse
+ * @returns {boolean | void} false to refuse the use
+ */
+export function onActionConfigure(actionUse) {
+  const state = getUseState(actionUse);
+  if (!state?.initialized || state.configured) return;
+  state.configured = true;
+
+  const { rollData } = actionUse.shared;
+  const augments = getAugments(actionUse.action);
+  const counts = rollData.augments ?? {};
+  const totals = augmentTotals(augments, counts);
+  rollData.augment = { ...rollData.augment, totalCost: totals.totalCost };
+
+  // A negative PP offset must not make the use restore points: PF1 spends `-chargeCost`.
+  if (rollData.chargeCost < 0) rollData.chargeCost = 0;
+
+  const chargeCost = rollData.chargeCost ?? 0;
+  const manifesterLevel = rollData.cl ?? 0;
+  if (chargeCost > manifesterLevel) {
+    console.debug(`${MODULE_ID} | Refused: cost ${chargeCost} PP > manifester level ${manifesterLevel}`);
+    ui.notifications.error("PF1-Psionics.Error.PowerCostTooHigh", { localize: true });
+    return false;
+  }
+
+  const focus = actionUse.actor?.psionics?.focus;
+  if (totals.focusRequired) {
+    const hasFocus = focus?.canExpend() === true;
+    if (!hasFocus) {
+      console.debug(`${MODULE_ID} | Refused: augment requires psionic focus`);
+      ui.notifications.error("PF1-Psionics.Error.NotEnoughFocus", { localize: true });
+      return false;
+    }
+    // The hook is synchronous; PF1 cannot await this. Kept for callers (and tests) that need it.
+    state.focusExpended = focus.expend();
+  }
+
+  addAugmentNotes(actionUse, augments, counts);
+}
+
+/**
+ * Add the effect and footer notes of used augments. PF1 v12 enriches both at message creation
+ * (#4298), with the use's roll data, so `[[@augments.<tag>]]` shows the count.
+ * @param {any} actionUse
+ * @param {import("./augments.mjs").Augment[]} augments
+ * @param {Record<string, number>} counts
+ */
+function addAugmentNotes(actionUse, augments, counts) {
+  const used = augments.filter((augment) => (counts[augment.tag] ?? 0) > 0);
+  const effectNotes = used.flatMap((augment) => augment.effectNotes).map((text) => ({ text }));
+  const footerNotes = used.flatMap((augment) => augment.footerNotes).map((text) => ({ text }));
+
+  if (effectNotes.length) {
+    for (const chatAttack of actionUse.shared.chatAttacks ?? []) {
+      if (chatAttack.type === "manyshot") continue;
+      chatAttack.effectNotes.push(...effectNotes);
+    }
+  }
+  if (footerNotes.length) {
+    const templateData = actionUse.shared.templateData;
+    templateData.footnotes ??= [];
+    templateData.footnotes.push(...footerNotes);
+  }
+}
+
+/**
+ * `pf1.action.message.configure`: keep the counts on the chat message, so `@augments.<tag>` is
+ * in the message's roll data (e.g. for `@Apply[...;level=@augments.<tag>]`).
+ * @param {any} actionUse
+ */
+export function onActionMessageConfigureAugments(actionUse) {
+  if (!getUseState(actionUse)?.initialized) return;
+  const messageData = actionUse.shared.messageData;
+  messageData.flags ??= {};
+  messageData.flags[MODULE_ID] ??= {};
+  messageData.flags[MODULE_ID].augments = getAugmentCounts(actionUse);
+}
+
+/** Register the action use hooks. Call from `init`. */
+export function registerActionUseHooks() {
+  Hooks.on(/** @type {any} */ ("pf1.action.init"), onActionInit);
+  Hooks.on(/** @type {any} */ ("pf1.action.configure"), onActionConfigure);
+  Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigureAugments);
+}

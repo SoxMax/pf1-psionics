@@ -93,3 +93,19 @@
 .pf1.item.type-pf1-psionics\.power .power-sidebar .displays .property {
   text-transform: capitalize;
 }
+
+/* Action dialog: augment counters */
+.pf1.action-dialog label.psionics-augment {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pf1.action-dialog label.psionics-augment input[type="number"] {
+  flex: 0 0 3.5em;
+  width: 3.5em;
+  text-align: center;
+}
+.pf1.action-dialog label.psionics-augment .hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+}
