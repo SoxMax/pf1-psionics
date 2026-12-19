@@ -446,7 +446,10 @@ If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.j
 
 - `module.json`: version 1.0.0; PF1 `minimum: "12.0"`, `verified: "12.0"`; core `minimum: "14.370"`,
   `verified: "14"`; new item type `manifester` in `documentTypes`; new `skills` pack.
-- `package.json`: fvtt-types for v14 if published; `types/pf1-globals.d.ts` updated.
+- Language: stay JavaScript (`.mjs`) with JSDoc types checked by `tsc --noEmit` (`checkJs`), using
+  `fvtt-types@14.370.0-beta.20261211044445`; `npm run typecheck` in CI. No TypeScript build step
+  (user decision: PF1 ships no types, build step slows the edit/F5 loop; revisit after 1.0).
+- `types/pf1-globals.d.ts` updated with loose declarations for the PF1 v12 classes we extend.
 - Rewrite `CLAUDE.md` architecture section, `README.md`, `docs/psionics-api-reference.md`,
   `docs/Psionics-Magic-Transparency.md`; delete obsolete docs (migration system, apply-changes
   walkthrough for v11, etc.). Fix PF1 source path references (point to extracted v12 source or a
