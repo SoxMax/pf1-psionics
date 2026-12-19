@@ -8,6 +8,7 @@ import { registerActorPsionics } from "./actor/psionics-actor.mjs";
 import { registerActionUseHooks } from "./action/action-use.mjs";
 import { registerActionDialogHooks, preloadActionDialogTemplates } from "./action/action-dialog.mjs";
 import { registerActionSheetHooks, preloadActionSheetTemplates } from "./action/action-sheet.mjs";
+import { registerEnrichers } from "./enrichers.mjs";
 import * as api from "./api.mjs";
 
 // Registered at top level: PF1 fires `pf1.register.scriptCalls` during its own
@@ -33,6 +34,7 @@ Hooks.once("init", () => {
   registerActionDialogHooks();
   preloadActionDialogTemplates();
   registerActionSheetHooks();
+  registerEnrichers();
   preloadActionSheetTemplates();
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
 
