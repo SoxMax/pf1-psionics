@@ -46,18 +46,29 @@ export function onRenderActionSheet(app, element) {
   injectPanels(app, element);
 }
 
+/** Uuids of actions whose orphan prune is in flight; renders landing meanwhile must not repeat it. */
+const pruning = new Set();
+
 /**
  * Remove metadata whose conditional is gone.
  * @param {any} action
  */
-function pruneOrphans(action) {
+async function pruneOrphans(action) {
   const stored = action.flags?.[MODULE_ID]?.augments ?? {};
   const orphans = Object.keys(stored).filter((id) => !action.conditionals.has(id));
   if (!orphans.length) return;
+  if (pruning.has(action.uuid)) return;
 
+  pruning.add(action.uuid);
   const removals = Object.fromEntries(orphans.map((id) => [id, deletion()]));
   console.log(`${MODULE_ID} | Removing orphaned augment metadata`, orphans);
-  action.update({ flags: { [MODULE_ID]: { augments: removals } } });
+  try {
+    await action.update({ flags: { [MODULE_ID]: { augments: removals } } });
+  } catch (error) {
+    console.error(`${MODULE_ID} | Failed to remove orphaned augment metadata`, error);
+  } finally {
+    pruning.delete(action.uuid);
+  }
 }
 
 /**
@@ -100,6 +111,7 @@ async function injectPanels(app, element) {
       effectNotes: augment.effectNotes.join("\n"),
       footerNotes: augment.footerNotes.join("\n"),
       duplicate,
+      formulaMismatch: !chargesFormulaMatches(augment),
     });
     if (row.querySelector(".psionics-augment-panel")) continue; // a concurrent render got there first
 
@@ -205,19 +217,49 @@ async function onPanelChange(action, id, input) {
 }
 
 /**
- * The conditional update that keeps the `charges` modifier formula at "cost * augments.tag" (see chargesFormula).
- * Edits the first `charges` modifier, or adds one when the conditional has none.
+ * The first `charges` modifier of an augment's conditional.
+ * @param {import("./augments.mjs").Augment} augment
+ * @returns {any}
+ */
+function findCharges(augment) {
+  return [...augment.conditional.modifiers].find((modifier) => modifier.target === "charges");
+}
+
+/**
+ * Whether the charges formula is exactly "cost * augments.tag" in chargesFormula form (whitespace aside).
+ * @param {import("./augments.mjs").Augment} augment
+ * @returns {boolean}
+ */
+export function chargesFormulaMatches(augment) {
+  const formula = findCharges(augment)?.formula;
+  if (typeof formula !== "string") return false;
+  const strip = (/** @type {string} */ text) => text.replace(/\s+/g, "");
+  return strip(formula) === strip(chargesFormula(augment.cost, augment.tag));
+}
+
+/**
+ * The conditional update for a new cost. Only a formula still in the generated shape
+ * "number * augments.tag" (see chargesFormula) gets its number replaced; a customized formula is left alone (the
+ * panel warns about it). A conditional without a `charges` modifier gets one.
  * @param {any} action
  * @param {import("./augments.mjs").Augment} augment
  * @param {number} cost
  * @returns {object}
  */
 function chargesUpdate(action, augment, cost) {
-  const formula = chargesFormula(cost, augment.tag);
-  const charges = [...augment.conditional.modifiers].find((modifier) => modifier.target === "charges");
-  const modifierId = charges?.id ?? foundry.utils.randomID(16);
-  const modifier = charges ? { formula } : { _id: modifierId, target: "charges", formula };
-  return { conditionals: { [augment.id]: { modifiers: { [modifierId]: modifier } } } };
+  const charges = findCharges(augment);
+  if (!charges) {
+    const modifierId = foundry.utils.randomID(16);
+    const modifier = { _id: modifierId, target: "charges", formula: chargesFormula(cost, augment.tag) };
+    return { conditionals: { [augment.id]: { modifiers: { [modifierId]: modifier } } } };
+  }
+
+  const tag = augment.tag.replace(/[^\w]/g, "\\$&");
+  const generated = new RegExp(`^(\\s*)\\d+(?:\\.\\d+)?(\\s*\\*\\s*@augments\\.${tag}\\s*)$`);
+  const formula = String(charges.formula ?? "");
+  if (!generated.test(formula)) return {};
+  const replaced = formula.replace(generated, `$1${cost}$2`);
+  return { conditionals: { [augment.id]: { modifiers: { [charges.id]: { formula: replaced } } } } };
 }
 
 /**

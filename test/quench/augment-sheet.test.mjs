@@ -25,6 +25,18 @@ async function openSheet(item) {
 const flagsOf = (item) => item.actions.get(ACTION_ID).flags?.[MODULE_ID]?.augments ?? {};
 const conditionalsOf = (item) => [...item.actions.get(ACTION_ID).conditionals];
 
+const chargesOf = (item, id) =>
+  [...item.actions.get(ACTION_ID).conditionals.get(id).modifiers].find((m) => m.target === "charges");
+
+/** Poll until `check()` is truthy (up to 5 s). */
+async function waitFor(check) {
+  for (let i = 0; i < 50; i++) {
+    if (check()) return;
+    await wait(100);
+  }
+  throw new Error("Timed out waiting for condition");
+}
+
 /** Change a field of the panel and fire `change`. */
 async function edit(sheet, selector, value) {
   const input = sheet.element.querySelector(selector);
@@ -145,6 +157,46 @@ export function registerAugmentSheetTests(quench) {
             assert.deepEqual(meta.effectNotes, ["one", "two"]);
             assert.deepEqual(meta.footerNotes, ["foot"]);
             assert.isTrue(meta.requiresFocus);
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("changing the cost rewrites a generated charges formula", async () => {
+          const item = await itemWithAction();
+          const sheet = await openSheet(item);
+          try {
+            await clickNewAugment(sheet);
+            const [conditional] = conditionalsOf(item);
+            const panel = `.psionics-augment-panel[data-conditional="${conditional.id}"]`;
+            await edit(sheet, `${panel} [data-field="cost"]`, "3");
+            const tag = flagsOf(item)[conditional.id].tag;
+            assert.strictEqual(chargesOf(item, conditional.id).formula, `3 * @augments.${tag}`);
+            assert.notExists(sheet.element.querySelector(".psionics-augment-formula-warning"));
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("keeps a customized charges formula and warns about it", async () => {
+          const item = await itemWithAction();
+          const sheet = await openSheet(item);
+          try {
+            await clickNewAugment(sheet);
+            const [conditional] = conditionalsOf(item);
+            const tag = flagsOf(item)[conditional.id].tag;
+            const custom = `2 * @augments.${tag} + 1`;
+            const modifierId = chargesOf(item, conditional.id).id;
+            await item.actions.get(ACTION_ID).update({
+              conditionals: { [conditional.id]: { modifiers: { [modifierId]: { formula: custom } } } },
+            });
+            await waitFor(() => sheet.element.querySelector(".psionics-augment-formula-warning"));
+
+            const panel = `.psionics-augment-panel[data-conditional="${conditional.id}"]`;
+            await edit(sheet, `${panel} [data-field="cost"]`, "3");
+            assert.strictEqual(flagsOf(item)[conditional.id].cost, 3);
+            assert.strictEqual(chargesOf(item, conditional.id).formula, custom);
+            assert.exists(sheet.element.querySelector(".psionics-augment-formula-warning"));
           } finally {
             await sheet.close();
           }

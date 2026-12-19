@@ -21,6 +21,9 @@
     <textarea data-field="footerNotes" rows="2" placeholder="{{localize "PF1-Psionics.Augments.Panel.NotesPlaceholder"}}">{{footerNotes}}</textarea>
   </label>
   <p class="psionics-augment-hint"><i class="fa-solid fa-circle-info" inert></i> {{localize "PF1-Psionics.Augments.Panel.PerUseHint" tag=tag}}</p>
+  {{#if formulaMismatch}}
+  <p class="psionics-augment-warning psionics-augment-formula-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Panel.FormulaMismatch" cost=cost tag=tag}}</p>
+  {{/if}}
   {{#if duplicate}}
   <p class="psionics-augment-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Panel.DuplicateTag" tag=tag}}</p>
   {{/if}}

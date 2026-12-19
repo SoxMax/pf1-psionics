@@ -230,6 +230,7 @@
         "Title": "Augment",
         "NotesPlaceholder": "One note per line",
         "PerUseHint": "Formulas on this augment must include @augments.{tag} to scale with each use.",
+        "FormulaMismatch": "The power point charges formula is not \"{cost} * @augments.{tag}\", so the dialog total may not match it. Editing the cost leaves a customized formula alone.",
         "DuplicateTag": "Another augment also uses @augments.{tag}; they share one count. Give each augment its own tag."
       }
     },
