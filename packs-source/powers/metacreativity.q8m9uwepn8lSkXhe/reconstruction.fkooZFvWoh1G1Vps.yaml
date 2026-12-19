@@ -29,6 +29,8 @@ system:
               target: charges
             z6eVNEQdTduTz8ne:
               _id: z6eVNEQdTduTz8ne
+              damageType:
+                - untyped
               formula: (@augments.amplify)d8
               subTarget: allDamage
               target: damage
@@ -36,6 +38,8 @@ system:
       damage:
         parts:
           - formula: 3d8
+            types:
+              - untyped
       duration:
         units: inst
       flags:

@@ -50,7 +50,7 @@ system:
       duration:
         dismiss: true
         units: hour
-        value: '@cl'
+        value: '@cl * ifelse(@augments.duration, 2, 1)'
       flags:
         pf1-psionics:
           augments:

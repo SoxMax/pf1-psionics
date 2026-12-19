@@ -25,6 +25,8 @@ system:
           modifiers:
             A8XOmYgxOq9kFldv:
               _id: A8XOmYgxOq9kFldv
+              damageType:
+                - untyped
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -36,6 +38,8 @@ system:
       damage:
         parts:
           - formula: 2d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

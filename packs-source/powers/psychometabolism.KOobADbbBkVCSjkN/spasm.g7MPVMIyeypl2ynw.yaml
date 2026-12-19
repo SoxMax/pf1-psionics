@@ -25,6 +25,8 @@ system:
           modifiers:
             NH3ImFUNA4QNFTfi:
               _id: NH3ImFUNA4QNFTfi
+              damageType:
+                - untyped
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -64,6 +66,8 @@ system:
       damage:
         parts:
           - formula: 5d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

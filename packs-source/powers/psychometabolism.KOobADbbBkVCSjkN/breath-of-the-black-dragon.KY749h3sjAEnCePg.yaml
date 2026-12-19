@@ -29,6 +29,8 @@ system:
               target: charges
             luM2GEw6q4RehM2G:
               _id: luM2GEw6q4RehM2G
+              damageType:
+                - acid
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -36,6 +38,8 @@ system:
       damage:
         parts:
           - formula: 11d6
+            types:
+              - acid
       duration:
         units: inst
       flags:

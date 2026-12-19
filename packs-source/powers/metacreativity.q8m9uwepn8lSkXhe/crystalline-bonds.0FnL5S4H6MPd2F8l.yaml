@@ -37,6 +37,8 @@ system:
           modifiers:
             KadEl5yCMQqWcPxl:
               _id: KadEl5yCMQqWcPxl
+              damageType:
+                - untyped
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -52,6 +54,8 @@ system:
       damage:
         parts:
           - formula: 3d6
+            types:
+              - untyped
       duration:
         dismiss: true
         units: round

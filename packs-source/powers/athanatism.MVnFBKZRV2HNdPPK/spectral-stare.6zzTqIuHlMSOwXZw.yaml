@@ -37,6 +37,8 @@ system:
               target: charges
             kB1Md4FGC2eLYaLN:
               _id: kB1Md4FGC2eLYaLN
+              damageType:
+                - untyped
               formula: (@augments.damage)d10
               subTarget: allDamage
               target: damage
@@ -56,6 +58,8 @@ system:
       damage:
         parts:
           - formula: 2d10
+            types:
+              - untyped
       duration:
         units: round
         value: '@cl'

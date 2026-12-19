@@ -28,6 +28,8 @@ system:
           modifiers:
             bwQyCe82JMU3PMzh:
               _id: bwQyCe82JMU3PMzh
+              damageType:
+                - acid
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -39,6 +41,8 @@ system:
       damage:
         parts:
           - formula: 3d6
+            types:
+              - acid
       duration:
         units: inst
       flags:

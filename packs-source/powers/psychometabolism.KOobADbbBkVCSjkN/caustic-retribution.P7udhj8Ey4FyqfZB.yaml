@@ -25,6 +25,8 @@ system:
           modifiers:
             lcQJriLkL6keEpgr:
               _id: lcQJriLkL6keEpgr
+              damageType:
+                - acid
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -44,6 +46,8 @@ system:
       damage:
         parts:
           - formula: 3d6
+            types:
+              - acid
       duration:
         units: round
         value: '@cl'

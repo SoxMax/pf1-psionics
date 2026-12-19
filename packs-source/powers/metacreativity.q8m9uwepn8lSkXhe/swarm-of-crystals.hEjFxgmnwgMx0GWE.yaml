@@ -32,6 +32,8 @@ system:
               target: charges
             STnYzdl3JxDqXxrK:
               _id: STnYzdl3JxDqXxrK
+              damageType:
+                - slashing
               formula: (@augments.damage)d4
               subTarget: allDamage
               target: damage

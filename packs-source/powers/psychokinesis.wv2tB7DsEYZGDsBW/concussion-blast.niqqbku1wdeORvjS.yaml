@@ -25,6 +25,8 @@ system:
           modifiers:
             9PITHl60tJmVK3bG:
               _id: 9PITHl60tJmVK3bG
+              damageType:
+                - force
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -44,6 +46,8 @@ system:
       damage:
         parts:
           - formula: 1d6
+            types:
+              - force
       duration:
         units: inst
       flags:

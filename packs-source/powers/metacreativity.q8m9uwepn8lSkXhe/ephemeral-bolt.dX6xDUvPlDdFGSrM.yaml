@@ -41,6 +41,8 @@ system:
           modifiers:
             KfU8BGzGwRmzeH0J:
               _id: KfU8BGzGwRmzeH0J
+              damageType:
+                - piercing
               formula: (@augments.damage)d4
               subTarget: allDamage
               target: damage
@@ -52,6 +54,8 @@ system:
       damage:
         parts:
           - formula: 1d4
+            types:
+              - piercing
       duration:
         units: minute
         value: '@cl'

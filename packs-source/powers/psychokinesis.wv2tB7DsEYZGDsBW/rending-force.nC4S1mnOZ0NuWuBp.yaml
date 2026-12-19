@@ -15,7 +15,7 @@ system:
       ability:
         critMult: 2
         critRange: 20
-      actionType: heal
+      actionType: spellsave
       activation:
         cost: 1
         type: fullRound
@@ -48,6 +48,8 @@ system:
               target: charges
             mqoiSflhFqAv8DG8:
               _id: mqoiSflhFqAv8DG8
+              damageType:
+                - untyped
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -63,7 +65,11 @@ system:
       damage:
         parts:
           - formula: 9d6
+            types:
+              - untyped
           - formula: 9d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

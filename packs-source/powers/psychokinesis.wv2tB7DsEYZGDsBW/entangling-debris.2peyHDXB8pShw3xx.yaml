@@ -34,6 +34,8 @@ system:
           modifiers:
             3TTUVKVz8I94jZaG:
               _id: 3TTUVKVz8I94jZaG
+              damageType:
+                - untyped
               formula: (2 * @augments.damage)d6
               subTarget: allDamage
               target: damage

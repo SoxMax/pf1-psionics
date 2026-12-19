@@ -25,6 +25,8 @@ system:
           modifiers:
             2HuVNfcs7ubucYKC:
               _id: 2HuVNfcs7ubucYKC
+              damageType:
+                - acid
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -52,6 +54,8 @@ system:
       damage:
         parts:
           - formula: 2d6
+            types:
+              - acid
       duration:
         concentration: true
         units: conc

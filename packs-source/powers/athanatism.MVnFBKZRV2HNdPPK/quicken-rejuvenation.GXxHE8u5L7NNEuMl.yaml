@@ -99,8 +99,6 @@ system:
       returning to life 2d4 days unharmed with all gear intact. You must
       currently be incorporeal or under the effects of a power with the spirit
       subtype to augment the power in this way.</li></ol>
-  descriptors:
-    - healing
   discipline: athanatism
   display:
     auditory: false
@@ -122,6 +120,8 @@ system:
       pages: '38'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
+  subdiscipline:
+    - healing
   uses:
     cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

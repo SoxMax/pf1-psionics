@@ -78,7 +78,6 @@ system:
 
       </p>
   descriptors:
-    - compulsion
     - mindAffecting
   discipline: telepathy
   display:
@@ -103,6 +102,8 @@ system:
       pages: '62'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
+  subdiscipline:
+    - compulsion
   uses:
     cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

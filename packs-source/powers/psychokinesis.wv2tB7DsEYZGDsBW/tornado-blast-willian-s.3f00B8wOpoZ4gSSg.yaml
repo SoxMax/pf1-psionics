@@ -33,6 +33,8 @@ system:
               target: charges
             NBwN4he9dn18qMpo:
               _id: NBwN4he9dn18qMpo
+              damageType:
+                - untyped
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -40,6 +42,8 @@ system:
       damage:
         parts:
           - formula: 8d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

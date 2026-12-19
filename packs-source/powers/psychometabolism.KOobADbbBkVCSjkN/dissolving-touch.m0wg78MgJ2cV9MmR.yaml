@@ -32,6 +32,8 @@ system:
               target: charges
             XfHs9WLK0gN1GmAD:
               _id: XfHs9WLK0gN1GmAD
+              damageType:
+                - acid
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -39,6 +41,8 @@ system:
       damage:
         parts:
           - formula: 4d6
+            types:
+              - acid
       duration:
         units: inst
       flags:

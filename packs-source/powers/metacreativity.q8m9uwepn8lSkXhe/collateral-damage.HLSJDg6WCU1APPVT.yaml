@@ -29,6 +29,8 @@ system:
               target: charges
             qZcYFFIGIZoSsqqB:
               _id: qZcYFFIGIZoSsqqB
+              damageType:
+                - piercing
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage

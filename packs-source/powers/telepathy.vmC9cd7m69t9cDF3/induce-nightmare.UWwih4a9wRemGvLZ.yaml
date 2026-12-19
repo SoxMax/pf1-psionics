@@ -29,6 +29,8 @@ system:
               target: charges
             xmgziigZzmbubEQo:
               _id: xmgziigZzmbubEQo
+              damageType:
+                - untyped
               formula: (@augments.damage)d10
               subTarget: allDamage
               target: damage
@@ -36,6 +38,8 @@ system:
       damage:
         parts:
           - formula: 1d10
+            types:
+              - untyped
       duration:
         units: inst
       flags:

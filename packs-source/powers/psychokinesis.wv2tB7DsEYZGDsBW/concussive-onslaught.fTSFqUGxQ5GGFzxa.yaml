@@ -26,6 +26,8 @@ system:
           modifiers:
             L0ToF1m2VIxOhP9i:
               _id: L0ToF1m2VIxOhP9i
+              damageType:
+                - force
               formula: (@augments.amplify)d6
               subTarget: allDamage
               target: damage
@@ -45,6 +47,8 @@ system:
       damage:
         parts:
           - formula: 3d6
+            types:
+              - force
       duration:
         units: round
         value: '1'

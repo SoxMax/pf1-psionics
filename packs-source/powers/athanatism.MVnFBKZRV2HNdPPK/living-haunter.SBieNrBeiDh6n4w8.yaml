@@ -64,8 +64,8 @@ system:
               effectNotes: []
               footerNotes:
                 - >-
-                  Target +[[@augments.creatures]] additional creature(s) with
-                  movement ability
+                  Target +[[@augments.movementTargets]] additional creature(s)
+                  with movement ability
               maxUses: null
               requiresFocus: false
               tag: movementTargets
@@ -82,8 +82,8 @@ system:
               effectNotes: []
               footerNotes:
                 - >-
-                  Animate +[[@augments.objects]] additional Small object(s) (or
-                  fewer, larger objects per control object)
+                  Animate +[[@augments.animateMore]] additional Small object(s)
+                  (or fewer, larger objects per control object)
               maxUses: null
               requiresFocus: false
               tag: animateMore

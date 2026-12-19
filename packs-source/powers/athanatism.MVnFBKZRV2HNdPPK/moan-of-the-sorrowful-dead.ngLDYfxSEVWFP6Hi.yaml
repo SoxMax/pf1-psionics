@@ -55,7 +55,7 @@ system:
               cost: 4
               effectNotes: []
               footerNotes:
-                - Radius increased by +[[@augments.radiusBonus * 5]] ft.
+                - Radius increased by +[[@augments.radius * 5]] ft.
               maxUses: null
               requiresFocus: false
               tag: radius

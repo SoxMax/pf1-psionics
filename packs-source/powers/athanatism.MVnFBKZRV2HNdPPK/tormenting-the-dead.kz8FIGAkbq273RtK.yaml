@@ -57,6 +57,8 @@ system:
               target: charges
             gPKTazuFa14IXEW3:
               _id: gPKTazuFa14IXEW3
+              damageType:
+                - untyped
               formula: (@augments.damage)d8
               subTarget: allDamage
               target: damage
@@ -64,6 +66,8 @@ system:
       damage:
         parts:
           - formula: 5d8
+            types:
+              - untyped
       duration:
         units: inst
       flags:

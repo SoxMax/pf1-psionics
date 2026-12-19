@@ -34,6 +34,8 @@ system:
               target: dc
             kWfvkbAVVpgBkufW:
               _id: kWfvkbAVVpgBkufW
+              damageType:
+                - sonic
               formula: (@augments.damage)d4
               subTarget: allDamage
               target: damage
@@ -49,6 +51,8 @@ system:
       damage:
         parts:
           - formula: 3d4
+            types:
+              - sonic
       duration:
         units: inst
       flags:

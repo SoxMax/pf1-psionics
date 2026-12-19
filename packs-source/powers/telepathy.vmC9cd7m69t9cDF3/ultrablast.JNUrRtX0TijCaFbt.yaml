@@ -26,6 +26,8 @@ system:
           modifiers:
             2MsppvcxvhAEnWq6:
               _id: 2MsppvcxvhAEnWq6
+              damageType:
+                - untyped
               formula: (@augments.damage)d6
               subTarget: allDamage
               target: damage
@@ -37,6 +39,8 @@ system:
       damage:
         parts:
           - formula: 13d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

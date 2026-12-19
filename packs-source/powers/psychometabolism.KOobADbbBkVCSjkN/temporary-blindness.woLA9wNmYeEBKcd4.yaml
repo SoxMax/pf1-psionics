@@ -121,7 +121,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         dc: >-
-          @augments.minutes + 2*@augments.days + 2*@augments.oneSave + 2*
+          @augments.minutes + 2*@augments.days + 2*@augments.onesave + 2*
           @augments.targets + 3*@augments.permanent
         description: Fortitude negates
         harmless: false

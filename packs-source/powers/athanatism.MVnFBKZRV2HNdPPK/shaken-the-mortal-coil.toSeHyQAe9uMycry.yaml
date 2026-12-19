@@ -32,6 +32,8 @@ system:
               target: charges
             icfbIMLhxpAXwf6x:
               _id: icfbIMLhxpAXwf6x
+              damageType:
+                - untyped
               formula: 10 * @augments.damage
               subTarget: allDamage
               target: damage

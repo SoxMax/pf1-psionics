@@ -79,8 +79,6 @@ system:
       duration of this power becomes 1 day/level.
 
       </p>
-  descriptors:
-    - healing
   discipline: athanatism
   display:
     auditory: true
@@ -101,6 +99,8 @@ system:
       pages: '24'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
+  subdiscipline:
+    - healing
   uses:
     cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power
