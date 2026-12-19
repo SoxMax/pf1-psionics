@@ -1,0 +1,333 @@
+import { MODULE_ID } from "../const.mjs";
+import { manifesterKey } from "../actor/psionics-actor.mjs";
+
+/**
+ * Psionics tab on PF1 character and NPC sheets.
+ *
+ * - `psionics` PART on `CharacterSheetPF` and `NPCSheetPF`; the main template places a part per
+ *   primary tab, so the part shows up as soon as the primary tab exists.
+ * - `manifesters` TABS group (one sub-tab per manifester item), like PF1's `spellcasting` group.
+ * - Header: PP pool, psionic focus, active energy, SR (= power resistance, see transparency).
+ * - Combat tab: `showInCombat` powers in the `combat.power` sheet section (config.mjs).
+ * - Drops: a dropped power is linked to the manifester sub-tab being viewed.
+ *
+ * Extension mechanism (no libWrapper): the methods of `PsionicsSheetOverrides` are copied onto
+ * the concrete sheet classes as own methods. Neither concrete class defines them itself today
+ * (checked at install), so this is the same as a subclass override: `super` inside them is
+ * bound to `BaseCharacterSheetPF.prototype` and resolved at call time, so PF1's methods (and any
+ * libWrapper wrappers other modules put on them) still run first. Subclassing and registering a
+ * new sheet would replace the user's sheet choice and hide the tab from other modules' subclasses.
+ */
+
+const POWER_TYPE = `${MODULE_ID}.power`;
+const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
+const TEMPLATE_DIR = `modules/${MODULE_ID}/templates/actor`;
+const PART_ID = "psionics";
+const TAB_GROUP = "manifesters";
+const COMBAT_SECTION = "combat.power";
+
+/** Method names installed on the concrete sheet classes. */
+const OVERRIDES = [
+  "_getTabsConfig",
+  "_configureRenderParts",
+  "_preparePartContext",
+  "_alterDropItemData",
+  "_getExistingEquivalentItem",
+  "_applySectionFilter",
+];
+
+/**
+ * @param {any} actor
+ * @returns {any[]} manifester items in sheet order
+ */
+function sortedManifesters(actor) {
+  const manifesters = actor.itemTypes?.[MANIFESTER_TYPE] ?? [];
+  return [...manifesters].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+}
+
+/**
+ * Whether the actor gets the Psionics tab: any manifester, any power points or any focus.
+ * PP/focus without a manifester covers Wild Talent, racial PP and psionic-feat-only characters.
+ * @param {any} actor
+ * @returns {boolean}
+ */
+export function hasPsionicsTab(actor) {
+  const hasManifester = sortedManifesters(actor).length > 0;
+  const hasPowerPoints = actor.psionics.powerPoints.maximum > 0;
+  const hasFocus = actor.psionics.focus.maximum > 0;
+  return hasManifester || hasPowerPoints || hasFocus;
+}
+
+/**
+ * Primary tabs: insert `psionics` after `spells` (or after `skills` when PF1 removed the spells
+ * tab because the actor has no spellcasting profile).
+ * @param {any} actor
+ * @param {{tabs: any[]}} config Already a copy (PF1's ActorSheetPF clones the static config)
+ */
+function addPrimaryTab(actor, config) {
+  if (!hasPsionicsTab(actor)) return;
+  let index = config.tabs.findIndex((t) => t.id === "spells");
+  if (index < 0) index = config.tabs.findIndex((t) => t.id === "skills");
+  const tab = { id: PART_ID, label: "PF1-Psionics.TabName" };
+  if (index < 0) config.tabs.push(tab);
+  else config.tabs.splice(index + 1, 0, tab);
+}
+
+/**
+ * One sub-tab per manifester; the initial one is the highest manifester level (as PF1 does for
+ * spellcasting profiles).
+ * @param {any} actor
+ * @param {{tabs: any[], initial?: string}} config
+ */
+function addManifesterTabs(actor, config) {
+  let best;
+  for (const item of sortedManifesters(actor)) {
+    if (!best || item.system.cl.total > best.system.cl.total) best = item;
+    config.tabs.push({ id: manifesterKey(item), label: item.name });
+  }
+  config.initial = best ? manifesterKey(best) : undefined;
+}
+
+/**
+ * Highest power level the manifester can know, from its class level and progression. Uses PF1's
+ * prepared caster table, as `PowerModel#getMinimumLevels` does (high: 9th at 17, med: 6th at 16,
+ * low: 4th at 13), which matches the psionic class tables.
+ * @param {any} manifester ManifesterModel
+ * @returns {number} -1 when the manifester has no class level
+ */
+function maxPowerLevel(manifester) {
+  const tables = pf1.config.casterProgression.spellsPreparedPerDay.prepared;
+  const table = tables[manifester.progression] ?? tables.high;
+  const classLevel = Math.min(manifester.classLevel ?? 0, table.length);
+  if (classLevel < 1) return -1;
+  return table[classLevel - 1].length - 1;
+}
+
+/**
+ * Per-level sections for one manifester's powers. Levels the manifester cannot know yet are left
+ * out unless they contain powers, which are then marked invalid.
+ * @param {any} manifester ManifesterModel
+ * @param {any[]} powers Prepared power render data linked to this manifester
+ * @returns {any[]}
+ */
+function prepareLevelSections(manifester, powers) {
+  const template = pf1.config.sheetSections.psionics.power;
+  const minLevel = manifester.talents ? 0 : 1;
+  const maxLevel = maxPowerLevel(manifester);
+
+  const sections = [];
+  for (let level = 0; level <= 9; level++) {
+    const items = powers.filter((p) => p.system.level === level);
+    const valid = level >= minLevel && level <= maxLevel;
+    if (!valid && items.length === 0) continue;
+    sections.push({
+      ...template,
+      id: `level-${level}`,
+      level,
+      valid,
+      label: game.i18n.localize(pf1.config.psionics.powerLevels[level]),
+      items,
+    });
+  }
+  return sections;
+}
+
+/**
+ * Power point cost shown in the power row.
+ * @param {any} power Prepared power render data
+ */
+function addPowerRowData(power) {
+  const system = power.document.system;
+  power.atWill = system.atWill;
+  power.ppCost = system.atWill ? 0 : system.getDefaultChargeCost();
+}
+
+/**
+ * Build `context.psionics` for the psionics part.
+ * @param {any} sheet
+ * @param {any} context
+ */
+function preparePsionicsContext(sheet, context) {
+  const actor = sheet.actor;
+  const powers = context.items.filter((i) => i.type === POWER_TYPE);
+  for (const power of powers) addPowerRowData(power);
+
+  const manifesters = [];
+  for (const item of sortedManifesters(actor)) {
+    const id = manifesterKey(item);
+    const model = item.system;
+    const linked = powers.filter((p) => p.system.manifester === id);
+    const category = `psionics-${id}`;
+    const sections = prepareLevelSections(model, linked);
+    // PF1's section filter state (`toggleFilter`, "empty" filter); same as its spellcasting tabs.
+    sheet._applyItemSectionFilters(category, sections);
+    manifesters.push({
+      id,
+      name: item.name,
+      itemId: item.id,
+      cl: model.cl,
+      concentration: model.concentration,
+      powerPoints: model.powerPoints,
+      range: model.range,
+      tab: context.tabs[TAB_GROUP]?.[id],
+      category,
+      sections,
+    });
+  }
+
+  const activeEnergyChoices = {};
+  for (const [key, label] of Object.entries(pf1.config.psionics.activeEnergyTypes)) {
+    activeEnergyChoices[key] = game.i18n.localize(label);
+  }
+
+  context.psionics = {
+    powerPoints: actor.psionics.powerPoints.toObject(),
+    focus: actor.psionics.focus.toObject(),
+    activeEnergy: actor.getFlag(MODULE_ID, "activeEnergy") ?? "",
+    activeEnergyChoices,
+    sr: actor.system.attributes?.sr?.total ?? 0,
+    manifesters,
+    // The psionic compendium browser is registered by a later feature; hide the button until then
+    canBrowse: !!pf1.applications.compendiums?.psionicPowers,
+  };
+}
+
+/**
+ * @param {any} sheet
+ * @param {HTMLElement} target
+ * @returns {any} manifester item of the clicked sub-tab
+ */
+function manifesterFromTarget(sheet, target) {
+  const tab = /** @type {HTMLElement | null} */ (target.closest("[data-manifester-id]"));
+  const id = tab?.dataset.manifesterId;
+  return sortedManifesters(sheet.actor).find((item) => manifesterKey(item) === id);
+}
+
+/**
+ * `rollManifesterCasterLevel` action.
+ * @this {any} sheet
+ * @param {PointerEvent} event
+ * @param {HTMLElement} target
+ */
+function onRollCasterLevel(event, target) {
+  event.preventDefault();
+  manifesterFromTarget(this, target)?.system.rollCasterLevel({ token: this.activeToken, event });
+}
+
+/**
+ * `rollManifesterConcentration` action.
+ * @this {any} sheet
+ * @param {PointerEvent} event
+ * @param {HTMLElement} target
+ */
+function onRollConcentration(event, target) {
+  event.preventDefault();
+  manifesterFromTarget(this, target)?.system.rollConcentration({ token: this.activeToken, event });
+}
+
+/**
+ * Build the override holder. PF1 classes only exist after the system's init.
+ * @returns {any}
+ */
+function defineOverrides() {
+  const BaseCharacterSheetPF = pf1.applications.actor.abstract.BaseCharacterSheetPF;
+
+  return class PsionicsSheetOverrides extends BaseCharacterSheetPF {
+    _getTabsConfig(group) {
+      const config = super._getTabsConfig(group);
+      if (group === "primary") addPrimaryTab(this.actor, config);
+      else if (group === TAB_GROUP) addManifesterTabs(this.actor, config);
+      return config;
+    }
+
+    _configureRenderParts(options) {
+      const parts = super._configureRenderParts(options);
+      const part = parts[PART_ID];
+      if (!part) return parts; // e.g. limited sheet
+
+      if (!hasPsionicsTab(this.actor)) {
+        delete parts[PART_ID];
+        return parts;
+      }
+
+      for (const item of sortedManifesters(this.actor)) {
+        part.scrollable.push(`.tab.manifester[data-tab="${manifesterKey(item)}"] .item-groups-list`);
+      }
+      return parts;
+    }
+
+    async _preparePartContext(partId, context, options) {
+      context = await super._preparePartContext(partId, context, options);
+      if (partId === PART_ID) preparePsionicsContext(this, context);
+      return context;
+    }
+
+    /** Link a dropped power to the viewed manifester sub-tab, as PF1 does for spells and profiles. */
+    _alterDropItemData(itemData, source) {
+      super._alterDropItemData(itemData, source);
+      if (itemData.type !== POWER_TYPE) return;
+
+      itemData.system ??= {};
+      // Falls back to the initial (highest level) manifester when the viewed one is gone
+      itemData.system.manifester = this.getCurrentTab(TAB_GROUP) ?? "";
+    }
+
+    /** Same power from the same source counts as existing only on the viewed manifester (PF1 does this for spells). */
+    _getExistingEquivalentItem(event, dropped) {
+      if (dropped.type !== POWER_TYPE) return super._getExistingEquivalentItem(event, dropped);
+
+      const originUuid = pf1.utils.internal.uniformUuid(dropped._stats.compendiumSource);
+      if (!originUuid) return null;
+
+      const manifesterId = this.getCurrentTab(TAB_GROUP);
+      const matches = this.actor.itemTypes[POWER_TYPE].filter(
+        (i) => i.system.manifester === manifesterId
+          && i.name === dropped.name
+          && pf1.utils.internal.uniformUuid(i._stats.compendiumSource) === originUuid,
+      );
+      return matches.length === 1 ? matches[0] : null;
+    }
+
+    /** The combat power section only takes powers flagged `showInCombat`. */
+    _applySectionFilter(item, section) {
+      const matches = super._applySectionFilter(item, section);
+      if (section.path !== COMBAT_SECTION) return matches;
+      return matches && item.system?.showInCombat === true;
+    }
+  };
+}
+
+/**
+ * Install the Psionics tab on PF1's character and NPC sheets. Call from `init`, after
+ * `registerConfig` (the sheet sections must exist before PF1's `setup` hook).
+ */
+export function registerActorPsionicsTab() {
+  const Overrides = defineOverrides();
+  const { CharacterSheetPF, NPCSheetPF, abstract } = pf1.applications.actor;
+
+  // `_prepareContext` builds `context.tabs.<group>` for every TABS key of the base class
+  abstract.BaseCharacterSheetPF.TABS[TAB_GROUP] ??= { tabs: [] };
+
+  for (const cls of [CharacterSheetPF, NPCSheetPF]) {
+    const conflicts = OVERRIDES.filter((name) => Object.hasOwn(cls.prototype, name));
+    if (conflicts.length) {
+      console.error(`${MODULE_ID} | ${cls.name} defines ${conflicts.join(", ")}; Psionics tab not installed on it`);
+      continue;
+    }
+    for (const name of OVERRIDES) {
+      Object.defineProperty(cls.prototype, name, Object.getOwnPropertyDescriptor(Overrides.prototype, name));
+    }
+
+    cls.PARTS[PART_ID] = {
+      template: `${TEMPLATE_DIR}/psionics-tab.hbs`,
+      templates: [`${TEMPLATE_DIR}/manifester-body.hbs`],
+      scrollable: [],
+    };
+
+    cls.DEFAULT_OPTIONS.actions = {
+      ...cls.DEFAULT_OPTIONS.actions,
+      rollManifesterCasterLevel: onRollCasterLevel,
+      rollManifesterConcentration: onRollConcentration,
+    };
+  }
+}

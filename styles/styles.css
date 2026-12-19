@@ -109,3 +109,71 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-12);
 }
+
+/* Actor sheet: Psionics tab. Layout mirrors PF1's spells tab (header row added). */
+.pf1.sheet.actor .tab.psionics {
+  overflow: hidden;
+}
+.pf1.sheet.actor .tab.psionics.active {
+  display: grid;
+  grid: "psionics-header" min-content "manifester-nav" min-content "manifester" 1fr / 1fr;
+}
+.pf1.sheet.actor .tab.psionics > .psionics-header {
+  grid-area: psionics-header;
+  display: flex;
+  gap: 4px;
+}
+.pf1.sheet.actor .tab.psionics > .psionics-header .info-box-header {
+  flex: 1;
+}
+.pf1.sheet.actor .tab.psionics > .psionics-header select {
+  width: 100%;
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs {
+  grid-area: manifester-nav;
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs .caster-level {
+  font-size: var(--font-size-14);
+  vertical-align: top;
+  font-weight: normal;
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs .caster-level::before {
+  content: "(";
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs .caster-level::after {
+  content: ")";
+}
+.pf1.sheet.actor .tab.psionics > .tab.manifester {
+  grid-area: manifester;
+  overflow: hidden;
+}
+.pf1.sheet.actor .tab.psionics .tab.manifester header.summary {
+  display: flex;
+  flex-flow: row;
+  gap: 4px;
+}
+.pf1.sheet.actor .tab.psionics .tab.manifester header.summary .ranges {
+  flex: 3;
+}
+.pf1.sheet.actor .tab.psionics .tab.manifester header.summary .controls {
+  flex: 0;
+  margin-left: 3px;
+}
+.pf1.sheet.actor .tab.psionics .item-list.invalid {
+  background: rgba(255, 200, 100, 0.15);
+}
+.pf1.sheet.actor .tab.psionics :is(.power-cost, .power-activation, .power-discipline) {
+  white-space: nowrap;
+  font-size: var(--font-size-12);
+  text-align: center;
+  overflow: hidden;
+}
+.pf1.sheet.actor .tab.psionics .power-cost {
+  flex: 0 0 64px;
+}
+.pf1.sheet.actor .tab.psionics .power-activation {
+  flex: 0 0 96px;
+}
+.pf1.sheet.actor .tab.psionics .power-discipline {
+  flex: 0 0 110px;
+}

@@ -117,6 +117,22 @@ export function registerConfig() {
   pf1.config.contextNoteTargets[`${MODULE_ID}.cl`] = { label: "PF1.CasterLevel.Label", category: "spell" };
   pf1.config.contextNoteTargets[`${MODULE_ID}.concentration`] = { label: "PF1.Concentration.Label", category: "spell" };
 
+  // Sheet sections. PF1's `setup` hook fills in `id`, `path`, `category` and localizes labels.
+  // Combat: the section's type filter is narrowed to `showInCombat` powers by the actor sheet
+  // override of `_applySectionFilter` (sheets/actor-psionics-tab.mjs).
+  pf1.config.sheetSections.combat.power = {
+    label: "PF1-Psionics.Powers.Plural",
+    filters: [{ type: `${MODULE_ID}.power` }],
+    sort: 8_100, // right after PF1's spells (8_000)
+  };
+  // Template for the per-level power sections on the Psionics tab (like PF1's `spells.spell`).
+  pf1.config.sheetSections.psionics = {
+    power: {
+      label: "PF1-Psionics.Powers.Plural",
+      browse: { category: "psionicPowers" },
+    },
+  };
+
   pf1.config.psionics = {
     disciplines,
     subdisciplines,

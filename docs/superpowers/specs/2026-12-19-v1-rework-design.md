@@ -479,8 +479,16 @@ hook/override route fails:
    added here. Same wrapper carries PP/focus and transparency paths.
 3b. `BaseActorModel.getChangeTargetOptions` (static, WRAPPER, Task 7): the only collection point for
    dynamic selector entries (`cl.manifester.<id>`); no hook exists.
-4. Actor sheet tab/part plumbing — only if `_getTabsConfig`/`_preparePartContext` can't be extended
-   by subclass or direct prototype override.
+4. ~~Actor sheet tab/part plumbing~~: not needed (Task 14). `sheets/actor-psionics-tab.mjs` defines a
+   `PsionicsSheetOverrides extends BaseCharacterSheetPF` holder and copies its methods
+   (`_getTabsConfig`, `_configureRenderParts`, `_preparePartContext`, `_alterDropItemData`,
+   `_getExistingEquivalentItem`, `_applySectionFilter`) onto `CharacterSheetPF.prototype` and
+   `NPCSheetPF.prototype` as own methods. Neither class defines them (checked at install; on a
+   conflict the tab is skipped with a console error), so this is a plain subclass-style override:
+   `super` is bound to `BaseCharacterSheetPF.prototype` and resolved per call, so PF1's code and any
+   other module's wrappers on the base methods still run. The `psionics` PART is added to both
+   classes' own `PARTS`, `TABS.manifesters` to the base class, and two roll actions to both classes'
+   `DEFAULT_OPTIONS.actions`.
 
 Registered wrappers:
 

@@ -4,6 +4,7 @@ import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessa
 import { defineManifesterModel } from "./models/manifester-model.mjs";
 import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerPowerSheet } from "./sheets/power-sheet.mjs";
+import { registerActorPsionicsTab } from "./sheets/actor-psionics-tab.mjs";
 import { registerActorPsionics } from "./actor/psionics-actor.mjs";
 import { registerActionUseHooks } from "./action/action-use.mjs";
 import { registerActionDialogHooks, preloadActionDialogTemplates } from "./action/action-dialog.mjs";
@@ -43,6 +44,7 @@ Hooks.once("init", () => {
 
   registerManifesterSheet();
   registerPowerSheet();
+  registerActorPsionicsTab();
 
   const module = /** @type {any} */ (game.modules.get(MODULE_ID));
   module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };

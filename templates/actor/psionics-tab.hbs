@@ -1,0 +1,71 @@
+<section class="tab psionics {{@root.tabs.primary.psionics.cssClass}}" data-group="primary" data-tab="psionics">
+  <header class="psionics-header">
+    {{! Power point pool }}
+    <div class="info-box-header power-points">
+      <h3>{{localize "PF1-Psionics.PowerPoints.Plural"}}</h3>
+      <div class="info-box-joined">
+        <div class="info-box current">
+          <h5>{{localize "PF1-Psionics.PowerPoints.Current"}}</h5>
+          <span class="value text-box direct allow-relative" name="flags.pf1-psionics.powerPoints.current" data-dtype="Number">{{psionics.powerPoints.current}}</span>
+        </div>
+        <div class="info-box temporary">
+          <h5>{{localize "PF1-Psionics.PowerPoints.Temporary"}}</h5>
+          <span class="value text-box direct allow-relative" name="flags.pf1-psionics.powerPoints.temporary" data-dtype="Number">{{psionics.powerPoints.temporary}}</span>
+        </div>
+        <div class="info-box maximum">
+          <h5>{{localize "PF1-Psionics.PowerPoints.Maximum"}}</h5>
+          <span class="value" data-psionics="powerPoints.maximum">{{psionics.powerPoints.maximum}}</span>
+        </div>
+      </div>
+    </div>
+
+    {{! Psionic focus }}
+    <div class="info-box-header psionic-focus">
+      <h3>{{localize "PF1-Psionics.Focus.Singular"}}</h3>
+      <div class="info-box-joined">
+        <div class="info-box current">
+          <h5>{{localize "PF1-Psionics.Focus.Current"}}</h5>
+          <span class="value text-box direct" name="flags.pf1-psionics.focus.current" data-dtype="Number">{{psionics.focus.current}}</span>
+        </div>
+        <div class="info-box maximum">
+          <h5>{{localize "PF1-Psionics.Focus.Maximum"}}</h5>
+          <span class="value" data-psionics="focus.maximum">{{psionics.focus.maximum}}</span>
+        </div>
+      </div>
+    </div>
+
+    {{! Active energy and SR/PR }}
+    <div class="info-box-header psionics-misc">
+      <h3>&nbsp;</h3>
+      <div class="info-box-joined">
+        <div class="info-box active-energy">
+          <h5>{{localize "PF1-Psionics.ActiveEnergy.Label"}}</h5>
+          <select name="flags.pf1-psionics.activeEnergy" {{disabled (not @root.editable)}}>
+            {{selectOptions psionics.activeEnergyChoices selected=psionics.activeEnergy blank=""}}
+          </select>
+        </div>
+        <div class="info-box sr" data-tooltip-extended="sr">
+          <h5>{{localize "PF1-Psionics.SpellPowerResistance"}}</h5>
+          <span class="value" data-psionics="sr">{{psionics.sr}}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{#if psionics.manifesters.length}}
+  <nav class="sheet-navigation tabs manifesters" data-group="manifesters">
+    {{#each psionics.manifesters}}
+    <a class="item {{tab.cssClass}}" data-tab="{{id}}" data-group="manifesters" data-action="tab">
+      <span class="label">{{name}}</span>
+      <span class="caster-level">{{cl.total}}</span>
+    </a>
+    {{/each}}
+  </nav>
+
+  {{#each psionics.manifesters}}
+  <section class="tab manifester flexcol {{tab.cssClass}}" data-group="manifesters" data-tab="{{id}}" data-manifester-id="{{id}}">
+    {{~> "modules/pf1-psionics/templates/actor/manifester-body.hbs"}}
+  </section>
+  {{/each}}
+  {{/if}}
+</section>
