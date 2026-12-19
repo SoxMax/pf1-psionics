@@ -17,7 +17,7 @@ This is a FoundryVTT module that adds Dreamscarred Press' Psionics system to the
 **IMPORTANT**: Before working on this module, establish a solid understanding of:
 
 1. **FoundryVTT Architecture** - Document models, data schemas, hooks, applications, and the overall VTT framework
-2. **PF1 System Source Code** - Available at https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1
+2. **PF1 System Source Code (v12)** - Extract the installed system's source with `node tools/extract-pf1-source.mjs [outDir]` (default `/tmp/pf1src`; reads `systems/pf1/pf1.mjs.map`)
    - Study `module/models/item/spell-model.mjs` and `module/models/item/action-item-model.mjs`
    - Understand how SpellModel structures data (discipline, components, etc.)
    - **CRITICAL**: Understand that range, duration, target, and saving throws are stored in Action objects within the `actions` array, NOT as direct properties of item models
@@ -469,8 +469,8 @@ pf1-psionics/
 - **Changes are not complete until verified in Foundry.** Lint and unit tests confirm code correctness, not feature correctness. Before reporting a task done, exercise the affected UI/behavior in the live Foundry instance via Playwright MCP. If live testing isn't possible for a given change, say so explicitly rather than claiming success.
 
 **External References:**
-- PF1 System Source: https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1
-- PF1 System Local Checkout: `/home/cobrien/Code/foundryvtt-pathfinder1/` (accessible via MCP server)
+- PF1 System Source: `node tools/extract-pf1-source.mjs [outDir]` (v12, from the installed system's source map)
+- Live tests: `npm run test:quench` (see `test/README.md`)
 - Content Source: https://metzo.miraheze.org (OGL-licensed psionic content)
 - FoundryVTT Documentation: https://foundryvtt.com/api/
 

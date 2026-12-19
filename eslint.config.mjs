@@ -42,13 +42,9 @@ export default [
         fromUuidSync: "readonly",
         game: "readonly",
         lang: "readonly",
-        libWrapper: "readonly",
         pf1: "readonly",
         ui: "readonly",
 
-        // jQuery globals
-        $: "readonly",
-        jQuery: "readonly",
       },
     },
     rules: {
@@ -63,6 +59,18 @@ export default [
     },
   },
   
+  // Quench test files
+  {
+    files: ["test/quench/**/*.mjs"],
+    languageOptions: { globals: { quench: "readonly" } },
+  },
+
+  // Node scripts
+  {
+    files: ["tools/extract-pf1-source.mjs", "tools/run-quench.mjs"],
+    languageOptions: { globals: { setTimeout: "readonly", clearTimeout: "readonly", quench: "readonly" } },
+  },
+
   // TypeScript configuration (if you add TypeScript files in the future)
   ...tseslint.configs.recommended.map(config => ({
     ...config,

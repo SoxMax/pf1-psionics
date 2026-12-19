@@ -23,24 +23,26 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
-    "lint": "eslint \"scripts/**/*.mjs\"",
-    "lint:fix": "eslint \"scripts/**/*.mjs\" --fix"
+    "lint": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\"",
+    "lint:fix": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" --fix",
+    "typecheck": "tsc -p jsconfig.json --noEmit",
+    "test:quench": "node tools/run-quench.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "@ethaks/fvtt-quench": "^0.9.2",
     "@foundryvtt/foundryvtt-cli": "^3.0.0",
-    "@vitest/coverage-v8": "^1.0.0",
     "@vitest/ui": "^1.0.0",
     "eslint": "^9.0.0",
-    "fvtt-types": "^13.346.0-beta.20250812191140",
+    "fvtt-types": "14.370.0-beta.20261211044445",
     "js-yaml": "^4.1.0",
     "listr2": "^9.0.3",
     "picocolors": "^1.1.1",
     "typescript-eslint": "^8.0.0",
     "vitest": "^1.0.0",
-    "yargs": "^18.0.0"
+    "yargs": "^18.0.0",
+    "typescript": "^5.6.0",
+    "playwright-core": "^1.50.0"
   },
   "engines": {
     "node": ">=18.0.0"

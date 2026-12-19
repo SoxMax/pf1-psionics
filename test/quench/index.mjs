@@ -1,28 +1,8 @@
-/**
- * Quench test registration for pf1-psionics module
- *
- * This file registers all Quench test batches when Foundry loads.
- * Tests will appear in the Quench UI under "PF1 Psionics" category.
- */
+import { MODULE_ID } from "../../scripts/const.mjs";
+import { registerSmokeTests } from "./smoke.test.mjs";
 
-import { registerPowerModelTests } from './power-model.test.mjs';
-import { registerPowerSkillTests } from './power-skills.test.mjs';
-
-/**
- * Register all Quench test batches
- */
-Hooks.on('quenchReady', () => {
-  console.log('pf1-psionics | Registering Quench tests...');
-
-  // Register test suites
-  registerPowerModelTests();
-  registerPowerSkillTests();
-
-  // Add more test suites here as they're created:
-  // registerBuffSystemTests();
-  // registerPsionicFocusTests();
-  // registerAPITests();
-
-  console.log('pf1-psionics | Quench tests registered');
+// fvtt-types does not know the quenchReady hook name.
+Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quench) => {
+  registerSmokeTests(quench);
+  console.log(`${MODULE_ID} | Quench batches registered`);
 });
-
