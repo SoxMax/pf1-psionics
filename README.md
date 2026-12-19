@@ -16,7 +16,8 @@ existing world, re-add psionic classes and powers from the compendiums.
 
 * **Manifester items**: each manifesting class gets a Manifester item (created automatically when you add a psionic class from the compendium) with manifester level, concentration, DC formula and power point progression.
 * **Shared power point pool and psionic focus**: one pool per character across all manifesters, recharged on rest. Buff targets for maximum power points, focus, manifester level, concentration, DCs and power resistance.
-* **Psionics tab** on character and NPC sheets, with one sub-tab per manifester.
+* **Psionics tab** on character and NPC sheets, with one sub-tab per manifester. Powers not linked to any manifester (for example after deleting one) are listed under **Unlinked Powers**.
+* **Use dialog options** from PF1 spells work for powers: manifester level and power level offsets, and concentration / caster level check buttons on the chat card (rolled through the power's manifester).
 * **Powers** as their own item type, using PF1's action system (range, duration, saves, damage), costing power points.
 * **Augments** are PF1 action conditionals with a counter in the use dialog. Each augment adds its power point cost per use and can change damage, DC, duration, notes or require focus.
 * **Augments carry into buffs**: `@Apply` links on a power's chat card can use the augment counts, so e.g. Karak's Expansion lands with the right level, bonus and duration.
@@ -45,6 +46,13 @@ Augments are made with the **New Augment** button, not by converting a plain con
 
 When the power is used, the use dialog shows a counter for each augment, and the total cost is added
 to the power's power point cost.
+
+## Known limitations
+
+* The concentration and caster level check buttons on a power's chat card roll the manifester's
+  own values; a manifester level offset chosen in the use dialog is not carried over (PF1 spells
+  behave the same way).
+* The NPC "lite" sheet has no Psionics tab; use the full NPC sheet for psionic NPCs.
 
 ## Uninstalling / disabling
 

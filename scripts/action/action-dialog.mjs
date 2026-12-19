@@ -1,9 +1,10 @@
 import { MODULE_ID } from "../const.mjs";
 import { getAugments } from "./augments.mjs";
-import { getUseState, setAugmentCount, setPowerPointOffset } from "./action-use.mjs";
+import { getUseState, setAugmentCount, setPowerPointOffset, setLevelOffset } from "./action-use.mjs";
 
 /**
- * Action dialog additions for powers: one counter per augment, and a power point offset.
+ * Action dialog additions for powers: one counter per augment, a power point offset, and PF1's own
+ * spell options (manifester/power level offset, concentration and caster level check flags).
  *
  * PF1 renders a checkbox for every conditional and re-renders the `main` part on every form
  * change, which replaces our nodes. `renderActionDialog` fires on each (partial) render, so the
@@ -32,6 +33,26 @@ export function onRenderActionDialog(app, element) {
   if (!getUseState(app.actionUse)?.initialized) return;
   injectAugmentCounters(app, element);
   injectPowerPointOffset(app, element);
+  bindLevelOffsets(app, element);
+}
+
+/**
+ * Make PF1's CL / SL offset inputs (shown for powers by the `_prepareContext` wrapper) change the
+ * use's roll data through `setLevelOffset` (see there for why PF1's own handler does not).
+ * The listener runs before PF1's form change handler, which then re-renders `main` from
+ * `shared.config`, so the inputs keep their values.
+ * @param {any} app
+ * @param {HTMLElement} element
+ */
+function bindLevelOffsets(app, element) {
+  for (const kind of /** @type {const} */ (["cl", "sl"])) {
+    const input = /** @type {HTMLInputElement | null} */ (element.querySelector(`input[name="config.${kind}Offset"]`));
+    if (!input || input.dataset.psionicsBound) continue;
+    input.dataset.psionicsBound = "true";
+    input.addEventListener("change", () => {
+      input.value = String(setLevelOffset(app.actionUse, kind, input.valueAsNumber));
+    });
+  }
 }
 
 /**
@@ -140,7 +161,28 @@ function injectPowerPointOffset(app, element) {
   });
 }
 
-/** Register the dialog hook. Call from `init`. */
+/**
+ * Register the dialog hook and the `_prepareContext` wrapper. Call from `init`.
+ *
+ * libWrapper justification: PF1's action dialog shows its CL offset, SL offset, concentration and
+ * caster level check options only when `context.isSpell` (`item.type === "spell"`, set in
+ * `ActionDialog#_prepareContext`; template `apps/action-dialog.hbs`). No hook runs between building
+ * that context and rendering, and `renderActionDialog` could only re-create PF1's markup by hand.
+ * The WRAPPER sets `isSpell` for powers only, so PF1's own template, form handling and
+ * `shared.config` flags (`concentration`, `clCheck`) serve powers too; everything else is
+ * returned untouched.
+ */
 export function registerActionDialogHooks() {
   Hooks.on(/** @type {any} */ ("renderActionDialog"), onRenderActionDialog);
+
+  libWrapper.register(
+    MODULE_ID,
+    "pf1.applications.ActionDialog.prototype._prepareContext",
+    async function (/** @type {any} */ wrapped, /** @type {any[]} */ ...args) {
+      const context = await wrapped(...args);
+      if (this.item?.type === POWER_TYPE) context.isSpell = true;
+      return context;
+    },
+    "WRAPPER",
+  );
 }

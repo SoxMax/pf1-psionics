@@ -381,6 +381,158 @@ export function registerAugmentTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.available, 16);
         });
       });
+
+      describe("PF1 spell options for powers", () => {
+        /** Open the use dialog of `item`; resolves to [app, usePromise]. */
+        const openDialog = async (item, options = {}) => {
+          const usePromise = item.use({ actionId: ACTION_ID, chatMessage: false, ...options });
+          /** @type {any} */
+          const app = await waitFor(() => [...foundry.applications.instances.values()].find(
+            (/** @type {any} */ a) => a instanceof pf1.applications.ActionDialog && a.item === item && a.rendered,
+          ));
+          return [app, usePromise];
+        };
+
+        /** A chat message element as PF1's chat actions expect it. */
+        const messageElement = (message) => {
+          const li = document.createElement("li");
+          li.classList.add("chat-message");
+          li.dataset.messageId = message.id;
+          li.innerHTML = message.content;
+          return li;
+        };
+
+        /** Record manifester rolls and cancel them at the configure hook (no dialog, no message). */
+        const recordRolls = () => {
+          const rolled = [];
+          const ids = ["cl", "concentration"].map((kind) => [kind, Hooks.on(/** @type {any} */ (`pf1.roll.${kind}.configure`), (_actor, manifester) => {
+            rolled.push([kind, manifester]);
+            return false;
+          })]);
+          return { rolled, off: () => { for (const [kind, id] of ids) Hooks.off(/** @type {any} */ (`pf1.roll.${kind}.configure`), id); } };
+        };
+
+        it("the use dialog shows the CL/SL offsets and the concentration and CL check options", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          const item = await energyRay(actor);
+          const [app, usePromise] = await openDialog(item);
+          try {
+            for (const name of ["config.clOffset", "config.slOffset", "config.concentration", "config.clCheck"]) {
+              assert.exists(await waitFor(() => app.element.querySelector(`input[name="${name}"]`)), name);
+            }
+          }
+          finally {
+            await app.close();
+            await usePromise;
+          }
+        });
+
+        it("CL and SL offsets set in the dialog change the use's CL, SL and save DC", async function () {
+          this.timeout(30000);
+          const actor = await psionActor();
+          const item = await energyRay(actor);
+          const baseDC = item.defaultAction.getDC();
+          const [app, usePromise] = await openDialog(item);
+          try {
+            assert.strictEqual(app.rollData.cl, 5);
+            setInput(await waitFor(() => app.element.querySelector('input[name="config.clOffset"]')), "2");
+            await waitFor(() => app.rollData.cl === 7);
+            setInput(await waitFor(() => app.element.querySelector('input[name="config.slOffset"]')), "1");
+            await waitFor(() => app.rollData.sl === 2);
+            // Re-rendered inputs keep the values; a repeat change sets, never adds
+            const clInput = await waitFor(() => app.element.querySelector('input[name="config.clOffset"]'));
+            assert.strictEqual(clInput.value, "2");
+            setInput(clInput, "2");
+            assert.strictEqual(app.rollData.cl, 7);
+            app.element.querySelector('button[data-action="fullAttack"]').click();
+          }
+          catch (err) {
+            await app.close();
+            throw err;
+          }
+          const actionUse = await usePromise;
+          assert.strictEqual(actionUse.shared.rollData.cl, 7);
+          assert.strictEqual(actionUse.shared.rollData.sl, 2);
+          assert.strictEqual(actionUse.shared.saveDC, baseDC + 1);
+        });
+
+        it("the concentration flag adds the card button, which rolls the manifester's concentration", async function () {
+          this.timeout(30000);
+          const actor = await psionActor();
+          const item = await energyRay(actor);
+          const manifester = actor.itemTypes[`${MODULE_ID}.manifester`][0];
+          assert.strictEqual(item.system.getProfile(), manifester);
+
+          const { messages, cleanup } = await withMessages(async () => {
+            const [app, usePromise] = await openDialog(item, { chatMessage: true });
+            try {
+              const box = await waitFor(() => app.element.querySelector('input[name="config.concentration"]'));
+              box.checked = true;
+              box.dispatchEvent(new Event("change", { bubbles: true }));
+              await waitFor(() => app.shared.config.concentration === true);
+              (await waitFor(() => app.element.querySelector('button[data-action="fullAttack"]'))).click();
+            }
+            catch (err) {
+              await app.close();
+              throw err;
+            }
+            return usePromise;
+          });
+          const recorder = recordRolls();
+          try {
+            assert.strictEqual(messages.length, 1);
+            const li = messageElement(messages[0]);
+            const button = li.querySelector('button[data-action="concentration"]');
+            assert.exists(button, "concentration button");
+            assert.notExists(li.querySelector('button[data-action="caster-level-check"]'));
+            await pf1.chat.Actions.map.concentration(new globalThis.MouseEvent("click"), button);
+            assert.deepEqual(recorder.rolled.map(([kind]) => kind), ["concentration"]);
+            assert.strictEqual(recorder.rolled[0][1], manifester.system);
+
+            // Chat context menu: PF1's entries are spell-only; the module adds them for power cards
+            const entries = [];
+            Hooks.call("getChatMessageContextOptions", ui.chat, entries);
+            const clEntry = entries.find((e) => e.id === `${MODULE_ID}-roll-caster-level`);
+            assert.exists(clEntry);
+            assert.isTrue(clEntry.visible(li));
+            clEntry.onClick(new globalThis.MouseEvent("click"), li);
+            await waitFor(() => recorder.rolled.length === 2);
+            assert.strictEqual(recorder.rolled[1]?.[0], "cl");
+            assert.strictEqual(recorder.rolled[1][1], manifester.system);
+          }
+          finally {
+            recorder.off();
+            await cleanup();
+          }
+        });
+
+        it("an unlinked power gets no check buttons (no manifester to roll)", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          const item = await energyRay(actor);
+          await item.update({ "system.manifester": "" });
+          const hookId = Hooks.on(/** @type {any} */ ("pf1.action.init"), (/** @type {any} */ actionUse) => {
+            if (actionUse.item === item) Object.assign(actionUse.shared.config, { concentration: true, clCheck: true });
+          });
+          let result;
+          try {
+            result = await withMessages(() => item.use({ actionId: ACTION_ID, skipDialog: true, chatMessage: true }));
+          }
+          finally {
+            Hooks.off(/** @type {any} */ ("pf1.action.init"), hookId);
+          }
+          try {
+            assert.strictEqual(result.messages.length, 1);
+            const li = messageElement(result.messages[0]);
+            assert.notExists(li.querySelector('button[data-action="concentration"]'));
+            assert.notExists(li.querySelector('button[data-action="caster-level-check"]'));
+          }
+          finally {
+            await result.cleanup();
+          }
+        });
+      });
     },
     { displayName: "pf1-psionics: augments" },
   );

@@ -1,6 +1,6 @@
 import { MODULE_ID } from "./const.mjs";
 import { registerConfig } from "./config.mjs";
-import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessageConfigure } from "./models/power-model.mjs";
+import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessageConfigure, onChatMessageContextOptions } from "./models/power-model.mjs";
 import { defineManifesterModel } from "./models/manifester-model.mjs";
 import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerPowerSheet } from "./sheets/power-sheet.mjs";
@@ -32,13 +32,15 @@ Hooks.once("init", () => {
   const PowerModel = definePowerModel();
   registerPowerDC();
   Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigure);
-  preloadPowerTemplates();
+  Hooks.on(/** @type {any} */ ("getChatMessageContextOptions"), onChatMessageContextOptions);
   registerActionUseHooks();
   registerActionDialogHooks();
-  preloadActionDialogTemplates();
   registerActionSheetHooks();
   registerEnrichers();
-  preloadActionSheetTemplates();
+  // PF1's synchronous `renderCachedTemplate` (power header, augment counter) reads these from
+  // Handlebars' cache; they load in the background during init, long before any use or chat card.
+  Promise.all([preloadPowerTemplates(), preloadActionDialogTemplates(), preloadActionSheetTemplates()])
+    .catch((err) => console.error(`${MODULE_ID} | Failed to preload templates`, err));
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
 
   const ManifesterModel = defineManifesterModel();

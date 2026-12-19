@@ -367,8 +367,11 @@ Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBo
   described under Augments) and a PP offset input. The offset input sets
   `rollData.chargeCostBonus = base + offset` and never adds with `+=` on change. Verified: the value
   survives `applyConfig()`, and `handleConditionals()` adds the augment `charges` modifiers on top.
-  Reuse PF1's native CL/SL offset and concentration UI for powers if they can be enabled without
-  wrapping (check `ActionDialog._prepareContext` `isSpell` gating; one wrapper allowed if not).
+  PF1's native CL/SL offset and concentration / CL check options are enabled for powers by the
+  `ActionDialog#_prepareContext` wrapper (libWrapper usage, item 10); the offsets set
+  `rollData.cl|sl` (`setLevelOffset`), the flags add the chat card buttons, which roll through the
+  linked manifester (`PowerModel#getProfile()`), and the chat context menu gets the same two entries
+  for power cards (`getChatMessageContextOptions` hook).
 - Augment mechanics apply through PF1's own `handleConditionals()`. **No ActionUse wrapper**;
   the spike confirmed it is not needed.
 - **`pf1.action.configure` fires twice** (spike finding):
@@ -472,7 +475,7 @@ imports stay consistent.
 
 Every wrapper has a written justification (why no hook, data model method, `PARTS`/`TABS` entry,
 supplement or subclass override can do the job), recorded here and in a comment at the
-registration site. All are `WRAPPER` type. Final list (nine registrations, matches
+registration site. All are `WRAPPER` type. Final list (ten registrations, matches
 `grep -rn "libWrapper.register" scripts` plus the `wrapSheetMethod` helper):
 
 1. `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`
@@ -502,8 +505,19 @@ registration site. All are `WRAPPER` type. Final list (nine registrations, match
    `CharacterSheetPF.PARTS.psionics`, `NPCSheetPF.PARTS.psionics`,
    `BaseCharacterSheetPF.TABS.manifesters`, two roll actions in both classes' `DEFAULT_OPTIONS`.
 
-Not needed: `ActionUse.handleConditionals` (spike) and `ActionDialog._prepareContext` (hooks
-suffice). `lib-wrapper` stays in `module.json` `relationships.requires`.
+10. `pf1.applications.ActionDialog.prototype._prepareContext` (`scripts/action/action-dialog.mjs`).
+   PF1's use dialog shows its CL offset, SL offset, concentration and caster level check options
+   only when `context.isSpell` (`item.type === "spell"`). No hook runs between building the
+   context and rendering; `renderActionDialog` could only re-create PF1's markup by hand. The
+   wrapper sets `isSpell` for powers only, so PF1's own template, form handling and
+   `shared.config` flags serve powers. (PF1 v12.0's change handler never applies the
+   `config.clOffset`/`config.slOffset` inputs, spells included, so the module's `renderActionDialog`
+   hook applies them to the use's roll data via `setLevelOffset`; the concentration / CL check
+   flags become chat card buttons at `pf1.action.message.configure`, and `PowerModel#getProfile()`
+   returns the linked manifester item so PF1's button handlers roll through it.)
+
+Not needed: `ActionUse.handleConditionals` (spike). `lib-wrapper` stays in `module.json`
+`relationships.requires`.
 
 ### Testing & verification
 

@@ -13,6 +13,8 @@ import { getAugments, augmentTotals, clampAugmentCount } from "./augments.mjs";
  * @property {boolean} configured The post-dialog configure call has run
  * @property {number} chargeCostBonusBase `rollData.chargeCostBonus` at init, for the PP offset
  * @property {number} ppOffset PP offset chosen in the dialog
+ * @property {number} clBase `rollData.cl` at init, for the manifester level offset
+ * @property {number} slBase `rollData.sl` at init, for the power level offset
  * @property {boolean} focusRequired A used augment requires focus (checked at configure)
  * @property {Promise<boolean> | null} focusExpended Pending focus update, once focus is expended
  */
@@ -91,6 +93,29 @@ export function setPowerPointOffset(actionUse, offset) {
 }
 
 /**
+ * Set the manifester level (`"cl"`) or power level (`"sl"`) offset for this use:
+ * `rollData.cl|sl` = init-time base + offset, and `shared.config.clOffset|slOffset` = offset (what
+ * PF1's dialog inputs show). Assigned, never added, so repeated changes do not stack.
+ *
+ * PF1 v12.0's dialog names these inputs `config.clOffset` / `config.slOffset` but its change
+ * handler only recognises `clOffset` / `slOffset`, so it never applies them (spells included).
+ * The action dialog hook calls this instead; it is idempotent if PF1 later applies them too.
+ * @param {any} actionUse PF1 ActionUse
+ * @param {"cl"|"sl"} kind
+ * @param {number} offset Whole number
+ * @returns {number} The offset that was set
+ */
+export function setLevelOffset(actionUse, kind, offset) {
+  const state = getUseState(actionUse);
+  if (!state) throw new Error("Not a power use, or not initialized");
+  const value = Math.trunc(Number(offset)) || 0;
+  const base = kind === "cl" ? state.clBase : state.slBase;
+  actionUse.shared.config[`${kind}Offset`] = value;
+  actionUse.shared.rollData[kind] = base + value;
+  return value;
+}
+
+/**
  * `pf1.action.init`: seed roll data so formulas referencing augments never fail, and mark the use.
  * @param {any} actionUse
  */
@@ -108,6 +133,8 @@ export function onActionInit(actionUse) {
     configured: false,
     chargeCostBonusBase: rollData.chargeCostBonus ?? 0,
     ppOffset: 0,
+    clBase: rollData.cl ?? 0,
+    slBase: rollData.sl ?? 0,
     focusRequired: false,
     focusExpended: null,
   };

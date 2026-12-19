@@ -23,12 +23,23 @@ export function preloadPowerTemplates() {
  * `pf1.action.message.configure`: PF1 removes the header description from the chat cards of
  * non-spell items. Put the power header back. The hook is synchronous, so the header is
  * rendered from the preloaded template with synchronously built data.
+ *
+ * Also adds the concentration / caster level check buttons chosen in the use dialog, as PF1 does
+ * for spells (`templateData.concentrationCheck` / `casterLevelCheck`, filled only in PF1's spell
+ * branch). PF1's button handlers roll through `item.system.getProfile()`, so the buttons are only
+ * added for a power linked to a manifester.
  * @param {any} actionUse PF1 ActionUse
  */
 export function onActionMessageConfigure(actionUse) {
   if (actionUse.item?.type !== POWER_TYPE) return;
   const templateData = actionUse.shared.templateData;
   if (!templateData) return;
+
+  if (actionUse.item.system.getProfile()) {
+    const config = actionUse.shared.config ?? {};
+    templateData.concentrationCheck = config.concentration === true;
+    templateData.casterLevelCheck = config.clCheck === true;
+  }
 
   const labels = actionUse.item.getLabels({ actionId: actionUse.action?.id, rollData: actionUse.shared.rollData });
   templateData.headerDescription = pf1.utils.handlebars.renderCachedTemplate(HEADER_TEMPLATE, {
@@ -37,6 +48,51 @@ export function onActionMessageConfigure(actionUse) {
     learnedAt: {},
     chatcard: true,
   });
+}
+
+/**
+ * @param {any} message ChatMessage
+ * @returns {boolean} whether the message is a card of an owned power linked to a manifester
+ */
+function isOwnedLinkedPowerCard(message) {
+  const item = message?.itemSource;
+  return item?.type === POWER_TYPE && item.isOwner && !!item.actor && !!item.system.getProfile();
+}
+
+/**
+ * `getChatMessageContextOptions`: PF1's chat log offers concentration and caster level checks on
+ * spell cards only (`isOwnedSpellCard`, type "spell"). Add the same two entries for power cards;
+ * they roll through the linked manifester like PF1's entries roll through the spell's profile.
+ * @param {any} _app ChatLog
+ * @param {any[]} entries Context menu entries; extended in place
+ */
+export function onChatMessageContextOptions(_app, entries) {
+  /** @type {(html: HTMLElement) => any} ChatMessagePF */
+  const getMessage = (html) => game.messages.get(html.dataset.messageId);
+  entries.push(
+    {
+      label: "PF1.Concentration.Check.Label",
+      id: `${MODULE_ID}-roll-concentration`,
+      icon: '<i class="fa-solid fa-brain context-icon pf1 concentration"></i>',
+      visible: (/** @type {HTMLElement} */ html) => isOwnedLinkedPowerCard(getMessage(html)),
+      onClick: (/** @type {Event} */ event, /** @type {HTMLElement} */ html) => {
+        const message = getMessage(html);
+        const manifester = message.itemSource.system.getProfile();
+        manifester.system.rollConcentration({ messageId: message.id, reference: message.uuid, event });
+      },
+    },
+    {
+      label: "PF1.CasterLevel.Check",
+      id: `${MODULE_ID}-roll-caster-level`,
+      icon: '<i class="fa-solid fa-wand-magic-sparkles context-icon pf1 caster-level"></i>',
+      visible: (/** @type {HTMLElement} */ html) => isOwnedLinkedPowerCard(getMessage(html)),
+      onClick: (/** @type {Event} */ event, /** @type {HTMLElement} */ html) => {
+        const message = getMessage(html);
+        const manifester = message.itemSource.system.getProfile();
+        manifester.system.rollCasterLevel({ messageId: message.id, reference: message.uuid, event });
+      },
+    },
+  );
 }
 
 /**
@@ -241,6 +297,19 @@ export function definePowerModel() {
     getManifester() {
       if (!this.manifester) return null;
       return this.parent.actor?.system.psionics?.manifesters?.[this.manifester] ?? null;
+    }
+
+    /**
+     * The linked manifester ITEM, under PF1's spell method name: PF1's chat card concentration and
+     * caster level buttons call `item.system.getProfile().system.rollConcentration()` /
+     * `.rollCasterLevel()`, which ManifesterModel provides. Every other PF1 caller is gated on
+     * `item.type === "spell"`.
+     * @returns {any | null} manifester item, or null (no actor, no link, or link not found)
+     */
+    getProfile() {
+      if (!this.manifester) return null;
+      return this.parent.actor?.itemTypes[`${MODULE_ID}.manifester`]
+        ?.find((/** @type {any} */ item) => item.system.identifier === this.manifester) ?? null;
     }
 
     /**
