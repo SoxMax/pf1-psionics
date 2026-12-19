@@ -85,7 +85,7 @@ npm run packs:compile           # Compile all compendiums
 - Preserves IDs across extract/compile cycles
 - Sorts keys for consistent diffs
 - **NEW:** Supports classes and class abilities with folder structure
-- **NEW:** Handles `classAssociations` links in class items
+- Handles `links.supplements` links in class items (PF1 v12)
 - **NEW:** Preserves folder hierarchy for class abilities
 
 **When to use:**

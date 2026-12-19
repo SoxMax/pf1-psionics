@@ -216,7 +216,8 @@ npm run packs:compile                     # All packs
 - ID preservation across extract/compile cycles
 - Sorted keys for consistent git diffs
 - Folder structure support for class abilities
-- Handles `classAssociations` UUID links
+- Handles class `links.supplements` UUID links (PF1 v12; replaces `classAssociations`)
+- Strips `system._pending` (PF1 v12 marker for unmigrated data) on extract and compile, with a warning
 
 **When to Use:**
 - After scraping → compile to LevelDB

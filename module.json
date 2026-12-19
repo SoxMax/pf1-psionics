@@ -58,7 +58,8 @@
         "feats",
         "powers",
         "races",
-        "rules"
+        "rules",
+        "skills"
       ]
     }
   ],
@@ -134,6 +135,17 @@
       "label": "Psionic Rules",
       "path": "packs/rules",
       "type": "JournalEntry",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "skills",
+      "label": "Psionic Skills",
+      "path": "packs/skills",
+      "type": "Item",
       "system": "pf1",
       "ownership": {
         "PLAYER": "OBSERVER",

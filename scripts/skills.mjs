@@ -1,0 +1,48 @@
+import { MODULE_ID } from "./const.mjs";
+
+const SKILLS_PACK = `${MODULE_ID}.skills`;
+const ADDED_SETTING = "skillsPackAdded";
+
+/**
+ * Put the module's skills pack (Knowledge (Psionics), Autohypnosis) into PF1's skill sources.
+ *
+ * PF1 v12 builds actor skills and its skill cache from the packs in the world setting
+ * `pf1.skills` (`packs`), which a GM edits in System Settings > Skill Presets. Modules have no
+ * other hook into that list, so on the first ready as GM the pack is added to the setting once.
+ * A hidden world setting remembers that, so a GM who later removes the pack keeps it removed.
+ *
+ * New characters then get both skills. Existing characters get them from PF1's character
+ * settings (skills) dialog.
+ *
+ * PF1 regenerates its skill cache when the setting changes, but its cache function returns the
+ * promise of the first build, so the new skills only show up after a reload, and until then
+ * `pf1.utils.packs.skills` is left null (PF1 code reading it would throw). So the old cache is put
+ * back and the GM is asked to reload, once per world.
+ *
+ * Call from `init`.
+ */
+export function registerSkillsPack() {
+  /** @type {any} */ (game.settings).register(MODULE_ID, ADDED_SETTING, {
+    scope: "world",
+    config: false,
+    type: Boolean,
+    default: false,
+  });
+
+  Hooks.once("ready", async () => {
+    if (!game.user.isGM) return;
+    const settings = /** @type {any} */ (game.settings);
+    if (settings.get(MODULE_ID, ADDED_SETTING)) return;
+
+    const config = settings.get("pf1", "skills").toObject();
+    const missing = !config.packs.includes(SKILLS_PACK);
+    if (missing) {
+      config.packs.push(SKILLS_PACK);
+      await settings.set("pf1", "skills", config);
+      console.log(`${MODULE_ID} | Added ${SKILLS_PACK} to PF1 skill sources`);
+      pf1.utils.packs.skills ??= await pf1.utils.packs.generateSkillCache();
+    }
+    await settings.set(MODULE_ID, ADDED_SETTING, true);
+    if (missing) foundry.applications.settings.SettingsConfig.reloadConfirm({ world: true });
+  });
+}
