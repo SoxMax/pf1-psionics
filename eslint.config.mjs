@@ -41,6 +41,7 @@ export default [
         fromUuid: "readonly",
         fromUuidSync: "readonly",
         game: "readonly",
+        libWrapper: "readonly",
         lang: "readonly",
         pf1: "readonly",
         ui: "readonly",

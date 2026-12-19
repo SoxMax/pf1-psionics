@@ -187,7 +187,11 @@ export function defineManifesterModel() {
       });
       const ppBonus = this._rollFormula(this.powerPoints.formula, rollData);
       this.powerPoints.max = Math.max(0, tablePoints + ppBonus);
-      addManifesterPoints(actor, this.powerPoints.max);
+
+      // Only real embedded items count. ItemPF.prepareData also finalizes temporary/fake-id
+      // items that carry an actor; those must not add to the pool.
+      const isEmbedded = actor.items.get(this.parent?.id) === this.parent;
+      if (isEmbedded) addManifesterPoints(actor, this.powerPoints.max);
 
       const cl = this.cl.total;
       this.range = {

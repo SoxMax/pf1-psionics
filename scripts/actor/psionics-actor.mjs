@@ -20,8 +20,8 @@ import { Focus } from "./focus.mjs";
  *
  * @typedef {object} PsionicsActorData
  * @property {Record<string, any>} manifesters ManifesterModel instances by identifier
- * @property {{maximum: number, bonus: number}} powerPoints
- * @property {{maximum: number, bonus: number}} focus
+ * @property {{maximum: number, raw: number}} powerPoints `raw` is the unclamped sum; `maximum` is `max(0, raw)`
+ * @property {{maximum: number, bonus: number}} focus `bonus` is the change total
  */
 
 const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
@@ -58,7 +58,7 @@ function updateFocusMaximum(psionics) {
 export function onPrepareBaseData(actor) {
   actor.system.psionics = {
     manifesters: {},
-    powerPoints: { maximum: 0, bonus: 0 },
+    powerPoints: { maximum: 0, raw: 0 },
     focus: { maximum: 0, bonus: 0 },
   };
   buildManifesterMap(actor);
@@ -70,9 +70,10 @@ export function onPrepareDerivedData(actor) {
   if (!psionics) return;
   buildManifesterMap(actor);
 
-  psionics.powerPoints.bonus = psionics.powerPoints.maximum;
+  // Keep the raw sums: a negative change must still offset manifester maxima added later.
+  psionics.powerPoints.raw = psionics.powerPoints.maximum;
   psionics.focus.bonus = psionics.focus.maximum;
-  psionics.powerPoints.maximum = Math.max(0, psionics.powerPoints.bonus);
+  psionics.powerPoints.maximum = Math.max(0, psionics.powerPoints.raw);
   updateFocusMaximum(psionics);
 }
 
@@ -84,7 +85,8 @@ export function onPrepareDerivedData(actor) {
 export function addManifesterPoints(actor, amount) {
   const psionics = actor.system.psionics;
   if (!psionics) return;
-  psionics.powerPoints.maximum += amount;
+  psionics.powerPoints.raw += amount;
+  psionics.powerPoints.maximum = Math.max(0, psionics.powerPoints.raw);
   updateFocusMaximum(psionics);
 }
 
@@ -96,24 +98,6 @@ export function addManifesterPoints(actor, amount) {
 export function addChangeTargets(target, results) {
   if (target === `${MODULE_ID}.powerPoints`) results.push("system.psionics.powerPoints.maximum");
   else if (target === `${MODULE_ID}.focus`) results.push("system.psionics.focus.maximum");
-}
-
-/**
- * PF1 v12 builds its change override table (`actor.changeOverrides`) only from
- * `actor.system.getChangeTargets()`, which does not fire `pf1.change.targets`.
- * Paths returned only by that hook get no override entry and the change is silently
- * skipped. So the targets must come from the system model; the hook still fires
- * afterwards, which is where transparency (Task 7) adds paths that already exist.
- * Wrapped once on the shared base class (character, npc and vehicle all inherit it).
- */
-function wrapSystemChangeTargets() {
-  const proto = pf1.models.actor.abstract.BaseActorModel.prototype;
-  const original = proto.getChangeTargets;
-  proto.getChangeTargets = function (/** @type {string} */ target, /** @type {any} */ type, /** @type {any} */ value) {
-    const results = original.call(this, target, type, value);
-    addChangeTargets(target, results);
-    return results;
-  };
 }
 
 /**
@@ -149,6 +133,29 @@ export function onRestConfigure(actor, options, operations) {
   });
 }
 
+/**
+ * Register the `getChangeTargets` wrapper. Call from `init` (libWrapper is ready then).
+ *
+ * libWrapper justification: PF1 v12 builds `actor.changeOverrides` only from
+ * `actor.system.getChangeTargets()` (actor.mjs ~506), and `Change.applyChange` skips paths
+ * without an override entry (change.mjs ~491). The `pf1.change.targets` hook therefore cannot
+ * add new apply paths. Module targets (`pf1-psionics.*`) must be returned from the system method.
+ * Wrapped on the shared base class (character, npc, vehicle inherit it). Raw prototype patching
+ * would conflict silently with other modules wrapping the same method.
+ */
+function registerChangeTargetsWrapper() {
+  libWrapper.register(
+    MODULE_ID,
+    "pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets",
+    function (/** @type {any} */ wrapped, /** @type {any[]} */ ...args) {
+      const results = wrapped(...args);
+      addChangeTargets(args[0], results);
+      return results;
+    },
+    "WRAPPER",
+  );
+}
+
 /** Define `actor.psionics` once, on the PF1 actor prototype. Call from `init`. */
 export function registerActorPsionics() {
   Object.defineProperty(pf1.documents.ActorPF.prototype, "psionics", {
@@ -164,6 +171,6 @@ export function registerActorPsionics() {
 
   Hooks.on(/** @type {any} */ ("pf1.actor.prepareBaseData"), onPrepareBaseData);
   Hooks.on(/** @type {any} */ ("pf1.actor.prepareDerivedData"), onPrepareDerivedData);
-  wrapSystemChangeTargets();
+  registerChangeTargetsWrapper();
   Hooks.on(/** @type {any} */ ("pf1.rest.configure"), onRestConfigure);
 }

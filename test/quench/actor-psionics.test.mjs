@@ -32,7 +32,10 @@ export function registerActorPsionicsTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.actor`,
     ({ describe, it, after, assert }) => {
-      after(cleanupTestDocuments);
+      after(async function () {
+        this.timeout(60000); // deleting every test actor exceeds mocha's 2s default
+        await cleanupTestDocuments();
+      });
 
       describe("Actor psionics", function () {
         this.timeout(20000);
@@ -114,6 +117,40 @@ export function registerActorPsionicsTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.maximum, before + 3);
           actor.reset();
           assert.strictEqual(actor.psionics.powerPoints.maximum, before + 3);
+        });
+
+        it("a negative PP change offsets manifester maxima (regression)", async () => {
+          const actor = await multiclassActor();
+          const before = actor.psionics.powerPoints.maximum;
+          await createOwnedItem(actor, changeFeat(`${MODULE_ID}.powerPoints`, "-5"));
+          assert.strictEqual(actor.psionics.powerPoints.maximum, before - 5);
+        });
+
+        it("a negative PP change never takes the maximum below 0, and focus follows (regression)", async () => {
+          const actor = await createTestActor();
+          await createOwnedItem(actor, changeFeat(`${MODULE_ID}.powerPoints`, "-5"));
+          assert.strictEqual(actor.psionics.powerPoints.maximum, 0);
+          assert.strictEqual(actor.psionics.focus.maximum, 0);
+        });
+
+        it("a negative focus change lowers the focus maximum, floored at 0 (regression)", async () => {
+          const actor = await multiclassActor();
+          await createOwnedItem(actor, changeFeat(`${MODULE_ID}.focus`, "-1"));
+          assert.strictEqual(actor.psionics.focus.maximum, 0);
+          await createOwnedItem(actor, { ...changeFeat(`${MODULE_ID}.focus`, "-3"), name: "Feat 2" });
+          assert.strictEqual(actor.psionics.focus.maximum, 0);
+        });
+
+        it("a temporary manifester does not add to the pool (regression)", async () => {
+          const actor = await multiclassActor();
+          const before = actor.psionics.powerPoints.maximum;
+          const temp = /** @type {any} */ (new Item.implementation(/** @type {any} */ (manifesterData("temp", "psion")), { parent: actor }));
+          temp._prepareTemporary();
+          assert.isAbove(temp.system.powerPoints.max, 0);
+          actor.reset();
+          assert.strictEqual(actor.psionics.powerPoints.maximum, before);
+          temp._prepareTemporary();
+          assert.strictEqual(actor.psionics.powerPoints.maximum, before);
         });
 
         it("performRest restores PP and focus in the batch, with no extra update", async () => {

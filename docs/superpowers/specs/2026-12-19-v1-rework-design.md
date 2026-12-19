@@ -471,6 +471,14 @@ hook/override route fails:
 3. Actor sheet tab/part plumbing — only if `_getTabsConfig`/`_preparePartContext` can't be extended
    by subclass or direct prototype override.
 
+Registered wrappers:
+
+- `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`, `WRAPPER` (Task 5).
+  PF1 v12 builds `actor.changeOverrides` only from `system.getChangeTargets()` (actor.mjs ~506) and
+  `Change.applyChange` skips paths without an override (change.mjs ~491), so the
+  `pf1.change.targets` hook cannot add new apply paths; module targets `pf1-psionics.*`, and in
+  Task 7 manifester `cl`/`concentration` paths, must be returned from the system method.
+
 If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.json`.
 
 ### Testing & verification
@@ -486,7 +494,15 @@ If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.j
   not currently installed. If no Quench release works on Foundry v14, fall back to an in-Foundry
   test script run from console/macro with the same checks.
 - lib-wrapper is not installed in the dev instance either; install it only if a justified wrapper
-  is added. If 1.0 ends with zero wrappers, drop the dependency.
+  is added. Registered wrappers:
+
+- `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`, `WRAPPER` (Task 5).
+  PF1 v12 builds `actor.changeOverrides` only from `system.getChangeTargets()` (actor.mjs ~506) and
+  `Change.applyChange` skips paths without an override (change.mjs ~491), so the
+  `pf1.change.targets` hook cannot add new apply paths; module targets `pf1-psionics.*`, and in
+  Task 7 manifester `cl`/`concentration` paths, must be returned from the system method.
+
+If 1.0 ends with zero wrappers, drop the dependency.
 - Each phase is verified live in Foundry (dev world `patfhinderdev`, Foundry 14.371 / PF1 12.0;
   Playwright MCP when available) before being marked done.
 - CI: lint + vitest on Node 20 (unchanged).

@@ -13,7 +13,9 @@
         }
       }
     ],
-    "requires": []
+    "requires": [
+      { "id": "lib-wrapper", "type": "module" }
+    ]
   },
   "compatibility": {
     "minimum": "14.370",

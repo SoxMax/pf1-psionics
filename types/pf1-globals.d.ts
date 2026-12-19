@@ -58,3 +58,8 @@ declare const pf1: {
 declare class RollPF extends Roll {
   static safeRollSync(formula: string, data?: Record<string, any>): { total: number };
 }
+
+declare const libWrapper: {
+  register: (moduleId: string, target: string, fn: (...args: any[]) => any, type?: string) => number;
+  [key: string]: any;
+};
