@@ -5,6 +5,17 @@ import { addManifesterPoints, manifesterKey } from "../actor/psionics-actor.mjs"
 /** @type {any} */
 let ManifesterModel;
 
+/**
+ * @param {string} base
+ * @param {Set<string>} taken
+ * @returns {string} base, or base + number (starting at 2) when taken
+ */
+function uniqueKey(base, taken) {
+  let unique = base;
+  for (let n = 2; taken.has(unique); n++) unique = `${base}${n}`;
+  return unique;
+}
+
 const _loc = (/** @type {string} */ key) => game.i18n.localize(key);
 
 /**
@@ -88,10 +99,28 @@ export function defineManifesterModel() {
     }
 
     /**
+     * Keys used by the actor's other manifesters.
+     * @param {string} [exceptId] Item id to leave out (the one being created/updated)
+     * @returns {Set<string>}
+     */
+    _takenIdentifiers(exceptId) {
+      return new Set(
+        this.actor.itemTypes[`${MODULE_ID}.manifester`]
+          .filter((other) => other.id !== exceptId)
+          .map((other) => manifesterKey(other)),
+      );
+    }
+
+    /**
      * Give a new manifester an identifier that is unique on its actor.
      * Blank identifier -> slug of the name (same rule as `manifesterKey`); on collision
      * with another manifester, a number suffix is added (`psion`, `psion2`, ...).
      * Done here so the actor's identifier map never has two manifesters under one key.
+     *
+     * Siblings in the same `createEmbeddedDocuments` call are not on the actor yet. Foundry
+     * passes the same operation object (`options`) to every sibling's `_preCreate`, so
+     * identifiers handed out in this batch are recorded on it. The part after the `await`
+     * runs without yielding, so siblings reserve their identifiers one at a time.
      */
     async _preCreate(data, options, user) {
       const result = await super._preCreate(data, options, user);
@@ -100,17 +129,28 @@ export function defineManifesterModel() {
       const actor = this.actor;
       if (!actor) return;
 
-      const taken = new Set(
-        actor.itemTypes[`${MODULE_ID}.manifester`]
-          .filter((other) => other.id !== this.parent.id)
-          .map((other) => manifesterKey(other)),
-      );
+      const batch = (options._psionicsIdentifiers ??= new Set());
+      const taken = this._takenIdentifiers(this.parent.id);
+      for (const id of batch) taken.add(id);
 
-      const base = this.identifier || pf1.utils.createTag(this.parent.name);
-      let unique = base;
-      for (let n = 2; taken.has(unique); n++) unique = `${base}${n}`;
+      const unique = uniqueKey(this.identifier || pf1.utils.createTag(this.parent.name), taken);
+      batch.add(unique);
 
       if (unique !== this.identifier) this.parent.updateSource({ "system.identifier": unique });
+    }
+
+    /**
+     * Editing the identifier to one another manifester already uses gets a number suffix.
+     */
+    async _preUpdate(changed, options, user) {
+      const result = await super._preUpdate(changed, options, user);
+      if (result === false) return false;
+
+      const wanted = changed.system?.identifier;
+      if (!wanted || !this.actor) return;
+
+      const unique = uniqueKey(wanted, this._takenIdentifiers(this.parent.id));
+      if (unique !== wanted) foundry.utils.setProperty(changed, "system.identifier", unique);
     }
 
     prepareBaseData() {

@@ -130,6 +130,29 @@ export function registerManifesterSheetTests(quench) {
           assert.hasAllKeys(actor.system.psionics.manifesters, ["psion", "psion2", "psion3"]);
         });
 
+        it("de-duplicates identifiers within one creation batch", async () => {
+          const actor = await psionActor();
+          const created = await actor.createEmbeddedDocuments("Item", [manifesterData(), manifesterData()]);
+          const ids = created.map((m) => m.system.identifier).sort();
+          assert.deepEqual(ids, ["psion", "psion2"]);
+          assert.hasAllKeys(actor.system.psionics.manifesters, ["psion", "psion2"]);
+        });
+
+        it("de-duplicates blank identifiers within one batch", async () => {
+          const actor = await psionActor();
+          const created = await actor.createEmbeddedDocuments("Item", [manifesterData({ identifier: "" }), manifesterData({ identifier: "" })]);
+          assert.notStrictEqual(created[0].system.identifier, created[1].system.identifier);
+          assert.lengthOf(Object.keys(actor.system.psionics.manifesters), 2);
+        });
+
+        it("de-duplicates an identifier edited to an existing one", async () => {
+          const actor = await psionActor();
+          await createOwnedItem(actor, manifesterData());
+          const second = await createOwnedItem(actor, manifesterData({ identifier: "other" }));
+          await second.update({ "system.identifier": "psion" });
+          assert.strictEqual(actor.items.get(second.id).system.identifier, "psion2");
+        });
+
         it("fills a blank identifier from the name", async () => {
           const actor = await psionActor();
           const m = await createOwnedItem(actor, manifesterData({ identifier: "" }));
