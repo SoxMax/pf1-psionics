@@ -49,11 +49,7 @@ declare const pf1: {
     featTypesPlurals: Record<string, string>;
     traitTypes: Record<string, string>;
     creatureSubtypes: Record<string, string>;
-    psionics: {
-      disciplines: Record<string, string>;
-      subdisciplines: Record<string, string>;
-      subdisciplineMap: Record<string, string>;
-    };
+    psionics: Record<string, any>;
     [key: string]: any;
   };
   [key: string]: any;

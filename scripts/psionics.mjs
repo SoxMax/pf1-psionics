@@ -1,7 +1,26 @@
 import { MODULE_ID } from "./const.mjs";
+import { registerConfig } from "./config.mjs";
+import { definePowerModel } from "./models/power-model.mjs";
+
+// Registered at top level: PF1 fires `pf1.register.scriptCalls` during its own
+// init (before this module's init hook), but all scripts are loaded by then.
+// Hook id uses the registry class name (`this.name`), i.e. "ScriptCalls".
+Hooks.on(/** @type {any} */ ("pf1.register.ScriptCalls"), (/** @type {any} */ registry) => {
+  for (const category of ["use", "postUse"]) {
+    registry.get(category)?.itemTypes.add(`${MODULE_ID}.power`);
+  }
+});
 
 Hooks.once("init", () => {
   console.log(`${MODULE_ID} | 1.0 loaded`);
+
+  registerConfig();
+
+  const PowerModel = definePowerModel();
+  /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
+
+  const module = /** @type {any} */ (game.modules.get(MODULE_ID));
+  module.api = { ...module.api, models: { PowerModel } };
 });
 
 // Quench test registration (only when Quench is installed and active)
