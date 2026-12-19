@@ -23,8 +23,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "lint": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\"",
-    "lint:fix": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" --fix",
+    "lint": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" \"tools/packs.mjs\"",
+    "lint:fix": "eslint \"scripts/**/*.mjs\" \"test/**/*.mjs\" \"tools/extract-pf1-source.mjs\" \"tools/run-quench.mjs\" \"tools/convert/**/*.mjs\" \"tools/packs.mjs\" --fix",
     "typecheck": "tsc -p jsconfig.json --noEmit",
     "test:quench": "node tools/run-quench.mjs"
   },

@@ -17,11 +17,13 @@
       "fvtt-types",
       "@ethaks/fvtt-quench"
     ],
-    "noEmit": true
+    "noEmit": true,
+    "maxNodeModuleJsDepth": 0
   },
   "include": [
     "scripts/**/*.mjs",
     "test/quench/**/*.mjs",
+    "tools/convert/**/*.mjs",
     "types/**/*.d.ts"
   ],
   "exclude": [

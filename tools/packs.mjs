@@ -95,7 +95,7 @@ function pruneObject(obj) {
 /**
  * Sanitize a compendium entry for export
  */
-function sanitizePackEntry(entry, documentType = "", { childDocument = false } = {}) {
+function sanitizePackEntry(entry, { childDocument = false } = {}) {
   // Delete unwanted fields
   delete entry.ownership;
   delete entry.sort;
@@ -149,31 +149,33 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
     }
   }
 
-  // Sanitize actions
-  if (entry.system?.actions && Array.isArray(entry.system.actions)) {
-    for (const action of entry.system.actions) {
-      // Clean up empty ability objects
-      if (action.ability && Object.keys(action.ability).length === 0) {
-        delete action.ability;
-      }
-      // Clean up activation cost nulls
-      if (action.activation?.cost === null) {
-        delete action.activation.cost;
-      }
-      // Clean up unchained activation cost nulls
-      if (action.activation?.unchained?.cost === null) {
-        delete action.activation.unchained.cost;
-      }
-      pruneObject(action);
-    }
+  // PF1 v12 marks data it could not migrate safely in system._pending and then blocks updates
+  // on that document. Never write it to source; fix the data shape instead.
+  if (entry.system?._pending !== undefined) {
+    console.warn(pc.yellow(`Stripped system._pending from ${entry.name} (${entry._id}): ${Object.keys(entry.system._pending).join(", ")}`));
+    delete entry.system._pending;
   }
 
-  // For class items, sanitize the classAssociations links
-  if (entry.type === "class" && entry.system?.links?.classAssociations) {
-    // Ensure each association has level and uuid
-    entry.system.links.classAssociations = entry.system.links.classAssociations.filter(
-      assoc => assoc.level !== null && assoc.uuid
-    );
+  // Sanitize actions (PF1 v12: record keyed by action id)
+  for (const action of Object.values(entry.system?.actions ?? {})) {
+    // Clean up empty ability objects
+    if (action.ability && Object.keys(action.ability).length === 0) {
+      delete action.ability;
+    }
+    // Clean up activation cost nulls
+    if (action.activation?.cost === null) {
+      delete action.activation.cost;
+    }
+    // Clean up unchained activation cost nulls
+    if (action.activation?.unchained?.cost === null) {
+      delete action.activation.unchained.cost;
+    }
+    pruneObject(action);
+  }
+
+  // Drop supplement links without a target (PF1 v12 links.supplements replaced classAssociations)
+  if (Array.isArray(entry.system?.links?.supplements)) {
+    entry.system.links.supplements = entry.system.links.supplements.filter((link) => link?.uuid);
   }
 
   // Remove folder if null or is child document
@@ -270,11 +272,11 @@ async function extractPack(packName, options = {}) {
   // Extract using Foundry CLI with folder structure preserved
   await fvtt.extractPack(distPath, sourcePath, {
     transformEntry: (entry) => {
-      return sanitizePackEntry(entry, "Item");
+      return sanitizePackEntry(entry);
     },
     transformName: (entry, { folder }) => {
       // Check if this is a folder document itself
-      if (entry._key?.startsWith('!folders!')) {
+      if (entry._key?.startsWith("!folders!")) {
         // Place folder metadata inside the folder as _Folder.yaml
         const folderName = `${sluggify(entry.name)}.${entry._id}`;
         // If this folder has a parent folder, place it inside the parent
@@ -375,6 +377,12 @@ async function compilePack(name) {
   await fvtt.compilePack(sourcePath, distPath, {
     recursive: true,
     yaml: true,
+    transformEntry: (entry) => {
+      if (entry.system?._pending !== undefined) {
+        console.warn(pc.yellow(`  ${name}: stripped system._pending from ${entry.name} (${entry._id}); fix the source shape`));
+        delete entry.system._pending;
+      }
+    },
   });
 }
 

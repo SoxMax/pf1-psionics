@@ -506,7 +506,7 @@ function convertAction(action, docId, warn) {
 }
 
 /**
- * Scaled formula for a numeric bonus: `N * @augments.tag`, fractions floored (0.x summed the
+ * Scaled formula for a numeric bonus: `N*@augments.tag`, fractions floored (0.x summed the
  * bonus per use, then floored the total).
  * @param {any} value
  * @param {string} tag
@@ -520,8 +520,8 @@ function scaledNumber(value, tag) {
 }
 
 /**
- * Scaled formula for a 0.x `damageBonus`: `1dN` -> `(@augments.tag)dN`, `2d6` -> `(2 * @augments.tag)d6`,
- * `10` -> `10 * @augments.tag`.
+ * Scaled formula for a 0.x `damageBonus`: `1dN` -> `(@augments.tag)dN`, `2d6` -> `(2*@augments.tag)d6`,
+ * `10` -> `10*@augments.tag`.
  * @param {any} value
  * @param {string} tag
  * @returns {string | null}
