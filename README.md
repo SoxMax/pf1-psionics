@@ -57,7 +57,8 @@ to the power's power point cost.
 ## Uninstalling / disabling
 
 On the first login as GM, the module adds its skills pack (`pf1-psionics.skills`) to PF1's skill
-packs setting, and asks you to reload once so the new skills load. **Before disabling or
+packs setting, and asks you to reload once so the new skills load (that prompt repeats the note
+below). **Before disabling or
 uninstalling the module**, open PF1's System Settings, then Skill Presets, and remove
 `pf1-psionics.skills` from the list. If it stays in the list, PF1's skill loading breaks while the
 module is gone.

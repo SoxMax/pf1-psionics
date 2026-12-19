@@ -1,4 +1,5 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
+import { reloadPrompt } from "../../scripts/skills.mjs";
 import { createTestActor, cleanupTestDocuments } from "./helpers.mjs";
 
 /**
@@ -98,6 +99,19 @@ export function registerPacksTests(quench) {
           const skills = await pf1.utils.packs.generateSkillCache();
           assert.exists(skills["knowledge.psionics"]);
           assert.exists(skills.autohypnosis);
+        });
+
+        it("the one-time reload prompt tells the GM to remove the pack from Skill Presets before uninstalling", async () => {
+          const prompt = reloadPrompt();
+          /** @type {any} */
+          const dialog = await waitFor(() => foundry.applications.instances.get(`${MODULE_ID}-skills-reload`)?.rendered
+            && foundry.applications.instances.get(`${MODULE_ID}-skills-reload`));
+          const text = dialog.element.textContent;
+          await dialog.close(); // closing declines: no reload
+          assert.isFalse(await prompt);
+          assert.include(text, game.i18n.localize("PF1-Psionics.Skills.UninstallNote"));
+          assert.include(text, `${MODULE_ID}.skills`);
+          assert.include(text, "Skill Presets");
         });
 
         it("gives new characters Knowledge (Psionics) and Autohypnosis", async () => {
