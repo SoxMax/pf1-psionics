@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Danger Sense
 system:
   actions:
-    - _id: sIJR8ga251HMN6ju
+    sIJR8ga251HMN6ju:
+      _id: sIJR8ga251HMN6ju
       actionType: other
       activation:
         cost: 1
@@ -18,43 +19,62 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Ea9rTmSzPuLwBq6h:
+          _id: Ea9rTmSzPuLwBq6h
+          modifiers:
+            vG2hb46gul2NZBkf:
+              _id: vG2hb46gul2NZBkf
+              formula: 6 * @augments.improvedUncannyDodge
+              target: charges
+          name: Improved Uncanny Dodge
+        Wj5bFnHxOkVdCg2y:
+          _id: Wj5bFnHxOkVdCg2y
+          modifiers:
+            PjJ8ecCjFGTZP74i:
+              _id: PjJ8ecCjFGTZP74i
+              formula: 3 * @augments.uncannyDodge
+              target: charges
+          name: Uncanny Dodge
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ea9rTmSzPuLwBq6h:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Grants improved uncanny dodge ability (requires Uncanny Dodge
+                  augment)
+              maxUses: 1
+              requiresFocus: false
+              tag: improvedUncannyDodge
+            Wj5bFnHxOkVdCg2y:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Grants uncanny dodge ability
+              maxUses: 1
+              requiresFocus: false
+              tag: uncannyDodge
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.seRgHj6qTOy2OQMe;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Wj5bFnHxOkVdCg2y
-          name: Uncanny Dodge
-          cost: 3
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Grants uncanny dodge ability'
-        - _id: Ea9rTmSzPuLwBq6h
-          name: Improved Uncanny Dodge
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Grants improved uncanny dodge ability (requires Uncanny Dodge augment)'
-      notes:
-        footer:
-          - '@PsionicApply[Danger Sense;level=@cl]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -79,19 +99,13 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
       marksman: 3
       psion: 3
-      psychic warrior: 3
-      sighted seeker: 3
+      psychicWarrior: 3
+      sightedSeeker: 3
       tactician: 3
       thug: 3
       vitalist: 3
@@ -101,7 +115,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '92'
@@ -115,7 +129,6 @@ system:
       pages: '35'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

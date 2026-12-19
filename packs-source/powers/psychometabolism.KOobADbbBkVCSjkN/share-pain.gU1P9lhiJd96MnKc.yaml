@@ -10,7 +10,8 @@ img: icons/magic/control/voodoo-doll-pain-damage-red.webp
 name: Share Pain
 system:
   actions:
-    - _id: DvJniOh1kOKDztyH
+    DvJniOh1kOKDztyH:
+      _id: DvJniOh1kOKDztyH
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Touch; see text
       save:
         description: None
+      sort: 0
       target:
         value: You and one willing creature, or two willing creatures; see text
   description:
@@ -62,12 +64,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
@@ -81,7 +77,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 144–145
@@ -95,7 +91,6 @@ system:
       pages: '55'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,67 @@ img: icons/commodities/gems/gem-fragments-rough-grey.webp
 name: Hail of Crystals, Anselm's
 system:
   actions:
-    - _id: sFVXYKxE2IssruUW
+    Mq3vTpKw7nLrXc2B:
+      _id: Mq3vTpKw7nLrXc2B
+      actionType: save
+      activation:
+        cost: 0
+        type: nonaction
+        unchained:
+          cost: 0
+          type: nonaction
+      area: 20-ft.-radius burst
+      conditionals:
+        Cs7pMkR4nBxLv2wT:
+          _id: Cs7pMkR4nBxLv2wT
+          modifiers:
+            dMrmUWM3bxAM7o70:
+              _id: dMrmUWM3bxAM7o70
+              formula: 1 * @augments.damage
+              target: charges
+            xghHTx33WHigm4s5:
+              _id: xghHTx33WHigm4s5
+              damageType:
+                - slashing
+              formula: (@augments.damage)d4
+              subTarget: allDamage
+              target: damage
+          name: Damage
+      damage:
+        parts:
+          - formula: 9d4
+            types:
+              - slashing
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Cs7pMkR4nBxLv2wT:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      name: Burst
+      notes:
+        footer: []
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
+      save:
+        description: Reflex half
+        harmless: false
+        type: ref
+      sort: 100000
+      target:
+        value: 20-ft.-radius burst
+    sFVXYKxE2IssruUW:
+      _id: sFVXYKxE2IssruUW
       ability:
         critMult: 2
         critRange: 20
@@ -29,60 +89,19 @@ system:
       duration:
         units: inst
       name: Touch Attack
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: One creature or grid intersection
-    - _id: Mq3vTpKw7nLrXc2B
-      actionType: save
-      activation:
-        cost: 0
-        type: nonaction
-        unchained:
-          cost: 0
-          type: nonaction
-      area: '20-ft.-radius burst'
-      damage:
-        parts:
-          - formula: 9d4
-            types:
-              - slashing
-      duration:
-        units: inst
-      name: Burst
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: medium
-        value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Cs7pMkR4nBxLv2wT
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d4
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      notes:
-        footer: []
-      save:
-        description: Reflex half
-        harmless: false
-        type: ref
-      target:
-        value: 20-ft.-radius burst
   description:
     value: >-
       <p>A tiny ectoplasmic crystal emanates from your outstretched hand and
@@ -118,12 +137,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -132,7 +145,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '117'
@@ -146,9 +159,8 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

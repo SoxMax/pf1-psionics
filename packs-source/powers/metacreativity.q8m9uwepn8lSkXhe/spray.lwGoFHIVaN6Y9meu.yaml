@@ -10,7 +10,8 @@ img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
 name: Spray
 system:
   actions:
-    - _id: 3ONw5aGXLRdoxj0c
+    3ONw5aGXLRdoxj0c:
+      _id: 3ONw5aGXLRdoxj0c
       ability:
         critMult: 2
         critRange: 20
@@ -21,32 +22,43 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Qb4nMsW7kVxPd9tF:
+          _id: Qb4nMsW7kVxPd9tF
+          modifiers:
+            fsO0KoxdU0Ez7erl:
+              _id: fsO0KoxdU0Ez7erl
+              formula: 4 * @augments.projectiles
+              target: charges
+          name: Projectiles
       duration:
         units: spec
         value: Immediate
+      flags:
+        pf1-psionics:
+          augments:
+            Qb4nMsW7kVxPd9tF:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.projectiles]] additional duplicate projectile(s)
+                  (total [[3 + @augments.projectiles]] projectiles)
+              maxUses: null
+              requiresFocus: false
+              tag: projectiles
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Qb4nMsW7kVxPd9tF
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.projectiles]] additional duplicate projectile(s) (total [[3 + @augments.projectiles]]
-              projectiles)'
-          img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
-          maxUses: null
-          name: Projectiles
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -87,12 +99,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 3
@@ -100,7 +106,7 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '15'
@@ -110,9 +116,8 @@ system:
       pages: '82'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

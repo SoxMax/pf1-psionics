@@ -10,16 +10,6 @@ name: Extra Strategy
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>You gain extra daily uses of your strategy ability.
@@ -58,7 +48,6 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

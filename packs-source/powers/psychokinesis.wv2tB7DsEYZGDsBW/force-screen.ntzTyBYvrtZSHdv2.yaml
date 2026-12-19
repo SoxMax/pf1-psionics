@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-blue.webp
 name: Force Screen
 system:
   actions:
-    - _id: jQFf5Cf4hOckAILC
+    jQFf5Cf4hOckAILC:
+      _id: jQFf5Cf4hOckAILC
       actionType: other
       activation:
         cost: 1
@@ -20,20 +21,29 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: EfvdBBsroQXk6uj5
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-blue.webp
-          maxUses: null
+      conditionals:
+        EfvdBBsroQXk6uj5:
+          _id: EfvdBBsroQXk6uj5
+          modifiers:
+            86GEYOny1uLm80hq:
+              _id: 86GEYOny1uLm80hq
+              formula: 4 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            EfvdBBsroQXk6uj5:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/defensive/shield-barrier-blue.webp
       name: Use
       naturalAttack:
@@ -43,8 +53,7 @@ system:
       notes:
         footer:
           - >-
-            @PsionicApply[Force
-            Screen;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Compendium.pf1-psionics.buffs.Item.l63Fxc6G2h1XUdsh;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -53,6 +62,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -78,24 +88,18 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '114'
@@ -109,7 +113,6 @@ system:
       pages: '43'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

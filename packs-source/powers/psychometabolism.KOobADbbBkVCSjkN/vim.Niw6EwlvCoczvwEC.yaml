@@ -10,7 +10,8 @@ img: icons/magic/life/heart-glowing-red.webp
 name: Vim
 system:
   actions:
-    - _id: mRuJyJ1vzN958eMn
+    mRuJyJ1vzN958eMn:
+      _id: mRuJyJ1vzN958eMn
       ability:
         critMult: 2
         critRange: 20
@@ -38,6 +39,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -54,12 +56,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -67,7 +63,7 @@ system:
       empath: 0
       gambler: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       thug: 0
       vitalist: 0
       wilder: 0
@@ -75,7 +71,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '40'
@@ -97,7 +93,6 @@ system:
       pages: '256'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/death/skull-energy-light-purple.webp
 name: Accelerated Entropy
 system:
   actions:
-    - _id: DQMkjliGhctrGilF
+    DQMkjliGhctrGilF:
+      _id: DQMkjliGhctrGilF
       ability:
         critMult: 2
         critRange: 20
@@ -23,31 +24,46 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: vCsAhEUPxcudUCCi
-          cost: 2
-          effectNotes:
-            - >-
-              Target: A single, non-magical item weighing up to [[10 * @cl]]
-              pounds
-          effects: {}
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Mundane
-          requiresFocus: false
-        - _id: TFeQpomFKiBDAXdW
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        TFeQpomFKiBDAXdW:
+          _id: TFeQpomFKiBDAXdW
+          modifiers:
+            o4N9QE66HDFHkupz:
+              _id: o4N9QE66HDFHkupz
+              formula: 2 * @augments.dc
+              target: charges
           name: DC
-          requiresFocus: false
+        vCsAhEUPxcudUCCi:
+          _id: vCsAhEUPxcudUCCi
+          modifiers:
+            yUrLpmOWYkCcXsVj:
+              _id: yUrLpmOWYkCcXsVj
+              formula: 2 * @augments.mundane
+              target: charges
+          name: Mundane
       duration:
         units: inst
       effect: Ray
+      flags:
+        pf1-psionics:
+          augments:
+            TFeQpomFKiBDAXdW:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: dc
+            vCsAhEUPxcudUCCi:
+              cost: 2
+              effectNotes:
+                - >-
+                  Target: A single, non-magical item weighing up to [[10 * @cl]]
+                  pounds
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: mundane
       name: Use
       naturalAttack:
         primary: true
@@ -64,6 +80,7 @@ system:
         description: Will negates, see text
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>The smell of rancid, rotting vegetation suffuses the area as the object
@@ -98,12 +115,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 1
@@ -114,7 +125,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '5'
@@ -124,7 +135,6 @@ system:
       pages: '62'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

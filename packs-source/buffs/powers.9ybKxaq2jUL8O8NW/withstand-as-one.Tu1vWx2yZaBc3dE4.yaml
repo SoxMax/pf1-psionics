@@ -7,24 +7,22 @@ img: icons/magic/symbols/cog-shield-white-blue.webp
 name: Withstand as One
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: 'Withstand as One: you and linked targets share the highest base save bonus for the chosen save type (Fortitude, Reflex, or Will) among all targets. Only base save bonus from HD/class levels counts, not ability scores, traits, or temporary effects.'
+    05ca8lzi:
+      target: misc
+      text: >-
+        Withstand as One: you and linked targets share the highest base save
+        bonus for the chosen save type (Fortitude, Reflex, or Will) among all
+        targets. Only base save bonus from HD/class levels counts, not ability
+        scores, traits, or temporary effects.
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.buy32H0gTJnNEjJ4]{Withstand as One}</p>
-      <p>All willing targets share the highest base bonus to the chosen save type (Fort, Ref, or Will) among all linked targets. Only base save bonuses from hit dice and class levels count. Alternatively, the manifester may force all targets to use the lowest save bonus.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.buy32H0gTJnNEjJ4]{Withstand
+      as One}</p> <p>All willing targets share the highest base bonus to the
+      chosen save type (Fort, Ref, or Will) among all linked targets. Only base
+      save bonuses from hit dice and class levels count. Alternatively, the
+      manifester may force all targets to use the lowest save bonus.</p>
   duration:
     end: turnStart
     units: round

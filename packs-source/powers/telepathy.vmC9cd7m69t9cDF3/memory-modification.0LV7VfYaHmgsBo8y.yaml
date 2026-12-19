@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-droplet-pink.webp
 name: Memory Modification
 system:
   actions:
-    - _id: zzqMKM7pw7onJdhP
+    zzqMKM7pw7onJdhP:
+      _id: zzqMKM7pw7onJdhP
       actionType: spellsave
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -75,7 +77,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -83,12 +85,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -97,7 +93,7 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '121'
@@ -111,9 +107,8 @@ system:
       pages: '46'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

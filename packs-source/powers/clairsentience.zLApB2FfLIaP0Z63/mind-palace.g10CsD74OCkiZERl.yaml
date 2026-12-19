@@ -10,7 +10,8 @@ img: icons/environment/settlement/palast.webp
 name: Mind Palace
 system:
   actions:
-    - _id: Gt0ZnBt3r51NPJQa
+    Gt0ZnBt3r51NPJQa:
+      _id: Gt0ZnBt3r51NPJQa
       actionType: other
       activation:
         cost: 1
@@ -20,18 +21,27 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: YTidf5QMDzmzdEuj
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/environment/settlement/palast.webp
-          maxUses: null
+      conditionals:
+        YTidf5QMDzmzdEuj:
+          _id: YTidf5QMDzmzdEuj
+          modifiers:
+            4Sl7bb3WpQUTRztR:
+              _id: 4Sl7bb3WpQUTRztR
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            YTidf5QMDzmzdEuj:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/environment/settlement/palast.webp
       name: Use
       powerAttack:
@@ -42,6 +52,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -55,7 +66,7 @@ system:
       contents, and you search within that representation for shards of
       knowledge that might be applicable to the problem immediately before you.
       The amount of hidden useful knowledge to be gained is unpredictable. You
-      gain a [[(1+@augment.amplify)d4]] bonus to the next attack roll, saving
+      gain a [[(1+@augments.amplify)d4]] bonus to the next attack roll, saving
       throw, skill check, ability check, manifester level check or similar check
       you make before the start of your next turn.</p><p><strong>Augment:
       </strong>For every additional two power points you spend, bonus granted by
@@ -67,12 +78,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -84,7 +89,7 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '13'
@@ -94,7 +99,6 @@ system:
       pages: '78'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

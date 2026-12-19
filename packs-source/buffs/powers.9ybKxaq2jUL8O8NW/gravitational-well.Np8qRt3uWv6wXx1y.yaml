@@ -7,40 +7,32 @@ img: icons/magic/air/wind-vortex-swirl-purple.webp
 name: Gravitational Well
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
+    EQX8Hh6g:
+      target: misc
+      text: >-
+        If augmented (Ranged Deflection): Ranged attacks (not ranged touch)
+        within 10 ft. that miss their target have a 25% chance of striking you
+        instead (second attack roll at -4) (Gravitational Well).
+    hucuR8Nc:
+      target: misc
       text: >-
         All attacks against you gain a +2 circumstance bonus. Attacks against
         other creatures within 10 ft. of you suffer a -2 penalty. Moving away
         from you is difficult terrain until more than 10 ft. away (Gravitational
         Well).
-    - target: misc
-      text: >-
-        If augmented (Ranged Deflection): Ranged attacks (not ranged touch)
-        within 10 ft. that miss their target have a 25% chance of striking you
-        instead (second attack roll at -4) (Gravitational Well).
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.aUGSkHIQioiFEaFk]{Gravitational Well}</p>
-      <p>An artificial well of gravity manifests on you, pulling other objects
-      in towards you. All attacks against you gain a +2 circumstance bonus to
-      attack rolls. Attacks made against any other creatures within 10 ft. of
-      you suffer a -2 penalty. Any attempt to move away from you is treated as
-      difficult terrain until more than 10 ft. away.</p>
-      <p>If augmented: Ranged attacks (not ranged touch) within 10 ft. that
-      miss their target have a 25% chance of striking you instead (second attack
-      roll at -4).</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.aUGSkHIQioiFEaFk]{Gravitational
+      Well}</p> <p>An artificial well of gravity manifests on you, pulling other
+      objects in towards you. All attacks against you gain a +2 circumstance
+      bonus to attack rolls. Attacks made against any other creatures within 10
+      ft. of you suffer a -2 penalty. Any attempt to move away from you is
+      treated as difficult terrain until more than 10 ft. away.</p> <p>If
+      augmented: Ranged attacks (not ranged touch) within 10 ft. that miss their
+      target have a 25% chance of striking you instead (second attack roll at
+      -4).</p>
   duration:
     end: turnStart
     units: round

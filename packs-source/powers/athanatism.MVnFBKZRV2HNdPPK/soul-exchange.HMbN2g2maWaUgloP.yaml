@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-swirling-pink.webp
 name: Soul Exchange
 system:
   actions:
-    - _id: Oizoo3brX0zRj9ZA
+    Oizoo3brX0zRj9ZA:
+      _id: Oizoo3brX0zRj9ZA
       ability:
         critMult: 2
         critRange: 20
@@ -21,19 +22,30 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Ps1XxOzZbE4gJt8N
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target an unwilling living creature (Will save negates; PR applies)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Ps1XxOzZbE4gJt8N:
+          _id: Ps1XxOzZbE4gJt8N
+          modifiers:
+            yBGao9Q3jVbi9QDz:
+              _id: yBGao9Q3jVbi9QDz
+              formula: 4 * @augments.unwillingTarget
+              target: charges
           name: Unwilling Target
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ps1XxOzZbE4gJt8N:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target an unwilling living creature (Will save negates; PR
+                  applies)
+              maxUses: 1
+              requiresFocus: false
+              tag: unwillingTarget
       name: Use
       notes:
         footer: []
@@ -45,6 +57,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Willing, living creature touched
   description:
@@ -76,12 +89,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -91,13 +98,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 41–42
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

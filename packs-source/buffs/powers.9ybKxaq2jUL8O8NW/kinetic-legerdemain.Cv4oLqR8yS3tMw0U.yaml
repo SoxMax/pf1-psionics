@@ -7,30 +7,20 @@ img: icons/magic/light/hand-sparks-smoke-green.webp
 name: Kinetic Legerdemain
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Dw5pMr
+    Dw5pMr:
+      _id: Dw5pMr
       formula: '@item.dFlags.augmentBonus'
       operator: add
       priority: 0
-      target: skill.dis
+      target: skill.disguise
       type: competence
-  contextNotes: []
+  contextNotes: {}
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.Aohq3ZpbWmPHZaLX]{Kinetic
-      Legerdemain}</p>
-      <p>+[[@item.dFlags.augmentBonus]] competence bonus on Disable Device
-      checks. No penalty for lacking a toolkit.</p>
+      Legerdemain}</p> <p>+[[@item.dFlags.augmentBonus]] competence bonus on
+      Disable Device checks. No penalty for lacking a toolkit.</p>
   duration:
     end: turnStart
     units: round

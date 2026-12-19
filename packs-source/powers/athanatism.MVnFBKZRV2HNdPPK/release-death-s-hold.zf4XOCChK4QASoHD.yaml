@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-body-life-soul-green.webp
 name: Release Death's Hold
 system:
   actions:
-    - _id: XfF1A6q41D3h8eEh
+    XfF1A6q41D3h8eEh:
+      _id: XfF1A6q41D3h8eEh
       ability:
         critMult: 2
         critRange: 20
@@ -21,20 +22,32 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Cf6IjBkLnQ9tXg3Y
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: power becomes contagious; next undead target touches is subjected to a second manifestation (same augments, no additional cost)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Cf6IjBkLnQ9tXg3Y:
+          _id: Cf6IjBkLnQ9tXg3Y
+          modifiers:
+            7vgG61XmMSJAsU5l:
+              _id: 7vgG61XmMSJAsU5l
+              formula: 6 * @augments.contagious
+              target: charges
           name: Contagious
-          requiresFocus: true
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Cf6IjBkLnQ9tXg3Y:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: power becomes contagious; next undead
+                  target touches is subjected to a second manifestation (same
+                  augments, no additional cost)
+              maxUses: 1
+              requiresFocus: true
+              tag: contagious
       name: Use
       notes:
         footer: []
@@ -48,6 +61,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One undead creature
   description:
@@ -90,12 +104,6 @@ system:
     mental: true
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
@@ -105,13 +113,12 @@ system:
   manifestTime:
     units: minute
     value: 5
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 38–39
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

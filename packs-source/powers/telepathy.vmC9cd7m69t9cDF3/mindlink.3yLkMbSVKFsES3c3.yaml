@@ -10,7 +10,8 @@ img: icons/skills/social/diplomacy-handshake-gray.webp
 name: Mindlink
 system:
   actions:
-    - _id: Dzu6GNs5NxnfkOHb
+    Dzu6GNs5NxnfkOHb:
+      _id: Dzu6GNs5NxnfkOHb
       ability:
         critMult: 2
         critRange: 20
@@ -23,31 +24,46 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: ewsKpFdjggB2SQSq
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/skills/social/diplomacy-handshake-gray.webp
-          maxUses: 1
+      conditionals:
+        ewsKpFdjggB2SQSq:
+          _id: ewsKpFdjggB2SQSq
+          modifiers:
+            aPWT0cp8e0xFxjnD:
+              _id: aPWT0cp8e0xFxjnD
+              formula: 4 * @augments.unwilling
+              target: charges
           name: Unwilling
-          requiresFocus: false
-        - _id: y6DFaRKb15k9aeT3
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              +[[@augments.targets]] targets, 15 ft. max distance between
-              targets
-          img: icons/skills/social/diplomacy-handshake-gray.webp
-          maxUses: null
+        y6DFaRKb15k9aeT3:
+          _id: y6DFaRKb15k9aeT3
+          modifiers:
+            DQz9w4x3jWm2MUGQ:
+              _id: DQz9w4x3jWm2MUGQ
+              formula: 1 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            ewsKpFdjggB2SQSq:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: unwilling
+            y6DFaRKb15k9aeT3:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.targets]] targets, 15 ft. max distance between
+                  targets
+              maxUses: null
+              requiresFocus: false
+              tag: targets
       img: icons/skills/social/diplomacy-handshake-gray.webp
       name: Use
       powerAttack:
@@ -60,6 +76,7 @@ system:
         description: None; see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           You and one other willing creature within range that has an
@@ -83,7 +100,7 @@ system:
       can affect an additional target. Any additional target cannot be more than
       15 feet from another target of the power.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -91,12 +108,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 1
@@ -108,7 +119,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '129'
@@ -122,7 +133,6 @@ system:
       pages: '48'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

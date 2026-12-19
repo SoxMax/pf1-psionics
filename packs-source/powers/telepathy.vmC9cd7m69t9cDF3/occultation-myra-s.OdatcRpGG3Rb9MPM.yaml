@@ -10,7 +10,8 @@ img: icons/magic/symbols/mask-yellow-orange.webp
 name: Occultation, Myra's
 system:
   actions:
-    - _id: IOEUdeUwDHuhMNcl
+    IOEUdeUwDHuhMNcl:
+      _id: IOEUdeUwDHuhMNcl
       actionType: other
       activation:
         cost: 1
@@ -18,10 +19,48 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        V9w0X1y2Z3a4B5c6:
+          _id: V9w0X1y2Z3a4B5c6
+          modifiers:
+            m1iDLP66B07ntvvt:
+              _id: m1iDLP66B07ntvvt
+              formula: 1 * @augments.increasedPenalty
+              target: charges
+          name: Increased Penalty
+        W0x1Y2z3A4b5C6d7:
+          _id: W0x1Y2z3A4b5C6d7
+          modifiers:
+            vw9rdwn1fdhr1bAp:
+              _id: vw9rdwn1fdhr1bAp
+              formula: 2 * @augments.controlledMisinformation
+              target: charges
+          name: Controlled Misinformation
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            V9w0X1y2Z3a4B5c6:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - Knowledge check penalty increases by 2 per PP spent
+              maxUses: null
+              requiresFocus: false
+              tag: increasedPenalty
+            W0x1Y2z3A4b5C6d7:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  You determine the form of misinformation learned by creatures
+                  failing Knowledge checks
+              maxUses: 1
+              requiresFocus: false
+              tag: controlledMisinformation
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,29 +70,9 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
-      augments:
-        - _id: V9w0X1y2Z3a4B5c6
-          name: Increased Penalty
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Knowledge check penalty increases by 2 per PP spent'
-        - _id: W0x1Y2z3A4b5C6d7
-          name: Controlled Misinformation
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'You determine the form of misinformation learned by creatures failing Knowledge checks'
   description:
     value: >-
       <p>You distort the way others perceive and remember you, making it hard
@@ -76,7 +95,7 @@ system:
       points, you may determine the form of misinformation learned by creatures
       failing their Knowledge checks.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -84,12 +103,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -102,13 +115,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '53'
       publisher: Dreamscarred Press
       title: Lords of the Night
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

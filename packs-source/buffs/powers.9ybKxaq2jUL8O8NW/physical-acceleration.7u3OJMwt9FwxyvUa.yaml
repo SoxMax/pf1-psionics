@@ -7,46 +7,41 @@ img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
 name: Physical Acceleration
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: PhAcAC01
+    PhAcAC01:
+      _id: PhAcAC01
       formula: '1'
       operator: add
       priority: 0
       target: ac
       type: dodge
-    - _id: PhAcAt01
+    PhAcAt01:
+      _id: PhAcAt01
       formula: '1'
       operator: add
       priority: 0
       target: attack
       type: untyped
-    - _id: PhAcRf01
+    PhAcRf01:
+      _id: PhAcRf01
       formula: '1'
       operator: add
       priority: 0
       target: refSave
       type: untyped
-    - _id: PhAcSp01
+    PhAcSp01:
+      _id: PhAcSp01
       formula: '30'
       operator: add
       priority: 0
       target: landSpeed
       type: enh
   contextNotes:
-    - target: misc
+    mPrDIVzF:
+      target: misc
       text: >-
-        Additional attack at full BAB on full attack. All movement speeds +30
-        ft (enh, max 2x normal). Does not stack with haste. Negates slow.
+        Additional attack at full BAB on full attack. All movement speeds +30 ft
+        (enh, max 2x normal). Does not stack with haste. Negates slow.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.7u3OJMwt9FwxyvUa]{Physical

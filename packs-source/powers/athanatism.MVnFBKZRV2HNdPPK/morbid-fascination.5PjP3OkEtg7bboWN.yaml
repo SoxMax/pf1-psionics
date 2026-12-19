@@ -10,7 +10,8 @@ img: icons/magic/death/skull-energy-light-purple.webp
 name: Morbid Fascination
 system:
   actions:
-    - _id: KQLw019VkxSf9iDa
+    KQLw019VkxSf9iDa:
+      _id: KQLw019VkxSf9iDa
       actionType: other
       activation:
         cost: 1
@@ -20,22 +21,31 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: nhtZl8o06rm69UH2
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              Expend psionic focus to treat Ethereal Plane creatures as having
-              concealment instead of total concealment for 1 round
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        nhtZl8o06rm69UH2:
+          _id: nhtZl8o06rm69UH2
+          modifiers:
+            aKdtGVczWz4gh9pf:
+              _id: aKdtGVczWz4gh9pf
+              formula: 4 * @augments.pierceTheVeil
+              target: charges
           name: Pierce the Veil
-          requiresFocus: false
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            nhtZl8o06rm69UH2:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus to treat Ethereal Plane creatures as
+                  having concealment instead of total concealment for 1 round
+              maxUses: null
+              requiresFocus: false
+              tag: pierceTheVeil
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -45,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -73,31 +84,24 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

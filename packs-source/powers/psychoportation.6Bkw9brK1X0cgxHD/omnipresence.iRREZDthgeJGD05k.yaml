@@ -10,7 +10,8 @@ img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
 name: Omnipresence
 system:
   actions:
-    - _id: YyQ3KxxJD0f7qkIV
+    YyQ3KxxJD0f7qkIV:
+      _id: YyQ3KxxJD0f7qkIV
       actionType: other
       activation:
         cost: 1
@@ -20,66 +21,109 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: Xx4yYz5zZa6aAb7c
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '[[@augments.missChance * 5]]% miss chance on attacks against you (max 50%)'
-          img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
-          maxUses: 10
-          name: Miss Chance
-          requiresFocus: false
-        - _id: Yy5zZa6aAb7bBc8d
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.extraAoo]] additional attack(s) of opportunity per round'
-          img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
-          maxUses: null
-          name: Extra AoO
-          requiresFocus: false
-        - _id: Zz6aAb7bBc8cCd9e
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.reach * 5]] ft. to the distance this power reaches from you and collective members'
-          img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
-          maxUses: null
-          name: Reach
-          requiresFocus: false
-        - _id: Aa7bBc8cCd9dDe0f
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can switch positions with collective members within power area as a move action (no AoO)'
-          img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
-          maxUses: 1
+      conditionals:
+        Aa7bBc8cCd9dDe0f:
+          _id: Aa7bBc8cCd9dDe0f
+          modifiers:
+            8Nyg0CqOiQ5dxY4m:
+              _id: 8Nyg0CqOiQ5dxY4m
+              formula: 6 * @augments.positionSwap
+              target: charges
           name: Position Swap
-          requiresFocus: false
-        - _id: Bb8cCd9dDe0eEf1g
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Center power on chosen collective member instead of yourself (you take half the damage they do, unreducible)'
-          img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
-          maxUses: 1
+        Bb8cCd9dDe0eEf1g:
+          _id: Bb8cCd9dDe0eEf1g
+          modifiers:
+            swbF4xsvwtqUBY9a:
+              _id: swbF4xsvwtqUBY9a
+              formula: 8 * @augments.redirectCenter
+              target: charges
           name: Redirect Center
-          requiresFocus: false
+        Xx4yYz5zZa6aAb7c:
+          _id: Xx4yYz5zZa6aAb7c
+          modifiers:
+            AgcQLIZRL8sw3RSX:
+              _id: AgcQLIZRL8sw3RSX
+              formula: 1 * @augments.missChance
+              target: charges
+          name: Miss Chance
+        Yy5zZa6aAb7bBc8d:
+          _id: Yy5zZa6aAb7bBc8d
+          modifiers:
+            na4gyDFOFHkLRQL3:
+              _id: na4gyDFOFHkLRQL3
+              formula: 1 * @augments.extraAoo
+              target: charges
+          name: Extra AoO
+        Zz6aAb7bBc8cCd9e:
+          _id: Zz6aAb7bBc8cCd9e
+          modifiers:
+            WcZgaFQ8TEFX5oSH:
+              _id: WcZgaFQ8TEFX5oSH
+              formula: 4 * @augments.reach
+              target: charges
+          name: Reach
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Aa7bBc8cCd9dDe0f:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can switch positions with collective members within power area
+                  as a move action (no AoO)
+              maxUses: 1
+              requiresFocus: false
+              tag: positionSwap
+            Bb8cCd9dDe0eEf1g:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Center power on chosen collective member instead of yourself
+                  (you take half the damage they do, unreducible)
+              maxUses: 1
+              requiresFocus: false
+              tag: redirectCenter
+            Xx4yYz5zZa6aAb7c:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  [[@augments.missChance * 5]]% miss chance on attacks against
+                  you (max 50%)
+              maxUses: 10
+              requiresFocus: false
+              tag: missChance
+            Yy5zZa6aAb7bBc8d:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.extraAoo]] additional attack(s) of opportunity
+                  per round
+              maxUses: null
+              requiresFocus: false
+              tag: extraAoo
+            Zz6aAb7bBc8cCd9e:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.reach * 5]] ft. to the distance this power
+                  reaches from you and collective members
+              maxUses: null
+              requiresFocus: false
+              tag: reach
       img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Omnipresence;level=@cl;dFlags.augmentBonus=@augments.missChance]
+            @Apply[Compendium.pf1-psionics.buffs.Item.Kp7mNq2rXs4tYu8v;level=@cl;dFlags.augmentBonus=@augments.missChance]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -88,6 +132,7 @@ system:
         value: personal (see text)
       save:
         description: None
+      sort: 0
       target:
         value: you (see text)
   description:
@@ -141,12 +186,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 1
@@ -154,13 +193,12 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '9'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Highlord'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

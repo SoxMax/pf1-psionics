@@ -10,7 +10,8 @@ img: icons/magic/life/ankh-gold-blue.webp
 name: Resist Death
 system:
   actions:
-    - _id: qG3yufOACUbOgZ46
+    qG3yufOACUbOgZ46:
+      _id: qG3yufOACUbOgZ46
       actionType: spellsave
       activation:
         cost: 1
@@ -18,24 +19,36 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Bo2kKdQ0xG6uUe1n
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Power prevents [[@augments.extraEffects]] additional negative energy effect(s) per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        Bo2kKdQ0xG6uUe1n:
+          _id: Bo2kKdQ0xG6uUe1n
+          modifiers:
+            a9czJRoDi9fFeWlj:
+              _id: a9czJRoDi9fFeWlj
+              formula: 2 * @augments.extraEffects
+              target: charges
           name: Extra Effects
-          requiresFocus: false
       duration:
         units: hour
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Bo2kKdQ0xG6uUe1n:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Power prevents [[@augments.extraEffects]] additional negative
+                  energy effect(s) per augment
+              maxUses: null
+              requiresFocus: false
+              tag: extraEffects
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Resist Death;level=@cl;dFlags.augmentBonus=@augments.extraEffects]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.8Aw0UIBHd5kRjOVS;level=@cl;dFlags.augmentBonus=@augments.extraEffects]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -46,6 +59,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Self
   description:
@@ -85,12 +99,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 4
@@ -99,7 +107,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2012-07-23'
       pages: '177'
@@ -113,7 +121,6 @@ system:
       pages: '54'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

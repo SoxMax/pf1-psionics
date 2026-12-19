@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Concussive Onslaught
 system:
   actions:
-    - _id: 5B5ApH2Cpu7NIpUj
+    5B5ApH2Cpu7NIpUj:
+      _id: 5B5ApH2Cpu7NIpUj
       actionType: spellsave
       activation:
         cost: 1
@@ -18,13 +19,53 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '30 ft. radius burst'
+      area: 30 ft. radius burst
+      conditionals:
+        Rg8sU4vW0aX7bC2d:
+          _id: Rg8sU4vW0aX7bC2d
+          modifiers:
+            L0ToF1m2VIxOhP9i:
+              _id: L0ToF1m2VIxOhP9i
+              formula: (@augments.amplify)d6
+              subTarget: allDamage
+              target: damage
+            fbcU6laz2mC5Fk0U:
+              _id: fbcU6laz2mC5Fk0U
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
+        Sh9tV5wX1bY8cD3e:
+          _id: Sh9tV5wX1bY8cD3e
+          modifiers:
+            SUNnNyk3cSAK48f4:
+              _id: SUNnNyk3cSAK48f4
+              formula: 4 * @augments.redirect
+              target: charges
+          name: Redirect
       damage:
         parts:
           - formula: 3d6
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Rg8sU4vW0aX7bC2d:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
+            Sh9tV5wX1bY8cD3e:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Can redirect affected area as a standard action (no AoO)
+              maxUses: 1
+              requiresFocus: false
+              tag: redirect
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,32 +73,12 @@ system:
       range:
         units: long
         value: Long (400 ft. + 40 ft./level)
-      augments:
-        - _id: Rg8sU4vW0aX7bC2d
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
-        - _id: Sh9tV5wX1bY8cD3e
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can redirect affected area as a standard action (no AoO)'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
-          name: Redirect
-          requiresFocus: false
       save:
         dc: '@augments.amplify'
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 0
       target:
         value: 30 ft. radius burst
   description:
@@ -88,12 +109,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
@@ -104,7 +119,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '17'
@@ -122,7 +137,6 @@ system:
       pages: '33'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

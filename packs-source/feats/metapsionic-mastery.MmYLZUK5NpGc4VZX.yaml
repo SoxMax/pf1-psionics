@@ -10,16 +10,6 @@ name: Metapsionic Mastery
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: |-
       <p>You have mastered applying a metapsionic feat to a
@@ -40,7 +30,6 @@ system:
       time, it applies to a different psionic power.
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

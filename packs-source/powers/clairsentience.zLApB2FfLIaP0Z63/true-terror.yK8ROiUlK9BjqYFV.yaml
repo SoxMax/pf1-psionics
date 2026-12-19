@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: True Terror
 system:
   actions:
-    - _id: O5XA6gFpd3G1tHCv
+    O5XA6gFpd3G1tHCv:
+      _id: O5XA6gFpd3G1tHCv
       actionType: spellsave
       activation:
         cost: 1
@@ -18,76 +19,122 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Ax8mCkFpLjEtVr3n:
+          _id: Ax8mCkFpLjEtVr3n
+          modifiers:
+            RleZMa4yJhqSLSUd:
+              _id: RleZMa4yJhqSLSUd
+              formula: 2 * @augments.stunDuration
+              target: charges
+            dxhFtFURnFBlYIlS:
+              _id: dxhFtFURnFBlYIlS
+              formula: 1 * @augments.stunDuration
+              target: dc
+          name: Stun Duration
+        Iy5hDzOmKwSbPg7c:
+          _id: Iy5hDzOmKwSbPg7c
+          modifiers:
+            Bbckjd5HioZQAxxz:
+              _id: Bbckjd5HioZQAxxz
+              formula: 1 * @augments.lowerIntelligence
+              target: dc
+            HdeRyEWltUMxSEOe:
+              _id: HdeRyEWltUMxSEOe
+              formula: 2 * @augments.lowerIntelligence
+              target: charges
+          name: Lower Intelligence
+        Qn2tBwJrCpMfXv6s:
+          _id: Qn2tBwJrCpMfXv6s
+          modifiers:
+            jrq59UMCs5wHVpu1:
+              _id: jrq59UMCs5wHVpu1
+              formula: 5 * @augments.areaEffect
+              target: charges
+          name: Area Effect
+        Ub4wNkPrJcTmXe9f:
+          _id: Ub4wNkPrJcTmXe9f
+          modifiers:
+            DPiUWZ07Gj16ulh0:
+              _id: DPiUWZ07Gj16ulh0
+              formula: 0 * @augments.longRange
+              target: charges
+          name: Long Range
+        Zo6vRsGdBnWqHy2a:
+          _id: Zo6vRsGdBnWqHy2a
+          modifiers:
+            KOWuXEGCelXv936S:
+              _id: KOWuXEGCelXv936S
+              formula: 1 * @augments.targets
+              target: charges
+          name: Targets
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Ax8mCkFpLjEtVr3n:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target is stunned for [[1+@augments.stunDuration]] round(s);
+                  DC +[[@augments.stunDuration]]
+              maxUses: null
+              requiresFocus: false
+              tag: stunDuration
+            Iy5hDzOmKwSbPg7c:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can target creatures with Intelligence 1+, and nonliving
+                  creatures; DC +1
+              maxUses: 1
+              requiresFocus: false
+              tag: lowerIntelligence
+            Qn2tBwJrCpMfXv6s:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Area effect: 20 ft. radius centered on you (affects all
+                  targets within range)
+              maxUses: 1
+              requiresFocus: false
+              tag: areaEffect
+            Ub4wNkPrJcTmXe9f:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - 'Range: Long (400 ft. + 40 ft./level)'
+              maxUses: 1
+              requiresFocus: true
+              tag: longRange
+            Zo6vRsGdBnWqHy2a:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.targets]] additional target(s)
+              maxUses: null
+              requiresFocus: false
+              tag: targets
       name: Use
+      notes:
+        footer:
+          - DC increases by +1 for every 2 power points spent on augments
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Ub4wNkPrJcTmXe9f
-          name: Long Range
-          cost: 0
-          maxUses: 1
-          requiresFocus: true
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Long (400 ft. + 40 ft./level)'
-        - _id: Zo6vRsGdBnWqHy2a
-          name: Targets
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.targets]] additional target(s)'
-        - _id: Ax8mCkFpLjEtVr3n
-          name: Stun Duration
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Target is stunned for [[1+@augments.stunDuration]] round(s); DC +[[@augments.stunDuration]]'
-        - _id: Iy5hDzOmKwSbPg7c
-          name: Lower Intelligence
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Can target creatures with Intelligence 1+, and nonliving creatures; DC +1'
-        - _id: Qn2tBwJrCpMfXv6s
-          name: Area Effect
-          cost: 5
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Area effect: 20 ft. radius centered on you (affects all targets within range)'
-      notes:
-        footer:
-          - 'DC increases by +1 for every 2 power points spent on augments'
       save:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One living creature with an Intelligence of 3 or more
   description:
@@ -117,7 +164,7 @@ system:
       </p>
   descriptors:
     - fear
-    - mind-affecting
+    - mindAffecting
   discipline: clairsentience
   display:
     auditory: false
@@ -125,12 +172,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -140,7 +181,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '34'
@@ -154,7 +195,6 @@ system:
       pages: '254'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

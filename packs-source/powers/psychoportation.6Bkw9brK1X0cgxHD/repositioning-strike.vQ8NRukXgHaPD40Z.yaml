@@ -10,7 +10,8 @@ img: icons/magic/movement/trail-streak-pink.webp
 name: Repositioning Strike
 system:
   actions:
-    - _id: qgGBfl3bNnHSACe7
+    qgGBfl3bNnHSACe7:
+      _id: qgGBfl3bNnHSACe7
       actionType: other
       activation:
         cost: 1
@@ -18,20 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Hh4iIj5jJk6kKl7m
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest upon successful melee attack (retroactively applies to that attack, still uses swift action)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+      conditionals:
+        Hh4iIj5jJk6kKl7m:
+          _id: Hh4iIj5jJk6kKl7m
+          modifiers:
+            eaWaH2dw9BVt2h0v:
+              _id: eaWaH2dw9BVt2h0v
+              formula: 6 * @augments.reactiveManifest
+              target: charges
           name: Reactive Manifest
-          requiresFocus: false
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            Hh4iIj5jJk6kKl7m:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest upon successful melee attack (retroactively applies
+                  to that attack, still uses swift action)
+              maxUses: 1
+              requiresFocus: false
+              tag: reactiveManifest
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -41,6 +53,7 @@ system:
         value: Melee
       save:
         description: None
+      sort: 0
       target:
         value: One creature of the Medium size or smaller
   description:
@@ -72,21 +85,15 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
       voyager: 2
   level: 2
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '31'
@@ -100,9 +107,8 @@ system:
       pages: '240'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

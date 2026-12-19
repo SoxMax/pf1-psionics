@@ -7,35 +7,27 @@ img: icons/skills/wounds/injury-stitched-flesh-red.webp
 name: Epidermal Fissure
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: EpiFisS1
+    EpiFisS1:
+      _id: EpiFisS1
       formula: 4 + 2 * @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: str
       type: enh
   contextNotes:
-    - target: misc
+    Ne6JZS5A:
+      target: misc
       text: >-
-        +[[4 + 2 * @item.dFlags.augmentBonus]] enhancement bonus to Strength
-        and Intimidate checks. 2 bleed damage per round. Natural armor penalty
+        +[[4 + 2 * @item.dFlags.augmentBonus]] enhancement bonus to Strength and
+        Intimidate checks. 2 bleed damage per round. Natural armor penalty
         -[[@item.dFlags.naturalArmor]] (cannot reduce below 0).
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.e935biPtfiJWW94j]{Epidermal
-      Fissure}</p><p>+[[4 + 2 * @item.dFlags.augmentBonus]] enhancement bonus
-      to Strength and Intimidate. Target suffers 2 + [[2 *
-      @item.dFlags.bleed]] bleed damage per round. Natural armor reduced by
+      Fissure}</p><p>+[[4 + 2 * @item.dFlags.augmentBonus]] enhancement bonus to
+      Strength and Intimidate. Target suffers 2 + [[2 * @item.dFlags.bleed]]
+      bleed damage per round. Natural armor reduced by
       [[@item.dFlags.naturalArmor]].</p>
   duration:
     end: turnStart

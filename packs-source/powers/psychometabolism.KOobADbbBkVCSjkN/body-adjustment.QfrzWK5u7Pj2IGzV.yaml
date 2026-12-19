@@ -10,7 +10,8 @@ img: icons/magic/life/cross-worn-green.webp
 name: Body Adjustment
 system:
   actions:
-    - _id: E0NWlpl0pinkNNpW
+    E0NWlpl0pinkNNpW:
+      _id: E0NWlpl0pinkNNpW
       ability:
         critMult: 2
         critRange: 20
@@ -23,21 +24,30 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: V16BgbWudFQVwIYF
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/cross-worn-green.webp
-          maxUses: null
+      conditionals:
+        V16BgbWudFQVwIYF:
+          _id: V16BgbWudFQVwIYF
+          modifiers:
+            yTC7PvdLPKsRtHP0:
+              _id: yTC7PvdLPKsRtHP0
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.amplify)d12
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            V16BgbWudFQVwIYF:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/life/cross-worn-green.webp
       name: Use
       powerAttack:
@@ -48,6 +58,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -69,19 +80,13 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 2
       psion: 3
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       vitalist: 2
       voyager: 2
@@ -90,7 +95,7 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '81'
@@ -104,9 +109,8 @@ system:
       pages: '30'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

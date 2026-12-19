@@ -7,18 +7,9 @@ img: icons/magic/defensive/barrier-shield-dome-pink.webp
 name: Fortify, Lesser
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: aIf7so7E
+    aIf7so7E:
+      _id: aIf7so7E
       formula: '1'
       operator: add
       priority: 0

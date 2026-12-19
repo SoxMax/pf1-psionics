@@ -7,24 +7,18 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Precognition, Tactical
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: '+[[2 + @item.dFlags.augmentBonus]] enhancement bonus on selected combat maneuver checks (Precognition, Tactical)'
+    KuQZA3d2:
+      target: misc
+      text: >-
+        +[[2 + @item.dFlags.augmentBonus]] enhancement bonus on selected combat
+        maneuver checks (Precognition, Tactical)
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.Cp94Tz5BGWfDPEWy]{Precognition, Tactical}</p>
-      <p>+[[2 + @item.dFlags.augmentBonus]] enhancement bonus on selected combat maneuver checks</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.Cp94Tz5BGWfDPEWy]{Precognition,
+      Tactical}</p> <p>+[[2 + @item.dFlags.augmentBonus]] enhancement bonus on
+      selected combat maneuver checks</p>
   duration:
     end: turnStart
     units: round

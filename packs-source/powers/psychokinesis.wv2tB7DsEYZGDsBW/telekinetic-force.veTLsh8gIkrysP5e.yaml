@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Telekinetic Force
 system:
   actions:
-    - _id: aLLQBmPiL84N5xAH
+    aLLQBmPiL84N5xAH:
+      _id: aLLQBmPiL84N5xAH
       actionType: spellsave
       activation:
         cost: 1
@@ -18,8 +19,28 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Kz3lM9qQ5tR2uV7w:
+          _id: Kz3lM9qQ5tR2uV7w
+          modifiers:
+            LlagNyCTDR0irhgg:
+              _id: LlagNyCTDR0irhgg
+              formula: 1 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Kz3lM9qQ5tR2uV7w:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +25 lb. weight limit per purchase
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -27,21 +48,11 @@ system:
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Kz3lM9qQ5tR2uV7w
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+25 lb. weight limit per purchase'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
       save:
         description: Will negates (object)
         harmless: false
         type: will
+      sort: 0
       target:
         value: >-
           One or more objects or creatures with a total weight of 250 lb. or
@@ -118,12 +129,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -133,7 +138,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '148'
@@ -147,7 +152,6 @@ system:
       pages: '57'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

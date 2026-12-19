@@ -10,7 +10,8 @@ img: icons/magic/acid/dissolve-vomit-green-brown.webp
 name: Involuntary Bodily Function
 system:
   actions:
-    - _id: OIAfP5alqxNunnoM
+    OIAfP5alqxNunnoM:
+      _id: OIAfP5alqxNunnoM
       ability:
         critMult: 2
         critRange: 20
@@ -23,31 +24,46 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: tPXYR70U6qXgRxNA
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '@Condition[nauseated;duration=10*@cl]'
-            - '@Save[ref;dc=10+@sl+@ablMod] or @Condition[prone]'
-          img: icons/magic/acid/dissolve-vomit-green-brown.webp
-          maxUses: null
-          name: Nauseated
-          requiresFocus: false
-        - _id: GonBq53wrPkKkuCi
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target: [[@cl]] living creatures'
-          img: icons/magic/acid/dissolve-vomit-green-brown.webp
-          maxUses: 1
+      conditionals:
+        GonBq53wrPkKkuCi:
+          _id: GonBq53wrPkKkuCi
+          modifiers:
+            vvxiX73tKnH6vHZb:
+              _id: vvxiX73tKnH6vHZb
+              formula: 2 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
+        tPXYR70U6qXgRxNA:
+          _id: tPXYR70U6qXgRxNA
+          modifiers:
+            1z7ij4JO5mpKHkb0:
+              _id: 1z7ij4JO5mpKHkb0
+              formula: 3 * @augments.nauseated
+              target: charges
+          name: Nauseated
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            GonBq53wrPkKkuCi:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Target: [[@cl]] living creatures'
+              maxUses: 1
+              requiresFocus: false
+              tag: targets
+            tPXYR70U6qXgRxNA:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - '@Condition[nauseated;duration=10*@cl]'
+                - '@Save[ref;dc=10+@sl+@ablMod] or @Condition[prone]'
+              maxUses: null
+              requiresFocus: false
+              tag: nauseated
       img: icons/magic/acid/dissolve-vomit-green-brown.webp
       name: Use
       notes:
@@ -63,6 +79,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
   description:
@@ -87,12 +104,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -102,13 +113,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '75'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

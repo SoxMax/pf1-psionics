@@ -10,7 +10,8 @@ img: icons/magic/control/modfiy-luck-fortune-brown.webp
 name: Fate of One
 system:
   actions:
-    - _id: XiFGelL4GQRdFprW
+    XiFGelL4GQRdFprW:
+      _id: XiFGelL4GQRdFprW
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -50,12 +52,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 7
@@ -63,7 +59,7 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '112'
@@ -77,7 +73,6 @@ system:
       pages: '42'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

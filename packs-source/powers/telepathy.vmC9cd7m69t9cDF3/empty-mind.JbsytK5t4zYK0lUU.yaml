@@ -10,7 +10,8 @@ img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Empty Mind
 system:
   actions:
-    - _id: HQDO4eVRpbsi4pZk
+    HQDO4eVRpbsi4pZk:
+      _id: HQDO4eVRpbsi4pZk
       actionType: other
       activation:
         cost: 1
@@ -20,32 +21,43 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: fKOlo3OnPNGIENPm
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/holy/meditation-chi-focus-blue.webp
-          maxUses: null
+      conditionals:
+        fKOlo3OnPNGIENPm:
+          _id: fKOlo3OnPNGIENPm
+          modifiers:
+            PQMXbHNjBiWX1r1a:
+              _id: PQMXbHNjBiWX1r1a
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            fKOlo3OnPNGIENPm:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/holy/meditation-chi-focus-blue.webp
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Fu2vWx8YbZcDe9Gj;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      notes:
-        footer:
-          - '@PsionicApply[Empty Mind;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -56,7 +68,7 @@ system:
       every 2 additional power points you spend, the bonus on your Will saves
       increases by 1.</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -64,25 +76,19 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       voyager: 1
       wilder: 1
   level: 1
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '103'
@@ -96,7 +102,6 @@ system:
       pages: '38'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

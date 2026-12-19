@@ -7,22 +7,13 @@ img: icons/skills/social/diplomacy-handshake-yellow.webp
 name: Broker
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: hw19qoAk
+    hw19qoAk:
+      _id: hw19qoAk
       formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
-      target: skill.dip
+      target: skill.diplomacy
       type: insight
   description:
     value: >-

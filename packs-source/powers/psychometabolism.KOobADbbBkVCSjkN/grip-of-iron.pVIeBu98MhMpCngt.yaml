@@ -10,7 +10,8 @@ img: icons/magic/control/buff-strength-muscle-damage-red.webp
 name: Grip of Iron
 system:
   actions:
-    - _id: lubuR1HyETZgi2W0
+    lubuR1HyETZgi2W0:
+      _id: lubuR1HyETZgi2W0
       actionType: other
       activation:
         cost: 1
@@ -20,26 +21,34 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: OXW9CzPNUUIp9v1N
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/buff-strength-muscle-damage-red.webp
-          maxUses: null
+      conditionals:
+        OXW9CzPNUUIp9v1N:
+          _id: OXW9CzPNUUIp9v1N
+          modifiers:
+            G9yQsklRz3aWQqBL:
+              _id: G9yQsklRz3aWQqBL
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            OXW9CzPNUUIp9v1N:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/control/buff-strength-muscle-damage-red.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Grip of
-            Iron;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Compendium.pf1-psionics.buffs.Item.5S8tH7YMu1xtIXaP;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -48,6 +57,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -75,22 +85,16 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      giftedBlade: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
   level: 1
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '117'
@@ -104,7 +108,6 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

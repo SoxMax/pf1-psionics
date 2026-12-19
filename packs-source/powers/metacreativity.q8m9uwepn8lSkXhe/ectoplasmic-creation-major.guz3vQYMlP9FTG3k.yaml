@@ -10,7 +10,8 @@ img: icons/magic/nature/cornucopia-orange.webp
 name: Ectoplasmic Creation, Major
 system:
   actions:
-    - _id: VWHrgoTd8QIhr8or
+    VWHrgoTd8QIhr8or:
+      _id: VWHrgoTd8QIhr8or
       actionType: other
       activation:
         cost: 10
@@ -30,6 +31,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>This power functions like ectoplasmic creation, except that you can
@@ -79,12 +81,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
@@ -94,7 +90,7 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '100'
@@ -108,9 +104,8 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

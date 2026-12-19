@@ -10,7 +10,8 @@ img: icons/magic/control/fear-fright-monster-purple-blue.webp
 name: Psychosis
 system:
   actions:
-    - _id: V8BGTb1zjRPSWxSZ
+    V8BGTb1zjRPSWxSZ:
+      _id: V8BGTb1zjRPSWxSZ
       ability:
         critMult: 2
         critRange: 20
@@ -21,12 +22,34 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        N7o8P9q0R1s2T3u4:
+          _id: N7o8P9q0R1s2T3u4
+          modifiers:
+            AZBnQ6C7za4A2Dfu:
+              _id: AZBnQ6C7za4A2Dfu
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       damage:
         parts:
           - formula: 1d8
           - formula: 1d8
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            N7o8P9q0R1s2T3u4:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.dc]] additional target(s) (within 15 ft. of
+                  another target)
+              maxUses: null
+              requiresFocus: false
+              tag: dc
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -39,19 +62,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: N7o8P9q0R1s2T3u4
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.dc]] additional target(s) (within 15 ft. of another target)'
   description:
     value: >-
       <p>Creatures affected by this power are permanently confused and
@@ -106,7 +119,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -114,12 +127,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
@@ -128,7 +135,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 139–140
@@ -142,9 +149,8 @@ system:
       pages: '53'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

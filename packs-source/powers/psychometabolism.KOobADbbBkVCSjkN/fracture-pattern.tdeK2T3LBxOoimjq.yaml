@@ -10,7 +10,8 @@ img: icons/skills/wounds/bone-broken-knee-beam.webp
 name: Fracture Pattern
 system:
   actions:
-    - _id: T8XpPja4rjbrcsLp
+    T8XpPja4rjbrcsLp:
+      _id: T8XpPja4rjbrcsLp
       actionType: spellsave
       activation:
         cost: 1
@@ -18,36 +19,60 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Vi5eExJ3rA8oOy4h
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Target takes [[@augments.damage]]d6 untyped damage per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        Vi5eExJ3rA8oOy4h:
+          _id: Vi5eExJ3rA8oOy4h
+          modifiers:
+            bndo6GyAVnwQpTVr:
+              _id: bndo6GyAVnwQpTVr
+              formula: 2 * @augments.damage
+              target: charges
+            hLbndRFeW000WERL:
+              _id: hLbndRFeW000WERL
+              formula: 1 * @augments.damage
+              target: dc
           name: Damage
-          requiresFocus: false
-        - _id: Wj6fFyK4sB0pPz5i
-          cost: 4
-          effectNotes: []
-          effects:
-            dcBonus: 2
-          footerNotes:
-            - 'Affects [[@augments.targets]] additional target(s) within range'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Wj6fFyK4sB0pPz5i:
+          _id: Wj6fFyK4sB0pPz5i
+          modifiers:
+            JdBKqq7XJRk6nxvd:
+              _id: JdBKqq7XJRk6nxvd
+              formula: 2 * @augments.targets
+              target: dc
+            vddMuWdWKNt0EPLv:
+              _id: vddMuWdWKNt0EPLv
+              formula: 4 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Vi5eExJ3rA8oOy4h:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Target takes [[@augments.damage]]d6 untyped damage per augment
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Wj6fFyK4sB0pPz5i:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Affects [[@augments.targets]] additional target(s) within
+                  range
+              maxUses: null
+              requiresFocus: false
+              tag: targets
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Fracture Pattern;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.tdeK2T3LBxOoimjq;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -58,6 +83,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: 1 creature or object
   description:
@@ -96,12 +122,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -114,7 +134,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 13–14
@@ -124,7 +144,6 @@ system:
       pages: '73'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

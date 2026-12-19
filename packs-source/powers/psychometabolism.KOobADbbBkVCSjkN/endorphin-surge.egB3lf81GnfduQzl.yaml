@@ -10,7 +10,8 @@ img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Endorphin Surge
 system:
   actions:
-    - _id: vkHKjy8rItQdfQAA
+    vkHKjy8rItQdfQAA:
+      _id: vkHKjy8rItQdfQAA
       actionType: other
       activation:
         cost: 1
@@ -18,25 +19,37 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Iv2rRkW0eN5bBl1u
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Morale bonus to Constitution and Strength increases by 2, morale bonus on Will saves increases by 1'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Iv2rRkW0eN5bBl1u:
+          _id: Iv2rRkW0eN5bBl1u
+          modifiers:
+            wx7PS6pO35mgnlYa:
+              _id: wx7PS6pO35mgnlYa
+              formula: 6 * @augments.greaterSurge
+              target: charges
           name: Greater Surge
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Iv2rRkW0eN5bBl1u:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Morale bonus to Constitution and Strength increases by 2,
+                  morale bonus on Will saves increases by 1
+              maxUses: 1
+              requiresFocus: false
+              tag: greaterSurge
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Endorphin Surge;level=@cl;dFlags.augmentBonus=@augments.greaterSurge]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.egB3lf81GnfduQzl;level=@cl;dFlags.augmentBonus=@augments.greaterSurge]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -45,6 +58,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -70,17 +84,11 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 2
+      giftedBlade: 2
       psion: 3
-      psychic warrior: 2
+      psychicWarrior: 2
       vitalist: 3
       voyager: 5
       wilder: 3
@@ -88,7 +96,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '16'
@@ -110,7 +118,6 @@ system:
       pages: '38'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

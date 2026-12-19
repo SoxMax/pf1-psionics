@@ -10,7 +10,8 @@ img: icons/creatures/abilities/paw-print-orange.webp
 name: Metaphysical Claw
 system:
   actions:
-    - _id: X25O7bzu70kTLyGx
+    X25O7bzu70kTLyGx:
+      _id: X25O7bzu70kTLyGx
       actionType: other
       activation:
         cost: 1
@@ -20,29 +21,44 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: HdTHjIV9M24eyTd9
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] hours'
-          img: icons/creatures/abilities/paw-print-orange.webp
-          maxUses: 1
-          name: Duration
-          requiresFocus: false
-        - _id: F3ESEaEmgdljPH8P
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/creatures/abilities/paw-print-orange.webp
-          maxUses: null
+      conditionals:
+        F3ESEaEmgdljPH8P:
+          _id: F3ESEaEmgdljPH8P
+          modifiers:
+            yU2Gg0qg7Nwppta0:
+              _id: yU2Gg0qg7Nwppta0
+              formula: 4 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
+        HdTHjIV9M24eyTd9:
+          _id: HdTHjIV9M24eyTd9
+          modifiers:
+            RCSWItlXtWjPeFJc:
+              _id: RCSWItlXtWjPeFJc
+              formula: 4 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            F3ESEaEmgdljPH8P:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
+            HdTHjIV9M24eyTd9:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] hours'
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
       img: icons/creatures/abilities/paw-print-orange.webp
       name: Use
       powerAttack:
@@ -53,6 +69,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -78,20 +95,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 125–126
@@ -105,7 +116,6 @@ system:
       pages: '47'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

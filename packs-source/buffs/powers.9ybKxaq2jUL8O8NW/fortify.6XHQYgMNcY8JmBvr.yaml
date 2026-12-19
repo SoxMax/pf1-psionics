@@ -7,18 +7,9 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
 name: Fortify
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: J2bctBUj
+    J2bctBUj:
+      _id: J2bctBUj
       formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0

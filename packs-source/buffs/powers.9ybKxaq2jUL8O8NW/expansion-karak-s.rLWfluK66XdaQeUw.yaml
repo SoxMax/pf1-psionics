@@ -7,42 +7,37 @@ img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: Expansion, Karak's
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: LJnLsg8Z
+    LJnLsg8Z:
+      _id: LJnLsg8Z
       formula: 2 + 2*@item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: str
       type: size
-    - _id: e7VdU0c2
-      formula: '-(2 + 2*@item.dFlags.augmentBonus)'
-      operator: add
-      priority: 0
-      target: dex
-      type: size
-    - _id: jNUkMEnz
-      formula: '-(2 + 2*@item.dFlags.augmentBonus)'
-      operator: add
-      priority: 0
-      target: carryStr
-      type: untyped
-    - _id: RIP5jh8b
+    RIP5jh8b:
+      _id: RIP5jh8b
       formula: '-0.5'
       operator: add
       priority: 0
       target: carryMult
       type: untyped
-    - _id: pA1M1KcG
+    e7VdU0c2:
+      _id: e7VdU0c2
+      formula: '-(2 + 2*@item.dFlags.augmentBonus)'
+      operator: add
+      priority: 0
+      target: dex
+      type: size
+    jNUkMEnz:
+      _id: jNUkMEnz
+      formula: '-(2 + 2*@item.dFlags.augmentBonus)'
+      operator: add
+      priority: 0
+      target: carryStr
+      type: untyped
+    pA1M1KcG:
+      _id: pA1M1KcG
       formula: '1'
       operator: add
       priority: 0
@@ -68,7 +63,8 @@ system:
   hideFromToken: false
   level: 1
   scriptCalls:
-    - _id: Ui39azRc
+    Ui39azRc:
+      _id: Ui39azRc
       category: toggle
       hidden: false
       img: null

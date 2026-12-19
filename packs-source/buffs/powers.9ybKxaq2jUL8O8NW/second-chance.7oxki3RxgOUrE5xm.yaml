@@ -7,24 +7,21 @@ img: icons/magic/control/modfiy-luck-fortune-gray.webp
 name: Second Chance
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: 'May reroll one attack roll, saving throw, ability check, or skill check once during buff duration; +[[0 + @item.dFlags.augmentBonus]] insight bonus on the reroll (Second Chance)'
+    A9EJ397z:
+      target: misc
+      text: >-
+        May reroll one attack roll, saving throw, ability check, or skill check
+        once during buff duration; +[[0 + @item.dFlags.augmentBonus]] insight
+        bonus on the reroll (Second Chance)
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.QZaCPcrg1SVRpBh4]{Second Chance}</p>
-      <p>Once during the buff duration, you may reroll one attack roll, one saving throw, one ability check, or one skill check. You must take the result of the reroll, even if it is worse than the original roll. +[[0 + @item.dFlags.augmentBonus]] insight bonus on the reroll.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.QZaCPcrg1SVRpBh4]{Second
+      Chance}</p> <p>Once during the buff duration, you may reroll one attack
+      roll, one saving throw, one ability check, or one skill check. You must
+      take the result of the reroll, even if it is worse than the original roll.
+      +[[0 + @item.dFlags.augmentBonus]] insight bonus on the reroll.</p>
   duration:
     end: turnStart
     units: round

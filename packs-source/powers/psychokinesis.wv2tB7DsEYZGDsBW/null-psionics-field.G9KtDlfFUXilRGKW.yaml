@@ -10,7 +10,8 @@ img: icons/magic/control/debuff-energy-hold-blue-yellow.webp
 name: Null Psionics Field
 system:
   actions:
-    - _id: INSYuiHl7DTVSjP2
+    INSYuiHl7DTVSjP2:
+      _id: INSYuiHl7DTVSjP2
       actionType: other
       activation:
         cost: 1
@@ -18,7 +19,7 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '10-ft.-radius emanation centered on you'
+      area: 10-ft.-radius emanation centered on you
       duration:
         dismiss: true
         units: minute
@@ -32,6 +33,7 @@ system:
         value: 10
       save:
         description: None
+      sort: 0
       target:
         value: 10-ft.-radius emanation centered on you
   description:
@@ -91,12 +93,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
@@ -105,7 +101,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '131'
@@ -119,7 +115,6 @@ system:
       pages: '49'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

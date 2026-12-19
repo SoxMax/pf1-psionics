@@ -7,18 +7,9 @@ img: icons/magic/defensive/shield-barrier-blue.webp
 name: Force Screen
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: kdkCQIzv
+    kdkCQIzv:
+      _id: kdkCQIzv
       formula: 4 + @item.dFlags.augmentBonus
       operator: add
       priority: 0

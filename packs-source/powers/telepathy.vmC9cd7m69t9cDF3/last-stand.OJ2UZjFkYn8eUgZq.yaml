@@ -10,7 +10,8 @@ img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Last Stand
 system:
   actions:
-    - _id: pgBpmsxAQHjuif9s
+    pgBpmsxAQHjuif9s:
+      _id: pgBpmsxAQHjuif9s
       actionType: spellsave
       activation:
         cost: 1
@@ -32,6 +33,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 creature / level
   description:
@@ -52,7 +54,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
   discipline: telepathy
   display:
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       tactician: 9
@@ -74,7 +70,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '19'
@@ -88,7 +84,6 @@ system:
       pages: '215'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

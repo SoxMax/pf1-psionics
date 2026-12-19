@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-beam-blood-small-red-blue.webp
 name: Empathic Feedback
 system:
   actions:
-    - _id: zTJRtoCQIKOoPzox
+    zTJRtoCQIKOoPzox:
+      _id: zTJRtoCQIKOoPzox
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,45 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        I0j1K2l3M4n5O6p7:
+          _id: I0j1K2l3M4n5O6p7
+          modifiers:
+            XL5w83omvHvrxel8:
+              _id: XL5w83omvHvrxel8
+              formula: 3 * @augments.halfDamageReturned
+              target: charges
+          name: Half Damage Returned
+        J1k2L3m4N5o6P7q8:
+          _id: J1k2L3m4N5o6P7q8
+          modifiers:
+            hdKulIuHg25OUATg:
+              _id: hdKulIuHg25OUATg
+              formula: 6 * @augments.fullDamageReturned
+              target: charges
+          name: Full Damage Returned
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            I0j1K2l3M4n5O6p7:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Attacker suffers damage equal to half the damage dealt to you
+              maxUses: 1
+              requiresFocus: false
+              tag: halfDamageReturned
+            J1k2L3m4N5o6P7q8:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Attacker suffers damage equal to the full damage dealt to you
+              maxUses: 1
+              requiresFocus: false
+              tag: fullDamageReturned
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,29 +69,9 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: You
-      augments:
-        - _id: I0j1K2l3M4n5O6p7
-          name: Half Damage Returned
-          cost: 3
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Attacker suffers damage equal to half the damage dealt to you'
-        - _id: J1k2L3m4N5o6P7q8
-          name: Full Damage Returned
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Attacker suffers damage equal to the full damage dealt to you'
   description:
     value: >-
       <p>You empathically share your pain and suffering with your attacker. Each
@@ -78,7 +95,7 @@ system:
       spending 6 additional power points, the damage suffered by your attacker
       is equal to the damage dealt to you.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -86,18 +103,12 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 4
-      gifted blade: 3
+      giftedBlade: 3
       psion: 4
-      psychic warrior: 3
+      psychicWarrior: 3
       tactician: 4
       vitalist: 4
       wilder: 4
@@ -105,7 +116,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '102'
@@ -119,7 +130,6 @@ system:
       pages: '38'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

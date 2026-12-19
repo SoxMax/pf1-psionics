@@ -10,7 +10,8 @@ img: icons/creatures/abilities/bull-head-horns-glowing.webp
 name: Animal Affinity, Lanis's
 system:
   actions:
-    - _id: xGoa6pkuXRRRYLKP
+    xGoa6pkuXRRRYLKP:
+      _id: xGoa6pkuXRRRYLKP
       actionType: other
       activation:
         cost: 1
@@ -20,25 +21,35 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 0HVRnIish2V1U4hU
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.abilities]] ablities selected
-          img: icons/creatures/abilities/bull-head-horns-glowing.webp
-          maxUses: null
+      conditionals:
+        0HVRnIish2V1U4hU:
+          _id: 0HVRnIish2V1U4hU
+          modifiers:
+            sqq3n1qgUBz2Pmuy:
+              _id: sqq3n1qgUBz2Pmuy
+              formula: 5 * @augments.abilities
+              target: charges
           name: Abilities
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            0HVRnIish2V1U4hU:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.abilities]] ablities selected
+              maxUses: null
+              requiresFocus: false
+              tag: abilities
       img: icons/creatures/abilities/bull-head-horns-glowing.webp
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Animal Affinity, Lanis''s;level=@cl;dFlags.augmentBonus=@augments.abilities]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.5ZLIT8swQHfo9lYg;level=@cl;dFlags.augmentBonus=@augments.abilities]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -47,6 +58,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -75,26 +87,20 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       egoist: 2
       empath: 2
       gambler: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       vitalist: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 75–76
@@ -108,7 +114,6 @@ system:
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

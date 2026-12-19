@@ -8,7 +8,8 @@ command: >-
 
   // Calculate temp HP: 5 base + 5 per augment point
 
-  const augmentBonus = Number(item.system?.flags?.dictionary?.augmentBonus) || 0;
+  const augmentBonus = Number(item.system?.flags?.dictionary?.augmentBonus) ||
+  0;
 
   const tempHp = 5 + 5 * augmentBonus;
 

@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-beam-pink.webp
 name: Gate of Avernus
 system:
   actions:
-    - _id: er5q4ly39EA3IbSl
+    er5q4ly39EA3IbSl:
+      _id: er5q4ly39EA3IbSl
       actionType: other
       activation:
         cost: 10
@@ -30,6 +31,7 @@ system:
         value: Medium (100 ft. + 10 ft./level)
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You tear open a hole in the planes, bringing forth a gate to the
@@ -139,12 +141,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 8
@@ -152,13 +148,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 30–31
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

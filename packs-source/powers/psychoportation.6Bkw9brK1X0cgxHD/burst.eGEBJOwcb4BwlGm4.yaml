@@ -10,7 +10,8 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Burst
 system:
   actions:
-    - _id: 7Cowd9anfZkdVPUx
+    7Cowd9anfZkdVPUx:
+      _id: 7Cowd9anfZkdVPUx
       actionType: other
       activation:
         cost: 1
@@ -20,24 +21,34 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: V1LU7RQP1Qytb3S5
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/skills/movement/figure-running-gray.webp
-          maxUses: null
+      conditionals:
+        V1LU7RQP1Qytb3S5:
+          _id: V1LU7RQP1Qytb3S5
+          modifiers:
+            uRmQDarnw1VSObEM:
+              _id: uRmQDarnw1VSObEM
+              formula: 4 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            V1LU7RQP1Qytb3S5:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/skills/movement/figure-running-gray.webp
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Burst;level=@cl;dFlags.augmentBonus=@augments.amplify]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.wK2mbancnx8hwdTF;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -46,6 +57,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,26 +78,20 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 1
       nomad: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
       thug: 1
       voyager: 1
   level: 1
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '83'
@@ -99,7 +105,6 @@ system:
       pages: '31'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

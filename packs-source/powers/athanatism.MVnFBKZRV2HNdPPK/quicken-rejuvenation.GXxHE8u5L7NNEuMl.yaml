@@ -10,7 +10,8 @@ img: icons/magic/death/undead-skeleton-energy-green.webp
 name: Quicken Rejuvenation
 system:
   actions:
-    - _id: kNka1hWeQEmkRtEP
+    kNka1hWeQEmkRtEP:
+      _id: kNka1hWeQEmkRtEP
       actionType: spellsave
       activation:
         cost: 1
@@ -18,29 +19,49 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Wz9CdVfGiK3nRa6T
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target a ghost destroyed up to manifester level days ago (round down)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Wz9CdVfGiK3nRa6T:
+          _id: Wz9CdVfGiK3nRa6T
+          modifiers:
+            5bq1iIXpocfDpgeI:
+              _id: 5bq1iIXpocfDpgeI
+              formula: 6 * @augments.olderGhost
+              target: charges
           name: Older Ghost
-          requiresFocus: false
-        - _id: Xa1DeWgHjL4oSb7U
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest as immediate action when you would drop to 0 or fewer HP: you and gear destroyed, return to life 2d4 days later (must be incorporeal or under spirit power)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Xa1DeWgHjL4oSb7U:
+          _id: Xa1DeWgHjL4oSb7U
+          modifiers:
+            YPSzcMVoUB5nNoxF:
+              _id: YPSzcMVoUB5nNoxF
+              formula: 6 * @augments.selfRevival
+              target: charges
           name: Self Revival
-          requiresFocus: true
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Wz9CdVfGiK3nRa6T:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target a ghost destroyed up to manifester level days ago
+                  (round down)
+              maxUses: 1
+              requiresFocus: false
+              tag: olderGhost
+            Xa1DeWgHjL4oSb7U:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest as immediate action when you would drop to 0 or fewer
+                  HP: you and gear destroyed, return to life 2d4 days later
+                  (must be incorporeal or under spirit power)
+              maxUses: 1
+              requiresFocus: true
+              tag: selfRevival
       name: Use
       notes:
         footer: []
@@ -54,6 +75,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 ghost destroyed within the last round
   description:
@@ -86,12 +108,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 3
@@ -100,13 +116,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '38'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/commodities/claws/claw-bear-brown.webp
 name: Claws of the Beast
 system:
   actions:
-    - _id: ii0fK1xvUQWXISWb
+    ii0fK1xvUQWXISWb:
+      _id: ii0fK1xvUQWXISWb
       actionType: other
       activation:
         cost: 1
@@ -20,35 +21,49 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 3zSCi59iPU5sOp6j
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/commodities/claws/claw-bear-brown.webp
-          maxUses: 3
-          name: Damage
-          requiresFocus: false
-        - _id: 05oJ2oEfxyZBSfbv
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/commodities/claws/claw-bear-brown.webp
-          maxUses: null
+      conditionals:
+        05oJ2oEfxyZBSfbv:
+          _id: 05oJ2oEfxyZBSfbv
+          modifiers:
+            tjNc6nyjC0UIKtn6:
+              _id: tjNc6nyjC0UIKtn6
+              formula: 4 * @augments.expensiveDamage
+              target: charges
           name: Expensive Damage
-          requiresFocus: false
+        3zSCi59iPU5sOp6j:
+          _id: 3zSCi59iPU5sOp6j
+          modifiers:
+            57rmF5UofMC1QX8u:
+              _id: 57rmF5UofMC1QX8u
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            05oJ2oEfxyZBSfbv:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: expensiveDamage
+            3zSCi59iPU5sOp6j:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 3
+              requiresFocus: false
+              tag: damage
       img: icons/commodities/claws/claw-bear-brown.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Claws of the
-            Beast;level=@cl;dFlags.augmentBonus=@augments.damage+@augments.expensiveDamage]
+            @Apply[Compendium.pf1-psionics.buffs.Item.CYs9KmwQSSGxBC7L;level=@cl;dFlags.augmentBonus=@augments.damage+@augments.expensiveDamage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -57,6 +72,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -120,20 +136,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '85'
@@ -147,7 +157,6 @@ system:
       pages: '32'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

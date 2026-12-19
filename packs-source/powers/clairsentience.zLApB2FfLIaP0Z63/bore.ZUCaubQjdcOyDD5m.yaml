@@ -10,7 +10,8 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Bore
 system:
   actions:
-    - _id: eU4c5WMR3AJ7Jbbr
+    eU4c5WMR3AJ7Jbbr:
+      _id: eU4c5WMR3AJ7Jbbr
       actionType: other
       activation:
         cost: 1
@@ -20,17 +21,26 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: ofu2ILMoQ5nsuJsY
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '[[1+@augments.amplify]]x thickness'
-          img: icons/magic/perception/orb-eye-scrying.webp
-          maxUses: null
+      conditionals:
+        ofu2ILMoQ5nsuJsY:
+          _id: ofu2ILMoQ5nsuJsY
+          modifiers:
+            8tpq1zsjukk0yLsh:
+              _id: 8tpq1zsjukk0yLsh
+              formula: 5 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
+      flags:
+        pf1-psionics:
+          augments:
+            ofu2ILMoQ5nsuJsY:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - '[[1+@augments.amplify]]x thickness'
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/perception/orb-eye-scrying.webp
       name: Use
       powerAttack:
@@ -41,6 +51,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One touched solid surface
   description:
@@ -81,12 +92,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -96,7 +101,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '7'
@@ -106,7 +111,6 @@ system:
       pages: '64'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

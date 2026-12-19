@@ -10,7 +10,8 @@ img: icons/magic/unholy/hands-circle-light-green.webp
 name: Arcanix Spellsieve
 system:
   actions:
-    - _id: 4IXxKGMHYUQxGQ7Y
+    4IXxKGMHYUQxGQ7Y:
+      _id: 4IXxKGMHYUQxGQ7Y
       actionType: other
       activation:
         cost: 1
@@ -20,39 +21,60 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: N0JiP0UO4s70LOjA
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/hands-circle-light-green.webp
-          maxUses: null
+      conditionals:
+        N0JiP0UO4s70LOjA:
+          _id: N0JiP0UO4s70LOjA
+          modifiers:
+            nxWkOy2EMhTUTXhL:
+              _id: nxWkOy2EMhTUTXhL
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: true
-        - _id: NTnL5Mx6BAzOqIuj
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - + [[@augments.targets]] targets
-          img: icons/magic/unholy/hands-circle-light-green.webp
-          maxUses: null
+        NTnL5Mx6BAzOqIuj:
+          _id: NTnL5Mx6BAzOqIuj
+          modifiers:
+            PsZNDaqNgS63nMlW:
+              _id: PsZNDaqNgS63nMlW
+              formula: 2 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
-        - _id: iZd7Ef7AJ1jLpFqp
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Augmenting spells is a free action.
-          img: icons/magic/unholy/hands-circle-light-green.webp
-          maxUses: null
+        iZd7Ef7AJ1jLpFqp:
+          _id: iZd7Ef7AJ1jLpFqp
+          modifiers:
+            3pu36lhwsntUpSX5:
+              _id: 3pu36lhwsntUpSX5
+              formula: 2 * @augments.freeAction
+              target: charges
           name: Free Action
-          requiresFocus: true
       duration:
         units: minute
         value: '@cl * ifelse(@augments.duration, 10, 1)'
+      flags:
+        pf1-psionics:
+          augments:
+            N0JiP0UO4s70LOjA:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: true
+              tag: duration
+            NTnL5Mx6BAzOqIuj:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - + [[@augments.targets]] targets
+              maxUses: null
+              requiresFocus: false
+              tag: targets
+            iZd7Ef7AJ1jLpFqp:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Augmenting spells is a free action.
+              maxUses: null
+              requiresFocus: true
+              tag: freeAction
       img: icons/magic/unholy/hands-circle-light-green.webp
       name: Use
       powerAttack:
@@ -64,6 +86,7 @@ system:
       save:
         description: None (harmless)
         harmless: true
+      sort: 0
       target:
         value: One creature
   description:
@@ -94,12 +117,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 2
@@ -111,13 +128,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '10'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

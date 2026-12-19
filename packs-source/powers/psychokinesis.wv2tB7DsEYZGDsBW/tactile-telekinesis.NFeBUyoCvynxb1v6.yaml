@@ -10,7 +10,8 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Tactile Telekinesis
 system:
   actions:
-    - _id: VCzsm41UFTxqUcVW
+    VCzsm41UFTxqUcVW:
+      _id: VCzsm41UFTxqUcVW
       actionType: other
       activation:
         cost: 1
@@ -18,44 +19,64 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Fu8gH4lL0oM7pQ2r:
+          _id: Fu8gH4lL0oM7pQ2r
+          modifiers:
+            l6j5k2OS109SUDvU:
+              _id: l6j5k2OS109SUDvU
+              formula: 2 * @augments.strBonus
+              target: charges
+          name: Str Bonus
+        Gv9hI5mM1pN8qR3s:
+          _id: Gv9hI5mM1pN8qR3s
+          modifiers:
+            7hodc33NHJwnnEmn:
+              _id: 7hodc33NHJwnnEmn
+              formula: 4 * @augments.attackDamage
+              target: charges
+          name: Attack Damage
       duration:
         dismiss: true
         units: spec
         value: 1 min./level; see text (D)
+      flags:
+        pf1-psionics:
+          augments:
+            Fu8gH4lL0oM7pQ2r:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.strBonus]] Strength bonus to lifting/dragging
+                  capacity per purchase
+              maxUses: null
+              requiresFocus: false
+              tag: strBonus
+            Gv9hI5mM1pN8qR3s:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.attackDamage]] circumstance bonus to attack and
+                  damage rolls per purchase
+              maxUses: null
+              requiresFocus: false
+              tag: attackDamage
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Kd3wVaY5fZ0aTd7b;level=@cl;dFlags.augmentBonus=@augments.strBonus;dFlags.augmentDamage=@augments.attackDamage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Fu8gH4lL0oM7pQ2r
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.strBonus]] Strength bonus to lifting/dragging capacity per purchase'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Str Bonus
-          requiresFocus: false
-        - _id: Gv9hI5mM1pN8qR3s
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.attackDamage]] circumstance bonus to attack and damage rolls per purchase'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Attack Damage
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Tactile Telekinesis;level=@cl;dFlags.augmentBonus=@augments.strBonus;dFlags.augmentDamage=@augments.attackDamage]
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>While you manifest this power, you gain a +8 circumstance bonus to your
@@ -80,21 +101,15 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 4
-      psychic warrior: 4
+      giftedBlade: 4
+      psychicWarrior: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '13'
@@ -104,7 +119,6 @@ system:
       pages: '81'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

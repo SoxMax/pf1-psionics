@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-red.webp
 name: Judge
 system:
   actions:
-    - _id: Sj3E71LBiiAqFgSY
+    Sj3E71LBiiAqFgSY:
+      _id: Sj3E71LBiiAqFgSY
       actionType: other
       activation:
         cost: 1
@@ -20,33 +21,44 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: hMwjo0iTrXOAqPII
-          cost: 2
-          effectNotes:
-            - +1 Sense Motive
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
+      conditionals:
+        hMwjo0iTrXOAqPII:
+          _id: hMwjo0iTrXOAqPII
+          modifiers:
+            CJWeTd8Mdj8G54rZ:
+              _id: CJWeTd8Mdj8G54rZ
+              formula: 2 * @augments.senseMotive
+              target: charges
           name: Sense Motive
-          requiresFocus: false
       duration:
         units: spec
         value: One Sense Motive check this round
+      flags:
+        pf1-psionics:
+          augments:
+            hMwjo0iTrXOAqPII:
+              cost: 2
+              effectNotes:
+                - +1 Sense Motive
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: senseMotive
       img: icons/magic/perception/eye-ringed-glow-angry-red.webp
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Lm4yZa0BcDe1Fk5n;level=@cl;dFlags.augmentBonus=@augments.sensemotive]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      notes:
-        footer:
-          - '@PsionicApply[Judge;level=@cl;dFlags.augmentBonus=@augments.sensemotive]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -62,24 +74,18 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 0
       psion: 1
-      sighted seeker: 1
+      sightedSeeker: 1
       voyager: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '22'
@@ -93,7 +99,6 @@ system:
       pages: '214'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

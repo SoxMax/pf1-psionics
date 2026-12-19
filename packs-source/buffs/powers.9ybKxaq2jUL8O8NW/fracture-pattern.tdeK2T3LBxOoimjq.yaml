@@ -7,18 +7,9 @@ img: icons/skills/wounds/bone-broken-knee-beam.webp
 name: Fracture Pattern
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    TiCJ9QPA:
+      target: misc
       text: >-
         Vulnerable to a chosen damage type (bludgeoning, cold, fire,
         electricity, piercing, slashing, or sonic): takes +50% damage from that

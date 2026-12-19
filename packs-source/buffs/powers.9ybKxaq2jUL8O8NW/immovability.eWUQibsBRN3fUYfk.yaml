@@ -8,21 +8,14 @@ name: Immovability
 system:
   active: false
   changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: true
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+    - loseDexToAC
   contextNotes:
-    - target: misc
+    KM5KgDF3:
+      target: misc
       text: >-
-        DR 15/—. +20 bonus on opposed Strength checks vs. being moved.
-        Cannot voluntarily move or make physical attacks. Teleportation and
-        telekinesis automatically fail. Lose Dex bonus to AC.
+        DR 15/—. +20 bonus on opposed Strength checks vs. being moved. Cannot
+        voluntarily move or make physical attacks. Teleportation and telekinesis
+        automatically fail. Lose Dex bonus to AC.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.eWUQibsBRN3fUYfk]{Immovability}</p><p>DR

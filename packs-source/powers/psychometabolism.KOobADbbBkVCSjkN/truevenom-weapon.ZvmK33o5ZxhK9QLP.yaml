@@ -10,7 +10,8 @@ img: icons/creatures/abilities/stinger-poison-green.webp
 name: Truevenom Weapon
 system:
   actions:
-    - _id: SabcPJkFZtBfOGWI
+    SabcPJkFZtBfOGWI:
+      _id: SabcPJkFZtBfOGWI
       actionType: other
       activation:
         cost: 1
@@ -25,6 +26,7 @@ system:
       range:
         units: touch
         value: Touch
+      sort: 0
       target:
         value: Weapon touched
   description:
@@ -43,23 +45,17 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 4
+      giftedBlade: 4
       marksman: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       thug: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '153'
@@ -73,9 +69,8 @@ system:
       pages: '59'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

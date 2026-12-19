@@ -10,7 +10,8 @@ img: icons/magic/fire/flame-burning-embers-yellow.webp
 name: Accelerant
 system:
   actions:
-    - _id: 95H9f5A04IcazPGr
+    95H9f5A04IcazPGr:
+      _id: 95H9f5A04IcazPGr
       ability:
         critMult: 2
         critRange: 20
@@ -23,16 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: y2B6BAh5DH9EaGN0
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
+      conditionals:
+        y2B6BAh5DH9EaGN0:
+          _id: y2B6BAh5DH9EaGN0
+          modifiers:
+            2S251Scr0Qwxdbcr:
+              _id: 2S251Scr0Qwxdbcr
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.amplify[Augment])d6
@@ -41,6 +41,16 @@ system:
         units: round
         value: '@cl'
       effect: Ray
+      flags:
+        pf1-psionics:
+          augments:
+            y2B6BAh5DH9EaGN0:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/fire/flame-burning-embers-yellow.webp
       name: Use
       naturalAttack:
@@ -58,6 +68,7 @@ system:
         description: See text
         harmless: false
         type: ref
+      sort: 0
   description:
     value: >-
       <p>The stench of oils wafts around you, then the target of your ire finds
@@ -103,12 +114,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -120,7 +125,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '5'
@@ -130,7 +135,6 @@ system:
       pages: 61–62
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

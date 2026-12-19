@@ -10,7 +10,8 @@ img: icons/commodities/gems/gem-fragments-blue.webp
 name: Swarm of Crystals
 system:
   actions:
-    - _id: 4TgJKDWEG61ZoDOw
+    4TgJKDWEG61ZoDOw:
+      _id: 4TgJKDWEG61ZoDOw
       ability:
         critMult: 2
         critRange: 20
@@ -21,30 +22,44 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Lk7mJpT4nBwXv6rQ:
+          _id: Lk7mJpT4nBwXv6rQ
+          modifiers:
+            KyBfRgTGCfQOXdLL:
+              _id: KyBfRgTGCfQOXdLL
+              formula: 1 * @augments.damage
+              target: charges
+            STnYzdl3JxDqXxrK:
+              _id: STnYzdl3JxDqXxrK
+              formula: (@augments.damage)d4
+              subTarget: allDamage
+              target: damage
+          name: Damage
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Lk7mJpT4nBwXv6rQ:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: 15
-      augments:
-        - _id: Lk7mJpT4nBwXv6rQ
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d4
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: Cone-shaped spread
   description:
@@ -66,12 +81,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -81,7 +90,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '147'
@@ -95,9 +104,8 @@ system:
       pages: 56–57
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/control/hypnosis-mesmerism-swirl.webp
 name: Id Insinuation
 system:
   actions:
-    - _id: kUIwNBdpbVrNzDe5
+    kUIwNBdpbVrNzDe5:
+      _id: kUIwNBdpbVrNzDe5
       actionType: spellsave
       activation:
         cost: 1
@@ -18,12 +19,34 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        P7q8R9s0T1u2V3w4:
+          _id: P7q8R9s0T1u2V3w4
+          modifiers:
+            j3HaIfknrEOQt0aZ:
+              _id: j3HaIfknrEOQt0aZ
+              formula: 2 * @augments.targets
+              target: charges
+          name: Targets
       damage:
         parts:
           - formula: 1d8
       duration:
         concentration: true
         units: conc
+      flags:
+        pf1-psionics:
+          augments:
+            P7q8R9s0T1u2V3w4:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 DC and +1 target per 2 PP spent; targets must be within 15
+                  ft. of another target
+              maxUses: null
+              requiresFocus: false
+              tag: targets
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -36,19 +59,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: P7q8R9s0T1u2V3w4
-          name: Targets
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 DC and +1 target per 2 PP spent; targets must be within 15 ft. of another target'
   description:
     value: >-
       <p>Swift tendrils of thought disrupt the unconscious mind of any one
@@ -89,7 +102,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -97,12 +110,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -115,7 +122,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '118'
@@ -129,9 +136,8 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

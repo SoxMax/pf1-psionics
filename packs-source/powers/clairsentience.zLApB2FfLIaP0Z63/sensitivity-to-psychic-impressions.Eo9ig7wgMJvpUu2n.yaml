@@ -10,7 +10,8 @@ img: icons/magic/symbols/runes-carved-stone-purple.webp
 name: Sensitivity to Psychic Impressions
 system:
   actions:
-    - _id: cHCgH5kHrfp7C2X1
+    cHCgH5kHrfp7C2X1:
+      _id: cHCgH5kHrfp7C2X1
       ability:
         critMult: 2
         critRange: 20
@@ -34,6 +35,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: Spread with a radius of 25 ft. + 5 ft./2 levels, centered on you
   description:
@@ -73,23 +75,17 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
       seer: 2
-      sighted seeker: 2
+      sightedSeeker: 2
       voyager: 2
   level: 2
   manifestTime:
     units: hour
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '144'
@@ -103,7 +99,6 @@ system:
       pages: '55'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-beam-blood-red-purple.webp
 name: Crisis of Life
 system:
   actions:
-    - _id: yKL3LuMjFi5erXfU
+    yKL3LuMjFi5erXfU:
+      _id: yKL3LuMjFi5erXfU
       actionType: spellsave
       activation:
         cost: 1
@@ -18,11 +19,33 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        X4y5Z6a7B8c9D0e1:
+          _id: X4y5Z6a7B8c9D0e1
+          modifiers:
+            hyRMZVXpy4ERPToq:
+              _id: hyRMZVXpy4ERPToq
+              formula: 1 * @augments.threshold
+              target: charges
+          name: Threshold
       damage:
         parts:
           - formula: 7d6
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            X4y5Z6a7B8c9D0e1:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Kills creatures up to [[11 + @augments.threshold]] HD;
+                  +[[floor(@augments.threshold / 2)]] DC
+              maxUses: null
+              requiresFocus: false
+              tag: threshold
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,23 +54,13 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
-        dc: 'floor(@augments.threshold / 2)'
+        dc: floor(@augments.threshold / 2)
         description: Fortitude partial; see text
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: X4y5Z6a7B8c9D0e1
-          name: Threshold
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Kills creatures up to [[11 + @augments.threshold]] HD; +[[floor(@augments.threshold / 2)]] DC'
   description:
     value: >-
       <p>You interrupt the subject's autonomic heart rhythm, killing it
@@ -65,7 +78,7 @@ system:
       </p>
   descriptors:
     - death
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -73,12 +86,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       telepath: 7
@@ -87,7 +94,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '92'
@@ -101,7 +108,6 @@ system:
       pages: '35'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

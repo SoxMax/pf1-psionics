@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-blue.webp
 name: Inertial Armor
 system:
   actions:
-    - _id: F1DlAkBMSO0P4SX5
+    F1DlAkBMSO0P4SX5:
+      _id: F1DlAkBMSO0P4SX5
       actionType: other
       activation:
         cost: 1
@@ -20,27 +21,35 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: WO1n4IJqJHE5uWhC
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-blue.webp
-          maxUses: null
+      conditionals:
+        WO1n4IJqJHE5uWhC:
+          _id: WO1n4IJqJHE5uWhC
+          modifiers:
+            8Q81gNzBVzrRFJJ5:
+              _id: 8Q81gNzBVzrRFJJ5
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            WO1n4IJqJHE5uWhC:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/defensive/shield-barrier-glowing-blue.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Inertial
-            Armor;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Compendium.pf1-psionics.buffs.Item.tLZz7cbWnvE8nJMW;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -49,6 +58,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -84,25 +94,19 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       voyager: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '119'
@@ -116,7 +120,6 @@ system:
       pages: '45'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

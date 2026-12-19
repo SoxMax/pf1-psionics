@@ -10,16 +10,6 @@ name: Cerebric Guardian
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You have bound a powerful spirit to your psicrystal, gaining a
@@ -82,7 +72,6 @@ system:
       except that it only functions if the cerebric guardian is within 100 feet
       of you.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Recall Death
 system:
   actions:
-    - _id: v0MTqANTojhGw33a
+    v0MTqANTojhGw33a:
+      _id: v0MTqANTojhGw33a
       actionType: spellsave
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         description: Will partial; see text
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>As @UUID[Compendium.pf1-psionics.powers.Item.etyZoJsoZ2ucfZja]{Recall
@@ -39,7 +41,7 @@ system:
       </p>
   descriptors:
     - death
-    - mind-affecting
+    - mindAffecting
   discipline: clairsentience
   display:
     auditory: false
@@ -47,12 +49,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 8
@@ -61,7 +57,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '141'
@@ -75,7 +71,6 @@ system:
       pages: '54'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

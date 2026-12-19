@@ -10,7 +10,8 @@ img: icons/magic/light/beams-rays-orange-purple.webp
 name: Retarget Power
 system:
   actions:
-    - _id: Oj9Gq580D5siR2p2
+    Oj9Gq580D5siR2p2:
+      _id: Oj9Gq580D5siR2p2
       ability:
         critMult: 2
         critRange: 20
@@ -21,9 +22,32 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Ds6eF2jJ8mK5nO0p:
+          _id: Ds6eF2jJ8mK5nO0p
+          modifiers:
+            QT36JvvHUmooucCU:
+              _id: QT36JvvHUmooucCU
+              formula: 2 * @augments.dc
+              target: charges
+            TQVszDR2hBfVZO0U:
+              _id: TQVszDR2hBfVZO0U
+              formula: 1 * @augments.dc
+              target: dc
+          name: DC
       duration:
         units: spec
         value: Immediate
+      flags:
+        pf1-psionics:
+          augments:
+            Ds6eF2jJ8mK5nO0p:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: dc
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,21 +55,11 @@ system:
       range:
         units: touch
         value: Close (25 ft. + 5 ft./level) and touch
-      augments:
-        - _id: Ds6eF2jJ8mK5nO0p
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: DC
-          requiresFocus: false
       save:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature touched and one creature; see text
   description:
@@ -92,12 +106,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
@@ -108,7 +116,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '14'
@@ -118,7 +126,6 @@ system:
       pages: '81'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -7,35 +7,28 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Mental Barrier
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: LQjNOWxI
-      formula: '4 + @item.dFlags.augmentBonus'
+    LQjNOWxI:
+      _id: LQjNOWxI
+      formula: 4 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: ac
       type: deflection
-  contextNotes: []
+  contextNotes: {}
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.3x2uwp9e7Qumvqta]{Mental Barrier}</p>
-      <p>+[[4 + @item.dFlags.augmentBonus]] deflection bonus to Armor Class</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.3x2uwp9e7Qumvqta]{Mental
+      Barrier}</p> <p>+[[4 + @item.dFlags.augmentBonus]] deflection bonus to
+      Armor Class</p>
   duration:
     end: turnStart
     units: round
-    value: '1 + @item.dFlags.augmentDuration'
+    value: 1 + @item.dFlags.augmentDuration
   flags:
     dictionary:
       augmentBonus: '0'
+      augmentDuration: 0
   hideFromToken: false
   level: 3
   showInQuickbar: false

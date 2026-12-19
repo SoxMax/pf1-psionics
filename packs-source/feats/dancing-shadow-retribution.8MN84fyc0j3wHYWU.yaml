@@ -10,16 +10,6 @@ name: Dancing Shadow Retribution
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You have mastered the cloak dancer’s evasive combat style, blending
@@ -51,7 +41,6 @@ system:
       title="Psionics Augmented: Compilation II">Psionics Augmented: Compilation
       II</a></em>.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

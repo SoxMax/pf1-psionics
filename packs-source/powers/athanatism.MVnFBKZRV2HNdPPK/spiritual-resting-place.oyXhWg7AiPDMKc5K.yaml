@@ -10,7 +10,8 @@ img: icons/magic/unholy/hands-cloud-light-pink.webp
 name: Spiritual Resting Place
 system:
   actions:
-    - _id: UDgH1qN7eTzWuZYu
+    UDgH1qN7eTzWuZYu:
+      _id: UDgH1qN7eTzWuZYu
       ability:
         critMult: 2
         critRange: 20
@@ -21,41 +22,67 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Wz8EeGhHiJ3nQa6U
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target yourself and two willing creatures touched/level (instead of one)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Wz8EeGhHiJ3nQa6U:
+          _id: Wz8EeGhHiJ3nQa6U
+          modifiers:
+            xAlvzhrdIRVgzAzD:
+              _id: xAlvzhrdIRVgzAzD
+              formula: 4 * @augments.moreTargets
+              target: charges
           name: More Targets
-          requiresFocus: false
-        - _id: Xa9FfHiIjK4oRb7V
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Send only the willing creatures touched, excluding yourself'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Xa9FfHiIjK4oRb7V:
+          _id: Xa9FfHiIjK4oRb7V
+          modifiers:
+            9PBAOvDya2eepoJ5:
+              _id: 9PBAOvDya2eepoJ5
+              formula: 2 * @augments.othersOnly
+              target: charges
           name: Others Only
-          requiresFocus: false
-        - _id: Yb1GgIjJkL5pSc8W
-          cost: 10
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Send one unwilling creature touched (no save, PR applies; 10 min duration; can escape with DC 20 Cha check as full-round action)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Yb1GgIjJkL5pSc8W:
+          _id: Yb1GgIjJkL5pSc8W
+          modifiers:
+            shJ6EUtesQiMFJc8:
+              _id: shJ6EUtesQiMFJc8
+              formula: 10 * @augments.unwillingTarget
+              target: charges
           name: Unwilling Target
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
         value: 2 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Wz8EeGhHiJ3nQa6U:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target yourself and two willing creatures touched/level
+                  (instead of one)
+              maxUses: 1
+              requiresFocus: false
+              tag: moreTargets
+            Xa9FfHiIjK4oRb7V:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Send only the willing creatures touched, excluding yourself
+              maxUses: 1
+              requiresFocus: false
+              tag: othersOnly
+            Yb1GgIjJkL5pSc8W:
+              cost: 10
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Send one unwilling creature touched (no save, PR applies; 10
+                  min duration; can escape with DC 20 Cha check as full-round
+                  action)
+              maxUses: 1
+              requiresFocus: false
+              tag: unwillingTarget
       name: Use
       notes:
         footer: []
@@ -67,6 +94,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Yourself and one willing creature touched/level
   description:
@@ -101,12 +129,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 3
@@ -116,13 +138,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '43'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

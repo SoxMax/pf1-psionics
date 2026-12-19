@@ -10,7 +10,8 @@ img: icons/magic/light/orb-hand-green.webp
 name: Clairtangent Hand
 system:
   actions:
-    - _id: 6EIauOAnjfMooN7P
+    6EIauOAnjfMooN7P:
+      _id: 6EIauOAnjfMooN7P
       actionType: other
       activation:
         cost: 1
@@ -21,32 +22,44 @@ system:
       ammo:
         type: none
       area: See text
+      conditionals:
+        Ld8vNbKmYfWcQo5s:
+          _id: Ld8vNbKmYfWcQo5s
+          modifiers:
+            bfQMbLu5EcO0ZuzC:
+              _id: bfQMbLu5EcO0ZuzC
+              formula: 8 * @augments.telekinetic
+              target: charges
+          name: Telekinetic
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ld8vNbKmYfWcQo5s:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can emulate Telekinetic Force or Telekinetic Maneuver
+                  (duration ends when telekinetic power deals damage)
+              maxUses: 1
+              requiresFocus: false
+              tag: telekinetic
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: seeText
         value: See text
-      augments:
-        - _id: Ld8vNbKmYfWcQo5s
-          name: Telekinetic
-          cost: 8
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can emulate Telekinetic Force or Telekinetic Maneuver (duration ends when telekinetic power deals damage)'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You can emulate a
@@ -70,12 +83,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
@@ -85,7 +92,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '84'
@@ -99,9 +106,8 @@ system:
       pages: '32'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - scrying
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

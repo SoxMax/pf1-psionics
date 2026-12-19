@@ -7,19 +7,10 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Ablative Armor
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
+    wTC6W4Pi:
+      target: misc
       text: >-
         Armor bonus to AC increased by [[2 + @item.dFlags.augmentBonus]]; armor
         has ghost touch property. Bonus decreases by 1 per successful hit
@@ -27,10 +18,9 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.H2gR4z7RYfmdlC47]{Ablative
-      Armor}</p>
-      <p>Armor bonus to AC +[[2 + @item.dFlags.augmentBonus]]. Armor treated as
-      ghost touch. Bonus reduces by 1 per successful hit (not against touch
-      AC).</p>
+      Armor}</p> <p>Armor bonus to AC +[[2 + @item.dFlags.augmentBonus]]. Armor
+      treated as ghost touch. Bonus reduces by 1 per successful hit (not against
+      touch AC).</p>
   duration:
     end: turnStart
     units: minute

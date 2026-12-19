@@ -7,28 +7,22 @@ img: icons/magic/symbols/cog-shield-white-blue.webp
 name: Thought Shield
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: 'Power resistance [[13 + @item.dFlags.augmentBonus]] against all mind-affecting powers (Thought Shield).'
+    eygW3dOB:
+      target: misc
+      text: >-
+        Power resistance [[13 + @item.dFlags.augmentBonus]] against all
+        mind-affecting powers (Thought Shield).
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.AmkjPLKFH2g8dGJZ]{Thought Shield}</p>
-      <p>Power resistance [[13 + @item.dFlags.augmentBonus]] against all mind-affecting powers.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.AmkjPLKFH2g8dGJZ]{Thought
+      Shield}</p> <p>Power resistance [[13 + @item.dFlags.augmentBonus]] against
+      all mind-affecting powers.</p>
   duration:
     end: turnStart
     units: round
-    value: '1 + @item.dFlags.augmentBonus'
+    value: 1 + @item.dFlags.augmentBonus
   flags:
     dictionary:
       augmentBonus: '0'

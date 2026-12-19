@@ -10,7 +10,8 @@ img: icons/magic/control/fear-fright-shadow-monster-red.webp
 name: Deadly Fear
 system:
   actions:
-    - _id: VGiQloXBxCHHxwP0
+    VGiQloXBxCHHxwP0:
+      _id: VGiQloXBxCHHxwP0
       ability:
         critMult: 2
         critRange: 20
@@ -21,11 +22,53 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Y5z6A7b8C9d0E1f2:
+          _id: Y5z6A7b8C9d0E1f2
+          modifiers:
+            Odau8ERmuqgodUiH:
+              _id: Odau8ERmuqgodUiH
+              formula: 1 * @augments.dc
+              target: dc
+            mDWMBZznFcuN5jfi:
+              _id: mDWMBZznFcuN5jfi
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
+        Z6a7B8c9D0e1F2g3:
+          _id: Z6a7B8c9D0e1F2g3
+          modifiers:
+            IpZIX6Wl6HgN20Jl:
+              _id: IpZIX6Wl6HgN20Jl
+              formula: 5 * @augments.targets
+              target: charges
+          name: Targets
       damage:
         parts:
           - formula: 3d6
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Y5z6A7b8C9d0E1f2:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Both Will and Fortitude DCs increase by [[@augments.dc]]
+              maxUses: null
+              requiresFocus: false
+              tag: dc
+            Z6a7B8c9D0e1F2g3:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.targets]] additional creature(s); no two targets
+                  may be more than 30 ft. apart
+              maxUses: null
+              requiresFocus: false
+              tag: targets
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -37,30 +80,9 @@ system:
         description: Will disbelief (if interacted with), then Fortitude partial; see text
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
-      augments:
-        - _id: Y5z6A7b8C9d0E1f2
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Both Will and Fortitude DCs increase by [[@augments.dc]]'
-        - _id: Z6a7B8c9D0e1F2g3
-          name: Targets
-          cost: 5
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.targets]] additional creature(s); no two targets may be more than 30 ft. apart'
   description:
     value: >-
       <p>You create a mental image of the most fearsome creature imaginable to
@@ -89,7 +111,7 @@ system:
       </p>
   descriptors:
     - fear
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -97,12 +119,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -114,7 +130,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '25'
@@ -132,7 +148,6 @@ system:
       pages: '35'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

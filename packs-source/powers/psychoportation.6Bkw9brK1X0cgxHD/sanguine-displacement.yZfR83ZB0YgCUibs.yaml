@@ -10,7 +10,8 @@ img: icons/magic/air/wind-vortex-swirl-red.webp
 name: Sanguine Displacement
 system:
   actions:
-    - _id: S10BkNueYNIZl16B
+    S10BkNueYNIZl16B:
+      _id: S10BkNueYNIZl16B
       actionType: spellsave
       activation:
         cost: 1
@@ -18,20 +19,36 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Jj6kKl7lLm8mMn9o
-          cost: 4
-          effectNotes: []
-          effects:
-            damageBonus: 1d4
-            dcBonus: 2
-          footerNotes: []
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+      conditionals:
+        Jj6kKl7lLm8mMn9o:
+          _id: Jj6kKl7lLm8mMn9o
+          modifiers:
+            3MfBAp9iNtpSQ58B:
+              _id: 3MfBAp9iNtpSQ58B
+              formula: 2 * @augments.amplify
+              target: dc
+            GUBzcRApo0T7hYyd:
+              _id: GUBzcRApo0T7hYyd
+              formula: (@augments.amplify)d4
+              subTarget: allDamage
+              target: damage
+            UgjIkpoQcerDFlPG:
+              _id: UgjIkpoQcerDFlPG
+              formula: 4 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Jj6kKl7lLm8mMn9o:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -43,6 +60,7 @@ system:
         description: Fortitude partial
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -70,12 +88,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
@@ -87,7 +99,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '54'
@@ -97,7 +109,6 @@ system:
       pages: '80'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

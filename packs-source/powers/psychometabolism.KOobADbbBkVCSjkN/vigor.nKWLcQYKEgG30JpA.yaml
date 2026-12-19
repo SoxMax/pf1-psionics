@@ -10,7 +10,8 @@ img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
 name: Vigor
 system:
   actions:
-    - _id: 3dil2JNbSeOOKGTi
+    3dil2JNbSeOOKGTi:
+      _id: 3dil2JNbSeOOKGTi
       actionType: other
       activation:
         cost: 1
@@ -20,26 +21,35 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: QpI0D9rt0K57i6br
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        QpI0D9rt0K57i6br:
+          _id: QpI0D9rt0K57i6br
+          modifiers:
+            h6pUyPcZQ2WEB3H3:
+              _id: h6pUyPcZQ2WEB3H3
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            QpI0D9rt0K57i6br:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Vigor;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Compendium.pf1-psionics.buffs.Item.R95k9VFOEEMc6hfE;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -48,6 +58,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -70,21 +81,15 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       empath: 1
       gambler: 1
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
       vitalist: 1
       wilder: 1
@@ -92,7 +97,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 153–154
@@ -106,7 +111,6 @@ system:
       pages: '59'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

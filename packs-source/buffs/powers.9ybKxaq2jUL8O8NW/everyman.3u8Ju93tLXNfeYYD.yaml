@@ -7,22 +7,13 @@ img: icons/magic/control/silhouette-hold-change-green.webp
 name: Everyman
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: EvryMnD1
+    EvryMnD1:
+      _id: EvryMnD1
       formula: '10'
       operator: add
       priority: 0
-      target: skill.dis
+      target: skill.disguise
       type: untyped
   description:
     value: >-

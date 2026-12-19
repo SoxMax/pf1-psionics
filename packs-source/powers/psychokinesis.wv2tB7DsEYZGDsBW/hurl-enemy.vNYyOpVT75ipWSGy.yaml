@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Hurl Enemy
 system:
   actions:
-    - _id: woMaw8RkKKkQYzw6
+    woMaw8RkKKkQYzw6:
+      _id: woMaw8RkKKkQYzw6
       ability:
         critMult: 2
         critRange: 20
@@ -21,11 +22,36 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Mb9nO5qR1vS8wX3y:
+          _id: Mb9nO5qR1vS8wX3y
+          modifiers:
+            40d06OTbvxgZ8KTZ:
+              _id: 40d06OTbvxgZ8KTZ
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            aheKwHay4o1Wxfzj:
+              _id: aheKwHay4o1Wxfzj
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: 7d6
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Mb9nO5qR1vS8wX3y:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +1d6 damage per purchase; +1 DC per 2d6
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -33,23 +59,12 @@ system:
       range:
         units: ft
         value: Short (25 ft. + 5 ft./2 levels)
-      augments:
-        - _id: Mb9nO5qR1vS8wX3y
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes:
-            - '+1d6 damage per purchase; +1 DC per 2d6'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       save:
         dc: floor(@augments.damage / 2)
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature (see text)
   description:
@@ -85,12 +100,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -100,13 +109,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '74'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

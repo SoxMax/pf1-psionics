@@ -7,18 +7,9 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Elongate Extremities (Arms)
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: rbh3LpKV
+    rbh3LpKV:
+      _id: rbh3LpKV
       formula: ifelse(@item.dFlags.augmentBonus, 10, 5)
       operator: add
       priority: 0

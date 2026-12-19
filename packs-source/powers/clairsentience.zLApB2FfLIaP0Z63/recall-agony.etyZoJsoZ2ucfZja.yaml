@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Recall Agony
 system:
   actions:
-    - _id: 7HnTYEqOSW2gPONn
+    7HnTYEqOSW2gPONn:
+      _id: 7HnTYEqOSW2gPONn
       actionType: spellsave
       activation:
         cost: 1
@@ -18,37 +19,53 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Kt5wFpBxJnMqGr8v:
+          _id: Kt5wFpBxJnMqGr8v
+          modifiers:
+            A8XOmYgxOq9kFldv:
+              _id: A8XOmYgxOq9kFldv
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            SIKv80XUSWKortj8:
+              _id: SIKv80XUSWKortj8
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: 2d6
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Kt5wFpBxJnMqGr8v:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Damage: [[2+@augments.damage]]d6; DC increases by
+                  +[[floor(@augments.damage/2)]]
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Kt5wFpBxJnMqGr8v
-          name: Damage
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes:
-            - 'Damage: [[2+@augments.damage]]d6; DC increases by +[[floor(@augments.damage/2)]]'
-      notes:
-        footer: []
       save:
         dc: '@augments.damage'
         description: Will half
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -65,7 +82,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: clairsentience
   display:
     auditory: false
@@ -73,24 +90,18 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
       psion: 2
-      sighted seeker: 2
+      sightedSeeker: 2
       voyager: 2
       wilder: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '141'
@@ -104,7 +115,6 @@ system:
       pages: '54'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

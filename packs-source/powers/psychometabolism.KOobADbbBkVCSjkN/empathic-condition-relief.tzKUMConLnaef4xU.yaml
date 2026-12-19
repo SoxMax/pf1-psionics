@@ -10,7 +10,8 @@ img: icons/magic/life/heart-cross-strong-green.webp
 name: Empathic Condition Relief
 system:
   actions:
-    - _id: J5b5FhYrdUMsarER
+    J5b5FhYrdUMsarER:
+      _id: J5b5FhYrdUMsarER
       actionType: spellsave
       activation:
         cost: 1
@@ -18,29 +19,46 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Fs9oOhT7bK2yYi8r
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.relief]] additional rounds of relief'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        Fs9oOhT7bK2yYi8r:
+          _id: Fs9oOhT7bK2yYi8r
+          modifiers:
+            qW5PheTzBMeiDtRw:
+              _id: qW5PheTzBMeiDtRw
+              formula: 2 * @augments.relief
+              target: charges
           name: Relief
-          requiresFocus: false
-        - _id: Gt0pPiU8cL3zZj9s
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can restore a petrified creature to normal state (DC 15 Fort save to survive)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Gt0pPiU8cL3zZj9s:
+          _id: Gt0pPiU8cL3zZj9s
+          modifiers:
+            HNSgHtu0UompwZ0X:
+              _id: HNSgHtu0UompwZ0X
+              formula: 8 * @augments.unpetrify
+              target: charges
           name: Unpetrify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Fs9oOhT7bK2yYi8r:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.relief]] additional rounds of relief
+              maxUses: null
+              requiresFocus: false
+              tag: relief
+            Gt0pPiU8cL3zZj9s:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can restore a petrified creature to normal state (DC 15 Fort
+                  save to survive)
+              maxUses: 1
+              requiresFocus: false
+              tag: unpetrify
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -52,6 +70,7 @@ system:
         description: Fortitude negates (harmless)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: Creature touched
   description:
@@ -86,12 +105,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
@@ -102,7 +115,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '16'
@@ -116,9 +129,8 @@ system:
       pages: '191'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

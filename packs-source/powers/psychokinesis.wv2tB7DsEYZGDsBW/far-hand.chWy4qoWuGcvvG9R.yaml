@@ -10,7 +10,8 @@ img: icons/magic/unholy/hand-marked-pink.webp
 name: Far Hand
 system:
   actions:
-    - _id: AesxrZ9E7C5RY1qq
+    AesxrZ9E7C5RY1qq:
+      _id: AesxrZ9E7C5RY1qq
       actionType: other
       activation:
         cost: 1
@@ -20,31 +21,46 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: bS1Sv3h8rMHdIIlV
-          cost: 2
-          effectNotes:
-            - +[[@augments.range]] ft. range
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        bS1Sv3h8rMHdIIlV:
+          _id: bS1Sv3h8rMHdIIlV
+          modifiers:
+            VssOnZO0aBAFrJHy:
+              _id: VssOnZO0aBAFrJHy
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
-        - _id: lSM4wy4pUr6Gdjsp
-          cost: 1
-          effectNotes:
-            - +[[@augments.weight]] pounds weight limit
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+        lSM4wy4pUr6Gdjsp:
+          _id: lSM4wy4pUr6Gdjsp
+          modifiers:
+            QdFNZN0XOoP7HowF:
+              _id: QdFNZN0XOoP7HowF
+              formula: 1 * @augments.weight
+              target: charges
           name: Weight
-          requiresFocus: false
       duration:
         concentration: true
         units: minute
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            bS1Sv3h8rMHdIIlV:
+              cost: 2
+              effectNotes:
+                - +[[@augments.range]] ft. range
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: range
+            lSM4wy4pUr6Gdjsp:
+              cost: 1
+              effectNotes:
+                - +[[@augments.weight]] pounds weight limit
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: weight
       img: icons/magic/unholy/hand-marked-pink.webp
       name: Use
       powerAttack:
@@ -55,6 +71,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: A nonmagical, unattended object weighing up to 5 lb.
   description:
@@ -74,12 +91,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -94,7 +105,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '112'
@@ -104,7 +115,6 @@ system:
       pages: '202'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

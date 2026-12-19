@@ -10,7 +10,8 @@ img: icons/magic/light/explosion-beam-impact-silhouette.webp
 name: Eradicate Invisibility
 system:
   actions:
-    - _id: BYHWi446nOQvPMZ1
+    BYHWi446nOQvPMZ1:
+      _id: BYHWi446nOQvPMZ1
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,33 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: 'You and all invisible creatures and objects in a 50-ft.-radius burst centered on you'
+      area: >-
+        You and all invisible creatures and objects in a 50-ft.-radius burst
+        centered on you
+      conditionals:
+        Jy6kL2nO8sP5tU0v:
+          _id: Jy6kL2nO8sP5tU0v
+          modifiers:
+            JldW7v4KtkBFYJPp:
+              _id: JldW7v4KtkBFYJPp
+              formula: 1 * @augments.range
+              target: charges
+          name: Range
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Jy6kL2nO8sP5tU0v:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +5 ft. range and burst radius per purchase; +1 DC per 10 ft.
+                  increase
+              maxUses: null
+              requiresFocus: false
+              tag: range
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -28,22 +53,12 @@ system:
       range:
         units: ft
         value: 50
-      augments:
-        - _id: Jy6kL2nO8sP5tU0v
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+5 ft. range and burst radius per purchase; +1 DC per 10 ft. increase'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Range
-          requiresFocus: false
       save:
         dc: floor(@augments.range / 2)
         description: Reflex negates
         harmless: false
         type: ref
+      sort: 0
       target:
         value: >-
           You and all invisible creatures and objects in a 50-ft.-radius burst
@@ -76,12 +91,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
@@ -92,7 +101,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '109'
@@ -106,7 +115,6 @@ system:
       pages: '41'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

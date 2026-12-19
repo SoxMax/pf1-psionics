@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-teal.webp
 name: Ubiquitous Vision
 system:
   actions:
-    - _id: phv7l4UDa2FGHJNS
+    phv7l4UDa2FGHJNS:
+      _id: phv7l4UDa2FGHJNS
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -57,22 +59,16 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
       empath: 3
       gambler: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
       psion: 3
-      psychic warrior: 3
-      sighted seeker: 3
+      psychicWarrior: 3
+      sightedSeeker: 3
       thug: 3
       voyager: 3
       wilder: 3
@@ -80,7 +76,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '153'
@@ -94,7 +90,6 @@ system:
       pages: '59'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

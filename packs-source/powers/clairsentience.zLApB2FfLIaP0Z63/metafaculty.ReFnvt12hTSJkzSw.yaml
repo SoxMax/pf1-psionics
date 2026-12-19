@@ -10,7 +10,8 @@ img: icons/magic/symbols/star-solid-gold.webp
 name: Metafaculty
 system:
   actions:
-    - _id: fni8SwRlJ8dZoJgL
+    fni8SwRlJ8dZoJgL:
+      _id: fni8SwRlJ8dZoJgL
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -83,12 +85,6 @@ system:
     mental: true
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 9
@@ -96,7 +92,7 @@ system:
   manifestTime:
     units: hour
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '123'
@@ -110,7 +106,6 @@ system:
       pages: '46'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

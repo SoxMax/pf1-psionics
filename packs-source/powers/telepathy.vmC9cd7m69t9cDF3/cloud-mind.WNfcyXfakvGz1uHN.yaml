@@ -10,7 +10,8 @@ img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Cloud Mind
 system:
   actions:
-    - _id: QPGADcxq9bBuXczN
+    QPGADcxq9bBuXczN:
+      _id: QPGADcxq9bBuXczN
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,61 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        N4o5P6q7R8s9T0u1:
+          _id: N4o5P6q7R8s9T0u1
+          modifiers:
+            RiF3XEe5PjbcSqDb:
+              _id: RiF3XEe5PjbcSqDb
+              formula: 6 * @augments.immediate
+              target: charges
+          name: Immediate
+        O5p6Q7r8S9t0U1v2:
+          _id: O5p6Q7r8S9t0U1v2
+          modifiers:
+            mHh7ipbzlj6Bkega:
+              _id: mHh7ipbzlj6Bkega
+              formula: 2 * @augments.targets
+              target: charges
+          name: Targets
+        P6q7R8s9T0u1V2w3:
+          _id: P6q7R8s9T0u1V2w3
+          modifiers:
+            TBi1elz5s16e22ag:
+              _id: TBi1elz5s16e22ag
+              formula: 8 * @augments.mass
+              target: charges
+          name: Mass
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            N4o5P6q7R8s9T0u1:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Manifest this power as an immediate action
+              maxUses: 1
+              requiresFocus: false
+              tag: immediate
+            O5p6Q7r8S9t0U1v2:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.targets]] additional creature(s)
+              maxUses: null
+              requiresFocus: false
+              tag: targets
+            P6q7R8s9T0u1V2w3:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - Affects one creature per manifester level
+              maxUses: 1
+              requiresFocus: false
+              tag: mass
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -29,43 +82,13 @@ system:
         units: close
         value: Close (25 ft. +5 ft./2 levels)
       save:
-        dc: '3*@augments.immediate + @augments.targets + 4*@augments.mass'
+        dc: 3*@augments.immediate + @augments.targets + 4*@augments.mass
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: N4o5P6q7R8s9T0u1
-          name: Immediate
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest this power as an immediate action'
-        - _id: O5p6Q7r8S9t0U1v2
-          name: Targets
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.targets]] additional creature(s)'
-        - _id: P6q7R8s9T0u1V2w3
-          name: Mass
-          cost: 8
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affects one creature per manifester level'
   description:
     value: >-
       <p>You make yourself completely undetectable to the subject by erasing all
@@ -110,7 +133,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -118,18 +141,12 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       empath: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 2
       psion: 2
       thug: 2
@@ -139,7 +156,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '86'
@@ -153,7 +170,6 @@ system:
       pages: '33'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/symbols/rune-sigil-hook-white-red.webp
 name: Disrupting Strikes
 system:
   actions:
-    - _id: cGYWPPXccfMVUDxL
+    cGYWPPXccfMVUDxL:
+      _id: cGYWPPXccfMVUDxL
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -48,12 +50,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
@@ -61,7 +57,7 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '34'
@@ -75,7 +71,6 @@ system:
       pages: '185'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

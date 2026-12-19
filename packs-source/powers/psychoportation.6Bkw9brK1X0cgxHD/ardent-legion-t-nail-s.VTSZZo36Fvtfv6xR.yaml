@@ -10,7 +10,8 @@ img: icons/magic/symbols/runes-star-pentagon-blue.webp
 name: Ardent Legion, T'Nail's
 system:
   actions:
-    - _id: YN6CEZhWvAg0DtcO
+    YN6CEZhWvAg0DtcO:
+      _id: YN6CEZhWvAg0DtcO
       actionType: spellsave
       activation:
         cost: 1
@@ -18,44 +19,67 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Aa1bCc2dEe3fFg4h
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Summon destination: Target collective member instead of manifester'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+      conditionals:
+        Aa1bCc2dEe3fFg4h:
+          _id: Aa1bCc2dEe3fFg4h
+          modifiers:
+            XjqZOFeFbqN6kXWC:
+              _id: XjqZOFeFbqN6kXWC
+              formula: 2 * @augments.redirectDestination
+              target: charges
           name: Redirect Destination
-          requiresFocus: false
-        - _id: Bb2cDd3eEf4gGh5i
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Summon range: Cross planar boundaries'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+        Bb2cDd3eEf4gGh5i:
+          _id: Bb2cDd3eEf4gGh5i
+          modifiers:
+            vJ09ClDz2kwfySBS:
+              _id: vJ09ClDz2kwfySBS
+              formula: 2 * @augments.planarReach
+              target: charges
           name: Planar Reach
-          requiresFocus: false
-        - _id: Cc3dEe4fFg5hHi6j
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+        Cc3dEe4fFg5hHi6j:
+          _id: Cc3dEe4fFg5hHi6j
+          modifiers:
+            KjFXFA7gXWicFUp6:
+              _id: KjFXFA7gXWicFUp6
+              formula: 4 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Aa1bCc2dEe3fFg4h:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Summon destination: Target collective member instead of
+                  manifester
+              maxUses: 1
+              requiresFocus: false
+              tag: redirectDestination
+            Bb2cDd3eEf4gGh5i:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Summon range: Cross planar boundaries'
+              maxUses: 1
+              requiresFocus: false
+              tag: planarReach
+            Cc3dEe4fFg5hHi6j:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
+              tag: immediate
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Ardent Legion, T'Nail's;level=@cl]
+            @Apply[Compendium.pf1-psionics.buffs.Item.Rt6sVw1xXy8zZa3b;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -66,6 +90,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: Willing members of your collective
   description:
@@ -103,12 +128,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       tactician: 9
@@ -117,7 +136,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2012-01-01'
       pages: '50'
@@ -127,7 +146,6 @@ system:
       pages: '160'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

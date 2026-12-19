@@ -10,7 +10,8 @@ img: icons/magic/nature/root-vine-caduceus-healing.webp
 name: Restore Extremity
 system:
   actions:
-    - _id: ScnuozA31R9FqRhd
+    ScnuozA31R9FqRhd:
+      _id: ScnuozA31R9FqRhd
       actionType: spellsave
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Creature touched
   description:
@@ -51,12 +53,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 5
@@ -65,7 +61,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '143'
@@ -75,9 +71,8 @@ system:
       pages: '241'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

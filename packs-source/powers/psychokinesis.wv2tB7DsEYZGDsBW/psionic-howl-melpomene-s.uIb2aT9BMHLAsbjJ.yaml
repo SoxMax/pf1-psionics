@@ -10,7 +10,8 @@ img: icons/magic/sonic/projectile-sound-rings-wave.webp
 name: Psionic Howl, Melpomene's
 system:
   actions:
-    - _id: GGv8chZ4fuHl7C9I
+    GGv8chZ4fuHl7C9I:
+      _id: GGv8chZ4fuHl7C9I
       actionType: spellsave
       activation:
         cost: 1
@@ -18,12 +19,57 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '30 ft. radius burst centered on you'
+      area: 30 ft. radius burst centered on you
+      conditionals:
+        Xm0yZ6dD2gE9hI4j:
+          _id: Xm0yZ6dD2gE9hI4j
+          modifiers:
+            DaSdDnaHmyghaUJE:
+              _id: DaSdDnaHmyghaUJE
+              formula: 1 * @augments.damage
+              target: charges
+            EJALiaa2lKb4FrqA:
+              _id: EJALiaa2lKb4FrqA
+              formula: 1 * @augments.damage
+              target: dc
+            kWfvkbAVVpgBkufW:
+              _id: kWfvkbAVVpgBkufW
+              formula: (@augments.damage)d4
+              subTarget: allDamage
+              target: damage
+          name: Damage
+        Yn1zA7eE3hF0iJ5k:
+          _id: Yn1zA7eE3hF0iJ5k
+          modifiers:
+            unwto59kPix7Bbam:
+              _id: unwto59kPix7Bbam
+              formula: 4 * @augments.selective
+              target: charges
+          name: Selective
       damage:
         parts:
           - formula: 3d4
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Xm0yZ6dD2gE9hI4j:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +1d4 damage per purchase; +1 DC per 2 extra dice
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Yn1zA7eE3hF0iJ5k:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Can exclude any number of allies and/or objects from effect
+              maxUses: 1
+              requiresFocus: false
+              tag: selective
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,33 +77,11 @@ system:
       range:
         units: ft
         value: 30
-      augments:
-        - _id: Xm0yZ6dD2gE9hI4j
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d4
-            dcBonus: 1
-          footerNotes:
-            - '+1d4 damage per purchase; +1 DC per 2 extra dice'
-          img: icons/magic/sonic/projectile-sound-rings-wave.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: Yn1zA7eE3hF0iJ5k
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can exclude any number of allies and/or objects from effect'
-          img: icons/magic/sonic/projectile-sound-rings-wave.webp
-          maxUses: 1
-          name: Selective
-          requiresFocus: false
       save:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 0
       target:
         value: 30 ft. radius burst centered on you
   description:
@@ -93,12 +117,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -107,7 +125,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 14–15
@@ -117,7 +135,6 @@ system:
       pages: 76–77
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -7,19 +7,10 @@ img: icons/magic/lightning/barrier-wall-shield-gray.webp
 name: Intellect Fortress
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
+    H61nSvjw:
+      target: misc
       text: >-
         All damage from psionic powers and psi-like abilities is halved (prior
         to DR/evasion). Duration: [[1 + @item.dFlags.augmentBonus]] round(s)
@@ -27,14 +18,13 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.Vf1Ay9y5Oi3Q1yb8]{Intellect
-      Fortress}</p>
-      <p>All damage from powers and psi-like abilities taken by subjects in the
-      20-ft.-radius area is halved. Powers not subject to power resistance are
-      unaffected.</p>
+      Fortress}</p> <p>All damage from powers and psi-like abilities taken by
+      subjects in the 20-ft.-radius area is halved. Powers not subject to power
+      resistance are unaffected.</p>
   duration:
     end: turnStart
     units: round
-    value: '1 + @item.dFlags.augmentBonus'
+    value: 1 + @item.dFlags.augmentBonus
   flags:
     dictionary:
       augmentBonus: '0'

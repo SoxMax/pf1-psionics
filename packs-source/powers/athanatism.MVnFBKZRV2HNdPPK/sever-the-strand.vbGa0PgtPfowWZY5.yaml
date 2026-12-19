@@ -10,7 +10,8 @@ img: icons/magic/death/weapon-scythe-rune-green.webp
 name: Sever the Strand
 system:
   actions:
-    - _id: oE2Xmf3hUGJGSwxO
+    oE2Xmf3hUGJGSwxO:
+      _id: oE2Xmf3hUGJGSwxO
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One corpse
   description:
@@ -48,12 +50,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 7
@@ -61,13 +57,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '40'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/skills/social/diplomacy-unity-alliance.webp
 name: Empathy
 system:
   actions:
-    - _id: KEhJfIau08a9qY6l
+    KEhJfIau08a9qY6l:
+      _id: KEhJfIau08a9qY6l
       actionType: other
       activation:
         cost: 1
@@ -21,45 +22,62 @@ system:
       ammo:
         type: none
       area: 30-ft.-radius spread centered on you
-      augments:
-        - _id: 5mLgttRyLj36izT9
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
+      conditionals:
+        5mLgttRyLj36izT9:
+          _id: 5mLgttRyLj36izT9
+          modifiers:
+            GBPDglfDcgzezDIc:
+              _id: GBPDglfDcgzezDIc
+              formula: 1 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
-        - _id: hgkgxInVn2aeMPvt
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] hours'
-            - Only concentrate for benefits
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+        hgkgxInVn2aeMPvt:
+          _id: hgkgxInVn2aeMPvt
+          modifiers:
+            IXvt0f9ogeIUmLdC:
+              _id: IXvt0f9ogeIUmLdC
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         concentration: true
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            5mLgttRyLj36izT9:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: range
+            hgkgxInVn2aeMPvt:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] hours'
+                - Only concentrate for benefits
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
       img: icons/skills/social/diplomacy-unity-alliance.webp
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Kp7mNqRs3TvWxYz2;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: 30 + @augments.range
-      notes:
-        footer:
-          - '@PsionicApply[Empathy;level=@cl]'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You detect the surface emotions of any creature you can see that is in
@@ -85,7 +103,7 @@ system:
       hour/level and you need only concentrate to gain the benefit of the
       power.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -93,12 +111,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -112,7 +124,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '103'
@@ -122,7 +134,6 @@ system:
       pages: 192–193
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

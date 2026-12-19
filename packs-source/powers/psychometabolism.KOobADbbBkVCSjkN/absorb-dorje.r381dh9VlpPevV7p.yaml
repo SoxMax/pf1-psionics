@@ -10,7 +10,8 @@ img: icons/weapons/wands/wand-crook-yellow.webp
 name: Absorb Dorje
 system:
   actions:
-    - _id: 9jb9LddacOw68RjY
+    9jb9LddacOw68RjY:
+      _id: 9jb9LddacOw68RjY
       actionType: other
       activation:
         cost: 1
@@ -33,6 +34,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -60,12 +62,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -73,14 +69,14 @@ system:
       genesis: 1
       gifted: 1
       highlord: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
       vitalist: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 4–5
@@ -90,7 +86,6 @@ system:
       pages: '61'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

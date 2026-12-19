@@ -7,24 +7,16 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Precognition, Defensive
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: b3993AIw
+    b3993AIw:
+      _id: b3993AIw
       formula: 1 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: ac
       type: insight
-    - _id: h0es7XF7
+    h0es7XF7:
+      _id: h0es7XF7
       formula: 1 + @item.dFlags.augmentBonus
       operator: add
       priority: 0

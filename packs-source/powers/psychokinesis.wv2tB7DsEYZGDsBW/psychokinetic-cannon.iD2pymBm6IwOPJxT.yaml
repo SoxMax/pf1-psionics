@@ -10,7 +10,8 @@ img: icons/skills/ranged/arrow-flying-white-blue.webp
 name: Psychokinetic Cannon
 system:
   actions:
-    - _id: uaP6493gMtb0lgB8
+    uaP6493gMtb0lgB8:
+      _id: uaP6493gMtb0lgB8
       ability:
         critMult: 2
         critRange: 20
@@ -23,33 +24,48 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: HAeRsuzepxDwXyFn
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Can do full attack with power
-          img: icons/skills/ranged/arrow-flying-white-blue.webp
-          maxUses: 1
-          name: Full Attack
-          requiresFocus: false
-        - _id: 4Q6Dt8ZmJQQdWMiT
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.enhanced]] enhancement bonus to attack & damage
-            - +[[10*@augments.enhanced]] ft. range increment
-          img: icons/skills/ranged/arrow-flying-white-blue.webp
-          maxUses: null
+      conditionals:
+        4Q6Dt8ZmJQQdWMiT:
+          _id: 4Q6Dt8ZmJQQdWMiT
+          modifiers:
+            vAMYZACk8LljubJF:
+              _id: vAMYZACk8LljubJF
+              formula: 4 * @augments.enhanced
+              target: charges
           name: Enhanced
-          requiresFocus: false
+        HAeRsuzepxDwXyFn:
+          _id: HAeRsuzepxDwXyFn
+          modifiers:
+            2XulibB1TSxdG07L:
+              _id: 2XulibB1TSxdG07L
+              formula: 2 * @augments.fullAttack
+              target: charges
+          name: Full Attack
       damage:
         parts:
           - formula: 1d8
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            4Q6Dt8ZmJQQdWMiT:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.enhanced]] enhancement bonus to attack & damage
+                - +[[10*@augments.enhanced]] ft. range increment
+              maxUses: null
+              requiresFocus: false
+              tag: enhanced
+            HAeRsuzepxDwXyFn:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Can do full attack with power
+              maxUses: 1
+              requiresFocus: false
+              tag: fullAttack
       img: icons/skills/ranged/arrow-flying-white-blue.webp
       name: Use
       powerAttack:
@@ -62,6 +78,7 @@ system:
         description: Will negates (harmless, object)
         harmless: false
         type: will
+      sort: 0
       target:
         value: One piece of ammunition or one thrown weapon
   description:
@@ -101,12 +118,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 1
@@ -114,7 +125,7 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '22'
@@ -128,7 +139,6 @@ system:
       pages: '235'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -7,37 +7,36 @@ img: icons/magic/death/skull-horned-goat-pentagram-red.webp
 name: Scales of Damnation
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: qF3nGh8s
-      formula: '2 + @item.dFlags.augmentBonus'
-      operator: add
-      priority: 0
-      target: ac
-      type: insight
-    - _id: pL5mKj2t
-      formula: '2 + @item.dFlags.augmentBonus'
+    pL5mKj2t:
+      _id: pL5mKj2t
+      formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: allSavingThrows
       type: insight
+    qF3nGh8s:
+      _id: qF3nGh8s
+      formula: 2 + @item.dFlags.augmentBonus
+      operator: add
+      priority: 0
+      target: ac
+      type: insight
   contextNotes:
-    - target: misc
+    dpxdGks9:
+      target: misc
       text: >-
-        Bound to spirit world; may give energy (lose HP to extend duration by 1 round per 2 HP) or drain energy (gain insight bonus to AC and saves) as a standard action (Scales of Damnation)
+        Bound to spirit world; may give energy (lose HP to extend duration by 1
+        round per 2 HP) or drain energy (gain insight bonus to AC and saves) as
+        a standard action (Scales of Damnation)
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.spfjCoAxwB98h3KO]{Scales of Damnation}</p>
-      <p>+[[2 + @item.dFlags.augmentBonus]] insight bonus to AC and all saving throws (when energy drained from spirit world). As a standard action: give energy (lose HP to extend duration by 1 round per 2 HP) or drain energy (gain the insight bonus). AC Bonus augment: spend 2 pp + lose 5 HP to increase insight bonus by 1.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.spfjCoAxwB98h3KO]{Scales of
+      Damnation}</p> <p>+[[2 + @item.dFlags.augmentBonus]] insight bonus to AC
+      and all saving throws (when energy drained from spirit world). As a
+      standard action: give energy (lose HP to extend duration by 1 round per 2
+      HP) or drain energy (gain the insight bonus). AC Bonus augment: spend 2 pp
+      + lose 5 HP to increase insight bonus by 1.</p>
   duration:
     end: turnStart
     units: round

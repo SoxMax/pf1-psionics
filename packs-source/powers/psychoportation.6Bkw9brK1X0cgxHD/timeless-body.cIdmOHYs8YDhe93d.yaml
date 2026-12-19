@@ -10,7 +10,8 @@ img: icons/magic/time/day-night-sun-moon.webp
 name: Timeless Body
 system:
   actions:
-    - _id: 1UWGCmreXovU4x9p
+    1UWGCmreXovU4x9p:
+      _id: 1UWGCmreXovU4x9p
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -51,12 +53,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 9
@@ -67,7 +63,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '150'
@@ -81,7 +77,6 @@ system:
       pages: '58'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

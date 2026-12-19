@@ -7,37 +7,31 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Tactile Telekinesis
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Le4xWb
-      formula: '8 + @item.dFlags.augmentBonus'
+    Le4xWb:
+      _id: Le4xWb
+      formula: 8 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: str
       type: enh
-    - _id: Mf5yXc
-      formula: '2 + @item.dFlags.augmentDamage'
+    Mf5yXc:
+      _id: Mf5yXc
+      formula: 2 + @item.dFlags.augmentDamage
       operator: add
       priority: 0
       target: attack
       type: untyped
-    - _id: Ng6zYd
-      formula: '2 + @item.dFlags.augmentDamage'
+    Ng6zYd:
+      _id: Ng6zYd
+      formula: 2 + @item.dFlags.augmentDamage
       operator: add
       priority: 0
       target: damage
       type: untyped
   contextNotes:
-    - target: misc
+    0hTZT86e:
+      target: misc
       text: >-
         +[[8 + @item.dFlags.augmentBonus]] enhancement to Strength (lifting and
         dragging capacity, Strength checks to break objects). Rock throwing
@@ -46,9 +40,8 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.NFeBUyoCvynxb1v6]{Tactile
-      Telekinesis}</p>
-      <p>+[[8 + @item.dFlags.augmentBonus]] enhancement to Strength for
-      lifting/dragging/breaking. Gain rock throwing ability. +[[2 +
+      Telekinesis}</p> <p>+[[8 + @item.dFlags.augmentBonus]] enhancement to
+      Strength for lifting/dragging/breaking. Gain rock throwing ability. +[[2 +
       @item.dFlags.augmentDamage]] circumstance bonus to attack and damage
       rolls.</p>
   duration:

@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-blue.webp
 name: Ectoplasmic Carpet
 system:
   actions:
-    - _id: rbXMqchCDEh0mL0f
+    rbXMqchCDEh0mL0f:
+      _id: rbXMqchCDEh0mL0f
       actionType: other
       activation:
         cost: 1
@@ -18,66 +19,98 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Ek8rJyT5cWmBs9vA:
+          _id: Ek8rJyT5cWmBs9vA
+          modifiers:
+            mciAUTcrPf6cyDgf:
+              _id: mciAUTcrPf6cyDgf
+              formula: 3 * @augments.shield
+              target: charges
+          name: Shield
+        Np1uFzG6dXkLh4qM:
+          _id: Np1uFzG6dXkLh4qM
+          modifiers:
+            EDDMTqsESrwICVfE:
+              _id: EDDMTqsESrwICVfE
+              formula: 4 * @augments.tripping
+              target: charges
+          name: Tripping
+        Qm6sHwD4nVbPf2xC:
+          _id: Qm6sHwD4nVbPf2xC
+          modifiers:
+            OKb1LZlfeTh7jItt:
+              _id: OKb1LZlfeTh7jItt
+              formula: 1 * @augments.restraint
+              target: charges
+          name: Restraint
+        Zt3vKpN7mLqXr8wJ:
+          _id: Zt3vKpN7mLqXr8wJ
+          modifiers:
+            ohzASQswsgo5xOgN:
+              _id: ohzASQswsgo5xOgN
+              formula: 2 * @augments.flying
+              target: charges
+          name: Flying
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ek8rJyT5cWmBs9vA:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Shield carpet grants +[[2 + @augments.shield]] shield bonus vs
+                  ranged
+              maxUses: null
+              requiresFocus: false
+              tag: shield
+            Np1uFzG6dXkLh4qM:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Tripping carpet size upgrade [[@augments.tripping]] (Large at
+                  1, Huge at 2, etc.; larger carpet can trip multiple creatures)
+              maxUses: null
+              requiresFocus: false
+              tag: tripping
+            Qm6sHwD4nVbPf2xC:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.restraint]] to restraint carpet escape/break DCs
+              maxUses: null
+              requiresFocus: false
+              tag: restraint
+            Zt3vKpN7mLqXr8wJ:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Flying carpet size upgrade [[@augments.flying]] (5x10 at 1,
+                  10x10 at 2; each further step +2 squares and +400 lbs.; carpet
+                  10x10+ has duration 1 hr/level)
+              maxUses: null
+              requiresFocus: false
+              tag: flying
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.wR7nKqXtBmLsPvGh;level=@cl;dFlags.augmentBonus=@augments.shield]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: close
         value: Close (25 ft. + 5 ft./level)
-      augments:
-        - _id: Zt3vKpN7mLqXr8wJ
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Flying carpet size upgrade [[@augments.flying]] (5x10 at 1, 10x10 at 2; each
-              further step +2 squares and +400 lbs.; carpet 10x10+ has duration 1 hr/level)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Flying
-          requiresFocus: false
-        - _id: Qm6sHwD4nVbPf2xC
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.restraint]] to restraint carpet escape/break DCs'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Restraint
-          requiresFocus: false
-        - _id: Ek8rJyT5cWmBs9vA
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Shield carpet grants +[[2 + @augments.shield]] shield bonus vs ranged'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Shield
-          requiresFocus: false
-        - _id: Np1uFzG6dXkLh4qM
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Tripping carpet size upgrade [[@augments.tripping]] (Large at 1, Huge at 2,
-              etc.; larger carpet can trip multiple creatures)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Tripping
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Ectoplasmic
-            Carpet;level=@cl;dFlags.augmentBonus=@augments.shield]
       save:
         description: See text
+      sort: 0
       target:
         value: One 5-ft. square of temporarily real carpet
   description:
@@ -157,12 +190,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -174,7 +201,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 9–10
@@ -184,9 +211,8 @@ system:
       pages: 69–70
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

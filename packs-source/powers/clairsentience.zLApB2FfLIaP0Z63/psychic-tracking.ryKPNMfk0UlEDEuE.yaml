@@ -10,7 +10,8 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Psychic Tracking
 system:
   actions:
-    - _id: 1cLelnGXecwuOevV
+    1cLelnGXecwuOevV:
+      _id: 1cLelnGXecwuOevV
       actionType: other
       activation:
         cost: 1
@@ -20,23 +21,32 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: coRntVHAjVv1DAYu
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              +[[2*@augments.amplify]] bonus to Spellcraft when following
-              psychic tracks
-          img: icons/magic/perception/orb-eye-scrying.webp
-          maxUses: null
+      conditionals:
+        coRntVHAjVv1DAYu:
+          _id: coRntVHAjVv1DAYu
+          modifiers:
+            FMmYvBrU1yDZm13H:
+              _id: FMmYvBrU1yDZm13H
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            coRntVHAjVv1DAYu:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[2*@augments.amplify]] bonus to Spellcraft when following
+                  psychic tracks
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/perception/orb-eye-scrying.webp
       name: Use
       powerAttack:
@@ -47,6 +57,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -85,23 +96,17 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 1
-      sighted seeker: 1
+      sightedSeeker: 1
       thug: 1
       voyager: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '23'
@@ -115,7 +120,6 @@ system:
       pages: '235'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

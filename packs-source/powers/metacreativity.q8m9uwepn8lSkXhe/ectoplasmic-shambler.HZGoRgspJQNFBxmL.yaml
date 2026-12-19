@@ -10,7 +10,8 @@ img: icons/magic/nature/elemental-plant-humanoid.webp
 name: Ectoplasmic Shambler
 system:
   actions:
-    - _id: eNZKvwmGKHICgFB5
+    eNZKvwmGKHICgFB5:
+      _id: eNZKvwmGKHICgFB5
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Long (400 ft. + 40 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: One ectoplasmic manifestation of a size equal to ten 10-ft. cubes (S)
   description:
@@ -69,12 +71,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -84,7 +80,7 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 100–101
@@ -98,9 +94,8 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

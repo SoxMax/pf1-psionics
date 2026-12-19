@@ -10,7 +10,8 @@ img: icons/creatures/abilities/wolf-heads-swirl-purple.webp
 name: Cloned Twin
 system:
   actions:
-    - _id: fBkuXBFUzih0pUFH
+    fBkuXBFUzih0pUFH:
+      _id: fBkuXBFUzih0pUFH
       actionType: other
       activation:
         cost: 1
@@ -18,50 +19,81 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: An4jJcO2wF7tTd3m
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration extended to 1 minute/level'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        An4jJcO2wF7tTd3m:
+          _id: An4jJcO2wF7tTd3m
+          modifiers:
+            bk6d2CCco9sGq1hE:
+              _id: bk6d2CCco9sGq1hE
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
-        - _id: Bo5kKdP3xG8uUe4n
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.targets]] additional cloned twin(s)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Bo5kKdP3xG8uUe4n:
+          _id: Bo5kKdP3xG8uUe4n
+          modifiers:
+            iaGibZH8wJnkxtEE:
+              _id: iaGibZH8wJnkxtEE
+              formula: 2 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
-        - _id: Cp6lLeQ4yH9vVf5o
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Twin uses your AC, movement speeds, movement modes, HP, and retains active spells/powers/effects at time of split'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Cp6lLeQ4yH9vVf5o:
+          _id: Cp6lLeQ4yH9vVf5o
+          modifiers:
+            Y6QM60tGUKzunUlB:
+              _id: Y6QM60tGUKzunUlB
+              formula: 4 * @augments.fullClone
+              target: charges
           name: Full Clone
-          requiresFocus: false
-        - _id: Dq7mMfR5zI0wWg6p
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'If reduced to 0 HP, can freely shift consciousness into the twin'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Dq7mMfR5zI0wWg6p:
+          _id: Dq7mMfR5zI0wWg6p
+          modifiers:
+            e1ApXym42XsegvE6:
+              _id: e1ApXym42XsegvE6
+              formula: 2 * @augments.mindShift
+              target: charges
           name: Mind Shift
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            An4jJcO2wF7tTd3m:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Duration extended to 1 minute/level
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
+            Bo5kKdP3xG8uUe4n:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.targets]] additional cloned twin(s)
+              maxUses: null
+              requiresFocus: false
+              tag: targets
+            Cp6lLeQ4yH9vVf5o:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Twin uses your AC, movement speeds, movement modes, HP, and
+                  retains active spells/powers/effects at time of split
+              maxUses: 1
+              requiresFocus: false
+              tag: fullClone
+            Dq7mMfR5zI0wWg6p:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  If reduced to 0 HP, can freely shift consciousness into the
+                  twin
+              maxUses: 1
+              requiresFocus: false
+              tag: mindShift
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -71,6 +103,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: One cloned twin
   description:
@@ -115,30 +148,23 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 3
       psion: 4
-      psychic warrior: 3
+      psychicWarrior: 3
       vitalist: 4
       wilder: 4
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '67'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Elongate Extremities
 system:
   actions:
-    - _id: Grw66ASFVPDj1d7B
+    Grw66ASFVPDj1d7B:
+      _id: Grw66ASFVPDj1d7B
       actionType: other
       activation:
         cost: 1
@@ -20,74 +21,104 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: bLXUV00BZQx4K6OH
-          cost: 2
-          effectNotes: []
-          effects:
-            durationMultiplier: 10
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
-          name: Duration
-          requiresFocus: false
-        - _id: GNTlwhpxQigwPUXs
-          cost: 2
-          effectNotes:
-            - >-
-              +15 speed instead of +5. Can end turn in the same square as a
-              creature that is up to two sizes larger than you.
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
-          name: Longer Legs
-          requiresFocus: false
-        - _id: s3ErZvek20qZDhhu
-          cost: 2
-          effectNotes:
-            - Elongate both arms and legs at the same time.
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
-          name: All Limbs
-          requiresFocus: false
-        - _id: CVGMhB7z2ZccoUWn
-          cost: 2
-          effectNotes:
-            - +10 ft reach instead of +5ft reach
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        CVGMhB7z2ZccoUWn:
+          _id: CVGMhB7z2ZccoUWn
+          modifiers:
+            RsEc60N3pjvksIkg:
+              _id: RsEc60N3pjvksIkg
+              formula: 2 * @augments.longerArms
+              target: charges
           name: Longer Arms
-          requiresFocus: false
-        - _id: UQdfxXP886FAYGLh
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-            - 'Duration: 1 round (cannot be augmented)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        GNTlwhpxQigwPUXs:
+          _id: GNTlwhpxQigwPUXs
+          modifiers:
+            dcSH77Sf38wmCXIc:
+              _id: dcSH77Sf38wmCXIc
+              formula: 2 * @augments.longerLegs
+              target: charges
+          name: Longer Legs
+        UQdfxXP886FAYGLh:
+          _id: UQdfxXP886FAYGLh
+          modifiers:
+            eoSz7Vdcwedz0Dk6:
+              _id: eoSz7Vdcwedz0Dk6
+              formula: 0 * @augments.shortAndPowerful
+              target: charges
           name: Short and Powerful
-          requiresFocus: true
+        bLXUV00BZQx4K6OH:
+          _id: bLXUV00BZQx4K6OH
+          modifiers:
+            FgMJjIQMOMaRaR2r:
+              _id: FgMJjIQMOMaRaR2r
+              formula: 2 * @augments.duration
+              target: charges
+          name: Duration
+        s3ErZvek20qZDhhu:
+          _id: s3ErZvek20qZDhhu
+          modifiers:
+            zEuUGeCXvgSH2ZvQ:
+              _id: zEuUGeCXvgSH2ZvQ
+              formula: 2 * @augments.allLimbs
+              target: charges
+          name: All Limbs
       duration:
         units: minute
         value: '@cl * ifelse(@augments.duration, 10, 1)'
+      flags:
+        pf1-psionics:
+          augments:
+            CVGMhB7z2ZccoUWn:
+              cost: 2
+              effectNotes:
+                - +10 ft reach instead of +5ft reach
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: longerArms
+            GNTlwhpxQigwPUXs:
+              cost: 2
+              effectNotes:
+                - >-
+                  +15 speed instead of +5. Can end turn in the same square as a
+                  creature that is up to two sizes larger than you.
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: longerLegs
+            UQdfxXP886FAYGLh:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+                - 'Duration: 1 round (cannot be augmented)'
+              maxUses: 1
+              requiresFocus: true
+              tag: shortAndPowerful
+            bLXUV00BZQx4K6OH:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
+            s3ErZvek20qZDhhu:
+              cost: 2
+              effectNotes:
+                - Elongate both arms and legs at the same time.
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: allLimbs
       img: icons/magic/control/buff-strength-muscle-damage.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Elongate Extremities
-            (Arms);level=@cl;dFlags.augmentBonus=@augments.longerArms;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Compendium.pf1-psionics.buffs.Item.yG5thVQ8t1utG0Ce;level=@cl;dFlags.augmentBonus=@augments.longerArms;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
           - >-
-            @PsionicApply[Elongate Extremities
-            (Legs);level=@cl;dFlags.augmentBonus=@augments.longerLegs;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Compendium.pf1-psionics.buffs.Item.YGisPIvoxmNPmrRg;level=@cl;dFlags.augmentBonus=@augments.longerLegs;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
       powerAttack:
         critMultiplier: 1
@@ -97,6 +128,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -128,28 +160,21 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 1
-      gifted blade: 1
-      psychic warrior: 1
+      giftedBlade: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 70–71
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

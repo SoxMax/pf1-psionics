@@ -10,7 +10,8 @@ img: icons/magic/nature/root-vine-entangled-hands.webp
 name: Ectoplasmic Cocoon, Mass
 system:
   actions:
-    - _id: EECK6bGiy8mwPGP3
+    EECK6bGiy8mwPGP3:
+      _id: EECK6bGiy8mwPGP3
       actionType: spellsave
       activation:
         cost: 1
@@ -18,35 +19,45 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '20-ft.-radius burst'
+      area: 20-ft.-radius burst
+      conditionals:
+        Tc6wBnF4kDxPq7mR:
+          _id: Tc6wBnF4kDxPq7mR
+          modifiers:
+            Aoc7J2rqLE28uJTK:
+              _id: Aoc7J2rqLE28uJTK
+              formula: 2 * @augments.area
+              target: charges
+          name: Area
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Tc6wBnF4kDxPq7mR:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Burst radius increases to [[20 + 5*@augments.area]] ft.
+              maxUses: null
+              requiresFocus: false
+              tag: area
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Tc6wBnF4kDxPq7mR
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Burst radius increases to [[20 + 5*@augments.area]] ft.'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Area
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: Reflex negates
         harmless: false
         type: ref
+      sort: 0
       target:
         value: 20-ft.-radius burst
   description:
@@ -72,12 +83,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 7
@@ -85,7 +90,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '100'
@@ -99,7 +104,6 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

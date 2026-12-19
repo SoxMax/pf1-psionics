@@ -10,7 +10,8 @@ img: icons/magic/sonic/explosion-shock-sound-wave.webp
 name: Stomp
 system:
   actions:
-    - _id: NF5BHD57WaRnRU12
+    NF5BHD57WaRnRU12:
+      _id: NF5BHD57WaRnRU12
       ability:
         critMult: 2
         critRange: 20
@@ -24,16 +25,18 @@ system:
       ammo:
         type: none
       area: Cone-shaped spread
-      augments:
-        - _id: TNrbIrRvUkl5BR6q
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      areaTemplate:
+        size: '20'
+        type: cone
+      conditionals:
+        TNrbIrRvUkl5BR6q:
+          _id: TNrbIrRvUkl5BR6q
+          modifiers:
+            f1FZWQTmqm0SPqAe:
+              _id: f1FZWQTmqm0SPqAe
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d4
@@ -41,10 +44,17 @@ system:
               - nonlethal
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            TNrbIrRvUkl5BR6q:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-sound-wave.webp
-      measureTemplate:
-        size: '20'
-        type: cone
       name: Use
       notes:
         footer:
@@ -60,6 +70,7 @@ system:
         description: Reflex negates
         harmless: false
         type: ref
+      sort: 0
   description:
     value: >-
       <p>Your foot stomp precipitates a psychokinetic shock wave that travels
@@ -83,21 +94,15 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
-      psychic warrior: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '146'
@@ -111,7 +116,6 @@ system:
       pages: '56'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/weapons/ammunition/arrows-barbed-white.webp
 name: Bolt
 system:
   actions:
-    - _id: HcGazRUQUcArUkp7
+    HcGazRUQUcArUkp7:
+      _id: HcGazRUQUcArUkp7
       actionType: other
       activation:
         cost: 1
@@ -20,20 +21,29 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: fnjWmkeAHk5BO4pc
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/weapons/ammunition/arrows-barbed-white.webp
-          maxUses: null
+      conditionals:
+        fnjWmkeAHk5BO4pc:
+          _id: fnjWmkeAHk5BO4pc
+          modifiers:
+            cUi5kyjYAdX90gd7:
+              _id: cUi5kyjYAdX90gd7
+              formula: 3 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
       effect: A normal bolt, arrow, or sling bullet
+      flags:
+        pf1-psionics:
+          augments:
+            fnjWmkeAHk5BO4pc:
+              cost: 3
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/weapons/ammunition/arrows-barbed-white.webp
       name: Use
       powerAttack:
@@ -44,6 +54,7 @@ system:
         value: '0'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You create [[(2 + @augments.amplify)d4]] ectoplasmic crossbow bolts,
@@ -62,12 +73,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 1
@@ -78,7 +83,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '82'
@@ -92,9 +97,8 @@ system:
       pages: 30–31
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

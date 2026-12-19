@@ -10,7 +10,8 @@ img: icons/magic/light/explosion-star-glow-silhouette.webp
 name: Blinding Flash
 system:
   actions:
-    - _id: uegq7VElApvPRyGS
+    uegq7VElApvPRyGS:
+      _id: uegq7VElApvPRyGS
       ability:
         critMult: 2
         critRange: 20
@@ -23,33 +24,48 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: zJdAL3H3aREGekZG
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/light/explosion-star-glow-silhouette.webp
-          maxUses: null
-          name: Duration
-          requiresFocus: false
-        - _id: geoFSwo7asKnF6lE
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '@PsionicCondition[blind;duration=1+@augments.duration]'
-          img: icons/magic/light/explosion-star-glow-silhouette.webp
-          maxUses: 1
+      conditionals:
+        geoFSwo7asKnF6lE:
+          _id: geoFSwo7asKnF6lE
+          modifiers:
+            sW3go4GjCWyznqGq:
+              _id: sW3go4GjCWyznqGq
+              formula: 4 * @augments.blind
+              target: charges
           name: Blind
-          requiresFocus: false
+        zJdAL3H3aREGekZG:
+          _id: zJdAL3H3aREGekZG
+          modifiers:
+            xsJTK6Ykq9pqr0uk:
+              _id: xsJTK6Ykq9pqr0uk
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         units: round
         value: 1 + @augments.duration
+      flags:
+        pf1-psionics:
+          augments:
+            geoFSwo7asKnF6lE:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - '@Condition[blind;duration=1+@augments.duration]'
+              maxUses: 1
+              requiresFocus: false
+              tag: blind
+            zJdAL3H3aREGekZG:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: duration
       name: Use
       notes:
         footer:
-          - '@PsionicCondition[dazzled;duration=1+@augments.duration]'
+          - '@Condition[dazzled;duration=1+@augments.duration]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -61,6 +77,7 @@ system:
         description: Fortitude Negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -83,26 +100,20 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 0
       gambler: 0
       psion: 0
-      psychic warrior: 0
-      sighted seeker: 1
+      psychicWarrior: 0
+      sightedSeeker: 1
       thug: 0
       wilder: 0
   level: 0
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '17'
@@ -116,7 +127,6 @@ system:
       pages: '167'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/nature/leaf-armor-scale-green.webp
 name: Adapt Body
 system:
   actions:
-    - _id: tuoXc9SXYHrP4QYw
+    tuoXc9SXYHrP4QYw:
+      _id: tuoXc9SXYHrP4QYw
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -60,18 +62,12 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
       empath: 5
       psion: 5
-      psychic warrior: 5
+      psychicWarrior: 5
       tactician: 5
       vitalist: 5
       wilder: 5
@@ -79,7 +75,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '75'
@@ -93,7 +89,6 @@ system:
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

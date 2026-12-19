@@ -10,7 +10,8 @@ img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
 name: Physical Acceleration
 system:
   actions:
-    - _id: A3lgYAKUKjcgKEYn
+    A3lgYAKUKjcgKEYn:
+      _id: A3lgYAKUKjcgKEYn
       actionType: other
       activation:
         cost: 1
@@ -18,24 +19,34 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Sf8bBuH1pY6mMw3f
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Sf8bBuH1pY6mMw3f:
+          _id: Sf8bBuH1pY6mMw3f
+          modifiers:
+            aMh0E3EtheERIfZ5:
+              _id: aMh0E3EtheERIfZ5
+              formula: 6 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Sf8bBuH1pY6mMw3f:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
+              tag: swift
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Physical Acceleration;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.7u3OJMwt9FwxyvUa;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -44,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -88,20 +100,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 3
       empath: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
-      sighted seeker: 4
+      psychicWarrior: 3
+      sightedSeeker: 4
       thug: 3
       vitalist: 4
       voyager: 3
@@ -109,7 +115,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '21'
@@ -135,7 +141,6 @@ system:
       pages: 49–50
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/weapons/daggers/dagger-glowing-white.webp
 name: Absorb Weapon
 system:
   actions:
-    - _id: otMiv3eGwD0RmyXZ
+    otMiv3eGwD0RmyXZ:
+      _id: otMiv3eGwD0RmyXZ
       actionType: other
       activation:
         cost: 1
@@ -20,39 +21,60 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 2tJIB8Uq1MpWApym
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: null
-          name: Weight
-          requiresFocus: false
-        - _id: P1vHyO9LwhOsqHAU
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Absorb a shield or armor instead of a weapon
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Protection
-          requiresFocus: false
-        - _id: 1JlU6ySvSF5RnoAv
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +1 item asbsorbed
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
+      conditionals:
+        1JlU6ySvSF5RnoAv:
+          _id: 1JlU6ySvSF5RnoAv
+          modifiers:
+            bgXML4uWxiRXKJaU:
+              _id: bgXML4uWxiRXKJaU
+              formula: 2 * @augments.quantity
+              target: charges
           name: Quantity
-          requiresFocus: false
+        2tJIB8Uq1MpWApym:
+          _id: 2tJIB8Uq1MpWApym
+          modifiers:
+            xLbLrE9e2iS1cmge:
+              _id: xLbLrE9e2iS1cmge
+              formula: 1 * @augments.weight
+              target: charges
+          name: Weight
+        P1vHyO9LwhOsqHAU:
+          _id: P1vHyO9LwhOsqHAU
+          modifiers:
+            ePs9zC6kvxXGp8Cf:
+              _id: ePs9zC6kvxXGp8Cf
+              formula: 2 * @augments.protection
+              target: charges
+          name: Protection
       duration:
         units: spec
         value: Until discharged; up to 24 hours
+      flags:
+        pf1-psionics:
+          augments:
+            1JlU6ySvSF5RnoAv:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +1 item asbsorbed
+              maxUses: 1
+              requiresFocus: false
+              tag: quantity
+            2tJIB8Uq1MpWApym:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: weight
+            P1vHyO9LwhOsqHAU:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Absorb a shield or armor instead of a weapon
+              maxUses: 1
+              requiresFocus: false
+              tag: protection
       img: icons/weapons/daggers/dagger-glowing-white.webp
       name: Use
       powerAttack:
@@ -63,6 +85,7 @@ system:
         value: Touch
       save:
         description: None (object)
+      sort: 0
       target:
         value: One weapon weighing up to [[15 + (+5*@augments.weight)]] lbs.
   description:
@@ -102,22 +125,16 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '34'
@@ -131,7 +148,6 @@ system:
       pages: 158–159
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

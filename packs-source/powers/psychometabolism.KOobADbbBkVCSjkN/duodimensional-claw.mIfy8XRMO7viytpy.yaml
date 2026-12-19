@@ -10,7 +10,8 @@ img: icons/magic/movement/trail-streak-zigzag-yellow.webp
 name: Duodimensional Claw
 system:
   actions:
-    - _id: uk1CvQrPreyLQoWY
+    uk1CvQrPreyLQoWY:
+      _id: uk1CvQrPreyLQoWY
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -49,20 +51,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '99'
@@ -76,7 +72,6 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

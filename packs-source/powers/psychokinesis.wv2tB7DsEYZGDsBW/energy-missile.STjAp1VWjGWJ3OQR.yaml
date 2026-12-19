@@ -10,7 +10,8 @@ img: icons/magic/unholy/projectile-bolts-salvo-pink.webp
 name: Energy Missile
 system:
   actions:
-    - _id: FR6h3Xl1MkjZLC1X
+    FR6h3Xl1MkjZLC1X:
+      _id: FR6h3Xl1MkjZLC1X
       ability:
         critMult: 2
         critRange: 20
@@ -23,16 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: dr03TBtwzheEDaCj
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        dr03TBtwzheEDaCj:
+          _id: dr03TBtwzheEDaCj
+          modifiers:
+            bKbjrPVhsCNueGW3:
+              _id: bKbjrPVhsCNueGW3
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (3+@augments.damage)d6+(3+@augments.damage)
@@ -44,6 +44,16 @@ system:
         instead of a Reflex save.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            dr03TBtwzheEDaCj:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/water/projectile-ice-snowball.webp
       name: Cold
       powerAttack:
@@ -54,12 +64,14 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 0
       tag: cold
       target:
         value: >-
           Up to five creatures or unattended objects; no two targets can be more
           than 15 ft. apart.
-    - _id: vNgsOf2hXSBD5U0j
+    FsT6Ch1wGToZ06Lo:
+      _id: FsT6Ch1wGToZ06Lo
       ability:
         critMult: 2
         critRange: 20
@@ -72,114 +84,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: dr03TBtwzheEDaCj
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        dr03TBtwzheEDaCj:
+          _id: dr03TBtwzheEDaCj
+          modifiers:
+            R21IhsQlbIhAErx9:
+              _id: R21IhsQlbIhAErx9
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (3+@augments.damage)d6
-            types:
-              - electric
-      description: >-
-        <p>Manifesting a missile of this energy type provides a +2 bonus to the
-        save DC and a +2 bonus on manifester level checks for the purpose of
-        overcoming power resistance.</p>
-      duration:
-        units: inst
-      img: icons/magic/lightning/orb-ball-blue.webp
-      name: Electricity
-      notes:
-        effect:
-          - +2 vs power resistance
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      save:
-        dc: 2+floor(@augments.damage / 2)
-        description: Reflex half
-        harmless: false
-        type: ref
-      tag: electric
-      target:
-        value: >-
-          Up to five creatures or unattended objects; no two targets can be more
-          than 15 ft. apart.
-    - _id: SN7eipwtoUbdocOE
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: dr03TBtwzheEDaCj
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (3+@augments.damage)d6+(3+@augments.damage)
-            types:
-              - cold
-      description: <p>A missile of this energy type deals +1 point of damage per die.</p>
-      duration:
-        units: inst
-      img: icons/magic/fire/projectile-fireball-orange-yellow.webp
-      name: Fire
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Reflex half
-        harmless: false
-        type: ref
-      tag: fire
-      target:
-        value: >-
-          Up to five creatures or unattended objects; no two targets can be more
-          than 15 ft. apart.
-    - _id: FsT6Ch1wGToZ06Lo
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: dr03TBtwzheEDaCj
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (3+@augments.damage)d6-(3+@augments.damage)
@@ -187,6 +100,16 @@ system:
               - sonic
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            dr03TBtwzheEDaCj:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -200,21 +123,132 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
       target:
         value: >-
           Up to five creatures or unattended objects; no two targets can be more
           than 15 ft. apart.
-  augments:
-    - _id: dr03TBtwzheEDaCj
-      cost: 1
-      effects:
-        damageBonus: 1d6
-        dcBonus: 0.5
-      img: icons/magic/unholy/projectile-fireball-green.webp
-      maxUses: null
-      name: Damage
-      requiresFocus: false
+    SN7eipwtoUbdocOE:
+      _id: SN7eipwtoUbdocOE
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        dr03TBtwzheEDaCj:
+          _id: dr03TBtwzheEDaCj
+          modifiers:
+            4SgUqQ7huYhrzctQ:
+              _id: 4SgUqQ7huYhrzctQ
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (3+@augments.damage)d6+(3+@augments.damage)
+            types:
+              - cold
+      description: <p>A missile of this energy type deals +1 point of damage per die.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            dr03TBtwzheEDaCj:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/fire/projectile-fireball-orange-yellow.webp
+      name: Fire
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Reflex half
+        harmless: false
+        type: ref
+      sort: 200000
+      tag: fire
+      target:
+        value: >-
+          Up to five creatures or unattended objects; no two targets can be more
+          than 15 ft. apart.
+    vNgsOf2hXSBD5U0j:
+      _id: vNgsOf2hXSBD5U0j
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        dr03TBtwzheEDaCj:
+          _id: dr03TBtwzheEDaCj
+          modifiers:
+            bNykbtzdRQpQPNkK:
+              _id: bNykbtzdRQpQPNkK
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (3+@augments.damage)d6
+            types:
+              - electric
+      description: >-
+        <p>Manifesting a missile of this energy type provides a +2 bonus to the
+        save DC and a +2 bonus on manifester level checks for the purpose of
+        overcoming power resistance.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            dr03TBtwzheEDaCj:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/lightning/orb-ball-blue.webp
+      name: Electricity
+      notes:
+        effect:
+          - +2 vs power resistance
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      save:
+        dc: 2+floor(@augments.damage / 2)
+        description: Reflex half
+        harmless: false
+        type: ref
+      sort: 100000
+      tag: electric
+      target:
+        value: >-
+          Up to five creatures or unattended objects; no two targets can be more
+          than 15 ft. apart.
   description:
     value: >-
       <p>You release a powerful missile of your active energy type (cold,
@@ -261,12 +295,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -275,7 +303,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '106'
@@ -289,7 +317,6 @@ system:
       pages: 39–40
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

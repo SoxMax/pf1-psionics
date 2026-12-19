@@ -10,7 +10,8 @@ img: icons/magic/air/wind-stream-blue-gray.webp
 name: Slip the Bonds
 system:
   actions:
-    - _id: CMwEZYQp9y9isbqg
+    CMwEZYQp9y9isbqg:
+      _id: CMwEZYQp9y9isbqg
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -56,20 +58,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
       gambler: 4
-      gifted blade: 4
+      giftedBlade: 4
       marksman: 4
       psion: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       tactician: 4
       thug: 4
       voyager: 4
@@ -78,7 +74,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '146'
@@ -92,7 +88,6 @@ system:
       pages: '56'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

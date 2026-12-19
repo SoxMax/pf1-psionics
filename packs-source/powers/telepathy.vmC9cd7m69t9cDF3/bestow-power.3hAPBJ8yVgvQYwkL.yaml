@@ -10,7 +10,8 @@ img: icons/magic/unholy/hands-cloud-light-pink.webp
 name: Bestow Power
 system:
   actions:
-    - _id: Ts2YFyJL7xvHgNLt
+    Ts2YFyJL7xvHgNLt:
+      _id: Ts2YFyJL7xvHgNLt
       actionType: other
       activation:
         cost: 1
@@ -20,18 +21,27 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: IBFebfdZnm8zYKHq
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/hands-cloud-light-pink.webp
-          maxUses: null
+      conditionals:
+        IBFebfdZnm8zYKHq:
+          _id: IBFebfdZnm8zYKHq
+          modifiers:
+            uOxlmIa1vUB5ezRZ:
+              _id: uOxlmIa1vUB5ezRZ
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            IBFebfdZnm8zYKHq:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       img: icons/magic/unholy/hands-cloud-light-pink.webp
       name: Use
       powerAttack:
@@ -42,6 +52,7 @@ system:
         value: '20'
       save:
         description: None
+      sort: 0
       target:
         value: One psionic creature
   description:
@@ -62,7 +73,7 @@ system:
       For every 3 additional power points you spend, the subject gains 2
       additional power points.</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -70,12 +81,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -84,7 +89,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '81'
@@ -94,7 +99,6 @@ system:
       pages: '166'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

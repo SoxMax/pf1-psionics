@@ -7,28 +7,23 @@ img: icons/magic/death/skull-sand-white-yellow.webp
 name: Cold of the Grave
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
+    NYE3W0q4:
+      target: misc
+      text: May choose whether morale effects apply (Cold of the Grave)
+    SBFZPtof:
+      target: misc
       text: >-
-        Immune to pain and emotion effects; reduce all mental ability damage taken by 2 (Cold of the Grave)
-    - target: misc
-      text: >-
-        May choose whether morale effects apply (Cold of the Grave)
+        Immune to pain and emotion effects; reduce all mental ability damage
+        taken by 2 (Cold of the Grave)
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.NWqxoUSoMCOyXFWw]{Cold of the Grave}</p>
-      <p>Immune to pain and emotion effects. Reduce all mental ability damage taken by 2 (or 3 with Mental Reduction augment). You may choose whether morale effects affect you. Augment: Physical Reduction reduces physical damage taken by 2.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.NWqxoUSoMCOyXFWw]{Cold of the
+      Grave}</p> <p>Immune to pain and emotion effects. Reduce all mental
+      ability damage taken by 2 (or 3 with Mental Reduction augment). You may
+      choose whether morale effects affect you. Augment: Physical Reduction
+      reduces physical damage taken by 2.</p>
   duration:
     end: turnStart
     units: minute

@@ -10,7 +10,8 @@ img: icons/magic/symbols/question-stone-yellow.webp
 name: Augured Answer
 system:
   actions:
-    - _id: YDMoUAGhhYgl7VC2
+    YDMoUAGhhYgl7VC2:
+      _id: YDMoUAGhhYgl7VC2
       actionType: other
       activation:
         cost: 10
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -56,24 +58,18 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
       psion: 4
-      sighted seeker: 4
+      sightedSeeker: 4
       voyager: 4
       wilder: 4
   level: 4
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '79'
@@ -87,7 +83,6 @@ system:
       pages: '29'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

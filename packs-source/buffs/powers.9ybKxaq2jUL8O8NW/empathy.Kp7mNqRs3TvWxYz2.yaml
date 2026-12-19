@@ -7,46 +7,41 @@ img: icons/skills/social/diplomacy-unity-alliance.webp
 name: Empathy
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Bq8nOr4S
+    Bq8nOr4S:
+      _id: Bq8nOr4S
       formula: '2'
       operator: add
       priority: 0
-      target: skill.blf
+      target: skill.bluff
       type: insight
-    - _id: Cr9oPs5T
+    Cr9oPs5T:
+      _id: Cr9oPs5T
       formula: '2'
       operator: add
       priority: 0
-      target: skill.dip
+      target: skill.diplomacy
       type: insight
-    - _id: Ds0pQt6U
+    Ds0pQt6U:
+      _id: Ds0pQt6U
       formula: '2'
       operator: add
       priority: 0
-      target: skill.int
+      target: skill.intimidate
       type: insight
-    - _id: Et1qRu7V
+    Et1qRu7V:
+      _id: Et1qRu7V
       formula: '2'
       operator: add
       priority: 0
-      target: skill.sen
+      target: skill.senseMotive
       type: insight
-  contextNotes: []
+  contextNotes: {}
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.B3mTkwSo1FkG9Lw0]{Empathy}</p>
-      <p>+2 insight bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks (applies in the round after ceasing concentration).</p>
+      <p>+2 insight bonus on Bluff, Diplomacy, Intimidate, and Sense Motive
+      checks (applies in the round after ceasing concentration).</p>
   duration:
     end: turnStart
     units: minute

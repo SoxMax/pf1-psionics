@@ -7,29 +7,23 @@ img: icons/magic/unholy/hand-weapon-glow-black-green.webp
 name: Fettering the Shade
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: >-
-        Item touched gains the ghost touch property (Fettering the Shade)
+    xSQL6Z78:
+      target: misc
+      text: Item touched gains the ghost touch property (Fettering the Shade)
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.8VnCpCKWmWeAhCZW]{Fettering the Shade}</p>
-      <p>The item touched gains the ghost touch special property. Weapon Enhancement augment: weapon also gains one +1 weapon special ability or +1 bonus on one combat maneuver type. Armor Enhancement augment: armor or shield also gains one +1 armor or shield special ability.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.8VnCpCKWmWeAhCZW]{Fettering
+      the Shade}</p> <p>The item touched gains the ghost touch special property.
+      Weapon Enhancement augment: weapon also gains one +1 weapon special
+      ability or +1 bonus on one combat maneuver type. Armor Enhancement
+      augment: armor or shield also gains one +1 armor or shield special
+      ability.</p>
   duration:
     end: turnStart
     units: minute
-    value: '10 * @item.level'
+    value: 10 * @item.level
   flags:
     dictionary:
       augmentBonus: '0'

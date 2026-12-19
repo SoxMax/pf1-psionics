@@ -10,7 +10,8 @@ img: icons/magic/air/wind-tornado-funnel-blue.webp
 name: Windtunnel
 system:
   actions:
-    - _id: vrdshe9OHMiB4fG7
+    vrdshe9OHMiB4fG7:
+      _id: vrdshe9OHMiB4fG7
       actionType: other
       activation:
         cost: 1
@@ -18,9 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Nc6oP2tT8wU5xY0z:
+          _id: Nc6oP2tT8wU5xY0z
+          modifiers:
+            fjtoYq8a3uqQScC9:
+              _id: fjtoYq8a3uqQScC9
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Nc6oP2tT8wU5xY0z:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.range]] x 10 ft. additional range increment per
+                  purchase
+              maxUses: null
+              requiresFocus: false
+              tag: range
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -28,19 +51,9 @@ system:
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Nc6oP2tT8wU5xY0z
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.range]] x 10 ft. additional range increment per purchase'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Range
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: A short tunnel of fast-moving air that you can point.
   description:
@@ -63,12 +76,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 2
@@ -76,7 +83,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 18–19
@@ -86,7 +93,6 @@ system:
       pages: '85'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

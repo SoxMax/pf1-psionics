@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Escape Detection
 system:
   actions:
-    - _id: CvfZMGTiTaUlJxyf
+    CvfZMGTiTaUlJxyf:
+      _id: CvfZMGTiTaUlJxyf
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -50,28 +52,22 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
       empath: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       seer: 3
-      sighted seeker: 3
+      sightedSeeker: 3
       thug: 3
       voyager: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '109'
@@ -85,7 +81,6 @@ system:
       pages: '41'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

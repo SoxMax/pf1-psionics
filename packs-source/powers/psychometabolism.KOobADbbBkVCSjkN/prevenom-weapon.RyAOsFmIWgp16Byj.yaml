@@ -10,7 +10,8 @@ img: icons/weapons/daggers/dagger-poisoned.webp
 name: Prevenom Weapon
 system:
   actions:
-    - _id: qaZpZH1KlrVEV6Q9
+    qaZpZH1KlrVEV6Q9:
+      _id: qaZpZH1KlrVEV6Q9
       actionType: other
       activation:
         cost: 1
@@ -20,16 +21,25 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: sVavJz6U1YsEPzMO
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/weapons/daggers/dagger-poisoned.webp
-          maxUses: null
+      conditionals:
+        sVavJz6U1YsEPzMO:
+          _id: sVavJz6U1YsEPzMO
+          modifiers:
+            X54HaOaNf7ba1237:
+              _id: X54HaOaNf7ba1237
+              formula: 3 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+      flags:
+        pf1-psionics:
+          augments:
+            sVavJz6U1YsEPzMO:
+              cost: 3
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: duration
       img: icons/weapons/daggers/dagger-poisoned.webp
       name: Use
       powerAttack:
@@ -40,6 +50,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Weapon touched
   description:
@@ -58,23 +69,17 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '134'
@@ -88,9 +93,8 @@ system:
       pages: '51'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

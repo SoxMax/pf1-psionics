@@ -8,17 +8,11 @@ name: Touchsight
 system:
   active: false
   changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: true
-    seeInvisibility: true
+    - seeInDarkness
+    - seeInvisibility
   contextNotes:
-    - target: misc
+    Xa5K4hBi:
+      target: misc
       text: >-
         Telekinetic touchsight field emanates [[60 + 10 *
         @item.dFlags.augmentBonus]] ft. Ignore invisibility, darkness, and

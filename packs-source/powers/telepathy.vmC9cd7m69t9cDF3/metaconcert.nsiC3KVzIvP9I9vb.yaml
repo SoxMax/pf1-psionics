@@ -10,7 +10,8 @@ img: icons/magic/control/energy-stream-link-large-teal.webp
 name: Metaconcert
 system:
   actions:
-    - _id: JkEKFz9tpCJh33Bv
+    JkEKFz9tpCJh33Bv:
+      _id: JkEKFz9tpCJh33Bv
       actionType: other
       activation:
         cost: 1
@@ -18,10 +19,33 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        C0d1E2f3G4h5I6j7:
+          _id: C0d1E2f3G4h5I6j7
+          modifiers:
+            gOyHK03u3xWyULlf:
+              _id: gOyHK03u3xWyULlf
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         dismiss: true
         units: minute
         value: '@cl + @augments.duration'
+      flags:
+        pf1-psionics:
+          augments:
+            C0d1E2f3G4h5I6j7:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration: [[@cl + @augments.duration]] minutes;
+                  +[[floor(@augments.duration / 2)]] max members; range/radius
+                  +[[5 * floor(@augments.duration / 2)]] ft.
+              maxUses: null
+              requiresFocus: false
+              tag: duration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,19 +55,9 @@ system:
         value: 20
       save:
         description: None
+      sort: 0
       target:
         value: You and up to five other willing psionic creatures in range; see text
-      augments:
-        - _id: C0d1E2f3G4h5I6j7
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl + @augments.duration]] minutes; +[[floor(@augments.duration / 2)]] max members; range/radius +[[5 * floor(@augments.duration / 2)]] ft.'
   description:
     value: >-
       <p>You link your psychic might with other psionic creatures, creating a
@@ -144,7 +158,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -152,23 +166,17 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
-      psychic warrior: 5
+      psychicWarrior: 5
       tactician: 5
       telepath: 5
   level: 5
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 122–123
@@ -182,7 +190,6 @@ system:
       pages: '46'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

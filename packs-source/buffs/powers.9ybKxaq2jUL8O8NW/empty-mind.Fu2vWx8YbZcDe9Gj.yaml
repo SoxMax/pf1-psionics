@@ -7,28 +7,20 @@ img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Empty Mind
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Hk3xYz9A
-      formula: '2 + @item.dFlags.augmentBonus'
+    Hk3xYz9A:
+      _id: Hk3xYz9A
+      formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: willSave
       type: untyped
-  contextNotes: []
+  contextNotes: {}
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.JbsytK5t4zYK0lUU]{Empty Mind}</p>
-      <p>+[[2 + @item.dFlags.augmentBonus]] bonus on all Will saves until your next action.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.JbsytK5t4zYK0lUU]{Empty
+      Mind}</p> <p>+[[2 + @item.dFlags.augmentBonus]] bonus on all Will saves
+      until your next action.</p>
   duration:
     end: turnStart
     units: round

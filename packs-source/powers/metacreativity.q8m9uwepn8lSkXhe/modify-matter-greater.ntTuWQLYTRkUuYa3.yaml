@@ -10,7 +10,8 @@ img: icons/magic/symbols/elements-air-earth-fire-water.webp
 name: Modify Matter, Greater
 system:
   actions:
-    - _id: Xe1miQxtbPcNNCr6
+    Xe1miQxtbPcNNCr6:
+      _id: Xe1miQxtbPcNNCr6
       actionType: other
       activation:
         cost: 1
@@ -22,6 +23,7 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      sort: 0
       target:
         value: Up to 100 cu. ft./level
   description:
@@ -37,12 +39,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 6
@@ -50,7 +46,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '130'
@@ -64,9 +60,8 @@ system:
       pages: '49'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

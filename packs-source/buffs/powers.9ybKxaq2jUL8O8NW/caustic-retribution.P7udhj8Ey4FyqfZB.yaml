@@ -7,23 +7,15 @@ img: icons/magic/unholy/projectile-missile-green.webp
 name: Caustic Retribution
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: kwBzPmRq
+    kwBzPmRq:
+      _id: kwBzPmRq
       formula: '10'
       target: eres.acid
       type: untyped
   contextNotes:
-    - target: misc
+    STh4azrw:
+      target: misc
       text: >-
         When struck by a melee attack, the attacker must succeed at a Reflex
         save or take [[3 + @item.dFlags.augmentBonus]]d6 acid damage (-4 save
@@ -33,8 +25,8 @@ system:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.P7udhj8Ey4FyqfZB]{Caustic
       Retribution}</p><p>Acid resistance 10. Melee attackers take [[3 +
-      @item.dFlags.augmentBonus]]d6 acid (Reflex negates; -4 if natural
-      weapon). Bleed damage triggers same on adjacent creatures.</p>
+      @item.dFlags.augmentBonus]]d6 acid (Reflex negates; -4 if natural weapon).
+      Bleed damage triggers same on adjacent creatures.</p>
   duration:
     end: turnStart
     units: round

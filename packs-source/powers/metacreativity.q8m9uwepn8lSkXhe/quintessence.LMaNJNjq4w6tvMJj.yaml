@@ -10,7 +10,8 @@ img: icons/commodities/gems/gem-faceted-diamond-silver-.webp
 name: Quintessence
 system:
   actions:
-    - _id: bOErX0OsQqCruqtx
+    bOErX0OsQqCruqtx:
+      _id: bOErX0OsQqCruqtx
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: 0
       save:
         description: None
+      sort: 0
       target:
         value: 1-inch-diameter dollop of quintessence; see text
   description:
@@ -78,12 +80,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -92,7 +88,7 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '140'
@@ -106,9 +102,8 @@ system:
       pages: '53'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

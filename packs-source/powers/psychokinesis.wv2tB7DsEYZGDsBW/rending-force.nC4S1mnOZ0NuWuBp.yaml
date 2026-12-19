@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Rending Force
 system:
   actions:
-    - _id: 0y7YnXsAM3kPQH2a
+    0y7YnXsAM3kPQH2a:
+      _id: 0y7YnXsAM3kPQH2a
       ability:
         critMult: 2
         critRange: 20
@@ -21,12 +22,86 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Ap3bC9gG5jH2kL7m:
+          _id: Ap3bC9gG5jH2kL7m
+          modifiers:
+            e0uiH8pAd6Olpg7a:
+              _id: e0uiH8pAd6Olpg7a
+              formula: 2 * @augments.easierDismember
+              target: charges
+          name: Easier Dismember
+        Bq4cD0hH6kI3lM8n:
+          _id: Bq4cD0hH6kI3lM8n
+          modifiers:
+            8mopqunmMTJthDtq:
+              _id: 8mopqunmMTJthDtq
+              formula: 2 * @augments.sickened
+              target: charges
+          name: Sickened
+        Cr5dE1iI7lJ4mN9o:
+          _id: Cr5dE1iI7lJ4mN9o
+          modifiers:
+            QKIeQcgbRA4x5bxt:
+              _id: QKIeQcgbRA4x5bxt
+              formula: 1 * @augments.damage
+              target: charges
+            mqoiSflhFqAv8DG8:
+              _id: mqoiSflhFqAv8DG8
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+          name: Damage
+        Zo2aB8fF4iG1jK6l:
+          _id: Zo2aB8fF4iG1jK6l
+          modifiers:
+            BaxMjFZHur8QuiWi:
+              _id: BaxMjFZHur8QuiWi
+              formula: 2 * @augments.largerDice
+              target: charges
+          name: Larger Dice
       damage:
         parts:
           - formula: 9d6
           - formula: 9d6
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ap3bC9gG5jH2kL7m:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Limb removed if damage reduces target below 1/4 HP (instead of
+                  1/2)
+              maxUses: 1
+              requiresFocus: false
+              tag: easierDismember
+            Bq4cD0hH6kI3lM8n:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Target is also sickened if a limb is removed
+              maxUses: 1
+              requiresFocus: false
+              tag: sickened
+            Cr5dE1iI7lJ4mN9o:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Zo2aB8fF4iG1jK6l:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d8
+              maxUses: 1
+              requiresFocus: false
+              tag: largerDice
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -34,51 +109,11 @@ system:
       range:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
-      augments:
-        - _id: Zo2aB8fF4iG1jK6l
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Damage dice increased to d8'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
-          name: Larger Dice
-          requiresFocus: false
-        - _id: Ap3bC9gG5jH2kL7m
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Limb removed if damage reduces target below 1/4 HP (instead of 1/2)'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
-          name: Easier Dismember
-          requiresFocus: false
-        - _id: Bq4cD0hH6kI3lM8n
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target is also sickened if a limb is removed'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
-          name: Sickened
-          requiresFocus: false
-        - _id: Cr5dE1iI7lJ4mN9o
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       save:
         description: Fortitude partial (see text)
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -127,12 +162,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -141,13 +170,12 @@ system:
   manifestTime:
     units: fullRound
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 79–80
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

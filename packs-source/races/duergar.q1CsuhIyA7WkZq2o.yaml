@@ -9,74 +9,32 @@ img: systems/pf1/icons/races/dwarf.png
 name: Duergar
 system:
   changeFlags:
-    heavyArmorFullSpeed: true
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: true
-    noHeavyEncumbrance: true
-    noMediumEncumbrance: true
-    seeInDarkness: false
-    seeInvisibility: false
+    - heavyArmorFullSpeed
+    - mediumArmorFullSpeed
+    - noHeavyEncumbrance
+    - noMediumEncumbrance
   changes:
-    - _id: MewzNNkV
+    MewzNNkV:
+      _id: MewzNNkV
       formula: '2'
       operator: add
       priority: 0
       target: con
       type: racial
-    - _id: ZoZSqrlF
+    ZoZSqrlF:
+      _id: ZoZSqrlF
       formula: '2'
       operator: add
       priority: 0
       target: wis
       type: racial
-    - _id: z5nKaOYZ
+    z5nKaOYZ:
+      _id: z5nKaOYZ
       formula: '-2'
       operator: add
       priority: 0
       target: cha
       type: racial
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   creatureSubtypes:
     - dwarf
     - psionic

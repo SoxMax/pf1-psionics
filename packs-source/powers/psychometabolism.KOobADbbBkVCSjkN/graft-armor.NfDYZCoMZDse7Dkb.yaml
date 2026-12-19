@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Graft Armor
 system:
   actions:
-    - _id: ydQiDNJrVVsMY6of
+    ydQiDNJrVVsMY6of:
+      _id: ydQiDNJrVVsMY6of
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -55,22 +57,16 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
-      gifted blade: 3
-      psychic warrior: 3
+      giftedBlade: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '16'
@@ -92,7 +88,6 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

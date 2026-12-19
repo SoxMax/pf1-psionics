@@ -10,7 +10,8 @@ img: icons/magic/air/weather-clouds-rainbow.webp
 name: Astral Caravan
 system:
   actions:
-    - _id: egSq5mZZwQfK6YJI
+    egSq5mZZwQfK6YJI:
+      _id: egSq5mZZwQfK6YJI
       ability:
         critMult: 2
         critRange: 20
@@ -21,20 +22,32 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Dd4eEf5gGh6iIj7k
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Membrane: Quasi-real enclosure (25% miss chance), hand-linking not required, apparent speed 40 ft., Knowledge (planes) check every 12 hours'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+      conditionals:
+        Dd4eEf5gGh6iIj7k:
+          _id: Dd4eEf5gGh6iIj7k
+          modifiers:
+            3yVmOmaV59KI8Peb:
+              _id: 3yVmOmaV59KI8Peb
+              formula: 2 * @augments.membrane
+              target: charges
           name: Membrane
-          requiresFocus: false
       duration:
         units: spec
         value: See text
+      flags:
+        pf1-psionics:
+          augments:
+            Dd4eEf5gGh6iIj7k:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Membrane: Quasi-real enclosure (25% miss chance), hand-linking
+                  not required, apparent speed 40 ft., Knowledge (planes) check
+                  every 12 hours
+              maxUses: 1
+              requiresFocus: false
+              tag: membrane
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -44,6 +57,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You and touched willing creatures
   description:
@@ -177,12 +191,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
@@ -191,7 +199,7 @@ system:
   manifestTime:
     units: hour
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 76–77
@@ -205,7 +213,6 @@ system:
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

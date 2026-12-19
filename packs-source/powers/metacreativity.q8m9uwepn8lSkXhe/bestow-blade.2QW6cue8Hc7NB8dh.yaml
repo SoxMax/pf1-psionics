@@ -10,7 +10,8 @@ img: icons/weapons/swords/sword-broad-serrated-blue.webp
 name: Bestow Blade
 system:
   actions:
-    - _id: v56lQBm42IsDZ4wr
+    v56lQBm42IsDZ4wr:
+      _id: v56lQBm42IsDZ4wr
       actionType: other
       activation:
         cost: 1
@@ -20,31 +21,46 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 9KYJNcSL00Gpt4z7
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Close [[25 + 5* floor(@cl/2)]]'
-          img: icons/weapons/swords/sword-broad-serrated-blue.webp
-          maxUses: 1
+      conditionals:
+        9KYJNcSL00Gpt4z7:
+          _id: 9KYJNcSL00Gpt4z7
+          modifiers:
+            ZIShekTgZZE8qWwJ:
+              _id: ZIShekTgZZE8qWwJ
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
-        - _id: almvqSFWVhQDFO44
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Manifest an additional weapon at the same enhancement bonus
-          img: icons/weapons/swords/sword-broad-serrated-blue.webp
-          maxUses: 1
+        almvqSFWVhQDFO44:
+          _id: almvqSFWVhQDFO44
+          modifiers:
+            By7hg5ccGOMJtcXb:
+              _id: By7hg5ccGOMJtcXb
+              formula: 3 * @augments.extraWeapon
+              target: charges
           name: Extra Weapon
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            9KYJNcSL00Gpt4z7:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Close [[25 + 5* floor(@cl/2)]]'
+              maxUses: 1
+              requiresFocus: false
+              tag: range
+            almvqSFWVhQDFO44:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Manifest an additional weapon at the same enhancement bonus
+              maxUses: 1
+              requiresFocus: false
+              tag: extraWeapon
       img: icons/weapons/swords/sword-broad-serrated-blue.webp
       name: Use
       powerAttack:
@@ -55,6 +71,7 @@ system:
         value: '0'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You manifest a short duration copy of your mind blade and you may
@@ -82,20 +99,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '12'
@@ -105,7 +116,6 @@ system:
       pages: '63'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

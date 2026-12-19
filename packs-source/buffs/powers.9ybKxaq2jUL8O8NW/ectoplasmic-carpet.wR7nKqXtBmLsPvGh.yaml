@@ -7,18 +7,9 @@ img: icons/magic/defensive/shield-barrier-glowing-blue.webp
 name: Ectoplasmic Carpet
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Tz4kBpWn
+    Tz4kBpWn:
+      _id: Tz4kBpWn
       formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
@@ -27,10 +18,9 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.rZxuAbmyUhv1lGV4]{Ectoplasmic
-      Carpet}</p>
-      <p>+[[2 + @item.dFlags.augmentBonus]] shield bonus to AC vs. ranged
-      attacks (shield mode only; no armor check penalty or arcane spell failure
-      chance).</p>
+      Carpet}</p> <p>+[[2 + @item.dFlags.augmentBonus]] shield bonus to AC vs.
+      ranged attacks (shield mode only; no armor check penalty or arcane spell
+      failure chance).</p>
   duration:
     end: turnStart
     units: minute

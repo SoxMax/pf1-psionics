@@ -10,7 +10,8 @@ img: icons/magic/air/air-pressure-shield-blue.webp
 name: Vacuum Ball
 system:
   actions:
-    - _id: fXs7HQNZh1V4jiEc
+    fXs7HQNZh1V4jiEc:
+      _id: fXs7HQNZh1V4jiEc
       actionType: spellsave
       activation:
         cost: 1
@@ -35,6 +36,7 @@ system:
         description: Reflex negates; see text
         harmless: false
         type: ref
+      sort: 0
       target:
         value: One creature
   description:
@@ -88,12 +90,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -105,7 +101,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '17'
@@ -115,7 +111,6 @@ system:
       pages: '84'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/death/undead-skeleton-lich-armor.webp
 name: Both Feet in the Grave
 system:
   actions:
-    - _id: 1Hm5YtFH09l88o5N
+    1Hm5YtFH09l88o5N:
+      _id: 1Hm5YtFH09l88o5N
       actionType: spellsave
       activation:
         cost: 1
@@ -28,6 +29,7 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>As @UUID[Compendium.pf1-psionics.powers.Item.AELdoAZObvZ4xKUp]{Foot in
@@ -79,12 +81,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 9
@@ -92,13 +88,12 @@ system:
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 24–25
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

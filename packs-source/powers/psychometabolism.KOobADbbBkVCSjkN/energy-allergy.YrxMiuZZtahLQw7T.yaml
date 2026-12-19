@@ -10,7 +10,8 @@ img: icons/magic/control/debuff-energy-snare-purple-pink.webp
 name: Energy Allergy
 system:
   actions:
-    - _id: ayKF5LSuV9uSj7BT
+    ayKF5LSuV9uSj7BT:
+      _id: ayKF5LSuV9uSj7BT
       actionType: spellsave
       activation:
         cost: 1
@@ -18,25 +19,37 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Ly5uUnZ3hQ8eEo4x
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Specify a second energy type or a different energy type than focus'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Ly5uUnZ3hQ8eEo4x:
+          _id: Ly5uUnZ3hQ8eEo4x
+          modifiers:
+            l4p6qDRmwKlyS27c:
+              _id: l4p6qDRmwKlyS27c
+              formula: 4 * @augments.secondEnergy
+              target: charges
           name: Second Energy
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ly5uUnZ3hQ8eEo4x:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Specify a second energy type or a different energy type than
+                  focus
+              maxUses: 1
+              requiresFocus: false
+              tag: secondEnergy
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Energy Allergy;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.YrxMiuZZtahLQw7T;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -47,6 +60,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -77,12 +91,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -94,7 +102,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '10'
@@ -104,7 +112,6 @@ system:
       pages: '71'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

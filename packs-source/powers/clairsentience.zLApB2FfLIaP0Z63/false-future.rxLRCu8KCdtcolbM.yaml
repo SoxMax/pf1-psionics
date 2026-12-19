@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-tendrils-web-purple.webp
 name: False Future
 system:
   actions:
-    - _id: kyOHGGRaTQgjxbkA
+    kyOHGGRaTQgjxbkA:
+      _id: kyOHGGRaTQgjxbkA
       actionType: spellsave
       activation:
         cost: 1
@@ -18,34 +19,49 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Bw7kDmRpZtJgXc4q:
+          _id: Bw7kDmRpZtJgXc4q
+          modifiers:
+            JSad8FV2qIcfXWwC:
+              _id: JSad8FV2qIcfXWwC
+              formula: 2 * @augments.amplify
+              target: charges
+            jdZO2aZxTNGESrcS:
+              _id: jdZO2aZxTNGESrcS
+              formula: 1 * @augments.amplify
+              target: dc
+          name: Amplify
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Bw7kDmRpZtJgXc4q:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration: [[1+@augments.amplify]] rounds; DC increased by
+                  +[[@augments.amplify]]
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
-      augments:
-        - _id: Bw7kDmRpZtJgXc4q
-          name: Amplify
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Duration: [[1+@augments.amplify]] rounds; DC increased by +[[@augments.amplify]]'
-      notes:
-        footer: []
       save:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -79,24 +95,18 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
       seer: 2
-      sighted seeker: 4
+      sightedSeeker: 4
       tactician: 2
       voyager: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '18'
@@ -114,7 +124,6 @@ system:
       pages: '42'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

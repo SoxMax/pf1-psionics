@@ -10,7 +10,8 @@ img: icons/magic/death/undead-ghosts-trio-blue.webp
 name: Corporeal Haunt
 system:
   actions:
-    - _id: YED7hxeYSYcecu9r
+    YED7hxeYSYcecu9r:
+      _id: YED7hxeYSYcecu9r
       ability:
         critMult: 2
         critRange: 20
@@ -21,23 +22,35 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Ap1KcNsQwT5xDm6B
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Haunt ML increased by [[@augments.amplify]] (max your manifester level)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        Ap1KcNsQwT5xDm6B:
+          _id: Ap1KcNsQwT5xDm6B
+          modifiers:
+            tbJl2peihaf480dI:
+              _id: tbJl2peihaf480dI
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ap1KcNsQwT5xDm6B:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Haunt ML increased by [[@augments.amplify]] (max your
+                  manifester level)
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Corporeal Haunt;level=@cl;dFlags.augmentBonus=@augments.amplify]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.tN3sKwLv7rBp5qMx;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -46,6 +59,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: See text
+      sort: 0
       target:
         value: See text
   description:
@@ -161,12 +175,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
@@ -177,13 +185,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 26–27
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

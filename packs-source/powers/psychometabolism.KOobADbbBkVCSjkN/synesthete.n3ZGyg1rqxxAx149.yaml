@@ -10,7 +10,8 @@ img: icons/magic/perception/hand-eye-fire-blue.webp
 name: Synesthete
 system:
   actions:
-    - _id: tdsQvuvDRWwIdSVt
+    tdsQvuvDRWwIdSVt:
+      _id: tdsQvuvDRWwIdSVt
       actionType: other
       activation:
         cost: 1
@@ -34,6 +35,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -84,26 +86,20 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
       gambler: 1
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       vitalist: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '147'
@@ -117,7 +113,6 @@ system:
       pages: '57'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

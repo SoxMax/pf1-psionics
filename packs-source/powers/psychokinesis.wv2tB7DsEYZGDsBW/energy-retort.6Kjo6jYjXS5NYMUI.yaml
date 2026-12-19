@@ -10,62 +10,8 @@ img: icons/magic/lightning/barrier-shield-crackling-orb-pink.webp
 name: Energy Retort
 system:
   actions:
-    - _id: clw3RPO2PlY1wIoF
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      damage:
-        parts:
-          - formula: 4d6+4
-            types:
-              - cold
-      description: >-
-        <p>A field of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold retort is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        units: minute
-        value: '@cl'
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: personal
-        value: Personal and close (25 ft. + 5 ft./2 levels); see text
-      augments:
-        - _id: Ix5jK1mN7rO4sT9u
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.duration]] minute(s) duration'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Duration
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Energy Retort;level=@cl;dFlags.augmentBonus=@augments.duration]
-      save:
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: You and creature or object attacking you; see text
-    - _id: ElecRetort001
+    ElecRetort001:
+      _id: ElecRetort001
       ability:
         critMult: 2
         critRange: 20
@@ -94,7 +40,8 @@ system:
         effect:
           - +2 vs power resistance
         footer:
-          - '@PsionicApply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=0]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -106,10 +53,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: You and creature or object attacking you; see text
-    - _id: FireRetort001
+    FireRetort001:
+      _id: FireRetort001
       ability:
         critMult: 2
         critRange: 20
@@ -133,7 +82,8 @@ system:
       name: Fire
       notes:
         footer:
-          - '@PsionicApply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=0]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -144,10 +94,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: You and creature or object attacking you; see text
-    - _id: SonicRetort001
+    SonicRetort001:
+      _id: SonicRetort001
       ability:
         critMult: 2
         critRange: 20
@@ -175,7 +127,8 @@ system:
         effect:
           - Ignores hardness
         footer:
-          - '@PsionicApply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=0]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -186,7 +139,74 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
+      target:
+        value: You and creature or object attacking you; see text
+    clw3RPO2PlY1wIoF:
+      _id: clw3RPO2PlY1wIoF
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        Ix5jK1mN7rO4sT9u:
+          _id: Ix5jK1mN7rO4sT9u
+          modifiers:
+            G3AFK0wOsWrcohCg:
+              _id: G3AFK0wOsWrcohCg
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
+      damage:
+        parts:
+          - formula: 4d6+4
+            types:
+              - cold
+      description: >-
+        <p>A field of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold retort is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        units: minute
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ix5jK1mN7rO4sT9u:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.duration]] minute(s) duration
+              maxUses: null
+              requiresFocus: false
+              tag: duration
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=@augments.duration]
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: personal
+        value: Personal and close (25 ft. + 5 ft./2 levels); see text
+      save:
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
       target:
         value: You and creature or object attacking you; see text
   description:
@@ -241,12 +261,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -256,7 +270,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '107'
@@ -270,7 +284,6 @@ system:
       pages: '40'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

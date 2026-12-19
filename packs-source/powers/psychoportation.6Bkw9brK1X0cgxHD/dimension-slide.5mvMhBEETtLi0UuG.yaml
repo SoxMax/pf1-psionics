@@ -10,7 +10,8 @@ img: icons/magic/movement/portal-vortex-orange.webp
 name: Dimension Slide
 system:
   actions:
-    - _id: UxKYBPpNoLyZ9fSS
+    UxKYBPpNoLyZ9fSS:
+      _id: UxKYBPpNoLyZ9fSS
       actionType: other
       activation:
         cost: 1
@@ -18,19 +19,28 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Jj0kKl1mMn2oOp3p
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Move Action'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+      conditionals:
+        Jj0kKl1mMn2oOp3p:
+          _id: Jj0kKl1mMn2oOp3p
+          modifiers:
+            TL0s9rhAa0zDr2NA:
+              _id: TL0s9rhAa0zDr2NA
+              formula: 4 * @augments.moveAction
+              target: charges
           name: Move Action
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Jj0kKl1mMn2oOp3p:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Move Action'
+              maxUses: 1
+              requiresFocus: false
+              tag: moveAction
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -40,6 +50,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: You; see text
   description:
@@ -68,26 +79,20 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
       gambler: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 3
       voyager: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '95'
@@ -101,9 +106,8 @@ system:
       pages: '36'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

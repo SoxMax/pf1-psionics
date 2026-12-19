@@ -10,7 +10,8 @@ img: icons/magic/control/voodoo-doll-pain-damage-red.webp
 name: Inflict Pain
 system:
   actions:
-    - _id: SY9UbryD9b1u9Cn0
+    SY9UbryD9b1u9Cn0:
+      _id: SY9UbryD9b1u9Cn0
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        R9s0T1u2V3w4X5y6:
+          _id: R9s0T1u2V3w4X5y6
+          modifiers:
+            CO3QDIJjh2twsr7k:
+              _id: CO3QDIJjh2twsr7k
+              formula: 2 * @augments.targets
+              target: charges
+          name: Targets
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            R9s0T1u2V3w4X5y6:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 DC and +1 target per 2 PP spent; targets must be within 15
+                  ft. of another target
+              maxUses: null
+              requiresFocus: false
+              tag: targets
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -33,19 +56,9 @@ system:
         description: Will partial; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: R9s0T1u2V3w4X5y6
-          name: Targets
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 DC and +1 target per 2 PP spent; targets must be within 15 ft. of another target'
   description:
     value: >-
       <p>You telepathically stab the mind of your foe, causing horrible agony.
@@ -62,7 +75,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -70,12 +83,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -85,7 +92,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 119–120
@@ -99,7 +106,6 @@ system:
       pages: '45'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

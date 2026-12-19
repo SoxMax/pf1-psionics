@@ -10,7 +10,8 @@ img: icons/magic/air/fog-gas-smoke-swirling-blue.webp
 name: Ethereal Form
 system:
   actions:
-    - _id: hrcGSpUVRuWzC4jh
+    hrcGSpUVRuWzC4jh:
+      _id: hrcGSpUVRuWzC4jh
       ability:
         critMult: 2
         critRange: 20
@@ -37,6 +38,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -82,12 +84,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       nomad: 7
@@ -95,7 +91,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 109–110
@@ -109,7 +105,6 @@ system:
       pages: '41'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

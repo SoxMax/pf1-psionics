@@ -10,7 +10,8 @@ img: icons/magic/death/skull-trio-badge-purple.webp
 name: Deathbond
 system:
   actions:
-    - _id: qtMbBhpHjJ7PJ5q3
+    qtMbBhpHjJ7PJ5q3:
+      _id: qtMbBhpHjJ7PJ5q3
       actionType: spellsave
       activation:
         cost: 10
@@ -18,20 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Mv2AcKqPwT6nFr9Z
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Place a clairvoyant sense sensor at location of target''s death; lasts 1 min./level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Mv2AcKqPwT6nFr9Z:
+          _id: Mv2AcKqPwT6nFr9Z
+          modifiers:
+            Od3oXGgLGD2MSqCD:
+              _id: Od3oXGgLGD2MSqCD
+              formula: 4 * @augments.deathSensor
+              target: charges
           name: Death Sensor
-          requiresFocus: false
       duration:
         units: day
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Mv2AcKqPwT6nFr9Z:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Place a clairvoyant sense sensor at location of target's
+                  death; lasts 1 min./level
+              maxUses: 1
+              requiresFocus: false
+              tag: deathSensor
       name: Use
       notes:
         footer: []
@@ -45,6 +57,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature touched
   description:
@@ -73,12 +86,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 3
@@ -86,13 +93,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '27'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

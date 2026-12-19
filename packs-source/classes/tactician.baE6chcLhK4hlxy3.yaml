@@ -9,45 +9,9 @@ system:
     - med
   bab: low
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: true
-    kge: false
-    khi: true
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - knowledge.engineering
+    - knowledge.history
+    - knowledge.psionics
   description:
     value: >-
       </p><p>Joining allies into a single cohesive unit, the tactician uses his
@@ -72,7 +36,7 @@ system:
   hp: 6
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.wI3oFU0MCQbZoJV2
       - level: 1
@@ -97,10 +61,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.DSTX6yfgLHbFgC1S
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.obTDSo5JuAEdHXxo
-  manifesting:
-    ability: int
-    cantrips: true
-    progression: high
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.pw6HDd2s1eGoFzaO
   savingThrows:
     fort:
       value: low

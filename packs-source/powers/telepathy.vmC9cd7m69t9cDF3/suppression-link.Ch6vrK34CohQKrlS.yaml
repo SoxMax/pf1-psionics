@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Suppression Link
 system:
   actions:
-    - _id: R3WnuqjntDrdTN61
+    R3WnuqjntDrdTN61:
+      _id: R3WnuqjntDrdTN61
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,121 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        A0b1C2d3E4f5G6h7:
+          _id: A0b1C2d3E4f5G6h7
+          modifiers:
+            XKB1j0TFNRwc5kY5:
+              _id: XKB1j0TFNRwc5kY5
+              formula: 3 * @augments.increasedDragDistance
+              target: charges
+          name: Increased Drag Distance
+        B1c2D3e4F5g6H7i8:
+          _id: B1c2D3e4F5g6H7i8
+          modifiers:
+            TPXJfCMWspD1CHY4:
+              _id: TPXJfCMWspD1CHY4
+              formula: 4 * @augments.dazeOrNauseate
+              target: charges
+          name: Daze or Nauseate
+        C2d3E4f5G6h7I8j9:
+          _id: C2d3E4f5G6h7I8j9
+          modifiers:
+            LUhsTfN1Wo3fnSpQ:
+              _id: LUhsTfN1Wo3fnSpQ
+              formula: 6 * @augments.blindTarget
+              target: charges
+          name: Blind Target
+        D3e4F5g6H7i8J9k0:
+          _id: D3e4F5g6H7i8J9k0
+          modifiers:
+            dCuQ0zLKQXMKAjv1:
+              _id: dCuQ0zLKQXMKAjv1
+              formula: 6 * @augments.reducedActionCost
+              target: charges
+          name: Reduced Action Cost
+        Y8z9A0b1C2d3E4f5:
+          _id: Y8z9A0b1C2d3E4f5
+          modifiers:
+            IjNLgQ3HYhU36U6O:
+              _id: IjNLgQ3HYhU36U6O
+              formula: 1 * @augments.improvedConcentration
+              target: charges
+          name: Improved Concentration
+        Z9a0B1c2D3e4F5g6:
+          _id: Z9a0B1c2D3e4F5g6
+          modifiers:
+            p6AWeYMcTzSAs0Hv:
+              _id: p6AWeYMcTzSAs0Hv
+              formula: 2 * @augments.staggerTarget
+              target: charges
+          name: Stagger Target
       duration:
         concentration: true
         units: conc
+      flags:
+        pf1-psionics:
+          augments:
+            A0b1C2d3E4f5G6h7:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Drag distance increases by 10 ft. per turn per 3 PP spent (5
+                  ft. if maintaining as move action); +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+              tag: increasedDragDistance
+            B1c2D3e4F5g6H7i8:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  On failed save: dazed (standard action) or nauseated (move
+                  action) for 1 round; +1 DC per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
+              tag: dazeOrNauseate
+            C2d3E4f5G6h7I8j9:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target is blinded for the duration; ends if power ends or
+                  duration is reduced by successful save; +1 DC per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
+              tag: blindTarget
+            D3e4F5g6H7i8J9k0:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Standard action manifestation becomes move action; move action
+                  manifestation becomes swift action; +1 DC per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
+              tag: reducedActionCost
+            Y8z9A0b1C2d3E4f5:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 bonus on concentration checks per PP spent; +1 DC per 2 PP
+                  spent
+              maxUses: null
+              requiresFocus: false
+              tag: improvedConcentration
+            Z9a0B1c2D3e4F5g6:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target becomes staggered for the duration of the power; +1 DC
+                  per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
+              tag: staggerTarget
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,69 +145,9 @@ system:
         description: Will negates (see text)
         harmless: false
         type: will
+      sort: 0
       target:
         value: one creature
-      augments:
-        - _id: Y8z9A0b1C2d3E4f5
-          name: Improved Concentration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 bonus on concentration checks per PP spent; +1 DC per 2 PP spent'
-        - _id: Z9a0B1c2D3e4F5g6
-          name: Stagger Target
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target becomes staggered for the duration of the power; +1 DC per 2 PP spent'
-        - _id: A0b1C2d3E4f5G6h7
-          name: Increased Drag Distance
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Drag distance increases by 10 ft. per turn per 3 PP spent (5 ft. if maintaining as move action); +1 DC per 2 PP spent'
-        - _id: B1c2D3e4F5g6H7i8
-          name: Daze or Nauseate
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'On failed save: dazed (standard action) or nauseated (move action) for 1 round; +1 DC per 2 PP spent'
-        - _id: C2d3E4f5G6h7I8j9
-          name: Blind Target
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target is blinded for the duration; ends if power ends or duration is reduced by successful save; +1 DC per 2 PP spent'
-        - _id: D3e4F5g6H7i8J9k0
-          name: Reduced Action Cost
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Standard action manifestation becomes move action; move action manifestation becomes swift action; +1 DC per 2 PP spent'
   description:
     value: >-
       <p>You must be a
@@ -160,12 +213,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 1
@@ -173,13 +220,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 7–8
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Highlord'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

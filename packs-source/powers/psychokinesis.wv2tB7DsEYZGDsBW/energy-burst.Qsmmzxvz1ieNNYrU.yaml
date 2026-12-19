@@ -10,7 +10,8 @@ img: icons/magic/light/explosion-star-large-orange-purple.webp
 name: Energy Burst
 system:
   actions:
-    - _id: UKWxGhhUy8UFGyOK
+    ElecBurst001:
+      _id: ElecBurst001
       ability:
         critMult: 2
         critRange: 20
@@ -23,66 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugColdBurst001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        ICS8SrvGP0yZX2iz:
+          _id: ICS8SrvGP0yZX2iz
+          modifiers:
+            dbpvBf9BnHEWuyXm:
+              _id: dbpvBf9BnHEWuyXm
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (5+@augments.damage)d6+(5+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A burst of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold burst is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: ft
-        value: '40'
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: 40-ft-radius burst centered on you
-    - _id: ElecBurst001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecBurst001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6
@@ -94,6 +44,16 @@ system:
         overcoming power resistance.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            ICS8SrvGP0yZX2iz:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -110,10 +70,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: 40-ft-radius burst centered on you
-    - _id: FireBurst001
+    FireBurst001:
+      _id: FireBurst001
       ability:
         critMult: 2
         critRange: 20
@@ -126,16 +88,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugFireBurst001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        oqsUgWehB7q7lQon:
+          _id: oqsUgWehB7q7lQon
+          modifiers:
+            tCNqCejP423aF6D9:
+              _id: tCNqCejP423aF6D9
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6+(5+@augments.damage)
@@ -144,6 +105,16 @@ system:
       description: <p>A burst of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            oqsUgWehB7q7lQon:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
@@ -157,10 +128,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: 40-ft-radius burst centered on you
-    - _id: SonicBurst001
+    SonicBurst001:
+      _id: SonicBurst001
       ability:
         critMult: 2
         critRange: 20
@@ -173,16 +146,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugSonicBurst001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        AugSonicBurst001:
+          _id: AugSonicBurst001
+          modifiers:
+            nyuP7zPow95oyxp8:
+              _id: nyuP7zPow95oyxp8
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6-(5+@augments.damage)
@@ -193,6 +165,16 @@ system:
         ignores an object's hardness.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            AugSonicBurst001:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -209,7 +191,69 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
+      target:
+        value: 40-ft-radius burst centered on you
+    UKWxGhhUy8UFGyOK:
+      _id: UKWxGhhUy8UFGyOK
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        KDO8fFxhUTYoCVgI:
+          _id: KDO8fFxhUTYoCVgI
+          modifiers:
+            GahPyawWo9Shc6dq:
+              _id: GahPyawWo9Shc6dq
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (5+@augments.damage)d6+(5+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A burst of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold burst is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            KDO8fFxhUTYoCVgI:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: ft
+        value: '40'
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
       target:
         value: 40-ft-radius burst centered on you
   description:
@@ -258,12 +302,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -273,7 +311,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '104'
@@ -287,7 +325,6 @@ system:
       pages: '39'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

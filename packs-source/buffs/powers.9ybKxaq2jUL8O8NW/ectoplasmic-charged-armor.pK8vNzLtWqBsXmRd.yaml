@@ -7,18 +7,9 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Ectoplasmic Charged Armor
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    pMKXeE25:
+      target: misc
       text: >-
         Creatures striking you take [[2 + 2 * @item.dFlags.augmentBonus]]d6
         piercing damage; damage halves each discharge (min 1d6). (Ectoplasmic
@@ -26,10 +17,9 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.HONKgVp98rUSyOlh]{Ectoplasmic
-      Charged Armor}</p>
-      <p>Creatures striking you with body, natural weapon, or handheld weapon
-      take [[2 + 2 * @item.dFlags.augmentBonus]]d6 piercing damage. Each
-      discharge halves the number of dice (min 1d6).</p>
+      Charged Armor}</p> <p>Creatures striking you with body, natural weapon, or
+      handheld weapon take [[2 + 2 * @item.dFlags.augmentBonus]]d6 piercing
+      damage. Each discharge halves the number of dice (min 1d6).</p>
   duration:
     end: turnStart
     units: minute

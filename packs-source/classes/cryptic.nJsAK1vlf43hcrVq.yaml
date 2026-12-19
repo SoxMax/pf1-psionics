@@ -8,46 +8,6 @@ system:
   armorProf:
     - lgt
   bab: low
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       </p><p>The very fabric of the world is visible through the eyes of the
@@ -75,7 +35,7 @@ system:
   hp: 6
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.EWyDoXO2YYbXJbP4
       - level: 1
@@ -106,10 +66,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.cUOEYJWXNhlABszP
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.Fpmk7td5TrzUB3An
-  manifesting:
-    ability: int
-    cantrips: true
-    progression: med
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.MIlSWO8iR5nxzOsF
   savingThrows:
     fort:
       value: low

@@ -10,7 +10,8 @@ img: icons/magic/fire/blast-jet-stream-embers-yellow.webp
 name: Energy Cone
 system:
   actions:
-    - _id: zUb1xQzhRVRoFsTd
+    ElecCone001:
+      _id: ElecCone001
       ability:
         critMult: 2
         critRange: 20
@@ -23,66 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugColdCone001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        FtoyIrUrUIsQggHD:
+          _id: FtoyIrUrUIsQggHD
+          modifiers:
+            lOWTZ6aHPs89iS4o:
+              _id: lOWTZ6aHPs89iS4o
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (5+@augments.damage)d6+(5+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A cone of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold cone is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: ft
-        value: '60'
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: Cone-shaped spread
-    - _id: ElecCone001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecCone001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6
@@ -94,6 +44,16 @@ system:
         overcoming power resistance.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            FtoyIrUrUIsQggHD:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -110,10 +70,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: Cone-shaped spread
-    - _id: FireCone001
+    FireCone001:
+      _id: FireCone001
       ability:
         critMult: 2
         critRange: 20
@@ -126,16 +88,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugFireCone001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        BGpeOZEPgfZNvbwo:
+          _id: BGpeOZEPgfZNvbwo
+          modifiers:
+            5kqlPNp8d2cdgDvN:
+              _id: 5kqlPNp8d2cdgDvN
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6+(5+@augments.damage)
@@ -144,6 +105,16 @@ system:
       description: <p>A cone of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            BGpeOZEPgfZNvbwo:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
@@ -157,10 +128,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: Cone-shaped spread
-    - _id: SonicCone001
+    SonicCone001:
+      _id: SonicCone001
       ability:
         critMult: 2
         critRange: 20
@@ -173,16 +146,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugSonicCone001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        N9fr4H5esmyu7okx:
+          _id: N9fr4H5esmyu7okx
+          modifiers:
+            hbGtdBYO6YKLmIzs:
+              _id: hbGtdBYO6YKLmIzs
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6-(5+@augments.damage)
@@ -193,6 +165,16 @@ system:
         ignores an object's hardness.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            N9fr4H5esmyu7okx:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -209,7 +191,69 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
+      target:
+        value: Cone-shaped spread
+    zUb1xQzhRVRoFsTd:
+      _id: zUb1xQzhRVRoFsTd
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        emleumzpEEkaxryV:
+          _id: emleumzpEEkaxryV
+          modifiers:
+            AsNAIwwtOEZawAyw:
+              _id: AsNAIwwtOEZawAyw
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (5+@augments.damage)d6+(5+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A cone of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold cone is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            emleumzpEEkaxryV:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: ft
+        value: '60'
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
       target:
         value: Cone-shaped spread
   description:
@@ -256,12 +300,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -270,7 +308,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 104–105
@@ -284,7 +322,6 @@ system:
       pages: '39'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

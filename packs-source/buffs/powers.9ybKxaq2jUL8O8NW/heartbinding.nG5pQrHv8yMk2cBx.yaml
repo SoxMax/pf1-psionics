@@ -7,37 +7,33 @@ img: icons/magic/unholy/hand-marked-pink.webp
 name: Heartbinding
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: hB2kL9mN
+    hB2kL9mN:
+      _id: hB2kL9mN
       formula: '1'
       operator: add
       priority: 0
       target: ac
       type: deflection
-    - _id: wT4vP7qR
+    wT4vP7qR:
+      _id: wT4vP7qR
       formula: '1'
       operator: add
       priority: 0
       target: allSavingThrows
       type: resist
   contextNotes:
-    - target: misc
+    12stGcWI:
+      target: misc
       text: >-
-        You or the target may gain morale bonuses granted to the other; shared saving throws vs. emotion effects (Heartbinding)
+        You or the target may gain morale bonuses granted to the other; shared
+        saving throws vs. emotion effects (Heartbinding)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.AAKu8kZXRTgLDKi5]{Heartbinding}</p>
-      <p>+1 deflection bonus to AC and +1 resistance bonus on saves. You or the target may gain morale bonuses granted to the other. Shared saving throws against emotion effects.</p>
+      <p>+1 deflection bonus to AC and +1 resistance bonus on saves. You or the
+      target may gain morale bonuses granted to the other. Shared saving throws
+      against emotion effects.</p>
   duration:
     end: turnStart
     units: hour

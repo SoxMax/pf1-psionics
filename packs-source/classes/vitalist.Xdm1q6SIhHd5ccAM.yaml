@@ -8,56 +8,23 @@ system:
   armorProf:
     - lgt
   bab: low
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   classSkills:
-    acr: false
-    ahp: true
-    apr: false
-    art: false
-    blf: true
-    clm: false
-    crf: true
-    dev: false
-    dip: true
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: true
-    int: true
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: true
-    klo: true
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: true
-    lor: false
-    per: true
-    prf: true
-    pro: true
-    rid: false
-    sen: true
-    slt: false
-    spl: true
-    ste: false
-    sur: true
-    swm: false
-    umd: false
+    - autohypnosis
+    - bluff
+    - craft
+    - diplomacy
+    - heal
+    - intimidate
+    - knowledge.history
+    - knowledge.local
+    - knowledge.psionics
+    - linguistics
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - spellcraft
+    - survival
   description:
     value: >-
       </p><p>Where the egoist is the master of his own body through the power of
@@ -92,7 +59,7 @@ system:
   hp: 6
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.7HTV8WKe9y0TuQBh
       - level: 1
@@ -127,10 +94,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.5Ec2QvQppLOhR9Er
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.P2b65bhJxQZ6ULK7
-  manifesting:
-    ability: wis
-    cantrips: true
-    progression: high
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.7SCQVi9aJS5i4cu7
   savingThrows:
     fort:
       value: high

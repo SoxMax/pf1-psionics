@@ -10,7 +10,8 @@ img: icons/magic/control/silhouette-aura-energy.webp
 name: Energy Adaptation, Specified
 system:
   actions:
-    - _id: RnZK4e3qzcSO0f4u
+    RnZK4e3qzcSO0f4u:
+      _id: RnZK4e3qzcSO0f4u
       actionType: other
       activation:
         cost: 1
@@ -18,24 +19,35 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Kx4tTmY2gP7dDn3w
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Kx4tTmY2gP7dDn3w:
+          _id: Kx4tTmY2gP7dDn3w
+          modifiers:
+            HXcQ3fU0zawjTOzQ:
+              _id: HXcQ3fU0zawjTOzQ
+              formula: 4 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
+      flags:
+        pf1-psionics:
+          augments:
+            Kx4tTmY2gP7dDn3w:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
+              tag: immediate
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Energy Adaptation, Specified;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Qxr1mGKwss4TFMn1;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      sort: 0
   description:
     value: >-
       <p>As @UUID[Compendium.pf1-psionics.powers.Item.B1T1tEAotwMAmZOw]{Energy
@@ -68,20 +80,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 3
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       vitalist: 2
       wilder: 2
@@ -89,7 +95,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '103'
@@ -103,7 +109,6 @@ system:
       pages: 38–39
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

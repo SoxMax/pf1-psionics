@@ -10,7 +10,8 @@ img: icons/magic/death/skull-horned-goat-pentagram-red.webp
 name: Scales of Damnation
 system:
   actions:
-    - _id: rJopqD45ZxuCp2Xu
+    rJopqD45ZxuCp2Xu:
+      _id: rJopqD45ZxuCp2Xu
       actionType: spellsave
       activation:
         cost: 1
@@ -18,35 +19,56 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Hk2NoGrSvW5yCm9F
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Gain temporary power points = twice Cha modifier when draining spirit world (vanish when power ends; cannot be spent on this power or its augments)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Hk2NoGrSvW5yCm9F:
+          _id: Hk2NoGrSvW5yCm9F
+          modifiers:
+            8JwP1gGUlsvU8VX1:
+              _id: 8JwP1gGUlsvU8VX1
+              formula: 6 * @augments.tempPowerPoints
+              target: charges
           name: Temp Power Points
-          requiresFocus: false
-        - _id: Il3OpHsSuX6zDn1G
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Spend 2 pp and lose 5 HP: insight bonus to AC and saves increased by 1'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+        Il3OpHsSuX6zDn1G:
+          _id: Il3OpHsSuX6zDn1G
+          modifiers:
+            ayi0lYG1twzegsQ5:
+              _id: ayi0lYG1twzegsQ5
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Hk2NoGrSvW5yCm9F:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Gain temporary power points = twice Cha modifier when draining
+                  spirit world (vanish when power ends; cannot be spent on this
+                  power or its augments)
+              maxUses: 1
+              requiresFocus: false
+              tag: tempPowerPoints
+            Il3OpHsSuX6zDn1G:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Spend 2 pp and lose 5 HP: insight bonus to AC and saves
+                  increased by 1
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Scales of Damnation;level=@cl;dFlags.augmentBonus=@augments.amplify]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.wE7nTpKq3rBv6hJm;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -57,6 +79,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: You
   description:
@@ -88,29 +111,22 @@ system:
     mental: true
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 4
-      gifted blade: 4
-      psychic warrior: 4
+      giftedBlade: 4
+      psychicWarrior: 4
       tactician: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 39–40
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

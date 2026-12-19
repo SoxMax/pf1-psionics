@@ -10,7 +10,8 @@ img: icons/magic/death/skull-weapon-staff-glow-pink.webp
 name: Banshee's Hearing
 system:
   actions:
-    - _id: dspX1eiLVmbjBodX
+    dspX1eiLVmbjBodX:
+      _id: dspX1eiLVmbjBodX
       actionType: other
       activation:
         cost: 1
@@ -20,30 +21,45 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 8k5Q6pp2g40tngAm
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        8k5Q6pp2g40tngAm:
+          _id: 8k5Q6pp2g40tngAm
+          modifiers:
+            6CWvkTseAPhAIEDh:
+              _id: 6CWvkTseAPhAIEDh
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
-        - _id: NwOqw4JCyKQyll07
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] hours'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+        NwOqw4JCyKQyll07:
+          _id: NwOqw4JCyKQyll07
+          modifiers:
+            kaIBVTY5zaAcOyx0:
+              _id: kaIBVTY5zaAcOyx0
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: true
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            8k5Q6pp2g40tngAm:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: range
+            NwOqw4JCyKQyll07:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] hours'
+              maxUses: null
+              requiresFocus: true
+              tag: duration
       img: icons/magic/death/skull-weapon-staff-glow-pink.webp
       name: Use
       powerAttack:
@@ -54,6 +70,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -75,12 +92,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -91,13 +102,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '23'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

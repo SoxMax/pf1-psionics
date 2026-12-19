@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Clairvoyant Sense, Dyne's
 system:
   actions:
-    - _id: EFAv1pqao2gF3Azf
+    EFAv1pqao2gF3Azf:
+      _id: EFAv1pqao2gF3Azf
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: See text
       save:
         description: None
+      sort: 0
       target:
         value: Psionic sensor
   description:
@@ -59,21 +61,15 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 2
-      sighted seeker: 2
+      sightedSeeker: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '84'
@@ -87,9 +83,8 @@ system:
       pages: '32'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - scrying
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

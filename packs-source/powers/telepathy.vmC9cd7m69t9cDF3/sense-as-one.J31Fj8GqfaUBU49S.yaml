@@ -10,7 +10,8 @@ img: icons/magic/control/energy-stream-link-spiral-teal.webp
 name: Sense as One
 system:
   actions:
-    - _id: GNsAjbdtVZ4HOO9z
+    GNsAjbdtVZ4HOO9z:
+      _id: GNsAjbdtVZ4HOO9z
       actionType: other
       activation:
         cost: 1
@@ -18,9 +19,56 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        P9q0R1s2T3u4V5w6:
+          _id: P9q0R1s2T3u4V5w6
+          modifiers:
+            2QXkjGRrFkcTz4B5:
+              _id: 2QXkjGRrFkcTz4B5
+              formula: 1 * @augments.blindsight
+              target: dc
+            AYBdC3AarfiEVJbE:
+              _id: AYBdC3AarfiEVJbE
+              formula: 2 * @augments.blindsight
+              target: charges
+          name: Blindsight
+        Q0r1S2t3U4v5W6x7:
+          _id: Q0r1S2t3U4v5W6x7
+          modifiers:
+            O8iyOK6ZFLRndUcM:
+              _id: O8iyOK6ZFLRndUcM
+              formula: 1 * @augments.unwillingTarget
+              target: dc
+            fsXA52cS4Uwe8gOS:
+              _id: fsXA52cS4Uwe8gOS
+              formula: 2 * @augments.unwillingTarget
+              target: charges
+          name: Unwilling Target
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            P9q0R1s2T3u4V5w6:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Blindsight can also be chosen as a special ability to share
+              maxUses: 1
+              requiresFocus: false
+              tag: blindsight
+            Q0r1S2t3U4v5W6x7:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Power can affect unwilling target (Will negates); unwilling
+                  target does not gain shared sense and you may negate their
+                  sensory ability
+              maxUses: 1
+              requiresFocus: false
+              tag: unwillingTarget
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,31 +78,9 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None (see text)
+      sort: 0
       target:
         value: You plus one willing creature
-      augments:
-        - _id: P9q0R1s2T3u4V5w6
-          name: Blindsight
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Blindsight can also be chosen as a special ability to share'
-        - _id: Q0r1S2t3U4v5W6x7
-          name: Unwilling Target
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Power can affect unwilling target (Will negates); unwilling target does not gain shared sense and you may negate their sensory ability'
   description:
     value: >-
       <p>When you manifest this power, choose one of the following sensory
@@ -79,7 +105,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
     - shared
   discipline: telepathy
@@ -89,12 +115,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -103,7 +123,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '21'
@@ -117,7 +137,6 @@ system:
       pages: '242'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

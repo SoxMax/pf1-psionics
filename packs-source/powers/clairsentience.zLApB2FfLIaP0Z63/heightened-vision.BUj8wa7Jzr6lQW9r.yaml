@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-slit-orange.webp
 name: Heightened Vision
 system:
   actions:
-    - _id: SlcWE2ZHA6MH0WWr
+    SlcWE2ZHA6MH0WWr:
+      _id: SlcWE2ZHA6MH0WWr
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -46,27 +48,21 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 3
       psion: 3
-      psychic warrior: 2
-      sighted seeker: 2
+      psychicWarrior: 2
+      sightedSeeker: 2
       thug: 2
       wilder: 3
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '118'
@@ -80,7 +76,6 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

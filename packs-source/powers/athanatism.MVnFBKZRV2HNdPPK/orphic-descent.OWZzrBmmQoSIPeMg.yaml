@@ -10,7 +10,8 @@ img: icons/magic/death/skull-horned-worn-fire-blue.webp
 name: Orphic Descent
 system:
   actions:
-    - _id: JluigVbZzw0zUCU8
+    JluigVbZzw0zUCU8:
+      _id: JluigVbZzw0zUCU8
       actionType: other
       activation:
         cost: 1
@@ -18,20 +19,32 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Ux7AbTdEgH1lPy4R
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target an unwilling spirit: ML check (DC 10 + target HD + target Cha mod); if returned, they are controlled as via geth''s mind control'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Ux7AbTdEgH1lPy4R:
+          _id: Ux7AbTdEgH1lPy4R
+          modifiers:
+            ozDnnl91SJzmQZ6J:
+              _id: ozDnnl91SJzmQZ6J
+              formula: 6 * @augments.unwillingSpirit
+              target: charges
           name: Unwilling Spirit
-          requiresFocus: false
       duration:
         units: hour
         value: '8'
+      flags:
+        pf1-psionics:
+          augments:
+            Ux7AbTdEgH1lPy4R:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target an unwilling spirit: ML check (DC 10 + target HD +
+                  target Cha mod); if returned, they are controlled as via
+                  geth's mind control
+              maxUses: 1
+              requiresFocus: false
+              tag: unwillingSpirit
       name: Use
       notes:
         footer: []
@@ -43,6 +56,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -81,12 +95,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 5
@@ -94,13 +102,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

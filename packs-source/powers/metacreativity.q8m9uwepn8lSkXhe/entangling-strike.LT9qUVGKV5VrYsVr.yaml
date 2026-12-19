@@ -10,7 +10,8 @@ img: icons/magic/nature/root-vine-fire-entangled-hand.webp
 name: Entangling Strike
 system:
   actions:
-    - _id: 7zzZlfVBepU2UTQU
+    7zzZlfVBepU2UTQU:
+      _id: 7zzZlfVBepU2UTQU
       actionType: other
       activation:
         cost: 1
@@ -18,35 +19,46 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Nk8vBpJ4wFxCm2sQ:
+          _id: Nk8vBpJ4wFxCm2sQ
+          modifiers:
+            5OP51aCpiHEjg9T1:
+              _id: 5OP51aCpiHEjg9T1
+              formula: 6 * @augments.reactive
+              target: charges
+          name: Reactive
       damage:
         parts:
           - formula: 2d6
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            Nk8vBpJ4wFxCm2sQ:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest upon successful melee attack; effects apply to that
+                  attack instead of next attack
+              maxUses: 1
+              requiresFocus: false
+              tag: reactive
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: Melee
-      augments:
-        - _id: Nk8vBpJ4wFxCm2sQ
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest upon successful melee attack; effects apply to that attack instead of
-              next attack'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Reactive
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: One creature
   description:
@@ -79,20 +91,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '28'
@@ -106,9 +112,8 @@ system:
       pages: '199'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

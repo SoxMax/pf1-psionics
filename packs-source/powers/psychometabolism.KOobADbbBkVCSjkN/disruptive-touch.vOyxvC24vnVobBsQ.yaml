@@ -10,7 +10,8 @@ img: icons/magic/death/hand-withered-gray.webp
 name: Disruptive Touch
 system:
   actions:
-    - _id: GyC2WZx6whpzaS3m
+    GyC2WZx6whpzaS3m:
+      _id: GyC2WZx6whpzaS3m
       ability:
         critMult: 2
         critRange: 20
@@ -46,6 +47,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature touched
   description:
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 0
@@ -75,7 +71,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '34'
@@ -89,7 +85,6 @@ system:
       pages: '186'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/skills/wounds/injury-triple-slash-bleed.webp
 name: Painful Strike
 system:
   actions:
-    - _id: kkylsdRmHraMN25S
+    kkylsdRmHraMN25S:
+      _id: kkylsdRmHraMN25S
       actionType: other
       activation:
         cost: 1
@@ -18,20 +19,29 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Re7aAtG0oX5lLv2e
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Re7aAtG0oX5lLv2e:
+          _id: Re7aAtG0oX5lLv2e
+          modifiers:
+            r7hVhO9Xtk8XuZiK:
+              _id: r7hVhO9Xtk8XuZiK
+              formula: 6 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Re7aAtG0oX5lLv2e:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
+              tag: swift
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -41,6 +51,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -62,20 +73,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '132'
@@ -89,7 +94,6 @@ system:
       pages: '49'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

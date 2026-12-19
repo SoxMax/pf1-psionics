@@ -7,18 +7,9 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Burst
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: 9Fj3NYyH
+    9Fj3NYyH:
+      _id: 9Fj3NYyH
       formula: 10 + 10 * @item.dFlags.augmentBonus
       operator: add
       priority: 0

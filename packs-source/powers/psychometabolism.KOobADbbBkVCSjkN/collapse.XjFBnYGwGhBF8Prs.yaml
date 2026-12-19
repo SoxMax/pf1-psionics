@@ -10,7 +10,8 @@ img: icons/magic/control/silhouette-fall-slip-prone.webp
 name: Collapse
 system:
   actions:
-    - _id: OjevcVSsxqKsgo57
+    OjevcVSsxqKsgo57:
+      _id: OjevcVSsxqKsgo57
       ability:
         critMult: 2
         critRange: 20
@@ -23,31 +24,46 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: DTA6q7OLoOgdKJBI
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '@Condition[fatigued;duration=@cl]'
-            - '@Condition[sickened;duration=@cl]'
-            - '@Condition[staggered;duration=@cl]'
-          img: icons/magic/control/silhouette-fall-slip-prone.webp
-          maxUses: null
+      conditionals:
+        DTA6q7OLoOgdKJBI:
+          _id: DTA6q7OLoOgdKJBI
+          modifiers:
+            p9D9JRVoihobowtD:
+              _id: p9D9JRVoihobowtD
+              formula: 2 * @augments.debuff
+              target: charges
           name: Debuff
-          requiresFocus: false
-        - _id: T2F3uVRojXSaRBVS
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '@Condition[nauseated;duration=@cl]'
-          img: icons/magic/control/silhouette-fall-slip-prone.webp
-          maxUses: null
+        T2F3uVRojXSaRBVS:
+          _id: T2F3uVRojXSaRBVS
+          modifiers:
+            NZDUQeMJ7moudqY7:
+              _id: NZDUQeMJ7moudqY7
+              formula: 4 * @augments.nauseate
+              target: charges
           name: Nauseate
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            DTA6q7OLoOgdKJBI:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - '@Condition[fatigued;duration=@cl]'
+                - '@Condition[sickened;duration=@cl]'
+                - '@Condition[staggered;duration=@cl]'
+              maxUses: null
+              requiresFocus: false
+              tag: debuff
+            T2F3uVRojXSaRBVS:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - '@Condition[nauseated;duration=@cl]'
+              maxUses: null
+              requiresFocus: false
+              tag: nauseate
       img: icons/magic/control/silhouette-fall-slip-prone.webp
       name: Use
       notes:
@@ -64,6 +80,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
   description:
@@ -94,12 +111,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -108,7 +119,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '15'
@@ -122,7 +133,6 @@ system:
       pages: '173'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

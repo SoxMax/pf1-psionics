@@ -10,7 +10,8 @@ img: icons/magic/air/wind-tornado-funnel-gray.webp
 name: Upheaval
 system:
   actions:
-    - _id: EloS6tdrUgHga6fw
+    EloS6tdrUgHga6fw:
+      _id: EloS6tdrUgHga6fw
       actionType: spellsave
       activation:
         cost: 1
@@ -18,20 +19,29 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '20 ft. radius burst'
-      augments:
-        - _id: Qq3rRs4sSt5tTu6v
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Area radius: [[20 + @augments.amplify * 5]] ft.'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+      area: 20 ft. radius burst
+      conditionals:
+        Qq3rRs4sSt5tTu6v:
+          _id: Qq3rRs4sSt5tTu6v
+          modifiers:
+            XjlmTz4cegdFfAgK:
+              _id: XjlmTz4cegdFfAgK
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Qq3rRs4sSt5tTu6v:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Area radius: [[20 + @augments.amplify * 5]] ft.'
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -44,6 +54,7 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 0
       target:
         value: 20 ft. radius burst
   description:
@@ -73,24 +84,18 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
       psion: 5
-      psychic warrior: 6
+      psychicWarrior: 6
       tactician: 5
       wilder: 5
   level: 5
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '23'
@@ -108,7 +113,6 @@ system:
       pages: '59'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

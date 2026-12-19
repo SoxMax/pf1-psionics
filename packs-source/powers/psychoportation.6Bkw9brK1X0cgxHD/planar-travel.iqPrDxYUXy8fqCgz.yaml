@@ -10,7 +10,8 @@ img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Planar Travel
 system:
   actions:
-    - _id: OyTgjPD8zkR2sqgC
+    OyTgjPD8zkR2sqgC:
+      _id: OyTgjPD8zkR2sqgC
       actionType: other
       activation:
         cost: 1
@@ -18,19 +19,30 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Cc9dDe0eEf1fFg2h
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '-[[@augments.accuracy]] die from the d% roll for arrival location (max -5d%)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 5
+      conditionals:
+        Cc9dDe0eEf1fFg2h:
+          _id: Cc9dDe0eEf1fFg2h
+          modifiers:
+            84xzgC0c1ADBlnbN:
+              _id: 84xzgC0c1ADBlnbN
+              formula: 2 * @augments.accuracy
+              target: charges
           name: Accuracy
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Cc9dDe0eEf1fFg2h:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  -[[@augments.accuracy]] die from the d% roll for arrival
+                  location (max -5d%)
+              maxUses: 5
+              requiresFocus: false
+              tag: accuracy
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -40,6 +52,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: >-
           Willing creature touched, or up to eight willing creatures joining
@@ -70,12 +83,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 5
@@ -88,7 +95,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '133'
@@ -102,7 +109,6 @@ system:
       pages: '50'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

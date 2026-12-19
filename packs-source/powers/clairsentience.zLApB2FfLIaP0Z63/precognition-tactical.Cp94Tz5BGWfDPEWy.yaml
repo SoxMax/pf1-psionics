@@ -10,7 +10,8 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Precognition, Tactical
 system:
   actions:
-    - _id: 1yvWS9a3hnif81DO
+    1yvWS9a3hnif81DO:
+      _id: 1yvWS9a3hnif81DO
       actionType: other
       activation:
         cost: 1
@@ -20,53 +21,81 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 1VL44hx52Z268z2i
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/third-eye-blue-red.webp
-          maxUses: null
+      conditionals:
+        1VL44hx52Z268z2i:
+          _id: 1VL44hx52Z268z2i
+          modifiers:
+            yJgfhq7gOsZXWblh:
+              _id: yJgfhq7gOsZXWblh
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: pHtpkJM0DMcQ1IIM
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.maneuver]] type affected
-          img: icons/magic/perception/third-eye-blue-red.webp
-          maxUses: null
-          name: Maneuver
-          requiresFocus: false
-        - _id: qUFy4NCYrOXqlMND
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Selected maneuvers don't provide Attacks of Opportunity
-          img: icons/magic/perception/third-eye-blue-red.webp
-          maxUses: 1
-          name: Safe Maneuver
-          requiresFocus: false
-        - _id: eLjhKQw07qtyTvIm
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/perception/third-eye-blue-red.webp
-          maxUses: 1
+        eLjhKQw07qtyTvIm:
+          _id: eLjhKQw07qtyTvIm
+          modifiers:
+            UXBtseSZvr7Hyd82:
+              _id: UXBtseSZvr7Hyd82
+              formula: 6 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
+        pHtpkJM0DMcQ1IIM:
+          _id: pHtpkJM0DMcQ1IIM
+          modifiers:
+            UJ0Da7TiRjtxAm28:
+              _id: UJ0Da7TiRjtxAm28
+              formula: 3 * @augments.maneuver
+              target: charges
+          name: Maneuver
+        qUFy4NCYrOXqlMND:
+          _id: qUFy4NCYrOXqlMND
+          modifiers:
+            bdxAFrDussu2yOZM:
+              _id: bdxAFrDussu2yOZM
+              formula: 4 * @augments.safeManeuver
+              target: charges
+          name: Safe Maneuver
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            1VL44hx52Z268z2i:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
+            eLjhKQw07qtyTvIm:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
+              tag: immediate
+            pHtpkJM0DMcQ1IIM:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.maneuver]] type affected
+              maxUses: null
+              requiresFocus: false
+              tag: maneuver
+            qUFy4NCYrOXqlMND:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Selected maneuvers don't provide Attacks of Opportunity
+              maxUses: 1
+              requiresFocus: false
+              tag: safeManeuver
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Precognition, Tactical;level=@cl;dFlags.augmentBonus=@augments.amplify]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.BAqOw6ZHhAyqTVVs;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -75,6 +104,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -99,18 +129,12 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       empath: 1
-      gifted blade: 1
-      psychic warrior: 1
+      giftedBlade: 1
+      psychicWarrior: 1
       tactician: 1
       thug: 1
       voyager: 1
@@ -118,7 +142,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '19'
@@ -132,7 +156,6 @@ system:
       pages: '230'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

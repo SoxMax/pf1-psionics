@@ -10,7 +10,8 @@ img: icons/magic/light/beam-strike-orange.webp
 name: Prowess
 system:
   actions:
-    - _id: 75feDdkRKx05Csp7
+    75feDdkRKx05Csp7:
+      _id: 75feDdkRKx05Csp7
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -50,22 +52,16 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 2
-      psychic warrior: 2
-      sighted seeker: 2
+      giftedBlade: 2
+      psychicWarrior: 2
+      sightedSeeker: 2
   level: 2
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '134'
@@ -79,7 +75,6 @@ system:
       pages: '51'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

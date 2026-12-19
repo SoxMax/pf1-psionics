@@ -10,7 +10,8 @@ img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Summoning Strike
 system:
   actions:
-    - _id: 02vHEW3DejucCtOh
+    02vHEW3DejucCtOh:
+      _id: 02vHEW3DejucCtOh
       actionType: spellsave
       activation:
         cost: 1
@@ -18,19 +19,30 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Kk7lLm8mMn9nNo0p
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] size categor(ies) increase to maximum target size'
-          img: icons/magic/holy/angel-winged-humanoid-blue.webp
-          maxUses: null
+      conditionals:
+        Kk7lLm8mMn9nNo0p:
+          _id: Kk7lLm8mMn9nNo0p
+          modifiers:
+            cDi2ZaZlU46tcldd:
+              _id: cDi2ZaZlU46tcldd
+              formula: 4 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Kk7lLm8mMn9nNo0p:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.amplify]] size categor(ies) increase to maximum
+                  target size
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -43,6 +55,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One medium-sized or smaller creature
   description:
@@ -68,23 +81,17 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
       gambler: 5
-      psychic warrior: 5
+      psychicWarrior: 5
       voyager: 5
   level: 5
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '33'
@@ -98,9 +105,8 @@ system:
       pages: '248'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

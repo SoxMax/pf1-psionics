@@ -10,7 +10,8 @@ img: icons/magic/nature/cornucopia-orange.webp
 name: Sustenance
 system:
   actions:
-    - _id: CPyUqPBWNd6KiHxV
+    CPyUqPBWNd6KiHxV:
+      _id: CPyUqPBWNd6KiHxV
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -45,21 +47,15 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
       empath: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       tactician: 2
       thug: 2
       vitalist: 2
@@ -68,7 +64,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '147'
@@ -82,7 +78,6 @@ system:
       pages: '56'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

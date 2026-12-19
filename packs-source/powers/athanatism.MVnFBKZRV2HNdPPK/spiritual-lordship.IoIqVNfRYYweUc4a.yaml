@@ -10,7 +10,8 @@ img: icons/magic/death/skull-humanoid-crown-white-blue.webp
 name: Spiritual Lordship
 system:
   actions:
-    - _id: RUlQfU8kbAkaTAvC
+    RUlQfU8kbAkaTAvC:
+      _id: RUlQfU8kbAkaTAvC
       actionType: other
       activation:
         cost: 1
@@ -18,21 +19,32 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Vy7DdFgGhI2mPz5T
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Haunt''s effective CL/ML increased by +[[@augments.amplify]] (max your manifester level)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        Vy7DdFgGhI2mPz5T:
+          _id: Vy7DdFgGhI2mPz5T
+          modifiers:
+            z6vMXWAuQcaxtGM0:
+              _id: z6vMXWAuQcaxtGM0
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Vy7DdFgGhI2mPz5T:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Haunt's effective CL/ML increased by +[[@augments.amplify]]
+                  (max your manifester level)
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       notes:
         footer: []
@@ -44,6 +56,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One haunt
   description:
@@ -68,12 +81,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -84,13 +91,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '43'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/symbols/chevron-elipse-circle-blue.webp
 name: Dimension Swap
 system:
   actions:
-    - _id: DZrTYQeISg8WFGQJ
+    DZrTYQeISg8WFGQJ:
+      _id: DZrTYQeISg8WFGQJ
       actionType: spellsave
       activation:
         cost: 1
@@ -18,19 +19,28 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Kk1lLm2nNo3oOp4q
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.size]] size categor(ies) larger can be affected'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+      conditionals:
+        Kk1lLm2nNo3oOp4q:
+          _id: Kk1lLm2nNo3oOp4q
+          modifiers:
+            smI8hB87jNl7s1xX:
+              _id: smI8hB87jNl7s1xX
+              formula: 2 * @augments.size
+              target: charges
           name: Size
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Kk1lLm2nNo3oOp4q:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.size]] size categor(ies) larger can be affected
+              maxUses: null
+              requiresFocus: false
+              tag: size
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -42,6 +52,7 @@ system:
         description: Will negates (harmless, object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: You and one ally in range, or any two allies in range; see text
   description:
@@ -69,25 +80,19 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
-      gifted blade: 2
+      giftedBlade: 2
       nomad: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       tactician: 2
       voyager: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 95–96
@@ -101,9 +106,8 @@ system:
       pages: '36'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

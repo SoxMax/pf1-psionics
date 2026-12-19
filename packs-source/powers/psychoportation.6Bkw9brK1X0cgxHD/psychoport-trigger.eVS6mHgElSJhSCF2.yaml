@@ -10,7 +10,8 @@ img: icons/magic/time/clock-spinning-gold-pink.webp
 name: Psychoport Trigger
 system:
   actions:
-    - _id: Mh8wuSMTIm9w4GKE
+    Mh8wuSMTIm9w4GKE:
+      _id: Mh8wuSMTIm9w4GKE
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -56,12 +58,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       nomad: 5
@@ -70,7 +66,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '139'
@@ -84,9 +80,8 @@ system:
       pages: '52'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

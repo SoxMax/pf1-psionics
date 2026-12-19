@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-body-explode-disintegrate.webp
 name: Shaken the Mortal Coil
 system:
   actions:
-    - _id: PRLl6rMTruAlojgF
+    PRLl6rMTruAlojgF:
+      _id: PRLl6rMTruAlojgF
       ability:
         critMult: 2
         critRange: 20
@@ -21,39 +22,69 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Kn5SrJuUwZ8bEp3I
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: '10'
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        Kn5SrJuUwZ8bEp3I:
+          _id: Kn5SrJuUwZ8bEp3I
+          modifiers:
+            F1kCdBKkhUVnr3EM:
+              _id: F1kCdBKkhUVnr3EM
+              formula: 1 * @augments.damage
+              target: charges
+            icfbIMLhxpAXwf6x:
+              _id: icfbIMLhxpAXwf6x
+              formula: 10 * @augments.damage
+              subTarget: allDamage
+              target: damage
           name: Damage
-          requiresFocus: false
-        - _id: Mw4XpKqRsT8vBn7Q
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
-          name: DC
-          requiresFocus: false
-        - _id: Lo6TsKvVxA9cFq4J
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: target a living creature touched with this power'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Lo6TsKvVxA9cFq4J:
+          _id: Lo6TsKvVxA9cFq4J
+          modifiers:
+            075PQgItoLij51DM:
+              _id: 075PQgItoLij51DM
+              formula: 0 * @augments.livingTarget
+              target: charges
           name: Living Target
-          requiresFocus: true
+        Mw4XpKqRsT8vBn7Q:
+          _id: Mw4XpKqRsT8vBn7Q
+          modifiers:
+            1eSmnXE9qGFsfzpa:
+              _id: 1eSmnXE9qGFsfzpa
+              formula: 2 * @augments.dc
+              target: charges
+            DrqcXfcDGcDydepA:
+              _id: DrqcXfcDGcDydepA
+              formula: 1 * @augments.dc
+              target: dc
+          name: DC
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Kn5SrJuUwZ8bEp3I:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Lo6TsKvVxA9cFq4J:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: target a living creature touched with
+                  this power
+              maxUses: 1
+              requiresFocus: true
+              tag: livingTarget
+            Mw4XpKqRsT8vBn7Q:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: dc
       name: Use
       notes:
         footer: []
@@ -67,6 +98,7 @@ system:
         description: Will partial
         harmless: false
         type: will
+      sort: 0
       target:
         value: One undead creature
   description:
@@ -94,12 +126,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 8
@@ -108,13 +134,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '40'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

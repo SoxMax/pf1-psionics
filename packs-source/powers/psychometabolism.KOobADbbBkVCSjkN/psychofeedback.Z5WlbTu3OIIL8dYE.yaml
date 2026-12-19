@@ -10,7 +10,8 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Psychofeedback
 system:
   actions:
-    - _id: L4ObGDNEVoyCymcf
+    L4ObGDNEVoyCymcf:
+      _id: L4ObGDNEVoyCymcf
       actionType: other
       activation:
         cost: 1
@@ -18,41 +19,66 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Xk3gGzM6tC1qQa8j
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Ability damage to increase another score is delayed until the power fades'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Xk3gGzM6tC1qQa8j:
+          _id: Xk3gGzM6tC1qQa8j
+          modifiers:
+            9zFBBaxgb2aQTPQR:
+              _id: 9zFBBaxgb2aQTPQR
+              formula: 2 * @augments.delayedDamage
+              target: charges
           name: Delayed Damage
-          requiresFocus: false
-        - _id: Yl4hHaN7uD2rRb9k
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - "Power's duration increases to 1 minute/level (D)"
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Yl4hHaN7uD2rRb9k:
+          _id: Yl4hHaN7uD2rRb9k
+          modifiers:
+            NPX5vmB6jQWKYcIw:
+              _id: NPX5vmB6jQWKYcIw
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
-        - _id: Zm5iIbO8vE3sSc0l
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - "Ability damage suffered to increase another score fades when power's duration expires"
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Zm5iIbO8vE3sSc0l:
+          _id: Zm5iIbO8vE3sSc0l
+          modifiers:
+            oUwsGuUf4Q4ir4CW:
+              _id: oUwsGuUf4Q4ir4CW
+              formula: 6 * @augments.noLastingDamage
+              target: charges
           name: No Lasting Damage
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Xk3gGzM6tC1qQa8j:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Ability damage to increase another score is delayed until the
+                  power fades
+              maxUses: 1
+              requiresFocus: false
+              tag: delayedDamage
+            Yl4hHaN7uD2rRb9k:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Power's duration increases to 1 minute/level (D)
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
+            Zm5iIbO8vE3sSc0l:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Ability damage suffered to increase another score fades when
+                  power's duration expires
+              maxUses: 1
+              requiresFocus: false
+              tag: noLastingDamage
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -62,6 +88,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -101,22 +128,16 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 5
-      psychic warrior: 5
+      psychicWarrior: 5
       vitalist: 5
   level: 5
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 137–138
@@ -130,7 +151,6 @@ system:
       pages: '52'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

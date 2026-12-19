@@ -10,16 +10,6 @@ name: Extra Reconfiguration
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>You are able to modify your astral suit more often.
@@ -54,7 +44,6 @@ system:
       may expend two uses of mythic power to use your reconfigure ability <br
       /></p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

@@ -7,7 +7,8 @@ img: icons/commodities/claws/claw-bear-brown.webp
 name: Claws of the Beast
 system:
   actions:
-    - _id: k5tXnKTpfvNtDeES
+    k5tXnKTpfvNtDeES:
+      _id: k5tXnKTpfvNtDeES
       ability:
         attack: _default
         critMult: 2
@@ -24,7 +25,7 @@ system:
         type: none
       damage:
         parts:
-          - formula: sizeRoll(1, 4, @size+@augmentBonus)
+          - formula: sizeRoll(1, 4, @size+@item.dFlags.augmentBonus)
             types:
               - slashing
               - bludgeoning
@@ -41,21 +42,13 @@ system:
         damageBonus: 2
       range:
         units: melee
+      sort: 0
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.oFJ6AaeE1UB4anxZ]{Claws of
-      the Beast}</p><p>2x [[sizeRoll(1, 4, @size+@augmentBonus)]] claws</p>
+      the Beast}</p><p>2x [[sizeRoll(1, 4, @size+@item.dFlags.augmentBonus)]]
+      claws</p>
   flags:
     dictionary:
       augmentBonus: '0'

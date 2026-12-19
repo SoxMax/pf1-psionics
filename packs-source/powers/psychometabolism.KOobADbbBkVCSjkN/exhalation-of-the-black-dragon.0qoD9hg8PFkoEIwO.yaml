@@ -10,7 +10,8 @@ img: icons/magic/unholy/projectile-missile-green.webp
 name: Exhalation of the Black Dragon
 system:
   actions:
-    - _id: yzjDzWPptlzu5om5
+    yzjDzWPptlzu5om5:
+      _id: yzjDzWPptlzu5om5
       ability:
         critMult: 2
         critRange: 20
@@ -21,22 +22,35 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Sf2bBuG0oX5lLv1e:
+          _id: Sf2bBuG0oX5lLv1e
+          modifiers:
+            bwQyCe82JMU3PMzh:
+              _id: bwQyCe82JMU3PMzh
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            hcIlK5VXSflhrEhQ:
+              _id: hcIlK5VXSflhrEhQ
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: 3d6
-      augments:
-        - _id: Sf2bBuG0oX5lLv1e
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Sf2bBuG0oX5lLv1e:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -46,6 +60,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: Ray
   description:
@@ -69,20 +84,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '110'
@@ -96,7 +105,6 @@ system:
       pages: '42'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

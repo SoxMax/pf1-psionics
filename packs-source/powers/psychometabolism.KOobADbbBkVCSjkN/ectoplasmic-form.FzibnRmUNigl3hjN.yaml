@@ -10,7 +10,8 @@ img: icons/magic/control/debuff-energy-hold-teal-blue.webp
 name: Ectoplasmic Form
 system:
   actions:
-    - _id: V6of0SwwEQF9mClL
+    V6of0SwwEQF9mClL:
+      _id: V6of0SwwEQF9mClL
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -68,24 +70,18 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
       egoist: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 3
       voyager: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '100'
@@ -99,7 +95,6 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

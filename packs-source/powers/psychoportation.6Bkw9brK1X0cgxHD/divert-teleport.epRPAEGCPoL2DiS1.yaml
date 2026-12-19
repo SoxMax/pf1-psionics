@@ -10,7 +10,8 @@ img: icons/magic/light/beam-impact-deflect-teal.webp
 name: Divert Teleport
 system:
   actions:
-    - _id: mppIJsLs6o85qF9K
+    mppIJsLs6o85qF9K:
+      _id: mppIJsLs6o85qF9K
       actionType: spellsave
       activation:
         cost: 1
@@ -33,6 +34,7 @@ system:
         description: Will negates (foils diversion)
         harmless: false
         type: will
+      sort: 0
       target:
         value: >-
           Diverts the teleportation of any object or creature whose weight does
@@ -68,12 +70,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
@@ -83,7 +79,7 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 98–99
@@ -97,9 +93,8 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

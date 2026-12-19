@@ -10,7 +10,8 @@ img: icons/magic/control/fear-fright-mask-yellow.webp
 name: Aversion
 system:
   actions:
-    - _id: ihQHNTc4D0RmHgfR
+    ihQHNTc4D0RmHgfR:
+      _id: ihQHNTc4D0RmHgfR
       ability:
         critMult: 2
         critRange: 20
@@ -23,19 +24,28 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: Da09JHMyEdifzCEF
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/fear-fright-mask-yellow.webp
-          maxUses: null
+      conditionals:
+        Da09JHMyEdifzCEF:
+          _id: Da09JHMyEdifzCEF
+          modifiers:
+            M13P8dBh7AhmUiUD:
+              _id: M13P8dBh7AhmUiUD
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: hour
         value: '@cl + @augments.duration'
+      flags:
+        pf1-psionics:
+          augments:
+            Da09JHMyEdifzCEF:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: duration
       img: icons/magic/control/fear-fright-mask-yellow.webp
       name: Use
       powerAttack:
@@ -49,6 +59,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -75,7 +86,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -83,12 +94,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
@@ -97,7 +102,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '79'
@@ -111,9 +116,8 @@ system:
       pages: '29'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

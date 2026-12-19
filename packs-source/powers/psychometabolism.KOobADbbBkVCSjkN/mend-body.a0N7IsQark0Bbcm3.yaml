@@ -10,7 +10,8 @@ img: icons/magic/life/heart-cross-green.webp
 name: Mend Body
 system:
   actions:
-    - _id: oAg0BPfO1oRbqhya
+    oAg0BPfO1oRbqhya:
+      _id: oAg0BPfO1oRbqhya
       ability:
         critMult: 2
         critRange: 20
@@ -21,32 +22,51 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Gt6pPiV9cL4zZj1s:
+          _id: Gt6pPiV9cL4zZj1s
+          modifiers:
+            QmCVDPlVc9yYBPQS:
+              _id: QmCVDPlVc9yYBPQS
+              formula: (@augments.amplify)d8
+              subTarget: allDamage
+              target: damage
+            iZPxPCqXfFtEatR6:
+              _id: iZPxPCqXfFtEatR6
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
+        Hu7qQjW0dM5aAk2t:
+          _id: Hu7qQjW0dM5aAk2t
+          modifiers:
+            aVOvXg85pSNP2sue:
+              _id: aVOvXg85pSNP2sue
+              formula: 0 * @augments.improvedHealing
+              target: charges
+          name: Improved Healing
       damage:
         parts:
           - formula: 3d8
-      augments:
-        - _id: Gt6pPiV9cL4zZj1s
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d8
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
-        - _id: Hu7qQjW0dM5aAk2t
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Each 1d8 healed becomes 2d6 instead'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
-          name: Improved Healing
-          requiresFocus: true
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Gt6pPiV9cL4zZj1s:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
+            Hu7qQjW0dM5aAk2t:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - Each 1d8 healed becomes 2d6 instead
+              maxUses: 1
+              requiresFocus: true
+              tag: improvedHealing
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -56,6 +76,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -77,12 +98,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       vitalist: 3
@@ -90,7 +105,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '17'
@@ -104,9 +119,8 @@ system:
       pages: '217'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

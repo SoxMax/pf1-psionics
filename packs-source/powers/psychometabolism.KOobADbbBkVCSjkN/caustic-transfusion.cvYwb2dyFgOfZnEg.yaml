@@ -10,7 +10,8 @@ img: icons/magic/unholy/projectile-missile-green.webp
 name: Caustic Transfusion
 system:
   actions:
-    - _id: XhreFsa6sWQIcj7o
+    XhreFsa6sWQIcj7o:
+      _id: XhreFsa6sWQIcj7o
       actionType: spellsave
       activation:
         cost: 1
@@ -18,35 +19,62 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Xk1gGzM9tC4qQa0j:
+          _id: Xk1gGzM9tC4qQa0j
+          modifiers:
+            2HuVNfcs7ubucYKC:
+              _id: 2HuVNfcs7ubucYKC
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            6nH6Tf88jlbcypat:
+              _id: 6nH6Tf88jlbcypat
+              formula: 2 * @augments.damage
+              target: charges
+            eltWOuO02UQIODMC:
+              _id: eltWOuO02UQIODMC
+              formula: 1 * @augments.damage
+              target: dc
+          name: Damage
+        Yl2hHaN0uD5rRb1k:
+          _id: Yl2hHaN0uD5rRb1k
+          modifiers:
+            8qmfMWzAnRhkDBMN:
+              _id: 8qmfMWzAnRhkDBMN
+              formula: 2 * @augments.nauseate
+              target: dc
+            WQ2FBI7W6vYDQUZw:
+              _id: WQ2FBI7W6vYDQUZw
+              formula: 4 * @augments.nauseate
+              target: charges
+          name: Nauseate
       damage:
         parts:
           - formula: 2d6
-      augments:
-        - _id: Xk1gGzM9tC4qQa0j
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: Yl2hHaN0uD5rRb1k
-          cost: 4
-          effectNotes: []
-          effects:
-            dcBonus: 2
-          footerNotes:
-            - 'Victims that fail save are also @Condition[nauseated] for 1 round'
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: 1
-          name: Nauseate
-          requiresFocus: false
       duration:
         concentration: true
         units: conc
+      flags:
+        pf1-psionics:
+          augments:
+            Xk1gGzM9tC4qQa0j:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Yl2hHaN0uD5rRb1k:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Victims that fail save are also @Condition[nauseated] for 1
+                  round
+              maxUses: 1
+              requiresFocus: false
+              tag: nauseate
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -58,6 +86,7 @@ system:
         description: Fortitude partial (see text)
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature (see text)
   description:
@@ -92,12 +121,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
@@ -109,7 +132,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '52'
@@ -119,7 +142,6 @@ system:
       pages: 66–67
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

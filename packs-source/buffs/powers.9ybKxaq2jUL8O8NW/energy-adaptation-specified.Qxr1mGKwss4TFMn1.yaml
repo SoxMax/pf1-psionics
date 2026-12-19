@@ -7,18 +7,9 @@ img: icons/magic/control/silhouette-aura-energy.webp
 name: Energy Adaptation, Specified
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    pDBaHbjM:
+      target: misc
       text: >-
         Energy resistance 10/20/30 (based on manifester level) against active
         energy type (acid, cold, electricity, fire, or sonic). Does not stack

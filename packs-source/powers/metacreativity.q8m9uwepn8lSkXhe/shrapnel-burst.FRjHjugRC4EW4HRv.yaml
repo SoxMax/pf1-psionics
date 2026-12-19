@@ -10,7 +10,8 @@ img: icons/magic/earth/barrier-stone-explosion-spiked.webp
 name: Shrapnel Burst
 system:
   actions:
-    - _id: nO42FmJcqFvlZzoB
+    nO42FmJcqFvlZzoB:
+      _id: nO42FmJcqFvlZzoB
       actionType: spellsave
       activation:
         cost: 1
@@ -18,7 +19,23 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '40 ft. burst'
+      area: 40 ft. burst
+      conditionals:
+        Nv6wKpT3mLqBx8rC:
+          _id: Nv6wKpT3mLqBx8rC
+          modifiers:
+            aEGLGPRpRJZF8bxa:
+              _id: aEGLGPRpRJZF8bxa
+              formula: 1 * @augments.damage
+              target: charges
+            k7WJeh7JcCJf9yPG:
+              _id: k7WJeh7JcCJf9yPG
+              damageType:
+                - piercing
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+          name: Damage
       damage:
         parts:
           - formula: 9d6
@@ -26,29 +43,31 @@ system:
               - piercing
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Nv6wKpT3mLqBx8rC:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Save DC increases by [[floor(@augments.damage/2)]] (+1 per 2
+                  extra dice)
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
-      augments:
-        - _id: Nv6wKpT3mLqBx8rC
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes:
-            - 'Save DC increases by [[floor(@augments.damage/2)]] (+1 per 2 extra dice)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      notes:
-        footer: []
       save:
-        dc: 'floor(@augments.damage/2)'
+        dc: floor(@augments.damage/2)
         description: Reflex half
         harmless: false
         type: ref
+      sort: 0
       target:
         value: 40 ft. burst
   description:
@@ -70,23 +89,17 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
       psion: 5
-      psychic warrior: 4
+      psychicWarrior: 4
       wilder: 5
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '26'
@@ -104,7 +117,6 @@ system:
       pages: '56'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

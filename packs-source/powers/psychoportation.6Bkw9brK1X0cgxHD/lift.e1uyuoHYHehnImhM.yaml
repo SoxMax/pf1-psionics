@@ -10,7 +10,8 @@ img: icons/magic/air/air-burst-spiral-large-yellow.webp
 name: Lift
 system:
   actions:
-    - _id: KzUg77rTJYe3C95A
+    KzUg77rTJYe3C95A:
+      _id: KzUg77rTJYe3C95A
       actionType: spellsave
       activation:
         cost: 1
@@ -32,6 +33,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One Medium or smaller creature
   description:
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -77,7 +73,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 11–12
@@ -87,7 +83,6 @@ system:
       pages: '76'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/nature/tree-elm-roots-brown.webp
 name: Immovability
 system:
   actions:
-    - _id: DyQuPxOOaJHYcqH8
+    DyQuPxOOaJHYcqH8:
+      _id: DyQuPxOOaJHYcqH8
       actionType: other
       activation:
         cost: 1
@@ -18,24 +19,34 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Cp2lLeR0yH6vVf1o
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Cp2lLeR0yH6vVf1o:
+          _id: Cp2lLeR0yH6vVf1o
+          modifiers:
+            AaC8nUj4Ldc4npJ4:
+              _id: AaC8nUj4Ldc4npJ4
+              formula: 8 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
       duration:
         concentration: true
         units: conc
+      flags:
+        pf1-psionics:
+          augments:
+            Cp2lLeR0yH6vVf1o:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
+              tag: immediate
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Immovability;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.eWUQibsBRN3fUYfk;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -44,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -81,22 +93,16 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 4
-      psychic warrior: 4
+      giftedBlade: 4
+      psychicWarrior: 4
       vitalist: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '118'
@@ -110,7 +116,6 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

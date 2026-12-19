@@ -10,7 +10,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Body of Iron
 system:
   actions:
-    - _id: BP4GgN4gGLuPcXMp
+    BP4GgN4gGLuPcXMp:
+      _id: BP4GgN4gGLuPcXMp
       actionType: other
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -73,23 +75,17 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 8
-      psychic warrior: 6
+      psychicWarrior: 6
       vitalist: 8
       wilder: 8
   level: 6
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '82'
@@ -103,9 +99,8 @@ system:
       pages: '30'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

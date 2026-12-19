@@ -7,23 +7,14 @@ img: icons/magic/nature/elemental-plant-humanoid.webp
 name: Metamorphosis
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    8wEJxgza:
+      target: misc
       text: >-
         One choice from Enhancement Menu B and one from Abilities Menu B.
         Augment: +[[@item.dFlags.augmentBonus]] additional Menu B pairs (4 pp
-        each) and/or Menu A pairs (2 pp each). See power for full option
-        lists. Choices do not stack with each other.
+        each) and/or Menu A pairs (2 pp each). See power for full option lists.
+        Choices do not stack with each other.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.aZtlYlIu4ejIeYSu]{Metamorphosis}</p><p>One
@@ -36,8 +27,9 @@ system:
     value: '@item.level'
   flags:
     dictionary:
-      menuB: '0'
+      augmentBonus: 0
       menuA: '0'
+      menuB: '0'
   hideFromToken: false
   level: 3
   showInQuickbar: false

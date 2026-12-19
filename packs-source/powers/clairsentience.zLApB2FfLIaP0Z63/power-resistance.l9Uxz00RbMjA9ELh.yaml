@@ -10,7 +10,9 @@ img: icons/magic/symbols/cog-shield-white-blue.webp
 name: Power Resistance
 system:
   actions:
-    - actionType: save
+    aCOe1WRuOlpmElXY:
+      _id: aCOe1WRuOlpmElXY
+      actionType: save
       activation:
         cost: 1
         type: standard
@@ -25,12 +27,15 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Creature touched
   description:
     instructions: ''
-    value: |-
-      <p>The creature gains power resistance equal to 12 + your manifester level.
+    value: >-
+      <p>The creature gains power resistance equal to 12 + your manifester
+      level.
+
       </p>
   descriptors: []
   discipline: clairsentience
@@ -40,7 +45,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -51,8 +55,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  manifester: ''
-  prepared: false
+  pr: true
   sources:
     - date: '2010-12-16'
       pages: '133'
@@ -66,9 +69,8 @@ system:
       pages: '50'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline: []
   tags: []
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/defensive/barrier-shield-dome-pink.webp
 name: Fortify, Lesser
 system:
   actions:
-    - _id: DpbYO6OuM5IEJBnZ
+    DpbYO6OuM5IEJBnZ:
+      _id: DpbYO6OuM5IEJBnZ
       actionType: other
       activation:
         cost: 1
@@ -27,7 +28,8 @@ system:
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Fortify, Lesser;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.b7S0XFo710iBryQK;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -36,6 +38,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -53,12 +56,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -67,7 +64,7 @@ system:
       gambler: 0
       guardian: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       tactician: 0
       thug: 0
       wilder: 0
@@ -75,7 +72,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '36'
@@ -97,7 +94,6 @@ system:
       pages: '206'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

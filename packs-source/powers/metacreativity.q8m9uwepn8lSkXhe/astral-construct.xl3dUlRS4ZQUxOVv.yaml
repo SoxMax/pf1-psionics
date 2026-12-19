@@ -10,7 +10,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Astral Construct
 system:
   actions:
-    - _id: g7woZ55Nixm9iGNk
+    g7woZ55Nixm9iGNk:
+      _id: g7woZ55Nixm9iGNk
       actionType: other
       activation:
         cost: 1
@@ -20,22 +21,31 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: zyyyrtVAn0GlKGUf
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.level]] Astral Construct levels
-          img: icons/magic/control/silhouette-hold-beam-blue.webp
-          maxUses: null
+      conditionals:
+        zyyyrtVAn0GlKGUf:
+          _id: zyyyrtVAn0GlKGUf
+          modifiers:
+            u3cdv55ZTLqrD76f:
+              _id: u3cdv55ZTLqrD76f
+              formula: 2 * @augments.level
+              target: charges
           name: Level
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
       effect: One created astral construct
+      flags:
+        pf1-psionics:
+          augments:
+            zyyyrtVAn0GlKGUf:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.level]] Astral Construct levels
+              maxUses: null
+              requiresFocus: false
+              tag: level
       img: icons/magic/control/silhouette-hold-beam-blue.webp
       name: Use
       powerAttack:
@@ -46,6 +56,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>This power creates one 1st-level astral construct of solidified
@@ -76,12 +87,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
@@ -90,7 +95,7 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '77'
@@ -104,9 +109,8 @@ system:
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

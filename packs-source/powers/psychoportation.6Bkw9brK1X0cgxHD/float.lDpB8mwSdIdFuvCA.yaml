@@ -10,7 +10,8 @@ img: icons/skills/movement/ball-spinning-blue.webp
 name: Float
 system:
   actions:
-    - _id: DgBRMrTiyMxdVNKM
+    DgBRMrTiyMxdVNKM:
+      _id: DgBRMrTiyMxdVNKM
       actionType: other
       activation:
         cost: 1
@@ -20,21 +21,30 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: EqtkGIcr1K6s7t7W
-          cost: 1
-          effectNotes:
-            - +[[5 * @augments.faster]] ft. swim speed
-          effects: {}
-          footerNotes: []
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+      conditionals:
+        EqtkGIcr1K6s7t7W:
+          _id: EqtkGIcr1K6s7t7W
+          modifiers:
+            1tCX3PDLeArhdRIg:
+              _id: 1tCX3PDLeArhdRIg
+              formula: 1 * @augments.faster
+              target: charges
           name: Faster
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            EqtkGIcr1K6s7t7W:
+              cost: 1
+              effectNotes:
+                - +[[5 * @augments.faster]] ft. swim speed
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: faster
       img: icons/skills/movement/ball-spinning-blue.webp
       name: Use
       powerAttack:
@@ -45,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,28 +77,22 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
       empath: 0
       gambler: 0
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       thug: 0
       wilder: 0
   level: 0
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '114'
@@ -105,7 +110,6 @@ system:
       pages: '205'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/skills/wounds/injury-eyes-blood-red.webp
 name: Temporary Blindness
 system:
   actions:
-    - _id: bRFkoP8i7yzQfo1x
+    bRFkoP8i7yzQfo1x:
+      _id: bRFkoP8i7yzQfo1x
       ability:
         critMult: 2
         critRange: 20
@@ -23,60 +24,93 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: Y8rpTE6FD099gIgn
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] minutes'
-          img: icons/skills/wounds/injury-eyes-blood-red.webp
-          maxUses: 1
-          name: Minutes
-          requiresFocus: false
-        - _id: eHiMhzivaYOKqVmL
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] days'
-          img: icons/skills/wounds/injury-eyes-blood-red.webp
-          maxUses: 1
-          name: Days
-          requiresFocus: false
-        - _id: i8CVf7gqhnwAFKCh
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - No additional saves
-          img: icons/skills/wounds/injury-eyes-blood-red.webp
-          maxUses: 1
-          name: OneSave
-          requiresFocus: false
-        - _id: 7TDShDi3yO7Dnqsv
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Up to [[@cl]] targets
-          img: icons/skills/wounds/injury-eyes-blood-red.webp
-          maxUses: 1
-          name: Targets
-          requiresFocus: false
-        - _id: 4OBmb9xC3aRVFTTD
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: Permanent'
-          img: icons/skills/wounds/injury-eyes-blood-red.webp
-          maxUses: 1
+      conditionals:
+        4OBmb9xC3aRVFTTD:
+          _id: 4OBmb9xC3aRVFTTD
+          modifiers:
+            dkoRNrApHEgOzPi3:
+              _id: dkoRNrApHEgOzPi3
+              formula: 6 * @augments.permanent
+              target: charges
           name: Permanent
-          requiresFocus: false
+        7TDShDi3yO7Dnqsv:
+          _id: 7TDShDi3yO7Dnqsv
+          modifiers:
+            KQj42axuDpKQjaRz:
+              _id: KQj42axuDpKQjaRz
+              formula: 4 * @augments.targets
+              target: charges
+          name: Targets
+        Y8rpTE6FD099gIgn:
+          _id: Y8rpTE6FD099gIgn
+          modifiers:
+            vJAfutV2F14fdRE0:
+              _id: vJAfutV2F14fdRE0
+              formula: 2 * @augments.minutes
+              target: charges
+          name: Minutes
+        eHiMhzivaYOKqVmL:
+          _id: eHiMhzivaYOKqVmL
+          modifiers:
+            rPUog10tDxdDT20e:
+              _id: rPUog10tDxdDT20e
+              formula: 4 * @augments.days
+              target: charges
+          name: Days
+        i8CVf7gqhnwAFKCh:
+          _id: i8CVf7gqhnwAFKCh
+          modifiers:
+            Sc9ow9WzluesnnwC:
+              _id: Sc9ow9WzluesnnwC
+              formula: 4 * @augments.onesave
+              target: charges
+          name: OneSave
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            4OBmb9xC3aRVFTTD:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Duration: Permanent'
+              maxUses: 1
+              requiresFocus: false
+              tag: permanent
+            7TDShDi3yO7Dnqsv:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Up to [[@cl]] targets
+              maxUses: 1
+              requiresFocus: false
+              tag: targets
+            Y8rpTE6FD099gIgn:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] minutes'
+              maxUses: 1
+              requiresFocus: false
+              tag: minutes
+            eHiMhzivaYOKqVmL:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] days'
+              maxUses: 1
+              requiresFocus: false
+              tag: days
+            i8CVf7gqhnwAFKCh:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - No additional saves
+              maxUses: 1
+              requiresFocus: false
+              tag: onesave
       img: icons/skills/wounds/injury-eyes-blood-red.webp
       name: Use
       powerAttack:
@@ -92,6 +126,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One target
   description:
@@ -127,12 +162,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -144,13 +173,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '81'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

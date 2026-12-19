@@ -10,7 +10,8 @@ img: icons/magic/symbols/circle-ouroboros.webp
 name: Psychoportation Circle
 system:
   actions:
-    - _id: fJusZH1owX0DpG2a
+    fJusZH1owX0DpG2a:
+      _id: fJusZH1owX0DpG2a
       actionType: other
       activation:
         cost: 10
@@ -18,7 +19,7 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '5-ft.-radius circle that teleports those who activate it'
+      area: 5-ft.-radius circle that teleports those who activate it
       duration:
         dismiss: true
         units: minute
@@ -32,6 +33,7 @@ system:
         value: 0
       save:
         description: None
+      sort: 0
       target:
         value: 5-ft.-radius circle that teleports those who activate it
   description:
@@ -64,12 +66,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       nomad: 9
@@ -77,7 +73,7 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '139'
@@ -91,9 +87,8 @@ system:
       pages: '52'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

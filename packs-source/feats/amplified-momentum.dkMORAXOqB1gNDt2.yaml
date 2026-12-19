@@ -10,16 +10,6 @@ name: Amplified Momentum
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You can amplify your augmented strikes with momentum, or recycle it
@@ -41,7 +31,6 @@ system:
       momentum normally, but their total cannot exceed a maximum of your
       Intelligence modifier + 2.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

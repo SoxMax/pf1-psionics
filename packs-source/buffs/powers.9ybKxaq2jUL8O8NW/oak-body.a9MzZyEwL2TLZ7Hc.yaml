@@ -7,43 +7,37 @@ img: icons/magic/nature/tree-spirit-green.webp
 name: Oak Body
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: OakBdyS1
-      formula: '4'
-      operator: add
-      priority: 0
-      target: str
-      type: enh
-    - _id: OakBdyD1
+    OakBdyD1:
+      _id: OakBdyD1
       formula: '-2'
       operator: add
       priority: 0
       target: dex
       type: untyped
-    - _id: OakBdyN1
+    OakBdyN1:
+      _id: OakBdyN1
       formula: '5'
       operator: add
       priority: 0
       target: nac
       type: untyped
+    OakBdyS1:
+      _id: OakBdyS1
+      formula: '4'
+      operator: add
+      priority: 0
+      target: str
+      type: enh
   contextNotes:
-    - target: misc
+    qeViO0I3:
+      target: misc
       text: >-
         DR 10/slashing. Hardness 5. Immune to ability damage, blindness,
         deafness, disease, drowning, poison, stunning, and effects affecting
-        physiology/respiration. Half damage from cold. Vulnerable to fire.
-        Speed halved. ACP -4. Arcane spell failure 25%. Cannot drink or play
-        wind instruments. Unarmed strikes deal club damage.
+        physiology/respiration. Half damage from cold. Vulnerable to fire. Speed
+        halved. ACP -4. Arcane spell failure 25%. Cannot drink or play wind
+        instruments. Unarmed strikes deal club damage.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.a9MzZyEwL2TLZ7Hc]{Oak

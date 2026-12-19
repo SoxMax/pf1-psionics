@@ -10,7 +10,8 @@ img: icons/magic/air/fog-gas-smoke-swirling-white.webp
 name: Ethereal Passage
 system:
   actions:
-    - _id: 8f43qNj6NjZKeKIx
+    8f43qNj6NjZKeKIx:
+      _id: 8f43qNj6NjZKeKIx
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: 0
       save:
         description: None
+      sort: 0
       target:
         value: >-
           Ethereal 5-ft. by 8-ft. opening, 10 ft. deep + 5 ft. deep per three
@@ -71,12 +73,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 6
@@ -87,7 +83,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '110'
@@ -101,7 +97,6 @@ system:
       pages: '41'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

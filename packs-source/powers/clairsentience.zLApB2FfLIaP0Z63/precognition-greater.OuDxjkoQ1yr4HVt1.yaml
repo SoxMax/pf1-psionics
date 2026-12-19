@@ -10,7 +10,8 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Precognition, Greater
 system:
   actions:
-    - _id: 7G7JfBLAulezxc0s
+    7G7JfBLAulezxc0s:
+      _id: 7G7JfBLAulezxc0s
       actionType: other
       activation:
         cost: 10
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -52,12 +54,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 6
@@ -65,7 +61,7 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '134'
@@ -79,7 +75,6 @@ system:
       pages: '50'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

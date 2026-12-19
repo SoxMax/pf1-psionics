@@ -10,7 +10,8 @@ img: icons/magic/nature/hand-weapon-wood-bark-brown.webp
 name: Graft Weapon
 system:
   actions:
-    - _id: TKEmTu4CxZEQ7ysz
+    TKEmTu4CxZEQ7ysz:
+      _id: TKEmTu4CxZEQ7ysz
       ability:
         critMult: 2
         critRange: 20
@@ -34,6 +35,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -87,22 +89,16 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
-      gifted blade: 3
-      psychic warrior: 3
+      giftedBlade: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '117'
@@ -116,7 +112,6 @@ system:
       pages: '44'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

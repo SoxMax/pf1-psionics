@@ -10,7 +10,8 @@ img: icons/magic/control/energy-stream-link-large-blue.webp
 name: Missive, Mass
 system:
   actions:
-    - _id: ExiUeRruyipFyh3w
+    ExiUeRruyipFyh3w:
+      _id: ExiUeRruyipFyh3w
       actionType: spellsave
       activation:
         cost: 1
@@ -18,8 +19,28 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        P3q4R5s6T7u8V9w0:
+          _id: P3q4R5s6T7u8V9w0
+          modifiers:
+            78oPkICpeI5pkZIa:
+              _id: 78oPkICpeI5pkZIa
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            P3q4R5s6T7u8V9w0:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Range increases by 40 ft. and +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+              tag: range
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,21 +53,11 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           All creatures in a 400 ft. + 40 ft./level radius centered on you; see
           text
-      augments:
-        - _id: P3q4R5s6T7u8V9w0
-          name: Range
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range increases by 40 ft. and +1 DC per 2 PP spent'
   description:
     value: >-
       <p>You send a telepathic message of up to twenty-five words to all
@@ -64,8 +75,8 @@ system:
 
       </p>
   descriptors:
-    - language-dependent
-    - mind-affecting
+    - languageDependent
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -73,12 +84,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
@@ -90,7 +95,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '130'
@@ -104,7 +109,6 @@ system:
       pages: '49'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

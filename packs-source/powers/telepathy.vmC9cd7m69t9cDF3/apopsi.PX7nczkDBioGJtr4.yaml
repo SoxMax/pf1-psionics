@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-hand-glow-pink.webp
 name: Apopsi
 system:
   actions:
-    - _id: pf2ycHDK8tzOSPOG
+    pf2ycHDK8tzOSPOG:
+      _id: pf2ycHDK8tzOSPOG
       actionType: spellsave
       activation:
         cost: 1
@@ -31,6 +32,7 @@ system:
         description: Fortitude negates; see text
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living psionic creature
   description:
@@ -53,7 +55,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 9
@@ -75,7 +71,7 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '76'
@@ -89,7 +85,6 @@ system:
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

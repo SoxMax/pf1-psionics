@@ -10,7 +10,8 @@ img: icons/magic/death/grave-tombstone-glow-teal.webp
 name: Find the Host
 system:
   actions:
-    - _id: rH4jq2Rjpir9mOpj
+    rH4jq2Rjpir9mOpj:
+      _id: rH4jq2Rjpir9mOpj
       actionType: other
       activation:
         cost: 1
@@ -20,20 +21,29 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: Tzw6DBl1Q3n17GKO
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Find the dead body of a specific creature
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Tzw6DBl1Q3n17GKO:
+          _id: Tzw6DBl1Q3n17GKO
+          modifiers:
+            NRAaXlmMC84dG0cH:
+              _id: NRAaXlmMC84dG0cH
+              formula: 6 * @augments.specific
+              target: charges
           name: Specific
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Tzw6DBl1Q3n17GKO:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Find the dead body of a specific creature
+              maxUses: 1
+              requiresFocus: false
+              tag: specific
       img: icons/magic/death/grave-tombstone-glow-teal.webp
       name: Use
       powerAttack:
@@ -44,6 +54,7 @@ system:
         value: Long (400 ft. + 40 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: Circle, centered on you, with a radius of 400 ft. + 40 ft./level
   description:
@@ -67,12 +78,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -82,13 +87,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '29'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

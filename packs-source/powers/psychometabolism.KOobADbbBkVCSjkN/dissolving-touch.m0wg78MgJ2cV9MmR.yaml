@@ -10,7 +10,8 @@ img: icons/magic/unholy/projectile-missile-green.webp
 name: Dissolving Touch
 system:
   actions:
-    - _id: JC2fVSXhOOXuHpfP
+    JC2fVSXhOOXuHpfP:
+      _id: JC2fVSXhOOXuHpfP
       ability:
         critMult: 2
         critRange: 20
@@ -21,22 +22,35 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Er8nNgS6aJ1xXh7q:
+          _id: Er8nNgS6aJ1xXh7q
+          modifiers:
+            SydUofYP66z89Eep:
+              _id: SydUofYP66z89Eep
+              formula: 2 * @augments.damage
+              target: charges
+            XfHs9WLK0gN1GmAD:
+              _id: XfHs9WLK0gN1GmAD
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+          name: Damage
       damage:
         parts:
           - formula: 4d6
-      augments:
-        - _id: Er8nNgS6aJ1xXh7q
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Er8nNgS6aJ1xXh7q:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -46,6 +60,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Creature or object touched
   description:
@@ -71,20 +86,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '98'
@@ -98,7 +107,6 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/unholy/hands-praying-fire-green.webp
 name: Autolingua
 system:
   actions:
-    - _id: 8WPdT6sihaKc33Kr
+    8WPdT6sihaKc33Kr:
+      _id: 8WPdT6sihaKc33Kr
       actionType: other
       activation:
         cost: 1
@@ -18,40 +19,67 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Mn6PbTcXeR2sVw4K
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifesting time for distant subject reduced from 1d10 days to 1d10 hours'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Faster Distant
-          requiresFocus: false
-        - _id: Wd8QrYpLsN3hGj51
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifesting time for rumored subject reduced from 2d6 weeks to 2d6 days'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Faster Rumors
-          requiresFocus: false
-        - _id: Fz9AkJmTuBvC6oE7
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Creates a map showing shortest physical route to subject (same plane), or reveals which plane it is on'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Fz9AkJmTuBvC6oE7:
+          _id: Fz9AkJmTuBvC6oE7
+          modifiers:
+            kQRgxYTpWDyfeUhK:
+              _id: kQRgxYTpWDyfeUhK
+              formula: 4 * @augments.map
+              target: charges
           name: Map
-          requiresFocus: false
+        Mn6PbTcXeR2sVw4K:
+          _id: Mn6PbTcXeR2sVw4K
+          modifiers:
+            lHFoLMdJsjhxebVu:
+              _id: lHFoLMdJsjhxebVu
+              formula: 2 * @augments.fasterDistant
+              target: charges
+          name: Faster Distant
+        Wd8QrYpLsN3hGj51:
+          _id: Wd8QrYpLsN3hGj51
+          modifiers:
+            ClsnixNgh5l3tSB1:
+              _id: ClsnixNgh5l3tSB1
+              formula: 4 * @augments.fasterRumors
+              target: charges
+          name: Faster Rumors
       duration:
         units: spec
         value: See text
+      flags:
+        pf1-psionics:
+          augments:
+            Fz9AkJmTuBvC6oE7:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Creates a map showing shortest physical route to subject (same
+                  plane), or reveals which plane it is on
+              maxUses: 1
+              requiresFocus: false
+              tag: map
+            Mn6PbTcXeR2sVw4K:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifesting time for distant subject reduced from 1d10 days to
+                  1d10 hours
+              maxUses: 1
+              requiresFocus: false
+              tag: fasterDistant
+            Wd8QrYpLsN3hGj51:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifesting time for rumored subject reduced from 2d6 weeks to
+                  2d6 days
+              maxUses: 1
+              requiresFocus: false
+              tag: fasterRumors
       name: Use
       notes:
         footer: []
@@ -63,6 +91,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -114,12 +143,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 6
@@ -127,13 +150,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '23'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

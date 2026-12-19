@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-colllecting-energy-green.webp
 name: Soul Stealing
 system:
   actions:
-    - _id: Q1S37YhIcZ62IF05
+    Q1S37YhIcZ62IF05:
+      _id: Q1S37YhIcZ62IF05
       actionType: spellsave
       activation:
         cost: 1
@@ -18,19 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Sv4AaCcDdE7jMw2Q
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        Sv4AaCcDdE7jMw2Q:
+          _id: Sv4AaCcDdE7jMw2Q
+          modifiers:
+            0aRgZdmnI5mau5MX:
+              _id: 0aRgZdmnI5mau5MX
+              formula: 2 * @augments.dc
+              target: charges
+            4hkNGq4bPgcBvZdp:
+              _id: 4hkNGq4bPgcBvZdp
+              formula: 1 * @augments.dc
+              target: dc
           name: DC
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Sv4AaCcDdE7jMw2Q:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: dc
       name: Use
       notes:
         footer: []
@@ -44,6 +57,7 @@ system:
         description: Fortitude partial
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
   description:
@@ -72,12 +86,6 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
@@ -86,13 +94,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '42'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

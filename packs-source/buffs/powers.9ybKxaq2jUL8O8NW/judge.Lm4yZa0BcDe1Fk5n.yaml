@@ -7,28 +7,20 @@ img: icons/magic/perception/eye-ringed-glow-angry-red.webp
 name: Judge
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Np6Ab1Cd
-      formula: '2 + @item.dFlags.augmentBonus'
+    Np6Ab1Cd:
+      _id: Np6Ab1Cd
+      formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
-      target: skill.sen
+      target: skill.senseMotive
       type: insight
-  contextNotes: []
+  contextNotes: {}
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.Xri3tGagXoqssSX3]{Judge}</p>
-      <p>+[[2 + @item.dFlags.augmentBonus]] insight bonus on one Sense Motive check this round.</p>
+      <p>+[[2 + @item.dFlags.augmentBonus]] insight bonus on one Sense Motive
+      check this round.</p>
   duration:
     end: turnStart
     units: round

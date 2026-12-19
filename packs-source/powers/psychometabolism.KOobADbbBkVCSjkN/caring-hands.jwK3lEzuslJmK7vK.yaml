@@ -10,7 +10,8 @@ img: icons/magic/life/heart-hand-gold-green-light.webp
 name: Caring Hands
 system:
   actions:
-    - _id: T2PtS78DtZ4bIb70
+    T2PtS78DtZ4bIb70:
+      _id: T2PtS78DtZ4bIb70
       actionType: other
       activation:
         cost: 1
@@ -20,54 +21,84 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: Rp5zAtG3mW8nJx4d
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affected allies gain 2 temp HP per augment (1 min)'
-          img: icons/magic/life/heart-hand-gold-green-light.webp
-          maxUses: null
-          name: Temp HP
-          requiresFocus: false
-        - _id: Qs6yBuH4oX9kLv5e
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.checkBonus]] bonus on manifester level checks to remove conditions'
-          img: icons/magic/life/heart-hand-gold-green-light.webp
-          maxUses: null
+      conditionals:
+        Qs6yBuH4oX9kLv5e:
+          _id: Qs6yBuH4oX9kLv5e
+          modifiers:
+            f9JxXLuGf9f5osIC:
+              _id: f9JxXLuGf9f5osIC
+              formula: 2 * @augments.checkBonus
+              target: charges
           name: Check Bonus
-          requiresFocus: false
-        - _id: Tf7cCvI5pY0mMw6f
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.targets]] additional creatures affected'
-          img: icons/magic/life/heart-hand-gold-green-light.webp
-          maxUses: null
+        Rp5zAtG3mW8nJx4d:
+          _id: Rp5zAtG3mW8nJx4d
+          modifiers:
+            1hua1WED55Tea5aF:
+              _id: 1hua1WED55Tea5aF
+              formula: 1 * @augments.tempHp
+              target: charges
+          name: Temp HP
+        Tf7cCvI5pY0mMw6f:
+          _id: Tf7cCvI5pY0mMw6f
+          modifiers:
+            qXMNoisOpZ7yQC98:
+              _id: qXMNoisOpZ7yQC98
+              formula: 2 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
-        - _id: Ug8dDwJ6qZ1nNx7g
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.conditions]] additional condition removed'
-          img: icons/magic/life/heart-hand-gold-green-light.webp
-          maxUses: null
+        Ug8dDwJ6qZ1nNx7g:
+          _id: Ug8dDwJ6qZ1nNx7g
+          modifiers:
+            47z6yGSMt6mNjeNT:
+              _id: 47z6yGSMt6mNjeNT
+              formula: 4 * @augments.conditions
+              target: charges
           name: Conditions
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Qs6yBuH4oX9kLv5e:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.checkBonus]] bonus on manifester level checks to
+                  remove conditions
+              maxUses: null
+              requiresFocus: false
+              tag: checkBonus
+            Rp5zAtG3mW8nJx4d:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - Affected allies gain 2 temp HP per augment (1 min)
+              maxUses: null
+              requiresFocus: false
+              tag: tempHp
+            Tf7cCvI5pY0mMw6f:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.targets]] additional creatures affected
+              maxUses: null
+              requiresFocus: false
+              tag: targets
+            Ug8dDwJ6qZ1nNx7g:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.conditions]] additional condition removed
+              maxUses: null
+              requiresFocus: false
+              tag: conditions
       img: icons/magic/life/heart-hand-gold-green-light.webp
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Caring Hands;level=@cl;dFlags.augmentBonus=@augments.tempHP]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.jwK3lEzuslJmK7vK;level=@cl;dFlags.augmentBonus=@augments.tempHP]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -76,6 +107,7 @@ system:
         value: Collective (see text)
       save:
         description: None
+      sort: 0
       target:
         value: one member of your collective
   description:
@@ -127,12 +159,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 1
@@ -140,13 +166,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 6–7
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Highlord'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

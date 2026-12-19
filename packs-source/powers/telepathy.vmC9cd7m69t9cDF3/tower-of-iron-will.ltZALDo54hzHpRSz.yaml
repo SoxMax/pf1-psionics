@@ -10,7 +10,8 @@ img: icons/magic/symbols/cog-orange-red.webp
 name: Tower of Iron Will
 system:
   actions:
-    - _id: JX0IYbjfw1QJqL8M
+    JX0IYbjfw1QJqL8M:
+      _id: JX0IYbjfw1QJqL8M
       actionType: other
       activation:
         cost: 1
@@ -18,36 +19,49 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      area: '10-ft.-radius emanation centered on you'
+      area: 10-ft.-radius emanation centered on you
+      conditionals:
+        J9k0L1m2N3o4P5q6:
+          _id: J9k0L1m2N3o4P5q6
+          modifiers:
+            YJB3U6a6Z2Jb9ocN:
+              _id: YJB3U6a6Z2Jb9ocN
+              formula: 1 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            J9k0L1m2N3o4P5q6:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration: [[1 + @augments.amplify]] rounds; Power Resistance:
+                  [[19 + @augments.amplify]]
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Uv2wXy3zAbCd4eF5;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: 10
-      notes:
-        footer:
-          - '@PsionicApply[Tower of Iron Will;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       save:
         description: None (harmless)
         harmless: true
+      sort: 0
       target:
         value: 10-ft.-radius emanation centered on you
-      augments:
-        - _id: J9k0L1m2N3o4P5q6
-          name: Amplify
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[1 + @augments.amplify]] rounds; Power Resistance: [[19 + @augments.amplify]]'
   description:
     value: >-
       <p>You generate a bastion of thought so strong that it offers protection
@@ -72,7 +86,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -80,12 +94,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -96,7 +104,7 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '151'
@@ -110,7 +118,6 @@ system:
       pages: '58'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

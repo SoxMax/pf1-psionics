@@ -7,31 +7,22 @@ img: icons/magic/movement/trail-streak-zigzag-yellow.webp
 name: Skate
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Mx4oQs9t
+    Mx4oQs9t:
+      _id: Mx4oQs9t
       formula: '15'
       operator: add
       priority: 0
       target: landSpeed
       type: enh
-  contextNotes: []
+  contextNotes: {}
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.NpVog9rnAB98I1qO]{Skate}</p>
       <p>+15 ft. land speed (enhancement bonus). The subject retains equilibrium
-      by mental desire alone, allowing graceful movement along the ground. Skating
-      up an incline reduces speed to normal; skating down a decline increases speed
-      by an additional 15 ft. (circumstance bonus).</p>
+      by mental desire alone, allowing graceful movement along the ground.
+      Skating up an incline reduces speed to normal; skating down a decline
+      increases speed by an additional 15 ft. (circumstance bonus).</p>
   duration:
     end: turnStart
     units: minute

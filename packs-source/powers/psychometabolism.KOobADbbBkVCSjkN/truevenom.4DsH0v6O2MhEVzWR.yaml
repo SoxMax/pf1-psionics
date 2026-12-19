@@ -10,7 +10,8 @@ img: icons/magic/nature/plant-poison-spit-green.webp
 name: Truevenom
 system:
   actions:
-    - _id: NK2mMRkjl3hnVtW6
+    NK2mMRkjl3hnVtW6:
+      _id: NK2mMRkjl3hnVtW6
       actionType: spellsave
       activation:
         cost: 1
@@ -32,6 +33,7 @@ system:
         description: None and Fortitude negates; see text;
         harmless: false
         type: fort
+      sort: 0
       target:
         value: You
   description:
@@ -52,20 +54,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 4
+      psychicWarrior: 4
   level: 4
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '152'
@@ -79,9 +75,8 @@ system:
       pages: '59'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

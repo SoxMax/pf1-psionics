@@ -10,7 +10,8 @@ img: icons/magic/control/buff-strength-muscle-damage-red.webp
 name: Strength of My Enemy
 system:
   actions:
-    - _id: ZfihluMOKmOVQ92S
+    ZfihluMOKmOVQ92S:
+      _id: ZfihluMOKmOVQ92S
       actionType: other
       activation:
         cost: 1
@@ -18,35 +19,53 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Pc6yYrE9lU4iIs1b
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Maximum enhancement bonus to Strength increases by 2 per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        Pc6yYrE9lU4iIs1b:
+          _id: Pc6yYrE9lU4iIs1b
+          modifiers:
+            MFi5Mw8aEyj1tF5l:
+              _id: MFi5Mw8aEyj1tF5l
+              formula: 3 * @augments.maxBonus
+              target: charges
           name: Max Bonus
-          requiresFocus: false
-        - _id: Qd7zZsF0nW5kKu2d
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Qd7zZsF0nW5kKu2d:
+          _id: Qd7zZsF0nW5kKu2d
+          modifiers:
+            miVCseSuPAaqZjph:
+              _id: miVCseSuPAaqZjph
+              formula: 6 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Pc6yYrE9lU4iIs1b:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Maximum enhancement bonus to Strength increases by 2 per
+                  augment
+              maxUses: null
+              requiresFocus: false
+              tag: maxBonus
+            Qd7zZsF0nW5kKu2d:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
+              tag: swift
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Strength of My Enemy;level=@cl;dFlags.augmentBonus=@augments.maxBonus]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.35SkMizhk6tFCsbz;level=@cl;dFlags.augmentBonus=@augments.maxBonus]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -55,6 +74,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -84,23 +104,17 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       tactician: 2
       thug: 4
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '146'
@@ -114,7 +128,6 @@ system:
       pages: '56'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

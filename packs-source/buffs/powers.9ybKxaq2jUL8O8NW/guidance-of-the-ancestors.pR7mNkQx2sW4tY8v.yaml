@@ -7,24 +7,18 @@ img: icons/magic/death/skeleton-skull-soul-blue.webp
 name: Guidance of the Ancestors
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: '+[[2 + @item.dFlags.augmentBonus]] insight bonus on Knowledge skill checks (Guidance of the Ancestors); may make Knowledge checks untrained'
+    4KYeW9RP:
+      target: misc
+      text: >-
+        +[[2 + @item.dFlags.augmentBonus]] insight bonus on Knowledge skill
+        checks (Guidance of the Ancestors); may make Knowledge checks untrained
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.2ApfJMnHQlu69OXz]{Guidance of the Ancestors}</p>
-      <p>+[[2 + @item.dFlags.augmentBonus]] insight bonus on Knowledge skill checks. You may make Knowledge checks untrained.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.2ApfJMnHQlu69OXz]{Guidance of
+      the Ancestors}</p> <p>+[[2 + @item.dFlags.augmentBonus]] insight bonus on
+      Knowledge skill checks. You may make Knowledge checks untrained.</p>
   duration:
     end: turnStart
     units: minute

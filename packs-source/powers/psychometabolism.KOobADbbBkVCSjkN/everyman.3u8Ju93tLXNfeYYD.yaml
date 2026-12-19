@@ -10,7 +10,8 @@ img: icons/magic/control/silhouette-hold-change-green.webp
 name: Everyman
 system:
   actions:
-    - _id: 6yx5FQB9bchyZnNw
+    6yx5FQB9bchyZnNw:
+      _id: 6yx5FQB9bchyZnNw
       ability:
         critMult: 2
         critRange: 20
@@ -21,34 +22,52 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Qd0zZsE8mV3jJt9c
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can disguise as specific individuals'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Qd0zZsE8mV3jJt9c:
+          _id: Qd0zZsE8mV3jJt9c
+          modifiers:
+            DT7xhh1KmGX9uEhl:
+              _id: DT7xhh1KmGX9uEhl
+              formula: 1 * @augments.impersonate
+              target: charges
           name: Impersonate
-          requiresFocus: false
-        - _id: Re1aAtF9nW4kKu0d
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can alter smell to blend in with creatures using scent or chemical senses'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Re1aAtF9nW4kKu0d:
+          _id: Re1aAtF9nW4kKu0d
+          modifiers:
+            r7DBvlyFmRUYlSVq:
+              _id: r7DBvlyFmRUYlSVq
+              formula: 2 * @augments.scentDisguise
+              target: charges
           name: Scent Disguise
-          requiresFocus: false
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Qd0zZsE8mV3jJt9c:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - Can disguise as specific individuals
+              maxUses: 1
+              requiresFocus: false
+              tag: impersonate
+            Re1aAtF9nW4kKu0d:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can alter smell to blend in with creatures using scent or
+                  chemical senses
+              maxUses: 1
+              requiresFocus: false
+              tag: scentDisguise
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Everyman;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.3u8Ju93tLXNfeYYD;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -57,6 +76,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -104,25 +124,19 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       psion: 2
-      psychic warrior: 2
-      sighted seeker: 2
+      psychicWarrior: 2
+      sightedSeeker: 2
       thug: 2
       wilder: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '36'
@@ -140,7 +154,6 @@ system:
       pages: '42'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

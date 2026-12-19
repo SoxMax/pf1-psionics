@@ -10,7 +10,8 @@ img: icons/magic/control/voodoo-doll-pain-damage-purple.webp
 name: Overpowering Guilt
 system:
   actions:
-    - _id: kz0gbFDUp73V6V14
+    kz0gbFDUp73V6V14:
+      _id: kz0gbFDUp73V6V14
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,61 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        X1y2Z3a4B5c6D7e8:
+          _id: X1y2Z3a4B5c6D7e8
+          modifiers:
+            HggUe4BZUhEfTFF8:
+              _id: HggUe4BZUhEfTFF8
+              formula: 2 * @augments.increasedPenalty
+              target: charges
+          name: Increased Penalty
+        Y2z3A4b5C6d7E8f9:
+          _id: Y2z3A4b5C6d7E8f9
+          modifiers:
+            C0g12sB8wxD22w5A:
+              _id: C0g12sB8wxD22w5A
+              formula: 2 * @augments.massEffect
+              target: charges
+          name: Mass Effect
+        Z3a4B5c6D7e8F9g0:
+          _id: Z3a4B5c6D7e8F9g0
+          modifiers:
+            E1WDnKh6wyVRhccG:
+              _id: E1WDnKh6wyVRhccG
+              formula: 2 * @augments.increasedRange
+              target: charges
+          name: Increased Range
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            X1y2Z3a4B5c6D7e8:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Penalty to d20 rolls increases by 1 per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+              tag: increasedPenalty
+            Y2z3A4b5C6d7E8f9:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Affect one creature per manifester level
+              maxUses: 1
+              requiresFocus: false
+              tag: massEffect
+            Z3a4B5c6D7e8F9g0:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Range increases to Medium (100 ft. + 10 ft./level)
+              maxUses: 1
+              requiresFocus: false
+              tag: increasedRange
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,39 +85,9 @@ system:
         description: Will (see text)
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: X1y2Z3a4B5c6D7e8
-          name: Increased Penalty
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Penalty to d20 rolls increases by 1 per 2 PP spent'
-        - _id: Y2z3A4b5C6d7E8f9
-          name: Mass Effect
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affect one creature per manifester level'
-        - _id: Z3a4B5c6D7e8F9g0
-          name: Increased Range
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range increases to Medium (100 ft. + 10 ft./level)'
   description:
     value: >-
       <p>You viciously pound on the mind of the target, triggering their inner
@@ -85,7 +108,7 @@ system:
       additional power points, the range increases to Medium (100 ft. + 10
       ft./lvl)</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -93,12 +116,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -110,13 +127,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 11–12
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

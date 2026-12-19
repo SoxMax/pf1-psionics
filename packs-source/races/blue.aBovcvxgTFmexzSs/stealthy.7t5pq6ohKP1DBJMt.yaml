@@ -8,69 +8,23 @@ name: Stealthy
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: 2PWx6tiT
+    2PWx6tiT:
+      _id: 2PWx6tiT
       formula: '2'
       operator: add
       priority: 0
-      target: skill.rid
+      target: skill.ride
       type: racial
-    - _id: lzUU3bz4
+    lzUU3bz4:
+      _id: lzUU3bz4
       formula: '2'
       operator: add
       priority: 0
-      target: skill.ste
+      target: skill.stealth
       type: racial
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: true
-    sur: false
-    swm: false
-    umd: false
+    - stealth
   description:
     value: >-
       <p>Blues receive a +2 racial bonus on Stealth and Ride checks, and blues

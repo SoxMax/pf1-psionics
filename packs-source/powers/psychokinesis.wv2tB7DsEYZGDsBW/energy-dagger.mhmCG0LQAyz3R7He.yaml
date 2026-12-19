@@ -10,7 +10,8 @@ img: icons/weapons/daggers/dagger-glowing-white.webp
 name: Energy Dagger
 system:
   actions:
-    - _id: bD44vs21BmUhNlXO
+    bD44vs21BmUhNlXO:
+      _id: bD44vs21BmUhNlXO
       actionType: other
       activation:
         cost: 1
@@ -20,12 +21,64 @@ system:
           type: nonaction
       ammo:
         type: none
+      conditionals:
+        Fu2gH8jK4oL1pQ6r:
+          _id: Fu2gH8jK4oL1pQ6r
+          modifiers:
+            lyZvwqPqaOWP4Eoc:
+              _id: lyZvwqPqaOWP4Eoc
+              formula: 2 * @augments.enhancement
+              target: charges
+          name: Enhancement
+        Gv3hI9kL5pM2qR7s:
+          _id: Gv3hI9kL5pM2qR7s
+          modifiers:
+            ONHG1lcIvG9e0rt3:
+              _id: ONHG1lcIvG9e0rt3
+              formula: 4 * @augments.energyEnhancement
+              target: charges
+          name: Energy Enhancement
+        Hw4iJ0lM6qN3rS8t:
+          _id: Hw4iJ0lM6qN3rS8t
+          modifiers:
+            eEPWaeFVSuoug3aL:
+              _id: eEPWaeFVSuoug3aL
+              formula: 6 * @augments.greaterEnhancement
+              target: charges
+          name: Greater Enhancement
       damage:
         parts:
           - formula: 1d4
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Fu2gH8jK4oL1pQ6r:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Dagger becomes a +1 weapon
+              maxUses: 1
+              requiresFocus: false
+              tag: enhancement
+            Gv3hI9kL5pM2qR7s:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Dagger becomes +1 with corresponding energy enhancement
+              maxUses: 1
+              requiresFocus: false
+              tag: energyEnhancement
+            Hw4iJ0lM6qN3rS8t:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Dagger becomes +1 with greater energy enhancement
+              maxUses: 1
+              requiresFocus: false
+              tag: greaterEnhancement
       img: icons/weapons/daggers/dagger-glowing-white.webp
       name: Use
       powerAttack:
@@ -34,39 +87,9 @@ system:
       range:
         units: ft
         value: '0'
-      augments:
-        - _id: Fu2gH8jK4oL1pQ6r
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dagger becomes a +1 weapon'
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Enhancement
-          requiresFocus: false
-        - _id: Gv3hI9kL5pM2qR7s
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dagger becomes +1 with corresponding energy enhancement'
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Energy Enhancement
-          requiresFocus: false
-        - _id: Hw4iJ0lM6qN3rS8t
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dagger becomes +1 with greater energy enhancement'
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Greater Enhancement
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: One dagger
   description:
@@ -107,28 +130,21 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '71'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Concealing Amorpha
 system:
   actions:
-    - _id: 32LEo19sR9XdRr8z
+    32LEo19sR9XdRr8z:
+      _id: 32LEo19sR9XdRr8z
       actionType: other
       activation:
         cost: 1
@@ -18,34 +19,46 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Mn4pLqT8vXwRs2kB:
+          _id: Mn4pLqT8vXwRs2kB
+          modifiers:
+            FdcTXdi5pppMKrnO:
+              _id: FdcTXdi5pppMKrnO
+              formula: 4 * @augments.spread
+              target: charges
+          name: Spread
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Mn4pLqT8vXwRs2kB:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Membrane extends to affect one adjacent creature (loses
+                  protection if it moves away)
+              maxUses: 1
+              requiresFocus: false
+              tag: spread
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.nW4xTqBmLgKpFsRd;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: 0
-      augments:
-        - _id: Mn4pLqT8vXwRs2kB
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Membrane extends to affect one adjacent creature (loses protection if it moves
-              away)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Spread
-          requiresFocus: false
-      notes:
-        footer:
-          - '@PsionicApply[Concealing Amorpha;level=@cl]'
       save:
         description: None
+      sort: 0
       target:
         value: Quasi-real amorphous film centered on you
   description:
@@ -72,21 +85,15 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       dread: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       voyager: 2
       wilder: 2
@@ -94,7 +101,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '87'
@@ -108,9 +115,8 @@ system:
       pages: '33'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

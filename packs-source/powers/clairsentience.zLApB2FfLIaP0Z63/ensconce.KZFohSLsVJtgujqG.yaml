@@ -10,7 +10,8 @@ img: icons/magic/perception/shadow-stealth-eyes-purple.webp
 name: Ensconce
 system:
   actions:
-    - _id: ObBdmBl0GoSk2aiG
+    ObBdmBl0GoSk2aiG:
+      _id: ObBdmBl0GoSk2aiG
       actionType: spellsave
       activation:
         cost: 1
@@ -33,6 +34,7 @@ system:
         description: None or Will negates (object)
         harmless: false
         type: will
+      sort: 0
       target:
         value: One willing creature or one object (up to a 2-ft. cube/level) touched
   description:
@@ -59,12 +61,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
@@ -73,7 +69,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '109'
@@ -87,7 +83,6 @@ system:
       pages: '41'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

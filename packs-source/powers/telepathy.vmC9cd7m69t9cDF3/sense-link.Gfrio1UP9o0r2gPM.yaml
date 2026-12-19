@@ -10,52 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Sense Link
 system:
   actions:
-    - _id: SCboz9IcTlflj8Ve
-      actionType: other
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: YdEv3S1EQYiWuTgL
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Subject perceive one of your senses instead
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Host Senses
-          requiresFocus: false
-        - _id: ruzipJqdPLsAXzoN
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Link an additional sense
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Extra Sense
-          requiresFocus: false
-      duration:
-        concentration: true
-        units: minute
-        value: '@cl'
-      name: Willing Target
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: medium
-      save:
-        description: None
-      target:
-        value: One willing creature
-    - _id: H3hgGt3jevil8DU8
+    H3hgGt3jevil8DU8:
+      _id: H3hgGt3jevil8DU8
       ability:
         critMult: 2
         critRange: 20
@@ -83,10 +39,73 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 100000
       target:
         value: One creature
       uses:
-        autoDeductChargesCost: max(0, @sl * 2 - 1) + 2
+        cost: max(0, @sl * 2 - 1) + 2
+    SCboz9IcTlflj8Ve:
+      _id: SCboz9IcTlflj8Ve
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        YdEv3S1EQYiWuTgL:
+          _id: YdEv3S1EQYiWuTgL
+          modifiers:
+            SaK2Vh0JrKlqGbme:
+              _id: SaK2Vh0JrKlqGbme
+              formula: 2 * @augments.hostSenses
+              target: charges
+          name: Host Senses
+        ruzipJqdPLsAXzoN:
+          _id: ruzipJqdPLsAXzoN
+          modifiers:
+            pWEhe54AXVVlgyGv:
+              _id: pWEhe54AXVVlgyGv
+              formula: 4 * @augments.extraSense
+              target: charges
+          name: Extra Sense
+      duration:
+        concentration: true
+        units: minute
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            YdEv3S1EQYiWuTgL:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Subject perceive one of your senses instead
+              maxUses: 1
+              requiresFocus: false
+              tag: hostSenses
+            ruzipJqdPLsAXzoN:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Link an additional sense
+              maxUses: 1
+              requiresFocus: false
+              tag: extraSense
+      name: Willing Target
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: medium
+      save:
+        description: None
+      sort: 0
+      target:
+        value: One willing creature
   description:
     value: >-
       <p>You perceive what the subject creature perceives using its sight,
@@ -129,7 +148,7 @@ system:
       cannot augment this power in any other way. Treat the power as a 2nd level
       power when determining the save DC.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -137,12 +156,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -155,7 +168,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 143–144
@@ -169,7 +182,6 @@ system:
       pages: '55'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

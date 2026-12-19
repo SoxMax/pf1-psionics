@@ -6,46 +6,6 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Psion
 system:
   bab: low
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       </p><p>The powers of the mind are varied and limitless, and the psion
@@ -97,17 +57,15 @@ system:
   hp: 6
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.DagZqeZyWB9hu4S0
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.kCywUn5mg5xjqiJ0
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.vex5zB9t1i7cZaia
-  manifesting:
-    ability: int
-    cantrips: true
-    progression: high
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.GZYif24PN0AXlZWR
   savingThrows:
     fort:
       value: low

@@ -10,7 +10,8 @@ img: icons/skills/wounds/anatomy-organ-heart-red.webp
 name: Expose Weakness
 system:
   actions:
-    - _id: X0sdTC9At1fmpaC7
+    X0sdTC9At1fmpaC7:
+      _id: X0sdTC9At1fmpaC7
       actionType: spellsave
       activation:
         cost: 1
@@ -18,24 +19,36 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Tg3cCvH1pY6mMw2f
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target is considered @Condition[flat-footed] rather than flanked'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Tg3cCvH1pY6mMw2f:
+          _id: Tg3cCvH1pY6mMw2f
+          modifiers:
+            SQvZqf7RQN1RU9t9:
+              _id: SQvZqf7RQN1RU9t9
+              formula: 6 * @augments.flatfooted
+              target: charges
           name: Flat-Footed
-          requiresFocus: false
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Tg3cCvH1pY6mMw2f:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target is considered @Condition[flat-footed] rather than
+                  flanked
+              maxUses: 1
+              requiresFocus: false
+              tag: flatfooted
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Expose Weakness;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.m5Z1rCHN4qqAZzhU;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -46,6 +59,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -70,23 +84,17 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       tactician: 3
       voyager: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '18'
@@ -100,7 +108,6 @@ system:
       pages: 201–202
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

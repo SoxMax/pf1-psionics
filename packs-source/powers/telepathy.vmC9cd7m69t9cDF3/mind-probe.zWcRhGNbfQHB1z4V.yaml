@@ -10,7 +10,8 @@ img: icons/magic/perception/hand-eye-fire-blue.webp
 name: Mind Probe
 system:
   actions:
-    - _id: Fj72HxsunyQ4AtDy
+    Fj72HxsunyQ4AtDy:
+      _id: Fj72HxsunyQ4AtDy
       actionType: spellsave
       activation:
         cost: 1
@@ -18,10 +19,45 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        H5i6J7k8L9m0N1o2:
+          _id: H5i6J7k8L9m0N1o2
+          modifiers:
+            MrrQV69txNk3XcuW:
+              _id: MrrQV69txNk3XcuW
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
+        I6j7K8l9M0n1O2p3:
+          _id: I6j7K8l9M0n1O2p3
+          modifiers:
+            BF5YWRkeRdJvnrEM:
+              _id: BF5YWRkeRdJvnrEM
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            H5i6J7k8L9m0N1o2:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Medium ([[100 + 10 * @cl]] ft.)'
+              maxUses: 1
+              requiresFocus: false
+              tag: range
+            I6j7K8l9M0n1O2p3:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: dc
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -34,28 +70,9 @@ system:
         description: Will partial; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: H5i6J7k8L9m0N1o2
-          name: Range
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Medium ([[100 + 10 * @cl]] ft.)'
-        - _id: I6j7K8l9M0n1O2p3
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes: []
   description:
     value: >-
       <p>All the subject's memories and knowledge are accessible to you, from
@@ -92,7 +109,7 @@ system:
       additional power points you spend, the power's save DC increases by
       1.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -100,12 +117,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -114,7 +125,7 @@ system:
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '127'
@@ -128,9 +139,8 @@ system:
       pages: '48'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - charm
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

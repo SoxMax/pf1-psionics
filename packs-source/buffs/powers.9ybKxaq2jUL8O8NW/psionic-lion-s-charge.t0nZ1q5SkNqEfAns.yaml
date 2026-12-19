@@ -7,18 +7,9 @@ img: icons/creatures/abilities/lion-roar-yellow.webp
 name: Psionic Lion's Charge
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    9PpeqoSR:
+      target: misc
       text: >-
         Can make a full attack in the same round as a charge. Each attack after
         the charge gains a cumulative +[[@item.dFlags.augmentBonus]]
@@ -26,9 +17,9 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.t0nZ1q5SkNqEfAns]{Psionic
-      Lion's Charge}</p><p>Full attack on a charge this round. Each attack
-      after the charge gains a cumulative +[[@item.dFlags.augmentBonus]]
-      circumstance bonus on damage.</p>
+      Lion's Charge}</p><p>Full attack on a charge this round. Each attack after
+      the charge gains a cumulative +[[@item.dFlags.augmentBonus]] circumstance
+      bonus on damage.</p>
   duration:
     end: turnStart
     units: round

@@ -10,7 +10,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Gift of the Corpse
 system:
   actions:
-    - _id: PYI0pioBnDn8oDuR
+    PYI0pioBnDn8oDuR:
+      _id: PYI0pioBnDn8oDuR
       ability:
         critMult: 2
         critRange: 20
@@ -21,41 +22,63 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Hm3YrBvKsP6tNd8L
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest on a willing creature you touch instead of yourself'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Hm3YrBvKsP6tNd8L:
+          _id: Hm3YrBvKsP6tNd8L
+          modifiers:
+            ZxcGVfyofcc1VPyO:
+              _id: ZxcGVfyofcc1VPyO
+              formula: 2 * @augments.otherTarget
+              target: charges
           name: Other Target
-          requiresFocus: false
-        - _id: Wq7GjMcZaE5wRf1T
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest as an immediate action in response to being attacked (attacker believes they killed you)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Wq7GjMcZaE5wRf1T:
+          _id: Wq7GjMcZaE5wRf1T
+          modifiers:
+            Syc7VvCQZRMvHCaN:
+              _id: Syc7VvCQZRMvHCaN
+              formula: 4 * @augments.immediateAction
+              target: charges
           name: Immediate Action
-          requiresFocus: false
-        - _id: Xs9KnDpLuO2vAb4C
-          cost: 4
-          effectNotes: []
-          effects:
-            durationMultiplier: 2
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Xs9KnDpLuO2vAb4C:
+          _id: Xs9KnDpLuO2vAb4C
+          modifiers:
+            x1WqLhj6scdGL9jv:
+              _id: x1WqLhj6scdGL9jv
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Hm3YrBvKsP6tNd8L:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Manifest on a willing creature you touch instead of yourself
+              maxUses: 1
+              requiresFocus: false
+              tag: otherTarget
+            Wq7GjMcZaE5wRf1T:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest as an immediate action in response to being attacked
+                  (attacker believes they killed you)
+              maxUses: 1
+              requiresFocus: false
+              tag: immediateAction
+            Xs9KnDpLuO2vAb4C:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
       name: Use
       notes:
         footer: []
@@ -67,6 +90,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -113,12 +137,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 4
@@ -126,13 +144,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 31–32
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

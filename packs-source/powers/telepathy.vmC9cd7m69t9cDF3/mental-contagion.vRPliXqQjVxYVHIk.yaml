@@ -10,7 +10,8 @@ img: icons/magic/unholy/projectile-smoke-tendril-green.webp
 name: Mental Contagion
 system:
   actions:
-    - _id: KCJtAhbA0XO3gVH7
+    KCJtAhbA0XO3gVH7:
+      _id: KCJtAhbA0XO3gVH7
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,50 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        S0t1U2v3W4x5Y6z7:
+          _id: S0t1U2v3W4x5Y6z7
+          modifiers:
+            Du7ttYQpd4hqbw8z:
+              _id: Du7ttYQpd4hqbw8z
+              formula: 4 * @augments.targets
+              target: charges
+          name: Targets
+        T1u2V3w4X5y6Z7a8:
+          _id: T1u2V3w4X5y6Z7a8
+          modifiers:
+            deYklhQYVW2SjdnY:
+              _id: deYklhQYVW2SjdnY
+              formula: 2 * @augments.removeAfflictions
+              target: charges
+          name: Remove Afflictions
       duration:
         units: round
         value: '5'
+      flags:
+        pf1-psionics:
+          augments:
+            S0t1U2v3W4x5Y6z7:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[2 * @augments.targets]] additional secondary targets (max
+                  6)
+              maxUses: 3
+              requiresFocus: false
+              tag: targets
+            T1u2V3w4X5y6Z7a8:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Make manifester level check (DC 11 + caster/manifester level
+                  of highest-level effect); if successful, remove all
+                  mind-affecting abilities from initial creature
+              maxUses: 1
+              requiresFocus: false
+              tag: removeAfflictions
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,29 +74,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: 3 creatures (see text)
-      augments:
-        - _id: S0t1U2v3W4x5Y6z7
-          name: Targets
-          cost: 4
-          maxUses: 3
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[2 * @augments.targets]] additional secondary targets (max 6)'
-        - _id: T1u2V3w4X5y6Z7a8
-          name: Remove Afflictions
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Make manifester level check (DC 11 + caster/manifester level of highest-level effect); if successful, remove all mind-affecting abilities from initial creature'
   description:
     value: >-
       <p>You join your mind with a creature and seize the afflictions around its
@@ -86,7 +108,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -94,12 +116,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 5
@@ -109,7 +125,7 @@ system:
   manifestTime:
     units: fullRound
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '15'
@@ -119,7 +135,6 @@ system:
       pages: '77'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

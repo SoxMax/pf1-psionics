@@ -10,7 +10,8 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Telekinetic Barrier
 system:
   actions:
-    - _id: lhC8YBrEwrsgWJQA
+    lhC8YBrEwrsgWJQA:
+      _id: lhC8YBrEwrsgWJQA
       actionType: other
       activation:
         cost: 1
@@ -18,40 +19,58 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Hw0iJ6nN2qO9rS4t:
+          _id: Hw0iJ6nN2qO9rS4t
+          modifiers:
+            mgUMRKM3NY50Hqbj:
+              _id: mgUMRKM3NY50Hqbj
+              formula: 1 * @augments.capacity
+              target: charges
+          name: Capacity
+        Ix1jK7oO3rP0sT5u:
+          _id: Ix1jK7oO3rP0sT5u
+          modifiers:
+            6rMxabtnQylDaJ5P:
+              _id: 6rMxabtnQylDaJ5P
+              formula: 2 * @augments.overcome
+              target: charges
+          name: Overcome
       duration:
         units: hour
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Hw0iJ6nN2qO9rS4t:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +50 damage pool capacity per purchase
+              maxUses: null
+              requiresFocus: false
+              tag: capacity
+            Ix1jK7oO3rP0sT5u:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Damage reduction changes to DR 20/- (bypasses magic
+                  requirement)
+              maxUses: 1
+              requiresFocus: false
+              tag: overcome
       name: Use
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      augments:
-        - _id: Hw0iJ6nN2qO9rS4t
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+50 damage pool capacity per purchase'
-          img: icons/magic/earth/strike-body-stone-crumble.webp
-          maxUses: null
-          name: Capacity
-          requiresFocus: false
-        - _id: Ix1jK7oO3rP0sT5u
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Damage reduction changes to DR 20/- (bypasses magic requirement)'
-          img: icons/magic/earth/strike-body-stone-crumble.webp
-          maxUses: 1
-          name: Overcome
-          requiresFocus: false
       notes:
         footer:
           - >-
-            @PsionicApply[Telekinetic Barrier;level=@cl;dFlags.augmentBonus=@augments.capacity]
+            @Apply[Compendium.pf1-psionics.buffs.Item.Ib1uTyW3dX8yRb5Z;level=@cl;dFlags.augmentBonus=@augments.capacity]
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
       save:
         description: None
+      sort: 0
       target:
         value: Personal or touch
   description:
@@ -79,29 +98,22 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 3
       kineticist: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       tactician: 4
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '14'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

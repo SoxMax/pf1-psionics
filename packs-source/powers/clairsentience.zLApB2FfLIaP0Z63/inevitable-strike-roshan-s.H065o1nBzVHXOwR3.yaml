@@ -10,7 +10,8 @@ img: icons/skills/targeting/target-strike-gray.webp
 name: Inevitable Strike, Roshan's
 system:
   actions:
-    - _id: DKMQBoZ5rIKLJaie
+    DKMQBoZ5rIKLJaie:
+      _id: DKMQBoZ5rIKLJaie
       actionType: other
       activation:
         cost: 1
@@ -20,29 +21,44 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: y1zBfZNYFqHsrz9W
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: 1 Standard'
-          img: icons/skills/targeting/target-strike-gray.webp
-          maxUses: 1
-          name: True Strike
-          requiresFocus: false
-        - _id: Wqefl550ywZtvvFQ
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/skills/targeting/target-strike-gray.webp
-          maxUses: null
+      conditionals:
+        Wqefl550ywZtvvFQ:
+          _id: Wqefl550ywZtvvFQ
+          modifiers:
+            mwzPm5z5rKpOslYB:
+              _id: mwzPm5z5rKpOslYB
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
+        y1zBfZNYFqHsrz9W:
+          _id: y1zBfZNYFqHsrz9W
+          modifiers:
+            TyBTL7dejrfQ1jWe:
+              _id: TyBTL7dejrfQ1jWe
+              formula: 0 * @augments.trueStrike
+              target: charges
+          name: True Strike
       duration:
         units: spec
         value: See text
+      flags:
+        pf1-psionics:
+          augments:
+            Wqefl550ywZtvvFQ:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
+            y1zBfZNYFqHsrz9W:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: 1 Standard'
+              maxUses: 1
+              requiresFocus: false
+              tag: trueStrike
       img: icons/skills/targeting/target-strike-gray.webp
       name: Use
       powerAttack:
@@ -53,6 +69,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -75,19 +92,13 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       gambler: 1
       marksman: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       tactician: 1
       thug: 1
       voyager: 1
@@ -96,7 +107,7 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '20'
@@ -118,7 +129,6 @@ system:
       pages: '45'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/unholy/barrier-fire-pink.webp
 name: Barred Mind, Personal
 system:
   actions:
-    - _id: 2UgXgr7s5mMpG1OQ
+    2UgXgr7s5mMpG1OQ:
+      _id: 2UgXgr7s5mMpG1OQ
       actionType: other
       activation:
         cost: 1
@@ -28,6 +29,7 @@ system:
       range:
         units: personal
         value: Personal
+      sort: 0
       target:
         value: You
   description:
@@ -37,7 +39,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -45,19 +47,13 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 6
       dread: 6
       empath: 6
       psion: 7
-      psychic warrior: 6
+      psychicWarrior: 6
       tactician: 7
       vitalist: 7
       voyager: 6
@@ -66,7 +62,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '80'
@@ -80,7 +76,6 @@ system:
       pages: '30'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

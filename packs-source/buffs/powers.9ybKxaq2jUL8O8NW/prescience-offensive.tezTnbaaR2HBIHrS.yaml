@@ -7,18 +7,9 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Prescience, Offensive
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: c7uzjMVI
+    c7uzjMVI:
+      _id: c7uzjMVI
       formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0

@@ -10,7 +10,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Remote Viewing
 system:
   actions:
-    - _id: OrzyHuASC2nKdDFR
+    OrzyHuASC2nKdDFR:
+      _id: OrzyHuASC2nKdDFR
       actionType: spellsave
       activation:
         cost: 1
@@ -18,34 +19,44 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Fg9bNkXrDmWsHo4c:
+          _id: Fg9bNkXrDmWsHo4c
+          modifiers:
+            jIvIGfSwUsadPOoH:
+              _id: jIvIGfSwUsadPOoH
+              formula: 2 * @augments.speed
+              target: charges
+          name: Speed
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Fg9bNkXrDmWsHo4c:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Quasi-real viewpoint moves at speed 40 ft. (instead of 20 ft.)
+              maxUses: 1
+              requiresFocus: false
+              tag: speed
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: See text
-      augments:
-        - _id: Fg9bNkXrDmWsHo4c
-          name: Speed
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Quasi-real viewpoint moves at speed 40 ft. (instead of 20 ft.)'
-      notes:
-        footer: []
       save:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: Quasi-real viewpoint
   description:
@@ -161,23 +172,17 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
       seer: 4
-      sighted seeker: 4
+      sightedSeeker: 4
       voyager: 4
   level: 4
   manifestTime:
     units: hour
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 142–143
@@ -191,9 +196,8 @@ system:
       pages: '54'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - scrying
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

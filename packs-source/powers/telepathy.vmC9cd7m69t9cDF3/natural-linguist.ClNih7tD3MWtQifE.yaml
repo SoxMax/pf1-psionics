@@ -10,7 +10,8 @@ img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Natural Linguist
 system:
   actions:
-    - _id: K8ggmC8QGHUpSGnj
+    K8ggmC8QGHUpSGnj:
+      _id: K8ggmC8QGHUpSGnj
       actionType: other
       activation:
         cost: 1
@@ -18,9 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        R5s6T7u8V9w0X1y2:
+          _id: R5s6T7u8V9w0X1y2
+          modifiers:
+            VEOgLcSgZYBUNWJr:
+              _id: VEOgLcSgZYBUNWJr
+              formula: 1 * @augments.additionalLanguage
+              target: charges
+          name: Additional Language
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            R5s6T7u8V9w0X1y2:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Understand and be understood in one additional language per PP
+                  spent
+              maxUses: null
+              requiresFocus: false
+              tag: additionalLanguage
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,19 +53,9 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
-      augments:
-        - _id: R5s6T7u8V9w0X1y2
-          name: Additional Language
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Understand and be understood in one additional language per PP spent'
   description:
     value: >-
       <p>You telepathically charge your speech and hearing, allowing you to
@@ -65,7 +78,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -73,12 +86,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -90,7 +97,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '131'
@@ -104,7 +111,6 @@ system:
       pages: '49'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

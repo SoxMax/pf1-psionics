@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: True Awakening
 system:
   actions:
-    - _id: AoUm0Y5mC95DjxPH
+    AoUm0Y5mC95DjxPH:
+      _id: AoUm0Y5mC95DjxPH
       actionType: other
       activation:
         cost: 10
@@ -29,6 +30,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One sentient creature without the psionic subtype.
   description:
@@ -43,7 +45,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: psychometabolism
   display:
     auditory: false
@@ -51,12 +53,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 6
@@ -66,13 +62,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

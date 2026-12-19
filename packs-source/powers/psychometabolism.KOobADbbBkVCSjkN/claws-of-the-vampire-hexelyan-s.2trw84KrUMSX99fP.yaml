@@ -10,7 +10,8 @@ img: icons/skills/wounds/blood-drip-droplet-red.webp
 name: Claws of the Vampire, Hexelyan's
 system:
   actions:
-    - _id: WJunl7yNHWJ79t8U
+    WJunl7yNHWJ79t8U:
+      _id: WJunl7yNHWJ79t8U
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,20 +68,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 85–86
@@ -93,7 +89,6 @@ system:
       pages: '32'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

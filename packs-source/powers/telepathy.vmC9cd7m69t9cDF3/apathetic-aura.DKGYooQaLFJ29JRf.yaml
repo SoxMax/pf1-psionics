@@ -10,7 +10,8 @@ img: icons/magic/perception/shadow-stealth-eyes-purple.webp
 name: Apathetic Aura
 system:
   actions:
-    - _id: v52yKWOl6Dxbt6k9
+    v52yKWOl6Dxbt6k9:
+      _id: v52yKWOl6Dxbt6k9
       ability:
         critMult: 2
         critRange: 20
@@ -24,20 +25,29 @@ system:
       ammo:
         type: none
       area: 20 ft. radius centered on you
-      augments:
-        - _id: uSPfigZQ5XPMzSju
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl *10]] minutes'
-          img: icons/magic/perception/shadow-stealth-eyes-purple.webp
-          maxUses: null
+      conditionals:
+        uSPfigZQ5XPMzSju:
+          _id: uSPfigZQ5XPMzSju
+          modifiers:
+            2qQKMcFPkeGltxIL:
+              _id: 2qQKMcFPkeGltxIL
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: true
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            uSPfigZQ5XPMzSju:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl *10]] minutes'
+              maxUses: null
+              requiresFocus: true
+              tag: duration
       img: icons/magic/perception/shadow-stealth-eyes-purple.webp
       name: Use
       powerAttack:
@@ -50,6 +60,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>You emit an aura that causes creatures to be uninterested in you or
@@ -68,7 +79,7 @@ system:
       </p>
   descriptors:
     - compulsion
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -76,12 +87,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -92,13 +97,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '62'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

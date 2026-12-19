@@ -10,7 +10,8 @@ img: icons/magic/fire/beam-jet-stream-trails-orange.webp
 name: Energy Current
 system:
   actions:
-    - _id: SrBuCYJnHvFV8LQd
+    ElecCurrent001:
+      _id: ElecCurrent001
       ability:
         critMult: 2
         critRange: 20
@@ -23,64 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugColdCurrent001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        PN2BA1MA9RRhD0Cu:
+          _id: PN2BA1MA9RRhD0Cu
+          modifiers:
+            4DPssWcYGP9KT0m8:
+              _id: 4DPssWcYGP9KT0m8
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (9+@augments.damage)d6+(9+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A current of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold current is a Fortitude save
-        instead of a Reflex save.</p>
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-        value: Close (25 ft. + 5 ft./2 levels)
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: Any two creatures no more than 15 ft. apart
-    - _id: ElecCurrent001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecCurrent001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (9+@augments.damage)d6
@@ -90,6 +42,16 @@ system:
         <p>Manifesting a current of this energy type provides a +2 bonus to the
         save DC and a +2 bonus on manifester level checks for the purpose of
         overcoming power resistance.</p>
+      flags:
+        pf1-psionics:
+          augments:
+            PN2BA1MA9RRhD0Cu:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -106,10 +68,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: Any two creatures no more than 15 ft. apart
-    - _id: FireCurrent001
+    FireCurrent001:
+      _id: FireCurrent001
       ability:
         critMult: 2
         critRange: 20
@@ -122,22 +86,31 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugFireCurrent001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        68DPcQkWR7r1dhya:
+          _id: 68DPcQkWR7r1dhya
+          modifiers:
+            JxUJ7hRH4XDUyc2V:
+              _id: JxUJ7hRH4XDUyc2V
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (9+@augments.damage)d6+(9+@augments.damage)
             types:
               - fire
       description: <p>A current of this energy type deals +1 point of damage per die.</p>
+      flags:
+        pf1-psionics:
+          augments:
+            68DPcQkWR7r1dhya:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
@@ -151,10 +124,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: Any two creatures no more than 15 ft. apart
-    - _id: SonicCurrent001
+    SonicCurrent001:
+      _id: SonicCurrent001
       ability:
         critMult: 2
         critRange: 20
@@ -167,16 +142,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugSonicCurrent001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        9yr0loPGojxTGtpR:
+          _id: 9yr0loPGojxTGtpR
+          modifiers:
+            2IvK8HrOAie1jk9h:
+              _id: 2IvK8HrOAie1jk9h
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (9+@augments.damage)d6-(9+@augments.damage)
@@ -185,6 +159,16 @@ system:
       description: >-
         <p>A current of this energy type deals –1 point of damage per die and
         ignores an object's hardness.</p>
+      flags:
+        pf1-psionics:
+          augments:
+            9yr0loPGojxTGtpR:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -201,7 +185,67 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
+      target:
+        value: Any two creatures no more than 15 ft. apart
+    SrBuCYJnHvFV8LQd:
+      _id: SrBuCYJnHvFV8LQd
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        4bnDPGkLCjDIbIf7:
+          _id: 4bnDPGkLCjDIbIf7
+          modifiers:
+            nvBsS8IlTNvMH5DK:
+              _id: nvBsS8IlTNvMH5DK
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (9+@augments.damage)d6+(9+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A current of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold current is a Fortitude save
+        instead of a Reflex save.</p>
+      flags:
+        pf1-psionics:
+          augments:
+            4bnDPGkLCjDIbIf7:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
       target:
         value: Any two creatures no more than 15 ft. apart
   description:
@@ -281,12 +325,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -295,7 +333,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 105–106
@@ -309,7 +347,6 @@ system:
       pages: '39'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

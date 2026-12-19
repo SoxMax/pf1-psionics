@@ -7,18 +7,9 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Thicken Skin
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: XGSYhUL8
+    XGSYhUL8:
+      _id: XGSYhUL8
       formula: 1 + @item.dFlags.augmentBonus
       operator: add
       priority: 0

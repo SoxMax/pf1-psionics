@@ -10,7 +10,8 @@ img: icons/magic/symbols/chevron-elipse-circle-blue.webp
 name: Anchored Navigation
 system:
   actions:
-    - _id: 5NVqqqTnM8KqFPBt
+    5NVqqqTnM8KqFPBt:
+      _id: 5NVqqqTnM8KqFPBt
       actionType: other
       activation:
         cost: 1
@@ -18,31 +19,41 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        mK7pXnR2tQwVsL9j:
+          _id: mK7pXnR2tQwVsL9j
+          modifiers:
+            YOskSYypcwTk6loU:
+              _id: YOskSYypcwTk6loU
+              formula: 6 * @augments.planar
+              target: charges
+          name: Planar
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            mK7pXnR2tQwVsL9j:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Effect extends across all planar boundaries
+              maxUses: 1
+              requiresFocus: false
+              tag: planar
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: mK7pXnR2tQwVsL9j
-          name: Planar
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Effect extends across all planar boundaries'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -80,22 +91,16 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
       seer: 4
-      sighted seeker: 4
+      sightedSeeker: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '75'
@@ -109,7 +114,6 @@ system:
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-beam-blood-large-red-blue.webp
 name: Brutalize Wounds
 system:
   actions:
-    - _id: H0t8IWVc88Yw3aL7
+    H0t8IWVc88Yw3aL7:
+      _id: H0t8IWVc88Yw3aL7
       actionType: spellsave
       activation:
         cost: 1
@@ -35,6 +36,7 @@ system:
         description: Will partial
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -58,7 +60,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -66,17 +68,11 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
       psion: 6
-      psychic warrior: 6
+      psychicWarrior: 6
       tactician: 6
       vitalist: 6
       wilder: 6
@@ -84,7 +80,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '16'
@@ -106,9 +102,8 @@ system:
       pages: '31'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

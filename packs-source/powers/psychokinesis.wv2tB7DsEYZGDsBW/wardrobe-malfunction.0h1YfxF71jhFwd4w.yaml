@@ -10,7 +10,8 @@ img: icons/magic/control/debuff-chains-ropes-net-red-orange.webp
 name: Wardrobe Malfunction
 system:
   actions:
-    - _id: peQTm07g6veny1EW
+    peQTm07g6veny1EW:
+      _id: peQTm07g6veny1EW
       actionType: spellsave
       activation:
         cost: 1
@@ -33,6 +34,7 @@ system:
         description: Reflex negates
         harmless: false
         type: ref
+      sort: 0
       target:
         value: One worn suit of armor or clothing
   description:
@@ -81,12 +83,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 2
@@ -96,7 +92,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '17'
@@ -106,7 +102,6 @@ system:
       pages: 84–85
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/symbols/circled-gem-pink.webp
 name: Solicit Psicrystal
 system:
   actions:
-    - _id: zDkCLXVHehTrSAUd
+    zDkCLXVHehTrSAUd:
+      _id: zDkCLXVHehTrSAUd
       actionType: other
       activation:
         cost: 1
@@ -18,10 +19,29 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        U4v5W6x7Y8z9A0b1:
+          _id: U4v5W6x7Y8z9A0b1
+          modifiers:
+            uIbeRecDHQ4jPpef:
+              _id: uIbeRecDHQ4jPpef
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         dismiss: true
         units: round
         value: '@cl + @augments.duration'
+      flags:
+        pf1-psionics:
+          augments:
+            U4v5W6x7Y8z9A0b1:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: duration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,18 +51,9 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: Your psicrystal
-      augments:
-        - _id: U4v5W6x7Y8z9A0b1
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes: []
   description:
     value: >-
       <p>Your <a href="/wiki/Psicrystal" title="Psicrystal">psicrystal</a> takes
@@ -74,12 +85,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -91,7 +96,7 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '146'
@@ -105,7 +110,6 @@ system:
       pages: '56'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/sonic/scream-wail-shout-teal.webp
 name: Steal Language
 system:
   actions:
-    - _id: yRruoK6m3hMBgXJz
+    yRruoK6m3hMBgXJz:
+      _id: yRruoK6m3hMBgXJz
       ability:
         critMult: 2
         critRange: 20
@@ -23,40 +24,61 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: BCeRmPk0RVt7pMqE
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.language]] lanugages stolen
-          img: icons/magic/sonic/scream-wail-shout-teal.webp
-          maxUses: null
+      conditionals:
+        BCeRmPk0RVt7pMqE:
+          _id: BCeRmPk0RVt7pMqE
+          modifiers:
+            FHXr44Mmgml2quWo:
+              _id: FHXr44Mmgml2quWo
+              formula: 1 * @augments.language
+              target: charges
           name: Language
-          requiresFocus: false
-        - _id: RmAhS9KLhurhj2nL
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] hours'
-          img: icons/magic/sonic/scream-wail-shout-teal.webp
-          maxUses: 1
-          name: Hours
-          requiresFocus: false
-        - _id: MmiOnlvDC19F1xnX
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] days'
-          img: icons/magic/sonic/scream-wail-shout-teal.webp
-          maxUses: null
+        MmiOnlvDC19F1xnX:
+          _id: MmiOnlvDC19F1xnX
+          modifiers:
+            cBOeEU1yCRRKhyvr:
+              _id: cBOeEU1yCRRKhyvr
+              formula: 4 * @augments.days
+              target: charges
           name: Days
-          requiresFocus: false
+        RmAhS9KLhurhj2nL:
+          _id: RmAhS9KLhurhj2nL
+          modifiers:
+            CUFTautXdKQQCUXd:
+              _id: CUFTautXdKQQCUXd
+              formula: 2 * @augments.hours
+              target: charges
+          name: Hours
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            BCeRmPk0RVt7pMqE:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.language]] lanugages stolen
+              maxUses: null
+              requiresFocus: false
+              tag: language
+            MmiOnlvDC19F1xnX:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] days'
+              maxUses: null
+              requiresFocus: false
+              tag: days
+            RmAhS9KLhurhj2nL:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] hours'
+              maxUses: 1
+              requiresFocus: false
+              tag: hours
       img: icons/magic/sonic/scream-wail-shout-teal.webp
       name: Use
       powerAttack:
@@ -69,6 +91,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature with at least one language
   description:
@@ -96,12 +119,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -112,13 +129,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '80'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

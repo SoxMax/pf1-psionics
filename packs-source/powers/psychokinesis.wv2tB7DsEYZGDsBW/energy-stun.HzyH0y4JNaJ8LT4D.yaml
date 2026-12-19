@@ -10,7 +10,8 @@ img: icons/magic/light/explosion-impact-purple.webp
 name: Energy Stun
 system:
   actions:
-    - _id: NPmzCNcZ20Im6rRj
+    ElecStun001:
+      _id: ElecStun001
       ability:
         critMult: 2
         critRange: 20
@@ -23,66 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugColdStun001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        ZlxcjLTahqxguQg2:
+          _id: ZlxcjLTahqxguQg2
+          modifiers:
+            X8aJbpUIv4LsriLs:
+              _id: X8aJbpUIv4LsriLs
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6+(1+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A stroke of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold stun is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-        value: Close (25 ft. + 5 ft./2 levels)
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: 5-ft.-radius burst
-    - _id: ElecStun001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecStun001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d6
@@ -94,6 +44,16 @@ system:
         overcoming power resistance.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            ZlxcjLTahqxguQg2:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -110,10 +70,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: 5-ft.-radius burst
-    - _id: FireStun001
+    FireStun001:
+      _id: FireStun001
       ability:
         critMult: 2
         critRange: 20
@@ -126,16 +88,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugFireStun001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        eztFgJLDwbunHt8d:
+          _id: eztFgJLDwbunHt8d
+          modifiers:
+            2CmDaowCAmUWCyMl:
+              _id: 2CmDaowCAmUWCyMl
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d6+(1+@augments.damage)
@@ -144,6 +105,16 @@ system:
       description: <p>A stroke of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            eztFgJLDwbunHt8d:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
@@ -157,10 +128,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: 5-ft.-radius burst
-    - _id: SonicStun001
+    NPmzCNcZ20Im6rRj:
+      _id: NPmzCNcZ20Im6rRj
       ability:
         critMult: 2
         critRange: 20
@@ -173,16 +146,76 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugSonicStun001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        vimYdYAFqtskRySS:
+          _id: vimYdYAFqtskRySS
+          modifiers:
+            HJfWVciEqA2QYMdX:
+              _id: HJfWVciEqA2QYMdX
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6+(1+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A stroke of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold stun is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            vimYdYAFqtskRySS:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
+      target:
+        value: 5-ft.-radius burst
+    SonicStun001:
+      _id: SonicStun001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        ORkcLcPx8K6ce4Qi:
+          _id: ORkcLcPx8K6ce4Qi
+          modifiers:
+            AHr49plNqpaLyJdI:
+              _id: AHr49plNqpaLyJdI
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: (1+@augments.damage)d6-(1+@augments.damage)
@@ -193,6 +226,16 @@ system:
         ignores an object's hardness.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            ORkcLcPx8K6ce4Qi:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -209,6 +252,7 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
       target:
         value: 5-ft.-radius burst
@@ -258,12 +302,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -273,7 +311,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 107–108
@@ -287,7 +325,6 @@ system:
       pages: '40'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

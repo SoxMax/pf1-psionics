@@ -10,16 +10,6 @@ name: Advanced Constructs
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>You are especially skilled at creating astral constructs.
@@ -80,7 +70,6 @@ system:
       gains a tail, giving it a tail slap secondary attack. A tail slap deals
       2d8 points of damage.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

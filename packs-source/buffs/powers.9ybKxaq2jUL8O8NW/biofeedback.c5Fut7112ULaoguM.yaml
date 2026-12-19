@@ -7,23 +7,17 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Biofeedback
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: ac
+    fxwKbUDV:
+      target: ac
       text: DR [[2 + @item.dFlags.augmentBonus]]/-
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.2bx0llDpiQ66ShPZ]{Biofeedback}</p><p>DR
       [[2 + @item.dFlags.augmentBonus]]/-</p>
+  flags:
+    dictionary:
+      augmentBonus: 0
   hideFromToken: false
   level: 1
   showInQuickbar: false

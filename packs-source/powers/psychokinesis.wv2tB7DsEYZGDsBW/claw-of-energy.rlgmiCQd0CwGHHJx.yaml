@@ -10,7 +10,8 @@ img: icons/magic/lightning/claws-unarmed-strike-teal.webp
 name: Claw of Energy
 system:
   actions:
-    - _id: AKsirarGomysLMYm
+    AKsirarGomysLMYm:
+      _id: AKsirarGomysLMYm
       actionType: other
       activation:
         cost: 1
@@ -35,6 +36,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -72,20 +74,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 4
+      psychicWarrior: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 84–85
@@ -99,7 +95,6 @@ system:
       pages: '32'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

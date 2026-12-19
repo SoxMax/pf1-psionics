@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Circumstance Shield
 system:
   actions:
-    - _id: C1yIT1iZFmjMx292
+    C1yIT1iZFmjMx292:
+      _id: C1yIT1iZFmjMx292
       actionType: other
       activation:
         cost: 1
@@ -20,25 +21,33 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: 7WCifq64ORPGBsyh
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
+      conditionals:
+        7WCifq64ORPGBsyh:
+          _id: 7WCifq64ORPGBsyh
+          modifiers:
+            lGvYkJ64mJxLpTTZ:
+              _id: lGvYkJ64mJxLpTTZ
+              formula: 5 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: hour
         value: One hour/level or until discharged
+      flags:
+        pf1-psionics:
+          augments:
+            7WCifq64ORPGBsyh:
+              cost: 5
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Circumstance
-            Shield;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Compendium.pf1-psionics.buffs.Item.0D8y6ALQXqRom2vh;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -47,6 +56,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,18 +76,12 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
       psion: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
       tactician: 1
       voyager: 1
       wilder: 1
@@ -85,7 +89,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '16'
@@ -103,7 +107,6 @@ system:
       pages: '32'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

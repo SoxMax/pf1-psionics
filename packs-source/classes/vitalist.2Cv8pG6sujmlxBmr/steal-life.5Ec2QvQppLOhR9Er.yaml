@@ -9,7 +9,8 @@ system:
   abilityType: ex
   acquired: false
   actions:
-    - _id: 7o9fP9cx02fauOOn
+    7o9fP9cx02fauOOn:
+      _id: 7o9fP9cx02fauOOn
       ability:
         critMult: 2
         critRange: 20
@@ -40,62 +41,13 @@ system:
         description: A successful save negates this effect
         harmless: false
         type: fort
+      sort: 0
       target:
         value: one creature with a Constitution score and 140 or less hit points
       touch: true
   associations:
     classes:
       - Vitalist
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>Beginning at 14th level, a vitalist can not only steal the health of a

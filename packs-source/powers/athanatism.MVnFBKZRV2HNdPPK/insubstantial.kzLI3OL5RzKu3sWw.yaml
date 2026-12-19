@@ -10,7 +10,8 @@ img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Insubstantial
 system:
   actions:
-    - _id: 50QdvyIqaPCpuHuJ
+    50QdvyIqaPCpuHuJ:
+      _id: 50QdvyIqaPCpuHuJ
       ability:
         critMult: 2
         critRange: 20
@@ -21,57 +22,95 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Cf7HmBwKqT5rNs2V
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Gain innate sense of direction: move at full speed even when unable to see'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Cf7HmBwKqT5rNs2V:
+          _id: Cf7HmBwKqT5rNs2V
+          modifiers:
+            SfaH8rhhWKhVPkfI:
+              _id: SfaH8rhhWKhVPkfI
+              formula: 2 * @augments.directionSense
+              target: charges
           name: Direction Sense
-          requiresFocus: false
-        - _id: Dg8InCxLrU6sOt3W
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Move silently: observers take -5 penalty on Perception checks to locate you'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Dg8InCxLrU6sOt3W:
+          _id: Dg8InCxLrU6sOt3W
+          modifiers:
+            kxXS8WIfRiZJkLEC:
+              _id: kxXS8WIfRiZJkLEC
+              formula: 2 * @augments.silentMovement
+              target: charges
           name: Silent Movement
-          requiresFocus: false
-        - _id: Eh9JoDyMsV7tPu4X
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'AC altered as natural incorporeal creature: lose natural armor, gain deflection bonus = Cha modifier (non-ghost-touch armor/shields cease applying)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Eh9JoDyMsV7tPu4X:
+          _id: Eh9JoDyMsV7tPu4X
+          modifiers:
+            9kYL2WhDaHFDhEtJ:
+              _id: 9kYL2WhDaHFDhEtJ
+              formula: 4 * @augments.incorporealAc
+              target: charges
           name: Incorporeal AC
-          requiresFocus: false
-        - _id: Fi1KpEzNtW8uQv5Y
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Immune to non-magical attacks; half damage from magic weapons/powers; 50% chance corporeal non-damaging effects miss; force effects affect normally'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Fi1KpEzNtW8uQv5Y:
+          _id: Fi1KpEzNtW8uQv5Y
+          modifiers:
+            8pjYBps8sfhztNqN:
+              _id: 8pjYBps8sfhztNqN
+              formula: 8 * @augments.fullIncorporeal
+              target: charges
           name: Full Incorporeal
-          requiresFocus: false
       damage:
         parts:
           - formula: 1d6
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Cf7HmBwKqT5rNs2V:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Gain innate sense of direction: move at full speed even when
+                  unable to see
+              maxUses: 1
+              requiresFocus: false
+              tag: directionSense
+            Dg8InCxLrU6sOt3W:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Move silently: observers take -5 penalty on Perception checks
+                  to locate you
+              maxUses: 1
+              requiresFocus: false
+              tag: silentMovement
+            Eh9JoDyMsV7tPu4X:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  AC altered as natural incorporeal creature: lose natural
+                  armor, gain deflection bonus = Cha modifier (non-ghost-touch
+                  armor/shields cease applying)
+              maxUses: 1
+              requiresFocus: false
+              tag: incorporealAc
+            Fi1KpEzNtW8uQv5Y:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Immune to non-magical attacks; half damage from magic
+                  weapons/powers; 50% chance corporeal non-damaging effects
+                  miss; force effects affect normally
+              maxUses: 1
+              requiresFocus: false
+              tag: fullIncorporeal
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Insubstantial;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.cJ6rSfDt1mXn4wLp;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -80,6 +119,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -128,12 +168,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 3
@@ -142,7 +176,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '11'
@@ -152,7 +186,6 @@ system:
       pages: '75'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

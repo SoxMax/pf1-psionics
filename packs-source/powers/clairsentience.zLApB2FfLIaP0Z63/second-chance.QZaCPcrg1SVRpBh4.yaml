@@ -10,7 +10,8 @@ img: icons/magic/control/modfiy-luck-fortune-gray.webp
 name: Second Chance
 system:
   actions:
-    - _id: kKIfSIG6VulZM2Fm
+    kKIfSIG6VulZM2Fm:
+      _id: kKIfSIG6VulZM2Fm
       actionType: other
       activation:
         cost: 1
@@ -18,32 +19,43 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Wc4nRjGkBqMpTx8a:
+          _id: Wc4nRjGkBqMpTx8a
+          modifiers:
+            7sGdITps7ha7GIPH:
+              _id: 7sGdITps7ha7GIPH
+              formula: 3 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Wc4nRjGkBqMpTx8a:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] insight bonus on the reroll
+              maxUses: null
+              requiresFocus: false
+              tag: amplify
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.7oxki3RxgOUrE5xm;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Wc4nRjGkBqMpTx8a
-          name: Amplify
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] insight bonus on the reroll'
-      notes:
-        footer:
-          - '@PsionicApply[Second Chance;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -69,12 +81,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 5
@@ -83,7 +89,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '143'
@@ -97,7 +103,6 @@ system:
       pages: '55'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

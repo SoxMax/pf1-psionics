@@ -10,7 +10,8 @@ img: icons/magic/earth/projectile-stone-landslide.webp
 name: Foxhole
 system:
   actions:
-    - _id: bkHYc90YUfFbQc16
+    bkHYc90YUfFbQc16:
+      _id: bkHYc90YUfFbQc16
       actionType: other
       activation:
         cost: 1
@@ -20,45 +21,68 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: cgWGXUXrJUCQazUV
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              Burrow [[@augments.cubes]] 5-ft, cube instead of affecting four
-              5ft. squares. Only one of these cubes need be in contact with the
-              surface when you start manifesting.
-          img: icons/magic/earth/projectile-stone-landslide.webp
-          maxUses: null
-          name: Cubes
-          requiresFocus: false
-        - _id: VoRRkWZwHBeu03GU
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Affect substances with an hardness of [[2 * @augments.hardness]]
-          img: icons/magic/earth/projectile-stone-landslide.webp
-          maxUses: null
-          name: Hardness
-          requiresFocus: false
-        - _id: NxpBA8bSVsFqHxDp
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/earth/projectile-stone-landslide.webp
-          maxUses: null
+      conditionals:
+        NxpBA8bSVsFqHxDp:
+          _id: NxpBA8bSVsFqHxDp
+          modifiers:
+            k1oT7MvhX2LhWbtp:
+              _id: k1oT7MvhX2LhWbtp
+              formula: 2 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
+        VoRRkWZwHBeu03GU:
+          _id: VoRRkWZwHBeu03GU
+          modifiers:
+            PdO6cAni9f9sWgVg:
+              _id: PdO6cAni9f9sWgVg
+              formula: 2 * @augments.hardness
+              target: charges
+          name: Hardness
+        cgWGXUXrJUCQazUV:
+          _id: cgWGXUXrJUCQazUV
+          modifiers:
+            yW2ojGVY4hmlDBKu:
+              _id: yW2ojGVY4hmlDBKu
+              formula: 1 * @augments.cubes
+              target: charges
+          name: Cubes
       duration:
         units: inst
       effect: >-
         Four 5-ft. squares of loose earth, sand, snow, or similar unworked
         terrain (S)
+      flags:
+        pf1-psionics:
+          augments:
+            NxpBA8bSVsFqHxDp:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: null
+              requiresFocus: false
+              tag: swift
+            VoRRkWZwHBeu03GU:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Affect substances with an hardness of [[2 *
+                  @augments.hardness]]
+              maxUses: null
+              requiresFocus: false
+              tag: hardness
+            cgWGXUXrJUCQazUV:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Burrow [[@augments.cubes]] 5-ft, cube instead of affecting
+                  four 5ft. squares. Only one of these cubes need be in contact
+                  with the surface when you start manifesting.
+              maxUses: null
+              requiresFocus: false
+              tag: cubes
       img: icons/magic/earth/projectile-stone-landslide.webp
       name: Use
       powerAttack:
@@ -69,6 +93,7 @@ system:
         value: '20'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>A quick burst of psychokinetic force rearranges the land nearby you,
@@ -117,25 +142,19 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
       marksman: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 18–19
@@ -149,7 +168,6 @@ system:
       pages: '206'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

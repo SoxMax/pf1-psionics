@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Form Astral Armor
 system:
   actions:
-    - _id: JlgmX8CmgZoZEQ37
+    JlgmX8CmgZoZEQ37:
+      _id: JlgmX8CmgZoZEQ37
       actionType: other
       activation:
         cost: 1
@@ -18,35 +19,46 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Dm6pKrN9wVxBs4tL:
+          _id: Dm6pKrN9wVxBs4tL
+          modifiers:
+            cRDL4AOAjw2L0r5Q:
+              _id: cRDL4AOAjw2L0r5Q
+              formula: 2 * @augments.customization
+              target: charges
+          name: Customization
       duration:
         dismiss: true
         units: spec
         value: 1 min./level; see text (D)
+      flags:
+        pf1-psionics:
+          augments:
+            Dm6pKrN9wVxBs4tL:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.customization]] customization point(s) for astral
+                  suit
+              maxUses: null
+              requiresFocus: false
+              tag: customization
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.bN9xWkLqRtMsVpDc;level=@cl;dFlags.augmentBonus=@augments.customization]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Dm6pKrN9wVxBs4tL
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.customization]] customization point(s) for astral suit'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Customization
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Form Astral
-            Armor;level=@cl;dFlags.augmentBonus=@augments.customization]
       save:
         description: None
+      sort: 0
       target:
         value: Astral Suit; see text
   description:
@@ -77,21 +89,15 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 3
-      psychic warrior: 3
+      giftedBlade: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: fullRound
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 12–13
@@ -101,7 +107,6 @@ system:
       pages: 72–73
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

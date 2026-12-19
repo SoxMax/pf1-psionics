@@ -10,7 +10,8 @@ img: icons/magic/light/beam-deflect-path-yellow.webp
 name: Reddopsi
 system:
   actions:
-    - _id: RKhgImXnPwxgS9R9
+    RKhgImXnPwxgS9R9:
+      _id: RKhgImXnPwxgS9R9
       ability:
         critMult: 2
         critRange: 20
@@ -34,6 +35,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -87,12 +89,6 @@ system:
     mental: true
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       kineticist: 7
@@ -100,7 +96,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 141–142
@@ -114,7 +110,6 @@ system:
       pages: '54'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

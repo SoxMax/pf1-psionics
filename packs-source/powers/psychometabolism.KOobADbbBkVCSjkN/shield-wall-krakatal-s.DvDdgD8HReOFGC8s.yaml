@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Shield Wall, Krakatal's
 system:
   actions:
-    - _id: zAkzXY67KQX8sQOX
+    zAkzXY67KQX8sQOX:
+      _id: zAkzXY67KQX8sQOX
       actionType: other
       activation:
         cost: 1
@@ -20,47 +21,69 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: veVFGbTAwuS6JHOe
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              Decrease tower shield attack penalty by
-              [[@augments.attackPenalty]]
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Attack Penalty
-          requiresFocus: false
-        - _id: VL1tHzYGBRehKrX5
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.ac]] tower shield AC
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: AC
-          requiresFocus: false
-        - _id: 503es1qJnyPUaKNY
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Reduce tower shield armor check penalty by [[@augments.acp]]
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
+      conditionals:
+        503es1qJnyPUaKNY:
+          _id: 503es1qJnyPUaKNY
+          modifiers:
+            4GY6wQGMN4hPvqqe:
+              _id: 4GY6wQGMN4hPvqqe
+              formula: 4 * @augments.acp
+              target: charges
           name: ACP
-          requiresFocus: false
+        VL1tHzYGBRehKrX5:
+          _id: VL1tHzYGBRehKrX5
+          modifiers:
+            RZWiBwKYxhYmUztt:
+              _id: RZWiBwKYxhYmUztt
+              formula: 4 * @augments.ac
+              target: charges
+          name: AC
+        veVFGbTAwuS6JHOe:
+          _id: veVFGbTAwuS6JHOe
+          modifiers:
+            pdL1a6ORDKFSTrBo:
+              _id: pdL1a6ORDKFSTrBo
+              formula: 4 * @augments.attackPenalty
+              target: charges
+          name: Attack Penalty
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            503es1qJnyPUaKNY:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Reduce tower shield armor check penalty by [[@augments.acp]]
+              maxUses: null
+              requiresFocus: false
+              tag: acp
+            VL1tHzYGBRehKrX5:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.ac]] tower shield AC
+              maxUses: null
+              requiresFocus: false
+              tag: ac
+            veVFGbTAwuS6JHOe:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Decrease tower shield attack penalty by
+                  [[@augments.attackPenalty]]
+              maxUses: null
+              requiresFocus: false
+              tag: attackPenalty
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Shield Wall, Krakatal''s;level=@cl;dFlags.augmentBonus=@augments.ac;dFlags.attackPenalty=@augments.attackPenalty;dFlags.acp=@augments.acp]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.DvDdgD8HReOFGC8s;level=@cl;dFlags.augmentBonus=@augments.ac;dFlags.attackPenalty=@augments.attackPenalty;dFlags.acp=@augments.acp]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -69,6 +92,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -102,20 +126,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2012-01-01'
       pages: '50'
@@ -125,7 +143,6 @@ system:
       pages: '244'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Concealing Amorpha, Greater
 system:
   actions:
-    - _id: uUvbCSmPSPVRdi5u
+    uUvbCSmPSPVRdi5u:
+      _id: uUvbCSmPSPVRdi5u
       actionType: other
       activation:
         cost: 1
@@ -26,6 +27,7 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      sort: 0
   description:
     value: >-
       <p>As
@@ -42,18 +44,12 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       shaper: 3
       thug: 3
       voyager: 3
@@ -61,7 +57,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: 87–88
@@ -75,9 +71,8 @@ system:
       pages: '33'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/nature/root-vine-entangled-hands.webp
 name: Entangling Ectoplasm
 system:
   actions:
-    - _id: iOzJJaxi1hFMWMYx
+    iOzJJaxi1hFMWMYx:
+      _id: iOzJJaxi1hFMWMYx
       ability:
         critMult: 2
         critRange: 20
@@ -23,20 +24,29 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: TMMsHEadlLsKGU58
-          cost: 2
-          effectNotes:
-            - Affect +1 size and +1 DC
-          effects: {}
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
+      conditionals:
+        TMMsHEadlLsKGU58:
+          _id: TMMsHEadlLsKGU58
+          modifiers:
+            KwEdoNt5MdmuzVfv:
+              _id: KwEdoNt5MdmuzVfv
+              formula: 2 * @augments.stickierGoo
+              target: charges
           name: Stickier Goo
-          requiresFocus: false
       duration:
         units: round
         value: '5'
+      flags:
+        pf1-psionics:
+          augments:
+            TMMsHEadlLsKGU58:
+              cost: 2
+              effectNotes:
+                - Affect +1 size and +1 DC
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: stickierGoo
       img: icons/magic/nature/root-vine-entangled-hands.webp
       name: Use
       naturalAttack:
@@ -55,6 +65,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One Medium or smaller creature
   description:
@@ -81,12 +92,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -97,7 +102,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '109'
@@ -111,9 +116,8 @@ system:
       pages: '41'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

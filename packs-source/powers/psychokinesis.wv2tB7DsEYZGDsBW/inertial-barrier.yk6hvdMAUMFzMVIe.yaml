@@ -10,7 +10,8 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Inertial Barrier
 system:
   actions:
-    - _id: ThkmxAUkZRibbBGg
+    ThkmxAUkZRibbBGg:
+      _id: ThkmxAUkZRibbBGg
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -47,24 +49,18 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 4
+      giftedBlade: 4
       kineticist: 4
       marksman: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       vitalist: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '119'
@@ -78,7 +74,6 @@ system:
       pages: '45'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -10,7 +10,8 @@ img: icons/magic/life/cross-area-circle-green-white.webp
 name: Cleanse Body
 system:
   actions:
-    - _id: xRyIjSM8JFPOdYOq
+    xRyIjSM8JFPOdYOq:
+      _id: xRyIjSM8JFPOdYOq
       actionType: spellsave
       activation:
         cost: 3
@@ -31,6 +32,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Living creature touched
   description:
@@ -49,12 +51,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -64,7 +60,7 @@ system:
   manifestTime:
     units: round
     value: 3
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '86'
@@ -78,9 +74,8 @@ system:
       pages: '33'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

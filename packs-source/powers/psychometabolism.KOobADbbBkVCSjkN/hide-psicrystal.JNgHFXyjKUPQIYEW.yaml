@@ -10,7 +10,8 @@ img: icons/commodities/gems/gem-cut-faceted-square-purple.webp
 name: Hide Psicrystal
 system:
   actions:
-    - _id: xMbBzrQEShi0stZo
+    xMbBzrQEShi0stZo:
+      _id: xMbBzrQEShi0stZo
       actionType: other
       activation:
         cost: 1
@@ -33,6 +34,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You merge your biokinetic aura with that of your psicrystal, allowing
@@ -50,12 +52,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -64,13 +60,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '11'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Psicrystals'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

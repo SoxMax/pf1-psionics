@@ -10,7 +10,8 @@ img: icons/magic/fire/explosion-fireball-large-purple-orange.webp
 name: Energy Ball
 system:
   actions:
-    - _id: T4jkcnjQfoCdVoVp
+    ElecBall001:
+      _id: ElecBall001
       ability:
         critMult: 2
         critRange: 20
@@ -23,66 +24,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugColdBall001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        xNvrqrzwgv6lxWzP:
+          _id: xNvrqrzwgv6lxWzP
+          modifiers:
+            iDfblIPH8ti01qMy:
+              _id: iDfblIPH8ti01qMy
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (7+@augments.damage)d6+(7+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A ball of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold ball is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: long
-        value: Long (400 ft. + 40 ft./level)
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: 20-ft.-radius spread
-    - _id: ElecBall001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecBall001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (7+@augments.damage)d6
@@ -94,6 +44,16 @@ system:
         overcoming power resistance.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            xNvrqrzwgv6lxWzP:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -110,10 +70,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: 20-ft.-radius spread
-    - _id: FireBall001
+    FireBall001:
+      _id: FireBall001
       ability:
         critMult: 2
         critRange: 20
@@ -126,16 +88,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugFireBall001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        jiiLYTRDzKNT4iWg:
+          _id: jiiLYTRDzKNT4iWg
+          modifiers:
+            M82dq2p3WNvXLMWW:
+              _id: M82dq2p3WNvXLMWW
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (7+@augments.damage)d6+(7+@augments.damage)
@@ -144,6 +105,16 @@ system:
       description: <p>A ball of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            jiiLYTRDzKNT4iWg:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
@@ -157,10 +128,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: 20-ft.-radius spread
-    - _id: SonicBall001
+    SonicBall001:
+      _id: SonicBall001
       ability:
         critMult: 2
         critRange: 20
@@ -173,16 +146,15 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugSonicBall001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        tqtBfXgvVUqZijkO:
+          _id: tqtBfXgvVUqZijkO
+          modifiers:
+            SbX4mo2D2U5cr1i8:
+              _id: SbX4mo2D2U5cr1i8
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (7+@augments.damage)d6-(7+@augments.damage)
@@ -193,6 +165,16 @@ system:
         ignores an object's hardness.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            tqtBfXgvVUqZijkO:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -209,7 +191,69 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
+      target:
+        value: 20-ft.-radius spread
+    T4jkcnjQfoCdVoVp:
+      _id: T4jkcnjQfoCdVoVp
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        6ESX5NgmquGS0Ovb:
+          _id: 6ESX5NgmquGS0Ovb
+          modifiers:
+            zZTeTTWwwIrhGcj3:
+              _id: zZTeTTWwwIrhGcj3
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (7+@augments.damage)d6+(7+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A ball of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold ball is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            6ESX5NgmquGS0Ovb:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: long
+        value: Long (400 ft. + 40 ft./level)
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
       target:
         value: 20-ft.-radius spread
   description:
@@ -257,12 +301,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -272,7 +310,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-08-01'
       pages: '103'
@@ -286,7 +324,6 @@ system:
       pages: '39'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

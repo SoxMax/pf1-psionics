@@ -10,7 +10,8 @@ img: icons/magic/control/buff-luck-fortune-green.webp
 name: Uplift
 system:
   actions:
-    - _id: z8LX3kSG9PkolDvU
+    z8LX3kSG9PkolDvU:
+      _id: z8LX3kSG9PkolDvU
       actionType: spellsave
       activation:
         cost: 1
@@ -18,31 +19,51 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Xk4gGzM7tC2qQa9j
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Transfer all ranks in one skill you possess to the target per augment (you lose access until power ends)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        Xk4gGzM7tC2qQa9j:
+          _id: Xk4gGzM7tC2qQa9j
+          modifiers:
+            c4TA2IZ7uWeI6R2o:
+              _id: c4TA2IZ7uWeI6R2o
+              formula: 1 * @augments.skillTransfer
+              target: charges
           name: Skill Transfer
-          requiresFocus: false
-        - _id: Yl5hHaN8uD3rRb0k
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Yl5hHaN8uD3rRb0k:
+          _id: Yl5hHaN8uD3rRb0k
+          modifiers:
+            3fRS4dE0uAUOLrzn:
+              _id: 3fRS4dE0uAUOLrzn
+              formula: 2 * @augments.dc
+              target: charges
+            fv7cvoSoN4Qfkn6U:
+              _id: fv7cvoSoN4Qfkn6U
+              formula: 1 * @augments.dc
+              target: dc
           name: DC
-          requiresFocus: false
       duration:
         dismiss: true
         units: day
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Xk4gGzM7tC2qQa9j:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Transfer all ranks in one skill you possess to the target per
+                  augment (you lose access until power ends)
+              maxUses: null
+              requiresFocus: false
+              tag: skillTransfer
+            Yl5hHaN8uD3rRb0k:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: dc
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -54,6 +75,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One animal
   description:
@@ -107,12 +129,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -121,7 +137,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 16–17
@@ -131,7 +147,6 @@ system:
       pages: '84'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

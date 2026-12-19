@@ -10,7 +10,8 @@ img: icons/magic/symbols/rune-sigil-horned-blue.webp
 name: Trigger Power
 system:
   actions:
-    - _id: v8uTZ30enNEC8BBs
+    v8uTZ30enNEC8BBs:
+      _id: v8uTZ30enNEC8BBs
       actionType: other
       activation:
         cost: 10
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -68,12 +70,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
@@ -86,7 +82,7 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '152'
@@ -100,7 +96,6 @@ system:
       pages: '58'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

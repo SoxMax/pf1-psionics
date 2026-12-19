@@ -7,18 +7,9 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Circumstance Shield
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: aGUkQknd
+    aGUkQknd:
+      _id: aGUkQknd
       formula: 1 + @item.dFlags.augmentBonus
       operator: add
       priority: 0

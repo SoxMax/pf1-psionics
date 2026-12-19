@@ -10,7 +10,8 @@ img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
 name: Moment of Terror
 system:
   actions:
-    - _id: vF9rg4TFU5Szn6yn
+    vF9rg4TFU5Szn6yn:
+      _id: vF9rg4TFU5Szn6yn
       actionType: spellsave
       activation:
         cost: 1
@@ -18,9 +19,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Q4r5S6t7U8v9W0x1:
+          _id: Q4r5S6t7U8v9W0x1
+          modifiers:
+            xe3Mvc0qfRcHa0bw:
+              _id: xe3Mvc0qfRcHa0bw
+              formula: 4 * @augments.unconditionalPenalty
+              target: charges
+          name: Unconditional Penalty
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            Q4r5S6t7U8v9W0x1:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target suffers -2 penalty on Will saves against mind-affecting
+                  effects for 1 day even on successful save
+              maxUses: 1
+              requiresFocus: false
+              tag: unconditionalPenalty
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,19 +55,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature of up to Large size
-      augments:
-        - _id: Q4r5S6t7U8v9W0x1
-          name: Unconditional Penalty
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target suffers -2 penalty on Will saves against mind-affecting effects for 1 day even on successful save'
   description:
     value: >-
       <p>You brutally force the target's consciousness into a dimension of
@@ -69,7 +82,7 @@ system:
       </p>
   descriptors:
     - evil
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -77,12 +90,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -94,7 +101,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: 30–31
@@ -112,7 +119,6 @@ system:
       pages: '49'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

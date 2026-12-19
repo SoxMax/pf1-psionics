@@ -10,7 +10,8 @@ img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Incarnate
 system:
   actions:
-    - _id: qBWxq9xPBlyu16GR
+    qBWxq9xPBlyu16GR:
+      _id: qBWxq9xPBlyu16GR
       actionType: other
       activation:
         cost: 2
@@ -29,6 +30,7 @@ system:
         value: See text
       save:
         description: None
+      sort: 0
       target:
         value: See text
   description:
@@ -154,12 +156,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -170,7 +166,7 @@ system:
   manifestTime:
     units: round
     value: 2
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '119'
@@ -184,7 +180,6 @@ system:
       pages: 44–45
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

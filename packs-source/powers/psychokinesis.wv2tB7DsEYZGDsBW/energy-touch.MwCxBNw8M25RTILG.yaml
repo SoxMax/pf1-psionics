@@ -10,7 +10,8 @@ img: icons/magic/unholy/strike-hand-glow-pink.webp
 name: Energy Touch
 system:
   actions:
-    - _id: pi5sAmWf85nb0In6
+    ElecTouch001:
+      _id: ElecTouch001
       ability:
         critMult: 2
         critRange: 20
@@ -23,16 +24,210 @@ system:
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: AugColdTouch001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        CondElecTouch001:
+          _id: CondElecTouch001
+          default: false
+          modifiers:
+            ModElecTouch001:
+              _id: ModElecTouch001
+              critical: normal
+              damageType: []
+              formula: '3'
+              subTarget: allAttack
+              target: attack
+              type: untyped
+            ModElecTouch002:
+              _id: ModElecTouch002
+              damageType: []
+              formula: '2'
+              target: cl
+              type: untyped
+          name: vs metal armor
+        LE0KDCczCk7gJHeh:
+          _id: LE0KDCczCk7gJHeh
+          modifiers:
+            X0h2Af6chx4Zanu3:
+              _id: X0h2Af6chx4Zanu3
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6
+            types:
+              - electric
+      description: >-
+        <p>You gain a +3 bonus on your attack roll if the target is wearing
+        metal armor and a +2 bonus on manifester level checks for the purpose of
+        overcoming power resistance.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            LE0KDCczCk7gJHeh:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      held: 1h
+      img: icons/magic/lightning/bolt-blue.webp
+      name: Electricity
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: touch
+        value: Touch
+      save:
+        description: None
+      sort: 100000
+      tag: electricity
+      target:
+        value: One target per level
+    FireTouch001:
+      _id: FireTouch001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        pUMMSCTTJ9zB51L8:
+          _id: pUMMSCTTJ9zB51L8
+          modifiers:
+            30g2cngBfOmLWr3R:
+              _id: 30g2cngBfOmLWr3R
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6+(1+@augments.damage)
+            types:
+              - fire
+      description: <p>A touch of this energy type deals +1 point of damage per die.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            pUMMSCTTJ9zB51L8:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      held: 1h
+      img: icons/magic/fire/beam-jet-stream-trails-orange.webp
+      name: Fire
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: touch
+        value: Touch
+      save:
+        description: None
+      sort: 200000
+      tag: fire
+      target:
+        value: One target per level
+    SonicTouch001:
+      _id: SonicTouch001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        AugSonicTouch001:
+          _id: AugSonicTouch001
+          modifiers:
+            xRefCNVXXzkHoHfM:
+              _id: xRefCNVXXzkHoHfM
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6-(1+@augments.damage)
+            types:
+              - sonic
+      description: >-
+        <p>A touch of this energy type deals –1 point of damage per die and
+        ignores an object's hardness.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            AugSonicTouch001:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+      held: 1h
+      img: icons/magic/air/air-wave-gust-blue.webp
+      name: Sonic
+      notes:
+        effect:
+          - Ignores hardness
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: touch
+        value: Touch
+      save:
+        description: None
+      sort: 300000
+      tag: sonic
+      target:
+        value: One target per level
+    pi5sAmWf85nb0In6:
+      _id: pi5sAmWf85nb0In6
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      conditionals:
+        gpO5hdxyPQUT0PDR:
+          _id: gpO5hdxyPQUT0PDR
+          modifiers:
+            TebFzxuhCD4qftFB:
+              _id: TebFzxuhCD4qftFB
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: (1+@augments.damage)d6+(1+@augments.damage)
@@ -41,6 +236,16 @@ system:
       description: <p>A touch of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            gpO5hdxyPQUT0PDR:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       held: 1h
       img: icons/magic/water/projectile-icecicle-glowing.webp
       name: Cold
@@ -56,167 +261,8 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       tag: cold
-      target:
-        value: One target per level
-    - _id: ElecTouch001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecTouch001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      conditionals:
-        - _id: CondElecTouch001
-          default: false
-          modifiers:
-            - _id: ModElecTouch001
-              critical: normal
-              damageType: []
-              formula: '3'
-              subTarget: allAttack
-              target: attack
-              type: untyped
-            - _id: ModElecTouch002
-              damageType: []
-              formula: '2'
-              target: cl
-              type: untyped
-          name: vs metal armor
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6
-            types:
-              - electric
-      description: >-
-        <p>You gain a +3 bonus on your attack roll if the target is wearing
-        metal armor and a +2 bonus on manifester level checks for the purpose of
-        overcoming power resistance.</p>
-      duration:
-        units: inst
-      held: 1h
-      img: icons/magic/lightning/bolt-blue.webp
-      name: Electricity
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: touch
-        value: Touch
-      save:
-        description: None
-      tag: electricity
-      target:
-        value: One target per level
-    - _id: FireTouch001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugFireTouch001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6+(1+@augments.damage)
-            types:
-              - fire
-      description: <p>A touch of this energy type deals +1 point of damage per die.</p>
-      duration:
-        units: inst
-      held: 1h
-      img: icons/magic/fire/beam-jet-stream-trails-orange.webp
-      name: Fire
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: touch
-        value: Touch
-      save:
-        description: None
-      tag: fire
-      target:
-        value: One target per level
-    - _id: SonicTouch001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugSonicTouch001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6-(1+@augments.damage)
-            types:
-              - sonic
-      description: >-
-        <p>A touch of this energy type deals –1 point of damage per die and
-        ignores an object's hardness.</p>
-      duration:
-        units: inst
-      held: 1h
-      img: icons/magic/air/air-wave-gust-blue.webp
-      name: Sonic
-      notes:
-        effect:
-          - Ignores hardness
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: touch
-        value: Touch
-      save:
-        description: None
-      tag: sonic
       target:
         value: One target per level
   description:
@@ -262,28 +308,21 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '72'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

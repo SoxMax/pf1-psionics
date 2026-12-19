@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-contained-pink.webp
 name: Ephemeral Binding
 system:
   actions:
-    - _id: qpnAujj41jv1BFL0
+    qpnAujj41jv1BFL0:
+      _id: qpnAujj41jv1BFL0
       ability:
         critMult: 2
         critRange: 20
@@ -21,20 +22,31 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Xp9BrKvTsQ4mJc7N
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affects part of any touched object up to 5 sq. ft./level (walls, ground, etc.)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      conditionals:
+        Xp9BrKvTsQ4mJc7N:
+          _id: Xp9BrKvTsQ4mJc7N
+          modifiers:
+            xHl5APJo2lWUFXMq:
+              _id: xHl5APJo2lWUFXMq
+              formula: 4 * @augments.largerObject
+              target: charges
           name: Larger Object
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Xp9BrKvTsQ4mJc7N:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Affects part of any touched object up to 5 sq. ft./level
+                  (walls, ground, etc.)
+              maxUses: 1
+              requiresFocus: false
+              tag: largerObject
       name: Use
       notes:
         footer: []
@@ -48,6 +60,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Object held
   description:
@@ -72,12 +85,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 5
@@ -85,13 +92,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '28'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

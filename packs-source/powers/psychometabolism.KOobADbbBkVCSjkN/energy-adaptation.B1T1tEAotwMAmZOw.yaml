@@ -10,7 +10,8 @@ img: icons/magic/control/debuff-energy-hold-blue-yellow.webp
 name: Energy Adaptation
 system:
   actions:
-    - _id: gxTj9cCngTnA3kLI
+    gxTj9cCngTnA3kLI:
+      _id: gxTj9cCngTnA3kLI
       actionType: other
       activation:
         cost: 1
@@ -18,24 +19,34 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Jw3sSlX1fO6cCm2v
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+      conditionals:
+        Jw3sSlX1fO6cCm2v:
+          _id: Jw3sSlX1fO6cCm2v
+          modifiers:
+            EYoinIAKazDl7uCG:
+              _id: EYoinIAKazDl7uCG
+              formula: 4 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Jw3sSlX1fO6cCm2v:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
+              tag: immediate
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Energy Adaptation;level=@cl]'
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.B1T1tEAotwMAmZOw;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -44,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -86,20 +98,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
       empath: 4
       gambler: 4
-      gifted blade: 4
+      giftedBlade: 4
       psion: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       thug: 4
       vitalist: 4
       voyager: 4
@@ -108,7 +114,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '103'
@@ -122,7 +128,6 @@ system:
       pages: '38'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

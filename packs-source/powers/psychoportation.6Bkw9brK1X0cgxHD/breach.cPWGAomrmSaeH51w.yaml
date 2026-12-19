@@ -10,7 +10,8 @@ img: icons/magic/symbols/runes-carved-stone-yellow.webp
 name: Breach
 system:
   actions:
-    - _id: AtGuVE3N8ySfrqtP
+    AtGuVE3N8ySfrqtP:
+      _id: AtGuVE3N8ySfrqtP
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: Medium (100 ft. + 10 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: One door, box, or chest with an area of up to 10 sq. ft./level
   description:
@@ -55,12 +57,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -73,7 +69,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: 82–83
@@ -87,7 +83,6 @@ system:
       pages: '31'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

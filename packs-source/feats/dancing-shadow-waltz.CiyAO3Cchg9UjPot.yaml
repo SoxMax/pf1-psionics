@@ -10,16 +10,6 @@ name: Dancing Shadow Waltz
 system:
   abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your evasive combat style allows you to move through danger without
@@ -46,7 +36,6 @@ system:
       title="Psionics Augmented: Compilation II">Psionics Augmented: Compilation
       II</a></em>.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false

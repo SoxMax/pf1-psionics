@@ -10,7 +10,8 @@ img: icons/magic/nature/plant-vines-skull-green.webp
 name: Wither
 system:
   actions:
-    - _id: Krv2pTKBwEspahEj
+    Krv2pTKBwEspahEj:
+      _id: Krv2pTKBwEspahEj
       ability:
         critMult: 2
         critRange: 20
@@ -21,19 +22,30 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Bo8kKdQ2xG6uUe4n
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Power causes [[@augments.damage]]d4 additional points of Strength damage per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        Bo8kKdQ2xG6uUe4n:
+          _id: Bo8kKdQ2xG6uUe4n
+          modifiers:
+            hhqj8QW0UjkDVKkg:
+              _id: hhqj8QW0UjkDVKkg
+              formula: 4 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Bo8kKdQ2xG6uUe4n:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Power causes [[@augments.damage]]d4 additional points of
+                  Strength damage per augment
+              maxUses: null
+              requiresFocus: false
+              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -45,6 +57,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: Creature touched
   description:
@@ -66,12 +79,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 4
@@ -82,7 +89,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '19'
@@ -100,7 +107,6 @@ system:
       pages: '60'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

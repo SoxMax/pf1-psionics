@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Instill Sentience
 system:
   actions:
-    - _id: sTTALfzxzSAMA6S8
+    sTTALfzxzSAMA6S8:
+      _id: sTTALfzxzSAMA6S8
       actionType: other
       activation:
         cost: 10
@@ -18,31 +19,48 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Dq3mMfS6zI7wWg8p
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can awaken vermin or oozes'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+      conditionals:
+        Dq3mMfS6zI7wWg8p:
+          _id: Dq3mMfS6zI7wWg8p
+          modifiers:
+            6vutB92ka2iRnHd2:
+              _id: 6vutB92ka2iRnHd2
+              formula: 2 * @augments.verminOrOoze
+              target: charges
           name: Vermin or Ooze
-          requiresFocus: false
-        - _id: Er4nNgT7aJ8xXh9q
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Athanatism only: Can awaken mindless undead by binding a spirit to their animated husk'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+        Er4nNgT7aJ8xXh9q:
+          _id: Er4nNgT7aJ8xXh9q
+          modifiers:
+            s16SUydK0A2gRrgb:
+              _id: s16SUydK0A2gRrgb
+              formula: 2 * @augments.undeadAthanatism
+              target: charges
           name: Undead (Athanatism)
-          requiresFocus: false
       duration:
         dismiss: true
         units: spec
         value: see text (D)
+      flags:
+        pf1-psionics:
+          augments:
+            Dq3mMfS6zI7wWg8p:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Can awaken vermin or oozes
+              maxUses: 1
+              requiresFocus: false
+              tag: verminOrOoze
+            Er4nNgT7aJ8xXh9q:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Athanatism only: Can awaken mindless undead by binding a
+                  spirit to their animated husk
+              maxUses: 1
+              requiresFocus: false
+              tag: undeadAthanatism
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -52,6 +70,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One non-sentient animal, plant or construct (Int – or Int 1-2)
   description:
@@ -106,7 +125,7 @@ system:
       this power as an athanatism power, you can awaken mindless undead too,
       binding a different spirit to its animated husk.</li></ul>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: psychometabolism
   display:
     auditory: false
@@ -114,12 +133,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 6
@@ -129,13 +142,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 11–12
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

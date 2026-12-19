@@ -10,7 +10,8 @@ img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
 name: Detect Compulsion
 system:
   actions:
-    - _id: j0enROQmve7SjV2Q
+    j0enROQmve7SjV2Q:
+      _id: j0enROQmve7SjV2Q
       actionType: other
       activation:
         cost: 1
@@ -32,6 +33,7 @@ system:
         value: 60 feet
       save:
         description: None
+      sort: 0
       target:
         value: One creature
   description:
@@ -48,12 +50,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -63,7 +59,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '16'
@@ -77,7 +73,6 @@ system:
       pages: '182'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

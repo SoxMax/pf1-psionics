@@ -10,7 +10,8 @@ img: icons/magic/symbols/cog-glowing-green.webp
 name: Ectoplasmic Creation
 system:
   actions:
-    - _id: ZeQ6dHe2NSrdffIL
+    ZeQ6dHe2NSrdffIL:
+      _id: ZeQ6dHe2NSrdffIL
       actionType: other
       activation:
         cost: 1
@@ -37,6 +38,7 @@ system:
         value: '0'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You shape raw ectoplasm into a nonmagical, unattended object of
@@ -57,12 +59,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
@@ -71,7 +67,7 @@ system:
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '100'
@@ -85,9 +81,8 @@ system:
       pages: '37'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

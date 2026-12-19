@@ -10,7 +10,8 @@ img: icons/magic/time/arrows-circling-pink.webp
 name: Borrowed Future Self
 system:
   actions:
-    - _id: 4F5z3zXjflboBpMo
+    4F5z3zXjflboBpMo:
+      _id: 4F5z3zXjflboBpMo
       actionType: other
       activation:
         cost: 1
@@ -18,30 +19,46 @@ system:
         unchained:
           cost: 1
           type: nonaction
-      augments:
-        - _id: Gg7hHi8jJk9lLm0n
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duplicate acts autonomously by general orders (you retain remote senses but cannot influence actions)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+      conditionals:
+        Gg7hHi8jJk9lLm0n:
+          _id: Gg7hHi8jJk9lLm0n
+          modifiers:
+            4E8FS7I0XvRdQevb:
+              _id: 4E8FS7I0XvRdQevb
+              formula: 2 * @augments.autonomous
+              target: charges
           name: Autonomous
-          requiresFocus: false
-        - _id: Hh8iIj9kKl0mMn1o
-          cost: 2
-          effectNotes: []
-          effects:
-            durationMultiplier: 10
-          footerNotes: []
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+        Hh8iIj9kKl0mMn1o:
+          _id: Hh8iIj9kKl0mMn1o
+          modifiers:
+            xcCDvwGs65nsOfZw:
+              _id: xcCDvwGs65nsOfZw
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Gg7hHi8jJk9lLm0n:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duplicate acts autonomously by general orders (you retain
+                  remote senses but cannot influence actions)
+              maxUses: 1
+              requiresFocus: false
+              tag: autonomous
+            Hh8iIj9kKl0mMn1o:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+              tag: duration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -51,6 +68,7 @@ system:
         value: Medium (100 ft. + 10 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: One future self
   description:
@@ -103,12 +121,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 3
@@ -116,13 +128,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '65'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

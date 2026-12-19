@@ -7,45 +7,7 @@ name: Dread
 system:
   bab: low
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - knowledge.psionics
   description:
     value: >-
       </p><p>Most creatures must learn to deal with fear in some fashion. For
@@ -71,7 +33,7 @@ system:
   hp: 6
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.hLltom1ZTAl8hfHW
       - level: 1
@@ -94,10 +56,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.c1550Omo9i1udB7T
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.iSfEsGtYh60C2R0n
-  manifesting:
-    ability: cha
-    cantrips: true
-    progression: med
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.rng9M2SnFhLT9CGS
   savingThrows:
     fort:
       value: low

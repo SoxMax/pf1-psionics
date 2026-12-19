@@ -10,7 +10,8 @@ img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Mindhunter
 system:
   actions:
-    - _id: cNHAqOOuDszZjNXQ
+    cNHAqOOuDszZjNXQ:
+      _id: cNHAqOOuDszZjNXQ
       actionType: other
       activation:
         cost: 8
@@ -29,6 +30,7 @@ system:
         value: One plane
       save:
         description: None
+      sort: 0
       target:
         value: One creature on the same plane
   description:
@@ -69,17 +71,11 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
       psion: 3
-      sighted seeker: 3
+      sightedSeeker: 3
       thug: 3
       voyager: 3
       wilder: 3
@@ -87,7 +83,7 @@ system:
   manifestTime:
     units: hour
     value: 8
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '30'
@@ -101,7 +97,6 @@ system:
       pages: '224'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

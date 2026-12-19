@@ -10,7 +10,8 @@ img: icons/magic/unholy/hand-claw-fog-green.webp
 name: Ghostward
 system:
   actions:
-    - _id: ogDnjJxgqc1U5Xcn
+    ogDnjJxgqc1U5Xcn:
+      _id: ogDnjJxgqc1U5Xcn
       actionType: other
       activation:
         cost: 1
@@ -30,6 +31,7 @@ system:
         value: Close (25 ft. + 5 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: Ectoplasmic coating whose area is up to one 10-ft. square/level
   description:
@@ -54,12 +56,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -67,7 +63,7 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '11'
@@ -77,7 +73,6 @@ system:
       pages: '73'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

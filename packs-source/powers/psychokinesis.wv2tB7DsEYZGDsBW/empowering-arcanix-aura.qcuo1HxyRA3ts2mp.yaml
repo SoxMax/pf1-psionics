@@ -10,7 +10,8 @@ img: icons/magic/control/silhouette-aura-energy.webp
 name: Empowering Arcanix Aura
 system:
   actions:
-    - _id: xzoe18OArF5TDZ6N
+    xzoe18OArF5TDZ6N:
+      _id: xzoe18OArF5TDZ6N
       actionType: other
       activation:
         cost: 1
@@ -18,43 +19,60 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        Ds0eF6hI2mJ9nO4p:
+          _id: Ds0eF6hI2mJ9nO4p
+          modifiers:
+            vEkA8x8u9jTF4BMB:
+              _id: vEkA8x8u9jTF4BMB
+              formula: 2 * @augments.durationMinutes
+              target: charges
+          name: Duration (minutes)
+        Et1fG7iJ3nK0oP5q:
+          _id: Et1fG7iJ3nK0oP5q
+          modifiers:
+            HZMEga1KabNhiBYS:
+              _id: HZMEga1KabNhiBYS
+              formula: 4 * @augments.durationHours
+              target: charges
+          name: Duration (hours)
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ds0eF6hI2mJ9nO4p:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: 1 minute/level'
+              maxUses: 1
+              requiresFocus: false
+              tag: durationMinutes
+            Et1fG7iJ3nK0oP5q:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: 10 minutes/level'
+              maxUses: 1
+              requiresFocus: false
+              tag: durationHours
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Compendium.pf1-psionics.buffs.Item.Fy7rOtT0aU5vOy2W;level=@cl]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Ds0eF6hI2mJ9nO4p
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: 1 minute/level'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Duration (minutes)
-          requiresFocus: false
-        - _id: Et1fG7iJ3nK0oP5q
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: 10 minutes/level'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Duration (hours)
-          requiresFocus: false
-      notes:
-        footer:
-          - '@PsionicApply[Empowering Arcanix Aura;level=@cl]'
       save:
         description: none (harmless)
         harmless: true
+      sort: 0
   description:
     value: >-
       <p>When you manifest this power, choose either divine, arcane or psychic
@@ -86,12 +104,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 2
@@ -103,13 +115,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: '11'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

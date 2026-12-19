@@ -10,7 +10,8 @@ img: icons/magic/light/explosion-star-glow-silhouette.webp
 name: Vanishing Strike
 system:
   actions:
-    - _id: Sb67WdC5mUyWNGHb
+    Sb67WdC5mUyWNGHb:
+      _id: Sb67WdC5mUyWNGHb
       actionType: other
       activation:
         cost: 1
@@ -29,6 +30,7 @@ system:
         value: Personal; see text
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -50,23 +52,17 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       thug: 4
       voyager: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
     - date: '2010-01-01'
       pages: 34–35
@@ -80,7 +76,6 @@ system:
       pages: '256'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

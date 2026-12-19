@@ -8,17 +8,10 @@ name: Elfsight
 system:
   active: false
   changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: true
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+    - lowLightVision
   contextNotes:
-    - target: skill.per
+    c10OEpd5:
+      target: skill.perception
       text: +2 bonus on vision-based checks
   description:
     value: >-

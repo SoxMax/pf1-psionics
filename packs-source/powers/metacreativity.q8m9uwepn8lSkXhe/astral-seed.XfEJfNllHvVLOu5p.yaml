@@ -10,7 +10,8 @@ img: icons/commodities/gems/pearl-storm.webp
 name: Astral Seed
 system:
   actions:
-    - _id: cPtsKZKLoUNeuqNX
+    cPtsKZKLoUNeuqNX:
+      _id: cPtsKZKLoUNeuqNX
       actionType: other
       activation:
         cost: 10
@@ -29,6 +30,7 @@ system:
         value: 0
       save:
         description: None
+      sort: 0
       target:
         value: One storage crystal
   description:
@@ -102,12 +104,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 8
@@ -115,7 +111,7 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
     - date: '2010-08-01'
       pages: '78'
@@ -129,7 +125,6 @@ system:
       pages: '29'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

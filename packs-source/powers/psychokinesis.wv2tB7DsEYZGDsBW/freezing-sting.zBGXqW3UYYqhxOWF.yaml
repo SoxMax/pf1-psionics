@@ -10,7 +10,8 @@ img: icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp
 name: Freezing Sting
 system:
   actions:
-    - _id: fD0LDm3fQr1E7dPI
+    fD0LDm3fQr1E7dPI:
+      _id: fD0LDm3fQr1E7dPI
       actionType: other
       activation:
         cost: 1
@@ -18,12 +19,34 @@ system:
         unchained:
           cost: 1
           type: nonaction
+      conditionals:
+        La8mN4pQ0uR7vW2x:
+          _id: La8mN4pQ0uR7vW2x
+          modifiers:
+            BaifSYnHUgfmuBXU:
+              _id: BaifSYnHUgfmuBXU
+              formula: 6 * @augments.reactive
+              target: charges
+          name: Reactive
       damage:
         parts:
           - formula: 1d6
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            La8mN4pQ0uR7vW2x:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest on successful attack instead of before; effect
+                  applies to that attack
+              maxUses: 1
+              requiresFocus: false
+              tag: reactive
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,19 +54,9 @@ system:
       range:
         units: ft
         value: Melee
-      augments:
-        - _id: La8mN4pQ0uR7vW2x
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest on successful attack instead of before; effect applies to that attack'
-          img: icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp
-          maxUses: 1
-          name: Reactive
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: One creature
   description:
@@ -77,20 +90,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
     - date: '2010-01-01'
       pages: '29'
@@ -104,7 +111,6 @@ system:
       pages: '206'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power
