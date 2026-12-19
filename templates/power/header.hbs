@@ -1,0 +1,17 @@
+<header class="sheet-header power-header flexrow">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+
+  <img class="profile" src="{{item.img}}" data-edit="img" data-action="editImage">
+
+  <div class="header-details flexrow">
+    <h1 class="item-name">
+      <input name="name" type="text" value="{{item.name}}" placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+    </h1>
+
+    {{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
+
+    {{> "systems/pf1/templates/items/parts/item-summary.hbs"}}
+
+    <ul class="summary"></ul>
+  </div>
+</header>

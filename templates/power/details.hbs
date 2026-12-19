@@ -1,0 +1,162 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+
+  {{!-- Discipline --}}
+  <div class="form-group">
+    <label>{{localize "PF1-Psionics.Discipline.Singular"}}</label>
+    <div class="form-fields">
+      <select name="system.discipline">
+        {{selectOptions choices.disciplines selected=source.discipline valueAttr="value" labelAttr="label"}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- Subdiscipline --}}
+  <div class="form-group subschool">
+    <label>{{localize "PF1-Psionics.Subdiscipline.Singular"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+        {{#each traits.subdiscipline.selected}}
+          <li class="tag subschool-{{cssId}}">{{label}}</li>
+        {{else}}
+          <span class="placeholder">{{localize "PF1.NonApplicable"}}</span>
+        {{/each}}
+      </ul>
+
+      <div class="controls">
+        <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="PF1-Psionics.Subdiscipline.Singular" data-for="system.subdiscipline" data-options="subdiscipline"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Descriptors (PF1's spell descriptors) --}}
+  {{> "systems/pf1/templates/items/parts/spell-descriptors.hbs"}}
+
+  <h3 class="form-header">{{localize "PF1-Psionics.Powers.Manifesting"}}</h3>
+
+  {{!-- Manifester --}}
+  {{#if @root.embedded}}
+    <div class="form-group">
+      <label>{{localize "TYPES.Item.pf1-psionics.manifester"}}</label>
+      <div class="form-fields">
+        <select name="system.manifester">
+          {{selectOptions choices.manifesters selected=source.manifester valueAttr="value" labelAttr="label" blank=(localize "PF1.None")}}
+        </select>
+      </div>
+    </div>
+  {{else}}
+    <input type="hidden" name="system.manifester" value="">
+  {{/if}}
+
+  {{!-- Power level --}}
+  <div class="form-group">
+    <label>{{localize "PF1-Psionics.Powers.Level"}}</label>
+    <div class="form-fields">
+      <select name="system.level" data-dtype="Number" data-tooltip-html="@sl : {{system.level}}<br>@item.level : {{system.level}}">
+        {{selectOptions choices.levels selected=source.level valueAttr="value" labelAttr="label"}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- Manifesting time --}}
+  <div class="form-group">
+    <label>{{localize "PF1-Psionics.Powers.ManifestTime"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.manifestTime.value" value="{{source.manifestTime.value}}" min="0" data-dtype="Number">
+      <select name="system.manifestTime.units">
+        {{selectOptions choices.manifestUnits selected=source.manifestTime.units valueAttr="value" labelAttr="label"}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- Learned at --}}
+  <h3 class="form-header">{{localize "PF1.LearnedAt"}}</h3>
+  <section class="learned-at">
+    <div class="form-group">
+      <label>{{localize "TYPES.Item.pf1-psionics.manifester"}}</label>
+      <div class="form-fields">
+        <ul class="tag-list">
+          {{#each labels.learnedAtClass}}
+            <li class="tag"><label>{{label}}</label><span class="level">{{level}}</span></li>
+          {{else}}
+            <span class="placeholder">{{localize "PF1.NonApplicable"}}</span>
+          {{/each}}
+        </ul>
+        <div class="controls">
+          <a class="entry-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editMap" data-for="system.learnedAt.class" data-fields="TYPES.Item.class;PF1.Level" data-type="number" data-title="PF1.LearnedAt"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- Misc --}}
+  <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
+
+  <div class="power-misc form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.pr" {{checked source.pr}}>
+      {{localize "PF1-Psionics.PowerResistance.Label"}}
+    </label>
+
+    <label class="checkbox">
+      <input type="checkbox" name="system.atWill" {{checked source.atWill}}>
+      {{localize "PF1.SpellPrepAtWill"}}
+    </label>
+  </div>
+
+  {{!-- Displays --}}
+  <h3 class="form-header">{{localize "PF1-Psionics.Powers.Display.Plural"}}</h3>
+  <div class="power-displays form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.display.auditory" {{checked source.display.auditory}}>
+      {{localize "PF1-Psionics.Powers.Display.Auditory"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="system.display.material" {{checked source.display.material}}>
+      {{localize "PF1-Psionics.Powers.Display.Material"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="system.display.mental" {{checked source.display.mental}}>
+      {{localize "PF1-Psionics.Powers.Display.Mental"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="system.display.olfactory" {{checked source.display.olfactory}}>
+      {{localize "PF1-Psionics.Powers.Display.Olfactory"}}
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="system.display.visual" {{checked source.display.visual}}>
+      {{localize "PF1-Psionics.Powers.Display.Visual"}}
+    </label>
+  </div>
+
+  {{!-- Costs and offsets --}}
+  <h3 class="form-header">{{localize "PF1.Offsets"}}</h3>
+
+  {{#unless isAtWill}}
+  <div class="form-group charge-cost" data-tooltip="PF1.ChargeCostItemFormulaHint">
+    <label>{{localize "PF1-Psionics.PowerPoints.Cost"}}</label>
+    <div class="form-fields">
+      <input type="text" class="formula roll" name="system.uses.cost" value="{{source.uses.cost}}" placeholder="{{defaultChargeFormula}}">
+    </div>
+  </div>
+  {{/unless}}
+
+  <div class="form-group">
+    <label>{{localize "PF1.CasterLevel.Offset"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.modifiers.cl" value="{{source.modifiers.cl}}" placeholder="0" step="1">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.SpellLevelOffset"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.modifiers.sl" value="{{source.modifiers.sl}}" placeholder="0" step="1">
+    </div>
+  </div>
+
+  {{!-- Advanced --}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+</section>

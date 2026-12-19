@@ -88,3 +88,8 @@
 .pf1.item.type-pf1-psionics\.manifester .manifester-rolls .form-fields {
   gap: 6px;
 }
+
+/* Power sheet */
+.pf1.item.type-pf1-psionics\.power .power-sidebar .displays .property {
+  text-transform: capitalize;
+}
