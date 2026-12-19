@@ -91,6 +91,7 @@ export function defineManifesterModel() {
       super.prepareBaseData();
 
       this.classLevel = 0;
+      this.cl.woundPenalty = 0;
       this.range = { close: 0, medium: 0, long: 0 };
     }
 
@@ -175,6 +176,8 @@ export function defineManifesterModel() {
       const actor = this.actor;
       if (!actor) return;
 
+      this._applyWoundThreshold();
+
       const rollData = this.getRollData();
       const abilityMod = actor.system?.abilities?.[this.ability]?.mod ?? 0;
 
@@ -204,23 +207,62 @@ export function defineManifesterModel() {
     }
 
     /**
+     * Apply the actor's wound threshold penalty to CL, as PF1's SpellcastingModel does
+     * (PF1 skips "cl" in its generic wound-threshold pass and leaves it to spellcasting).
+     * Records the amount actually removed in `cl.woundPenalty`; CL never drops below 1.
+     */
+    _applyWoundThreshold() {
+      const penalty = this.actor.system?.attributes?.woundThresholds?.penalty || 0;
+      const clTotal = this.cl.total;
+      if (clTotal <= 0 || penalty === 0) return;
+      if (!pf1.config.woundThresholdChangeTargets.includes("cl")) return;
+
+      const newCL = Math.max(1, clTotal - penalty);
+      this.cl.woundPenalty = clTotal - newCL;
+      this.cl.total = newCL;
+    }
+
+    /**
+     * Wound threshold note and labelled penalty part for a roll, or null when not applicable.
+     * @returns {{note: {text: string}, part: string}|null}
+     */
+    _woundThresholdRollParts() {
+      const penalty = this.cl.woundPenalty || 0;
+      if (!penalty) return null;
+      const wt = this.actor.getWoundThresholdData();
+      if (!wt.valid) return null;
+
+      const label = _loc(pf1.config.woundThresholdConditions[wt.level]);
+      return { note: { text: label }, part: pf1.utils.formula.combineFlavor(-penalty, label) };
+    }
+
+    /**
      * Change-derived parts for a derived path, plus the base remainder.
      *
      * The derived total already includes the changes, but `actor.getSourceDetails`
      * only lists change sources. To keep the roll formula equal to the total, the
      * base is total - sum(highest changes), and the change parts follow it.
      *
+     * `getHighestChanges` drops "set" changes. A set change replaces the base, so the
+     * remainder is then labelled with that change's name instead of the default label.
+     * Change values are coerced with Number(); formulas that did not resolve count as 0.
+     *
      * @param {string} path Derived path, e.g. `system.psionics.manifesters.psion.cl.total`
      * @param {number} total Derived total at that path
      * @param {number} [alreadyCounted] Part of the total counted elsewhere (CL inside concentration)
-     * @returns {{base: number, changeParts: string[]}}
+     * @returns {{base: number, baseLabel: string|null, changeParts: string[]}}
      */
     _changeParts(path, total, alreadyCounted = 0) {
-      const actor = this.actor;
-      const changes = pf1.utils.changes.getHighestChanges(actor.getPathChanges(path));
-      const changeSum = changes.reduce((sum, c) => sum + (c.value ?? 0), 0);
+      const pathChanges = this.actor.getPathChanges(path);
+      const changes = pf1.utils.changes.getHighestChanges(pathChanges);
+      const changeSum = changes.reduce((sum, c) => sum + (Number(c.value) || 0), 0);
+
+      const setChange = pathChanges.findLast((c) => c.isActive && c.operator === "set");
+      const baseLabel = setChange ? (setChange.flavor || setChange.parent?.name || null) : null;
+
       return {
         base: total - alreadyCounted - changeSum,
+        baseLabel,
         changeParts: changes.map((c) => c.formulaPart),
       };
     }
@@ -245,6 +287,9 @@ export function defineManifesterModel() {
         generic.push(...await actor.getContextNotesParsed(target, { rollData }));
       }
 
+      const wound = this._woundThresholdRollParts();
+      if (wound) generic.push(wound.note);
+
       const token = options.token ?? actor.token;
       return {
         ...options,
@@ -263,8 +308,7 @@ export function defineManifesterModel() {
      * `(actor, manifester, rollOptions)`, cancellable by returning false;
      * `pf1.roll.cl` `(actor, manifester, result)`.
      *
-     * Wound thresholds: PF1 records a wound penalty on spellcasting CL; manifesters
-     * do not model one yet, so none is added here.
+     * Wound thresholds: `cl.woundPenalty` (see `_applyWoundThreshold`) adds a note and a negative part.
      *
      * @param {Record<string, any>} [options] Roll options (`skipDialog`, `chatMessage`, `dice`, `rollData`...)
      * @returns {Promise<{roll: any, message: any}|null>} null when cancelled
@@ -275,7 +319,9 @@ export function defineManifesterModel() {
       if (!actor) return null;
 
       const path = `system.psionics.manifesters.${this.identifier}.cl.total`;
-      const { base, changeParts } = this._changeParts(path, this.cl.total);
+      // CL total already has the wound penalty removed; show it as its own part instead
+      const woundPenalty = this.cl.woundPenalty || 0;
+      const { base, baseLabel, changeParts } = this._changeParts(path, this.cl.total + woundPenalty);
 
       /** @type {string[]} */
       const parts = [];
@@ -294,8 +340,10 @@ export function defineManifesterModel() {
       }
 
       // Parts are added after the dialog, as PF1 does, so hooks and dialog see the bare options.
-      if (base) parts.push(pf1.utils.formula.combineFlavor(base, _loc("PF1.CasterLevel.Label")));
+      if (base) parts.push(pf1.utils.formula.combineFlavor(base, baseLabel ?? _loc("PF1.CasterLevel.Label")));
       parts.push(...changeParts);
+      const wound = this._woundThresholdRollParts();
+      if (wound) parts.push(wound.part);
 
       const result = await pf1.dice.d20Roll(rollOptions);
       if (result) /** @type {any} */ (Hooks).callAll("pf1.roll.cl", actor, this, result);
@@ -320,7 +368,9 @@ export function defineManifesterModel() {
 
       const abilityMod = actor.system?.abilities?.[this.ability]?.mod ?? 0;
       const path = `system.psionics.manifesters.${this.identifier}.concentration.total`;
-      const { base, changeParts } = this._changeParts(path, this.concentration.total, this.cl.total + abilityMod);
+      const woundPenalty = this.cl.woundPenalty || 0;
+      const preWoundCL = this.cl.total + woundPenalty;
+      const { base, baseLabel, changeParts } = this._changeParts(path, this.concentration.total + woundPenalty, preWoundCL + abilityMod);
 
       /** @type {string[]} */
       const parts = [];
@@ -338,10 +388,12 @@ export function defineManifesterModel() {
         rollOptions.formData = formData;
       }
 
-      parts.push(pf1.utils.formula.combineFlavor(this.cl.total, _loc("PF1.CasterLevel.Label")));
+      parts.push(pf1.utils.formula.combineFlavor(preWoundCL, _loc("PF1.CasterLevel.Label")));
       if (abilityMod) parts.push(pf1.utils.formula.combineFlavor(abilityMod, pf1.config.abilities[this.ability] ?? this.ability));
-      if (base) parts.push(pf1.utils.formula.combineFlavor(base, _loc("PF1-Psionics.Manifester.ConcentrationFormula")));
+      if (base) parts.push(pf1.utils.formula.combineFlavor(base, baseLabel ?? _loc("PF1-Psionics.Manifester.ConcentrationFormula")));
       parts.push(...changeParts);
+      const wound = this._woundThresholdRollParts();
+      if (wound) parts.push(wound.part);
 
       const result = await pf1.dice.d20Roll(rollOptions);
       if (result) /** @type {any} */ (Hooks).callAll("pf1.roll.concentration", actor, this, result);
