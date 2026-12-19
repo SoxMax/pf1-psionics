@@ -874,6 +874,54 @@ export function manifesterForClass(classDoc) {
 }
 
 /**
+ * Power `learnedAt.class` keys -> class tags (`psychic warrior` -> `psychicWarrior`). Two keys that
+ * land on the same tag keep the lower level. Mutates `system`.
+ * @param {any} system Converted power system data
+ * @param {(kind: string, detail: string) => void} warn
+ */
+export function normalizeLearnedAt(system, warn) {
+  const learned = system.learnedAt?.class;
+  if (!learned) return;
+  const result = {};
+  for (const [key, level] of Object.entries(learned)) {
+    const tag = createTag(key);
+    if (!tag) {
+      warn("learned-at-key", `"${key}" has no tag form; dropped`);
+      continue;
+    }
+    result[tag] = tag in result ? Math.min(result[tag], level) : level;
+  }
+  system.learnedAt.class = result;
+}
+
+/**
+ * Convert a 0.x class: the item itself, its tag normalized to `createTag(name)` (PF1 sanitizes tags
+ * on edit, so `psychic-warrior` would lose its hyphen and break links), and its manifester item.
+ * The class gets a level 1 `links.supplements` entry for the manifester so PF1 creates it
+ * (with `system.class` set to the class tag) when the class is added to an actor.
+ * The caller sets the manifester's `folder` and `_stats`.
+ * @param {any} original 0.x class document (needs `_id` for the manifester id)
+ * @param {ConvertContext} [ctx]
+ * @returns {{ doc: any, manifester: any | null, warnings: string[] }}
+ */
+export function convertClass(original, ctx = {}) {
+  const { doc, warnings } = convertNativeItem(original, ctx);
+  const tag = createTag(doc.name);
+  doc.system.tag = tag;
+
+  const manifester = manifesterForClass({ ...original, system: { ...original.system, tag } });
+  if (manifester) {
+    const uuid = `Compendium.${MODULE_ID}.classes.Item.${manifester._id}`;
+    doc.system.links ??= {};
+    doc.system.links.supplements ??= [];
+    if (!doc.system.links.supplements.some((link) => link.uuid === uuid)) {
+      doc.system.links.supplements.push({ level: 1, uuid });
+    }
+  }
+  return { doc, manifester, warnings };
+}
+
+/**
  * Convert any packs-source document: powers and native items are converted, folders and macros
  * are returned unchanged (macros are rewritten by hand), anything else (journals) gets link rewrites.
  * @param {any} input

@@ -48,7 +48,6 @@ npm run packs:compile
 npm run packs:extract:powers              # Extract powers only
 npm run packs:extract:feats               # Extract feats only
 npm run packs:extract:classes             # Extract classes only
-npm run packs:extract:class-abilities     # Extract class abilities only
 npm run packs:extract:races               # Extract races only
 npm run packs:extract:rules               # Extract rules/skills only
 npm run packs:extract                     # Extract all packs
@@ -71,7 +70,6 @@ npm run packs:extract                     # Extract all compendiums
 npm run packs:extract:powers              # Extract just powers
 npm run packs:extract:feats               # Extract just feats
 npm run packs:extract:classes             # Extract just classes
-npm run packs:extract:class-abilities     # Extract just class abilities
 ```
 
 **Compile** - YAML → LevelDB
@@ -216,12 +214,11 @@ node classes-scraper.mjs --test
 ```
 
 **Output:** Creates YAML files in:
-- `../../packs-source/classes/` - Class items (flat structure)
-- `../../packs-source/class-abilities/` - Class ability items (organized in folders by class)
+- `../../packs-source/classes/` - Class items (flat structure), class ability items (folder per class) and manifester items (`Manifesters` folder)
 
 **Features:**
 - Unified scraper outputs both classes and abilities
-- Automatic UUID linking via `classAssociations`
+- Automatic UUID linking via `links.supplements` (class abilities and the class's manifester item)
 - Progressive ability handling (single item, multiple levels)
 - Filters for Ultimate Psionics and Psionics Augmented sources
 - Parses class stats from infobox (HD, BAB, saves, skills)
@@ -230,7 +227,7 @@ node classes-scraper.mjs --test
 **After scraping:**
 ```bash
 cd ../..
-git add packs-source/classes/ packs-source/class-abilities/
+git add packs-source/classes/
 git commit -m "Import new classes"
 npm run packs:compile
 ```
@@ -409,13 +406,11 @@ pf1-psionics/
 ├── packs-source/           # YAML source (commit to git)
 │   ├── powers/            # 597 YAML files (organized by discipline)
 │   ├── feats/             # 189 YAML files
-│   ├── classes/           # Class YAML files (flat)
-│   └── class-abilities/   # Class ability YAML files (with folder structure)
+│   ├── classes/           # Class, class ability and manifester YAML files
 ├── packs/                 # Compiled LevelDB (gitignored)
 │   ├── powers/
 │   ├── feats/
-│   ├── classes/
-│   └── class-abilities/
+│   └── classes/
 ├── tools/
 │   ├── scrapers/
 │   │   ├── powers-scraper.mjs

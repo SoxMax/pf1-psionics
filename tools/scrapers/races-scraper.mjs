@@ -34,7 +34,8 @@ import {
   extractCategoryLinks,
   extractPageCategories,
   generateFoundryId,
-  sluggify
+  sluggify,
+  toV12,
 } from './common.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -579,7 +580,7 @@ function buildTraitItem(race, trait) {
 /**
  * Parse race data from HTML page
  */
-function parseRaceData(html, url) {
+function parseLegacyRaceData(html, url) {
   const race = {
     name: '',
     type: 'race',
@@ -656,6 +657,22 @@ function parseRaceData(html, url) {
 
   race.img = selectRaceIcon(race);
   return race;
+}
+
+/**
+ * Parse a race page into a PF1 v12 race document with `_parsedTraits` (v12 trait items).
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object | null} - v12 race item, or null when the page is not a psionic race
+ */
+function parseRaceData(html, url) {
+  const race = parseLegacyRaceData(html, url);
+  if (!race) return null;
+  const { _parsedTraits, ...raceItem } = race;
+  const converted = toV12(raceItem);
+  converted._parsedTraits = _parsedTraits.map(toV12);
+  return converted;
 }
 
 /**
@@ -850,5 +867,9 @@ async function main() {
   }
 }
 
-// Run the scraper
-main();
+// Run if called directly
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}
+
+export { parseRaceData };

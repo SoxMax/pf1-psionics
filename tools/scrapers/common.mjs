@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import fs from 'fs';
 import yaml from 'js-yaml';
+import { convertDocument, convertClass, normalizeLearnedAt, stableId } from '../convert/transforms.mjs';
 
 const execAsync = promisify(exec);
 
@@ -148,6 +149,86 @@ export function extractNextPageLink(html, categoryType) {
 
   return null;
 }
+
+// ---------------------------------------------------------------------------
+// 0.x -> v12 conversion
+//
+// The page parsers still build 0.x shaped documents. Every document that leaves a scraper goes
+// through the same transforms as the one-shot pack conversion (tools/convert/transforms.mjs), so
+// scraped content is PF1 v12 data.
+// ---------------------------------------------------------------------------
+
+const MODULE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+/** @type {Record<string, string> | null} */
+let buffUuidCache = null;
+
+/**
+ * Buff name -> compendium UUID, read from packs-source/buffs. Needed to rewrite @PsionicApply links.
+ *
+ * @param {string} [rootDir] - Module root
+ * @returns {Record<string, string>}
+ */
+export function loadBuffUuidsByName(rootDir = MODULE_ROOT) {
+  if (buffUuidCache) return buffUuidCache;
+  const result = {};
+  const buffsDir = join(rootDir, 'packs-source', 'buffs');
+  if (fs.existsSync(buffsDir)) {
+    for (const file of fs.readdirSync(buffsDir)) {
+      if (!file.endsWith('.yaml')) continue;
+      const doc = yaml.load(fs.readFileSync(join(buffsDir, file), 'utf8'));
+      if (doc?.type === 'buff') result[doc.name] = `Compendium.pf1-psionics.buffs.Item.${doc._id}`;
+    }
+  }
+  buffUuidCache = result;
+  return result;
+}
+
+/**
+ * Print conversion warnings so the person importing content can review them.
+ *
+ * @param {string[]} warnings
+ */
+function reportWarnings(warnings) {
+  for (const warning of warnings) console.warn(`  ⚠ ${warning}`);
+}
+
+/**
+ * Convert one scraped 0.x document to v12 data.
+ * Documents without an `_id` get a temporary deterministic one while converting (the transforms seed
+ * their generated ids with it) and lose it again; the writer assigns the real id.
+ *
+ * @param {object} doc - 0.x shaped document from a page parser
+ * @returns {object} - v12 document
+ */
+export function toV12(doc) {
+  const hadId = Boolean(doc._id);
+  const input = hadId ? doc : { ...doc, _id: stableId(`${doc.type}.${doc.name}`) };
+  const { doc: converted, warnings } = convertDocument(input, { buffUuidsByName: loadBuffUuidsByName() });
+  if (converted.type === 'pf1-psionics.power') {
+    normalizeLearnedAt(converted.system, (kind, detail) => warnings.push(`${kind}: ${converted.name}: ${detail}`));
+  }
+  if (!hadId) delete converted._id;
+  reportWarnings(warnings);
+  return converted;
+}
+
+/**
+ * Convert a scraped 0.x class: the v12 class plus its manifester item (null for a class that
+ * does not manifest). The class needs an `_id`; the manifester id derives from it.
+ *
+ * @param {object} classItem - 0.x shaped class from buildClassItem
+ * @returns {{ classItem: object, manifester: object | null }}
+ */
+export function toV12Class(classItem) {
+  const { doc, manifester, warnings } = convertClass(classItem, { buffUuidsByName: loadBuffUuidsByName() });
+  reportWarnings(warnings);
+  if (manifester) manifester._stats = { coreVersion: CORE_VERSION };
+  return { classItem: doc, manifester };
+}
+
+/** PF1 / Foundry version stamped on scraped documents */
+export const CORE_VERSION = '14.371';
 
 /**
  * Ensure output file path exists and write JSON data
@@ -323,7 +404,7 @@ function ensureFolderDirectory(baseDir, folderName, type, existingIds) {
     type: type,
     sorting: 'a',
     _key: `!folders!${folderId}`,
-    _stats: { coreVersion: '13.350' }
+    _stats: { coreVersion: CORE_VERSION }
   };
 
   const yamlContent = yaml.dump(folderData, {
@@ -417,8 +498,10 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
           : item.name;
         console.log(`  📝 Updating: ${displayPath}`);
       } else {
-        // Generate a new Foundry-compatible ID
-        item._id = generateFoundryId(existingIds);
+        // Keep an id the scraper chose on purpose (class links and manifester ids derive from it),
+        // otherwise generate a new Foundry-compatible ID
+        const presetId = /^[A-Za-z0-9]{16}$/.test(item._id ?? '') && !existingIds.has(item._id);
+        item._id = presetId ? item._id : generateFoundryId(existingIds);
         existingIds.add(item._id);
         stats.written++;
 
@@ -430,7 +513,7 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
 
       // Add required Foundry fields
       item._key = `!items!${item._id}`;
-      item._stats = { coreVersion: '13.350' };
+      item._stats = { coreVersion: CORE_VERSION };
 
       // Set folder reference if item is in a subdirectory
       if (folderId) {

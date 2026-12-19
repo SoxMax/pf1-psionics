@@ -1,16 +1,13 @@
 _id: Pq3rSuUw7BCzDe9Q
 _key: '!macros!Pq3rSuUw7BCzDe9Q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 author: N8Qq94zyfscJUwL4
 command: |-
   // Psionic API Examples Macro
-  // Reference guide showing all available psionics API methods
+  // Reference guide showing the psionics API for macro writers.
   //
-  // This macro doesn't DO anything - it's a reference document
-  // that demonstrates the API for macro writers.
-  //
-  // Run this macro to see the API documentation in chat.
+  // This macro doesn't change anything: run it to see the API reference in chat (whispered to you).
 
   const content = `
   <h2>PF1-Psionics API Reference</h2>
@@ -21,86 +18,75 @@ command: |-
   const pp = actor.psionics.powerPoints;
   const focus = actor.psionics.focus;
 
-  // Via module API
+  // Via module API (takes an actor or actor id first)
   const api = game.modules.get("pf1-psionics").api;
+  await api.powerPoints.spend(actor, 3);
+  api.focus.isFocused(actor);
   </code></pre>
 
-  <h3>Power Points Helper</h3>
+  <h3>Power Points</h3>
   <pre><code>const pp = actor.psionics.powerPoints;
 
   // Read values
   pp.current    // Current PP (not including temp)
   pp.temporary  // Temporary PP
-  pp.maximum    // Maximum PP
-  pp.available  // Total available (current + temp)
-  pp.inUse      // Boolean: has PP capability?
+  pp.maximum    // Maximum PP (manifester maxima plus buffs)
+  pp.available  // current + temporary
+  pp.inUse      // Boolean: maximum above 0?
 
   // Check affordability
   pp.canSpend(5)  // Boolean: can afford 5 PP?
 
   // Modify values (all async)
-  await pp.spend(5);       // Spend 5 PP (temp first)
-  await pp.add(3);         // Add 3 PP (clamped to max)
+  await pp.spend(5);        // Spend 5 PP (temp first), false if not enough
+  await pp.add(3);          // Add 3 PP (clamped to 0..maximum)
   await pp.addTemporary(5); // Add 5 temp PP
-  await pp.setCurrent(10); // Set current to 10
+  await pp.setCurrent(10);  // Set current to 10
   await pp.setTemporary(5); // Set temp to 5
-  await pp.restore();      // Restore to maximum
+  await pp.restore();       // Current to maximum, temp to 0
 
-  // Get as plain object (for templates)
+  // Plain object (for templates)
   const data = pp.toObject();
   </code></pre>
 
-  <h3>Psionic Focus Helper</h3>
+  <h3>Psionic Focus</h3>
   <pre><code>const focus = actor.psionics.focus;
 
   // Read values
-  focus.current   // Current focus (0 or 1)
+  focus.current   // Current focus
   focus.maximum   // Maximum focus (usually 1)
   focus.isFocused // Boolean: is focused?
   focus.inUse     // Boolean: can use focus?
-
-  // Check
   focus.canExpend() // Boolean: can expend?
 
   // Modify values (all async)
-  await focus.expend();     // Expend focus
-  await focus.gain();       // Gain focus
+  await focus.expend();      // Expend focus, false if not focused
+  await focus.gain();        // Gain focus, false if already full
   await focus.setCurrent(1); // Set focus value
-  await focus.restore();    // Restore to maximum
+  await focus.restore();     // Restore to maximum
 
-  // Get as plain object
   const data = focus.toObject();
   </code></pre>
 
-  <h3>Manifesters Data</h3>
-  <pre><code>const manifesters = actor.psionics.manifesters;
-
-  // Access specific manifester (primary, secondary, tertiary)
-  const primary = manifesters?.primary;
-  primary.cl.total       // Manifester level
-  primary.ability        // Manifesting ability
-  primary.concentration  // Concentration bonus
-  primary.powerPoints    // PP from this class
-  </code></pre>
-
-  <h3>Roll Data Access</h3>
-  <pre><code>// In formulas, use @psionics:
-  // @psionics.primary.cl.total
-  // @psionics.powerPoints.current
-  // @psionics.focus.isFocused
-
-  const rollData = actor.getRollData();
-  rollData.psionics.primary.cl.total;
-  rollData.psionics.powerPoints.available;
+  <h3>Manifesters</h3>
+  <pre><code>// Manifesters are items (one per manifesting class), keyed by identifier.
+  // Each value is the manifester item's system data.
+  const manifesters = actor.psionics.manifesters;
+  const psion = manifesters.psion;
+  psion.cl.total                // Manifester level
+  psion.concentration.total     // Concentration bonus
+  psion.powerPoints.max         // PP from this manifester
+  psion.parent                  // The manifester item
   </code></pre>
 
   <h3>Script Call Context</h3>
-  <pre><code>// In item script calls, you have:
-  // actor - the owning actor
-  // item - the item being used
-  // shared - object to share data/reject action
+  <pre><code>// In item script calls (category "use"), you have:
+  // actor  - the owning actor
+  // item   - the item being used
+  // action - the action being used (if any)
+  // shared - object to share data / reject the use
 
-  // Reject an action
+  // Reject the use
   shared.reject = true;
   return;
 
@@ -109,11 +95,11 @@ command: |-
   </code></pre>
   `;
 
-  ChatMessage.create({
-    user: game.user.id,
-    content: content,
+  await ChatMessage.create({
+    author: game.user.id,
+    content,
     whisper: [game.user.id], // Whisper to self
-    type: CONST.CHAT_MESSAGE_STYLES.OTHER
+    style: CONST.CHAT_MESSAGE_STYLES.OTHER,
   });
 
   ui.notifications.info("API reference sent to chat (whispered to you).");

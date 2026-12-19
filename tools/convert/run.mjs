@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import url from "node:url";
 import yaml from "js-yaml";
-import { convertDocument, createTag, manifesterForClass, stableId } from "./transforms.mjs";
+import { convertClass, convertDocument, normalizeLearnedAt, stableId } from "./transforms.mjs";
 
 const rootDir = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "../..");
 const PACK_SRC = path.join(rootDir, "packs-source");
@@ -50,26 +50,6 @@ function listYaml(dir) {
   return files;
 }
 
-/**
- * Power `learnedAt.class` keys -> class tags. Two keys that land on the same tag keep the lower level.
- * @param {any} system Converted power system data (mutated)
- * @param {(kind: string, detail: string) => void} warn
- */
-function normalizeLearnedAt(system, warn) {
-  const learned = system.learnedAt?.class;
-  if (!learned) return;
-  const result = {};
-  for (const [key, level] of Object.entries(learned)) {
-    const tag = createTag(key);
-    if (!tag) {
-      warn("learned-at-key", `"${key}" has no tag form; dropped`);
-      continue;
-    }
-    result[tag] = tag in result ? Math.min(result[tag], level) : level;
-  }
-  system.learnedAt.class = result;
-}
-
 if (fs.existsSync(MANIFESTER_FOLDER)) {
   console.error(`${path.relative(rootDir, MANIFESTER_FOLDER)} exists: packs-source is already converted.`);
   process.exit(1);
@@ -95,30 +75,22 @@ let written = 0;
 
 for (const entry of entries) {
   const { doc: original } = entry;
-  const result = convertDocument(original, ctx);
+  const isClass = original.type === "class" && String(original._key).startsWith("!items!");
+  const result = /** @type {any} */ (isClass ? convertClass(original, ctx) : convertDocument(original, ctx));
   const doc = result.doc;
   warnings.push(...result.warnings);
   const warn = (kind, detail) => warnings.push(`${kind}: ${doc.name}: ${detail}`);
 
   if (doc.type === "pf1-psionics.power") normalizeLearnedAt(doc.system, warn);
 
-  if (doc.type === "class") {
-    const tag = createTag(doc.name);
-    if (doc.system.tag !== tag) tagRenames.push(`${doc.name}: ${doc.system.tag} -> ${tag}`);
-    doc.system.tag = tag;
-
-    // manifesterForClass reads the 0.x `manifesting` block, so give it the original with the new tag
-    const manifester = manifesterForClass({ ...original, system: { ...original.system, tag } });
+  if (isClass) {
+    const tag = doc.system.tag;
+    if (original.system.tag !== tag) tagRenames.push(`${doc.name}: ${original.system.tag} -> ${tag}`);
+    const manifester = result.manifester;
     if (manifester) {
       manifester._stats = { coreVersion: CORE_VERSION };
       manifester.folder = MANIFESTER_FOLDER_ID;
       manifesters.push(manifester);
-      const uuid = `Compendium.pf1-psionics.classes.Item.${manifester._id}`;
-      doc.system.links ??= {};
-      doc.system.links.supplements ??= [];
-      if (!doc.system.links.supplements.some((link) => link.uuid === uuid)) {
-        doc.system.links.supplements.push({ level: 1, uuid });
-      }
     }
   }
 

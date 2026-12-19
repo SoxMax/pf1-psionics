@@ -32,8 +32,11 @@ import {
   generateFoundryId,
   writeYAMLPack,
   writeItemsWithDeduplication,
-  parseSourceInfo
+  parseSourceInfo,
+  toV12,
+  toV12Class,
 } from './common.mjs';
+import { createTag } from '../convert/transforms.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
 
@@ -606,7 +609,7 @@ function buildClassAbility(name, level, className, description, sources = []) {
     _id: id,
     _key: `!items!${id}`,
     _stats: {
-      coreVersion: '13.350'
+      coreVersion: '14.371'
     },
     img: 'icons/magic/symbols/runes-star-magenta.webp',
     name: name,
@@ -621,7 +624,7 @@ function buildClassAbility(name, level, className, description, sources = []) {
       },
       sources: sources,
       subType: 'classFeat',
-      tag: sluggify(name)
+      tag: createTag(name)
     }
   };
 }
@@ -648,7 +651,7 @@ function buildClassItem(classData, abilities, featureLevels) {
       const firstLevel = Math.min(...levels);
       classAssociations.push({
         level: firstLevel,
-        uuid: `Compendium.pf1-psionics.class-abilities.Item.${ability._id}`
+        uuid: `Compendium.pf1-psionics.classes.Item.${ability._id}`
       });
     }
   }
@@ -699,7 +702,7 @@ function buildClassItem(classData, abilities, featureLevels) {
     _id: id,
     _key: `!items!${id}`,
     _stats: {
-      coreVersion: '13.350'
+      coreVersion: '14.371'
     },
     img: 'icons/magic/perception/third-eye-blue-red.webp',
     name: classData.name,
@@ -717,7 +720,7 @@ function buildClassItem(classData, abilities, featureLevels) {
 function loadExistingAbilityIds(rootDir, className) {
   const abilityIdMap = new Map();
   const classSlug = sluggify(className);
-  const baseDir = path.join(rootDir, 'packs-source', 'class-abilities');
+  const baseDir = path.join(rootDir, 'packs-source', 'classes');
 
   if (!fs.existsSync(baseDir)) {
     return abilityIdMap;
@@ -753,11 +756,28 @@ function loadExistingAbilityIds(rootDir, className) {
 }
 
 /**
+ * Existing class id from packs-source/classes/<class>.<id>.yaml, so a rescrape keeps the id.
+ * @param {string} rootDir - Root directory path
+ * @param {string} className - Class name
+ * @returns {string | null}
+ */
+function loadExistingClassId(rootDir, className) {
+  const dir = path.join(rootDir, 'packs-source', 'classes');
+  if (!fs.existsSync(dir)) return null;
+  const pattern = new RegExp(`^${sluggify(className)}\\.([A-Za-z0-9]{16})\\.yaml$`);
+  for (const file of fs.readdirSync(dir)) {
+    const match = file.match(pattern);
+    if (match) return match[1];
+  }
+  return null;
+}
+
+/**
  * Scrape a single class
  * @param {string} url - Class page URL or class name
  * @param {string} className - Class name (optional if URL)
  * @param {string} rootDir - Root directory path (optional, for loading existing IDs)
- * @returns {Promise<{classItem, abilities}>}
+ * @returns {Promise<{classItem: object, abilities: object[], manifester: object | null}>}
  */
 async function scrapeClass(url, className, rootDir = null) {
   console.log(`  Scraping ${className || url}...`);
@@ -771,6 +791,19 @@ async function scrapeClass(url, className, rootDir = null) {
     className = urlMatch ? urlMatch[1].replace(/_/g, ' ') : 'Unknown';
   }
 
+  return buildClassFromHtml(html, className, rootDir);
+}
+
+/**
+ * Build the PF1 v12 documents for a class page: the class, its class ability feats and its
+ * manifester item. The page parsers produce 0.x shaped items; they are converted with the same
+ * transforms as the pack conversion (tools/convert/transforms.mjs).
+ * @param {string} html - Class page HTML
+ * @param {string} className - Class name
+ * @param {string | null} rootDir - Module root, to keep the ids of items that already exist
+ * @returns {{classItem: object, abilities: object[], manifester: object | null}}
+ */
+function buildClassFromHtml(html, className, rootDir = null) {
   // Extract infobox data
   const infoboxData = extractInfoboxData(html, 'name');
 
@@ -833,10 +866,32 @@ async function scrapeClass(url, className, rootDir = null) {
     abilities.push(ability);
   }
 
-  // Build class item
-  const classItem = buildClassItem(classData, abilities, featureLevels);
+  // Build class item (keeping the id of an existing class: the manifester id derives from it)
+  const legacyClass = buildClassItem(classData, abilities, featureLevels);
+  const existingClassId = rootDir ? loadExistingClassId(rootDir, className) : null;
+  if (existingClassId) {
+    legacyClass._id = existingClassId;
+    legacyClass._key = `!items!${existingClassId}`;
+  }
 
-  return { classItem, abilities };
+  const { classItem, manifester } = toV12Class(legacyClass);
+  if (manifester) {
+    console.warn(`  ⚠ ${className}: manifester ability/progression are defaults (${manifester.system.ability}/${manifester.system.progression}); check them against the class page`);
+  }
+  return { classItem, abilities: abilities.map(toV12), manifester };
+}
+
+/**
+ * Write manifester items into the classes pack's Manifesters folder.
+ * @param {object[]} manifesters - v12 manifester items
+ * @param {string} rootDir - Module root
+ */
+function writeManifesters(manifesters, rootDir) {
+  if (manifesters.length === 0) return;
+  const stats = writeItemsWithDeduplication('classes', manifesters, rootDir, {
+    getSubdirectoryName: () => 'Manifesters'
+  });
+  console.log(`Manifesters: written=${stats.written}, updated=${stats.updated}, errors=${stats.errors.length}`);
 }
 
 /**
@@ -854,13 +909,15 @@ async function scrapeAllClasses(systemURL = 'https://metzo.miraheze.org/wiki/Psi
   const rootDir = path.join(TOOLS_DIR, '..');
   const allClassItems = [];
   const allAbilities = [];
+  const allManifesters = [];
 
   for (const classInfo of classes) {
     try {
       const fullURL = `https://metzo.miraheze.org${classInfo.url}`;
-      const { classItem, abilities } = await scrapeClass(fullURL, classInfo.name, rootDir);
+      const { classItem, abilities, manifester } = await scrapeClass(fullURL, classInfo.name, rootDir);
 
       allClassItems.push(classItem);
+      if (manifester) allManifesters.push(manifester);
       allAbilities.push(...abilities);
 
       // Rate limiting
@@ -872,9 +929,10 @@ async function scrapeAllClasses(systemURL = 'https://metzo.miraheze.org/wiki/Psi
 
   // Write outputs with deduplication
   const classStats = writeItemsWithDeduplication('classes', allClassItems, rootDir);
-  const abilityStats = writeItemsWithDeduplication('class-abilities', allAbilities, rootDir, {
+  const abilityStats = writeItemsWithDeduplication('classes', allAbilities, rootDir, {
     getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || 'unknown'
   });
+  writeManifesters(allManifesters, rootDir);
 
   console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}, errors=${classStats.errors.length}`);
   console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}, errors=${abilityStats.errors.length}`);
@@ -906,12 +964,13 @@ async function main() {
 
     // Write outputs with deduplication
     const rootDir = path.join(TOOLS_DIR, '..');
-    const { classItem, abilities } = await scrapeClass(url, null, rootDir);
+    const { classItem, abilities, manifester } = await scrapeClass(url, null, rootDir);
 
     const classStats = writeItemsWithDeduplication('classes', [classItem], rootDir);
-    const abilityStats = writeItemsWithDeduplication('class-abilities', abilities, rootDir, {
+    const abilityStats = writeItemsWithDeduplication('classes', abilities, rootDir, {
       getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || 'unknown'
     });
+    writeManifesters(manifester ? [manifester] : [], rootDir);
 
     console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}`);
     console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}`);
@@ -1153,3 +1212,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     });
   }
 }
+
+export { buildClassFromHtml };

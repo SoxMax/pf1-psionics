@@ -37,7 +37,8 @@ import {
   parseSourcebooks,
   extractPageCategories,
   sluggify,
-  generateFoundryId
+  generateFoundryId,
+  toV12,
 } from './common.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -235,7 +236,7 @@ function selectFeatIcon(feat) {
 /**
  * Parse feat data from HTML page
  */
-function parseFeatData(html, url) {
+function parseLegacyFeatData(html, url) {
   const feat = {
     name: '',
     type: 'feat',
@@ -372,6 +373,18 @@ function parseFeatData(html, url) {
   feat.img = selectFeatIcon(feat);
 
   return feat;
+}
+
+/**
+ * Parse a feat page into a PF1 v12 feat document.
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object | null} - v12 feat item, or null when the page is not a psionic feat
+ */
+function parseFeatData(html, url) {
+  const feat = parseLegacyFeatData(html, url);
+  return feat ? toV12(feat) : null;
 }
 
 /**

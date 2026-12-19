@@ -1,7 +1,7 @@
 _id: jkVARht10Qu7J9Kb
 _key: '!macros!jkVARht10Qu7J9Kb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 author: N8Qq94zyfscJUwL4
 command: |-
   // Spend Psionic Focus Script Call for PF1-Psionics
@@ -39,17 +39,14 @@ command: |-
   }
 
   // Expend psionic focus using the helper
-  try {
-    await focus.expend();
-    
-    // Success notification
-    ui.notifications.info(`${actor.name} expended psionic focus to use ${item.name}.`);
-  } catch (error) {
-    console.error("Failed to expend psionic focus:", error);
+  const expended = await focus.expend();
+  if (!expended) {
     ui.notifications.error(`Failed to expend psionic focus for ${item.name}.`);
     shared.reject = true;
     return;
   }
+
+  ui.notifications.info(`${actor.name} expended psionic focus to use ${item.name}.`);
 img: systems/pf1/icons/feats/still-spell.jpg
 name: Spend Psionic Focus
 scope: global

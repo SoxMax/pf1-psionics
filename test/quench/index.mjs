@@ -14,6 +14,7 @@ import { registerAugmentBuffTests } from "./augment-buffs.test.mjs";
 import { registerActorTabTests } from "./actor-tab.test.mjs";
 import { registerBrowserTests } from "./browser.test.mjs";
 import { registerPacksTests } from "./packs.test.mjs";
+import { registerMacroTests } from "./macros.test.mjs";
 
 // fvtt-types does not know the quenchReady hook name.
 Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quench) => {
@@ -32,5 +33,6 @@ Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quench) => {
   registerActorTabTests(quench);
   registerBrowserTests(quench);
   registerPacksTests(quench);
+  registerMacroTests(quench);
   console.log(`${MODULE_ID} | Quench batches registered`);
 });

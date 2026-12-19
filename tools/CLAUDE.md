@@ -25,6 +25,10 @@ The `tools/` directory contains a comprehensive suite for scraping, importing, a
    - Each item has a unique ID and document type
    - Folder structure for organizing class abilities
 
+## Output shape (PF1 v12)
+
+Scrapers still parse pages into 0.x shaped items, then pass every document through `tools/convert/transforms.mjs` (the same transforms as the one-shot pack conversion, `tools/convert/run.mjs`): `toV12()` / `toV12Class()` in `scrapers/common.mjs`. Scraped content is therefore v12 data (actions record, `links.supplements`, skill-id arrays, manifester items, `coreVersion` 14.371). The exported parsers (`parsePowerData`, `parseFeatData`, `parseRaceData`, `buildClassFromHtml`) take HTML, so they are tested without network against `test/fixtures/scrapers/` (`test/unit/scrapers.test.mjs`). Conversion warnings are printed with a warning sign; review them.
+
 ## Directory Structure
 
 ```
@@ -190,7 +194,8 @@ node classes-scraper.mjs --test
 
 **Output Locations:**
 - Classes: `../../packs-source/classes/` (flat structure)
-- Abilities: `../../packs-source/class-abilities/` (organized in folders)
+- Abilities: `../../packs-source/classes/<Class>/` (folder per class, same pack)
+- Manifesters: `../../packs-source/classes/manifesters.<id>/` (one `pf1-psionics.manifester` item per class, linked from the class `links.supplements`)
 
 ### 5. `packs.mjs` - Compendium Management Tool
 
@@ -202,7 +207,6 @@ npm run packs:extract                     # All packs
 npm run packs:extract:powers              # Specific pack
 npm run packs:extract:feats
 npm run packs:extract:classes
-npm run packs:extract:class-abilities
 ```
 
 **Compile** - YAML → LevelDB:

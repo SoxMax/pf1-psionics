@@ -36,7 +36,8 @@ import {
   extractCategoryLinks,
   parseSourcebooks,
   sluggify,
-  generateFoundryId
+  generateFoundryId,
+  toV12,
 } from './common.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -137,7 +138,7 @@ function inferActionData(power, action) {
     }
 
     // Add damage part
-    action.damage.parts.push([damageDice, damageType]);
+    action.damage.parts.push({ formula: damageDice, types: [damageType] });
 
     // Check for modifiers (e.g., "+1 per die")
     if (description.includes('+1 point') && description.includes('per die')) {
@@ -167,7 +168,7 @@ function inferActionData(power, action) {
     const healMatch = description.match(/(\d+d\d+)\s*(?:points? of)?\s*(?:damage|hit points)/i);
     if (healMatch && (description.includes('heal') || description.includes('restore'))) {
       action.damage = action.damage || { parts: [] };
-      action.damage.parts.push([healMatch[1], 'heal']);
+      action.damage.parts.push({ formula: healMatch[1], types: ['untyped'] }); // healing is untyped, actionType 'heal' makes it heal
       action.actionType = 'heal';
     }
   }
@@ -235,7 +236,7 @@ function selectPowerIcon(power) {
 /**
  * Parse power data from HTML
  */
-function parsePowerData(html, url) {
+function parseLegacyPowerData(html, url) {
   const power = {
     name: '',
     type: 'pf1-psionics.power',
@@ -588,6 +589,17 @@ function parsePowerData(html, url) {
   power.img = selectPowerIcon(power);
 
   return power;
+}
+
+/**
+ * Parse a power page into a PF1 v12 power document.
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object} - v12 power item
+ */
+function parsePowerData(html, url) {
+  return toV12(parseLegacyPowerData(html, url));
 }
 
 /**
