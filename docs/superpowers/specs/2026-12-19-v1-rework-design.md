@@ -457,6 +457,99 @@ If 1.0 ends with zero wrappers, drop the `lib-wrapper` dependency from `module.j
 - Release: 1.0 merges to `main`; simplify `release-flow`/compendium-upload workflows for a single
   line.
 
+## Spike results
+
+Run 2026-12-19 on Foundry 14.371 / PF1 12.0, world `patfhinderdev`. Throwaway `scripts/spike.mjs`
+hooks, driven by headless Playwright as GM through PF1's real code paths: `item.use()`, the real
+`ActionDialog` with typed input, a real click on its Use button, real clicks on enriched `@Apply`
+links in chat. Fixture: a feat with 20 uses. Its action costs 1 charge, deals `1d4` fire, and has
+two conditionals: "Amp" (damage `(@augments.amp)d6`, charges `1 * @augments.amp`) and "Other"
+(dc `1`). `pf1.action.init` seeds `rollData.augments = { amp: 0 }`.
+
+**1. Dialog counts reach `handleConditionals()` / `prepareChargeCost()`: yes.** Count 3:
+chat card damage rolls `1d4` plus `(3)d6` (fire), `rollData.chargeCost` 4 (base 1 + 3), and
+`shared.totalChargeCost` 4. Item charges went 20 → 16. `rollData.conditionals.amp` =
+`{ampdmg01: <rolled>, ampchg01: 3}`, and `conditionalPartsCommon.charges` =
+`["(1 * @augments.amp)[Amp]"]`. **Catch:** setting `app.conditionals[id].enabled` alone does not
+enable the conditional. At submit, PF1 reads the **form**: `_onResolveAttack` merges
+`FormDataExtended` into `shared.config`, and `applyConfig()` builds `shared.conditionals` from
+`config.conditionals`. The brief's approach only worked because our input's `change` event bubbled
+to PF1's `_onChangeForm`, which re-rendered `main` and rebuilt the checkbox from `app.conditionals`.
+With `stopPropagation()` (no re-render), the checkbox stayed unchecked. The conditional was then
+skipped: chargeCost 1, damage `1d4` only.
+**Chosen route:** in `renderActionDialog`, replace the augment's checkbox with a number input
+named `conditionals.<id>`, without class `conditional` (otherwise PF1's `_onToggleConditional`
+sets `enabled = checked`, which is false for a number input). Form data then carries the count
+(`"conditionals.<id>": 3`), and `applyConfig`'s `if (enabled)` treats any count > 0 as on. Verified
+end to end: `(3)d6`, chargeCost 4. The input's `change` listener also writes
+`app.rollData.augments[tag]` and `app.conditionals[id].enabled = count > 0`, which keeps PF1's
+attack-bonus preview right. Fast-forward (no dialog) uses conditional defaults with every
+augment at 0. **No `handleConditionals` wrapper needed.**
+
+**2. Partial re-renders: the injected node does not survive. Re-inject on each render.** Every
+form change (including our input's change, and toggling "Other") re-renders part `main`
+(`options.parts = ["main"]`). That replaces the injected node, and `renderActionDialog` fires again
+for each partial render. Rebuilding the counter from `app.rollData.augments[tag]` whenever it is
+missing kept the value (3) across both re-renders. Pressing Enter in the counter fires `change`
+but does not submit the dialog. PF1's own inputs behave the same way.
+
+**3. PP cost: use the conditional's `charges` modifier `<cost> * @augments.<tag>`.** Both
+mechanisms produced chargeCost 4 and 20 → 16 charges. Setting `rollData.chargeCostBonus` from the
+dialog also works: it is initialised at `getRollData()`, untouched by `applyConfig()`, and
+`handleConditionals()` adds to it with `+=`. But it is invisible in PF1's UI and the dialog has to
+track a base value to stay idempotent. The `charges` modifier shows in the ActionSheet Conditionals
+tab and needs no bookkeeping. Keep `chargeCostBonus` for the non-augment PP offset input: set it
+to the init-time base plus the offset, never `+=` on change.
+
+**4. `@Apply` + `pf1.enricher.apply`: native `@Apply` + hook works. Use lowercase flag names.**
+(a) Keys are lowercased: `setElementOptions` does `key.toLowerCase()`. The link carries
+`data-dflags.augmentbonus="2"`, and `context.dataset` keys were
+`handler, level, dflags.augmentbonus, as, tooltipClass, name, uuid, tooltip`. (b) New buff:
+mutating `itemData` in the hook **did** reach the created buff (`flags.dictionary.augmentBonus`
+2, AC change evaluated to 2). The hook runs synchronously right after
+`Item.implementation.create()` returns its promise. Foundry's create path awaits
+`#configureCreate` before it cleans or clones the data, so the hook mutates the data first. This
+relies on Foundry's internal ordering, not on a guarantee. Existing buff (deactivated, then a
+second link `level=5;dFlags.augmentBonus=4`): `activationData` mutation applied, giving level 5
+and augmentBonus 4. **Decision:** native `@Apply` plus a hook that evaluates each
+`dflags.<name>` / `bflags.<name>` dataset entry against `context.rollData` and writes it into
+`system.flags.dictionary` / `system.flags.boolean`. Because PF1 lowercases keys, **flag names are
+lowercase in content**: conversion rewrites `dFlags.augmentBonus` →
+`@item.dFlags.augmentbonus` in buff formulas (and `augmentDuration`, `augmentDamage` likewise),
+and documents this for hand-authored links. The Karak's Expansion Quench test guards the timing
+dependency. If a Foundry/PF1 update breaks it, fall back to a ported `@PsionicApply` (same syntax,
+v12 APIs). No custom enricher for now.
+
+**5. `pf1.message.rollData` exposes `@augments` to `@Apply` `level=`: yes.** The counts were
+written at `pf1.action.message.configure` into `shared.messageData.flags["pf1-psionics"].augments`.
+The created message carried `{amp: 3}` with no extra update. `message.getRollData().augments` =
+`{amp: 3}`. Clicking `@Apply[…;level=@augments.amp;as=speaker]` in the action card created the
+buff at level 3, and the hook's `context.rollData.augments` was `{amp: 3}`. A plain message flagged
+by hand with `{amp: 7}` gave level 7. (`as=speaker` was used because the headless GM has no
+controlled token or assigned character.)
+
+**6. Skipping PF1's checkbox for augment conditionals: no data-driven way.** `Conditional` has
+only `_id, name, default, modifiers`. `ActionDialog._prepareFlags` pushes a checkbox for every
+entry in `app.conditionals`, which `_initialize` fills from all of `action.conditionals`. The
+hook must replace the DOM element (route above). Deleting entries from `app.conditionals` in
+`preRenderActionDialog` was rejected: it would also drop them from the attack-bonus preview.
+
+**Also found:**
+
+- `pf1.action.configure` fires **twice**. First via `Hooks.callAll` from the `ActionUse`
+  constructor (`_configure()`, marked experimental). That is before `pf1.action.init` and before
+  roll data or charge cost exist. Second via vetoable `Hooks.call` late in `process()`, after
+  conditionals and charge cost. Focus expenditure and the PP-cost check must act only on the late
+  call: e.g. mark the use at `pf1.action.init` and ignore configure calls without the mark.
+- Test fixtures must use v12 data shapes: `system.actions` and `changes` as id-keyed objects, not
+  arrays. Array-shaped data is flagged "pending fragile migrations", and PF1 then blocks every
+  `update()` on that document with a console error. The same applies to the conversion output.
+
+**libWrapper:** none added. The `handleConditionals` fallback is not needed.
+**Changes to the design above:** augment counter = `conditionals.<id>`-named number input
+replacing the checkbox; PP cost = `charges` modifier; buff flags via native `@Apply` + hook with
+lowercase flag names.
+
 ## Decisions log
 
 User decisions: manifester approach B; transparency via change-target hook and SR = PR; no 0.x
