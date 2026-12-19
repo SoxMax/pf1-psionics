@@ -181,23 +181,34 @@ Design:
   `{ cost, maxUses, requiresFocus, effectNotes[], footerNotes[] }`. A small `AugmentData` helper
   (plain object or light `DataModel`) reads/cleans it. `tag` = PF1's `createTag(conditional.name)`
   unless overridden.
-- **PP cost**: either the metadata `cost` auto-maintains a `charges` modifier
-  (`<cost> * @augments.<tag>`) on the conditional, or the module adds `cost × count` to
-  `rollData.chargeCostBonus` from the dialog. Builder picks during the spike; prefer whichever keeps
-  the cost visible in PF1's UI without duplication.
-- **Dialog**: `renderActionDialog` hook replaces the checkbox for augment conditionals with a
-  counter (0…maxUses). The counter writes `app.rollData.augments[tag] = count` (the dialog's
+- **PP cost** (spike decided): the metadata `cost` auto-maintains a `charges` modifier
+  `<cost> * @augments.<tag>` on the conditional. PF1's `handleConditionals()` adds it to
+  `rollData.chargeCostBonus`, and the cost stays visible in the ActionSheet Conditionals tab. No
+  augment cost is written to `chargeCostBonus` from the dialog.
+- **Dialog** (spike decided): the `renderActionDialog` hook **replaces** the augment
+  conditional's checkbox with a number input (0…maxUses) **named `conditionals.<id>`**. Do not
+  give it class `conditional`: PF1's `_onToggleConditional` would set `enabled = checked`, which is
+  false for a number input. PF1 enables conditionals from the **form data** at submit
+  (`_onResolveAttack` → `shared.config.conditionals` → `applyConfig()`), not from
+  `app.conditionals`. The count therefore has to be in the form, and `applyConfig`'s truthy check
+  treats any count > 0 as enabled. **Fragility (Task 11 inherits it):** this stores a number in
+  `config.conditionals[id]` where PF1 expects a boolean. It works only because PF1 does a truthy
+  check (`action-use.mjs:542-547`). Re-check it on PF1 updates and cover it with Quench. The
+  input's `change` listener also writes `app.rollData.augments[tag] = count` (the dialog's
   `rollData` *is* `shared.rollData`, `action-dialog.mjs:165`) and sets
-  `app.conditionals[id].enabled = count > 0`, so PF1's own `handleConditionals()` applies the
-  modifiers with the right counts. Re-inject on each partial render from the stored counts.
-  `@augments.<tag>` defaults to 0 for every augment (seeded at `pf1.action.init`), so formulas never
-  fail when an augment is unused.
+  `app.conditionals[id].enabled = count > 0`, which keeps PF1's attack-bonus preview right. Every
+  form change re-renders part `main` and destroys the input, so re-inject it on each render from
+  `app.rollData.augments`. `@augments.<tag>` defaults to 0 for every augment (seeded at
+  `pf1.action.init`), so formulas never fail when an augment is unused. Fast-forward (no dialog)
+  uses conditional defaults with every count at 0.
 - **Duration/range/targets**: action formulas reference `@augments.<tag>` directly. The 0.x
   `durationMultiplier` effect is dropped (3 powers; rewrite their duration formulas). `damageMult`
   dropped (unused). `special` (2) becomes notes.
-- **Notes**: augment effect/footer notes are added at `pf1.action.configure` (PF1 v12 delays effect
-  note enrichment to chat message creation, #4298), only for augments with count > 0.
-- **Focus**: `requiresFocus` checked and focus expended at `pf1.action.configure`.
+- **Notes**: augment effect/footer notes are added at the post-dialog `pf1.action.configure`
+  (PF1 v12 delays effect note enrichment to chat message creation, #4298), only for augments with
+  count > 0. See Action use for the double-fire guard.
+- **Focus**: `requiresFocus` checked and focus expended at the post-dialog
+  `pf1.action.configure`.
 - **Roll data**: `@augments.<tag>` (count). `@augment.totalCost` kept (sum of augment PP); other
   `@augment.*` (10 uses) rewritten in content during conversion.
 - **Editing**: PF1's ActionSheet Conditionals tab edits the mechanics. A `renderActionSheet` hook
@@ -226,49 +237,68 @@ Design:
   | PP cost | all | charges `<cost> * @augments.<tag>` |
 
   Anything not matching these patterns is reported by the script for manual review.
-- **Spike first** (plan phase 1): prove counts set in the dialog reach `handleConditionals()` and
-  the charge cost before committing the content conversion.
+- **Spike done** (see Spike results): counts set in the dialog reach `handleConditionals()` and
+  the charge cost. Count 3 gave damage `(3)d6` and charge cost 4, with no ActionUse wrapper.
 
 ### Augments → applied buffs
 
 Powers like *Expansion, Karak's* apply a buff whose duration and effects scale with augments.
-0.x pipeline (keep the behaviour, rebuild on v12 seams):
-
-1. Action use caches the augment counts (by tag) on the chat message flag
-   `flags.pf1-psionics.augments`.
-2. The power's notes contain an apply link, e.g.
-   `@PsionicApply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration, 10, 1)]`.
-3. Clicking it evaluates `level` and every `dFlags.<name>=<formula>` (and `bFlags.<name>`) against
-   the **message's** roll data (which includes `@augments`) and creates/activates the buff with
-   `system.level` and dictionary/boolean flags set.
-4. The buff's changes and duration read `@item.level` / `@item.dFlags.augmentBonus` etc.
+0.x pipeline: action use cached the augment counts on the chat message; the power's notes held
+`@PsionicApply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration, 10, 1)]`;
+clicking it evaluated `level` and each `dFlags.<name>` / `bFlags.<name>` against the message's roll
+data and created or activated the buff with those values; the buff's changes and duration read
+`@item.level` / `@item.dFlags.augmentBonus`. 1.0 keeps this behaviour on v12 seams.
 
 Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBonus`,
 5 `augmentDuration`, a few others); buff YAML references `dFlags.augmentBonus` 240×,
 `augmentDuration` 20×, `augmentDamage` 7×; 2 `@PsionicCondition`, 1 `@PsionicBrowse`.
 
-1.0 design:
+1.0 design (spike decided, see Spike results):
 
-- **Persist counts on the message** at `pf1.action.message.configure` (write into the message
-  data before creation — no extra update round trip), falling back to `pf1.action.finished` if the
-  message data isn't writable there.
+- **Persist counts on the message** at `pf1.action.message.configure` by writing
+  `shared.messageData.flags["pf1-psionics"].augments` before the message is created. Verified: the
+  message is created with the flag and needs no extra update.
 - **`pf1.message.rollData` hook** (fired by `ChatMessagePF#getRollData`) copies the cached counts
-  into `rollData.augments`. Every PF1 consumer of message roll data — native `@Apply` `level=`,
-  `@Condition`, chat card inline rolls — then sees `@augments.<tag>` with no custom enricher.
-- **Buff flags from apply links**: PF1's native `@Apply` only supports `level` and `vars=target`.
-  Preferred: use native `@Apply` plus a `pf1.enricher.apply(itemData, context)` hook that evaluates
-  `dFlags.*` / `bFlags.*` options from `context.dataset` against `context.rollData` and writes them
-  into `system.flags.dictionary` / `system.flags.boolean` (a Set in v12). Two known risks for the
-  spike: PF1 calls the hook *after* starting `Item.create` for new buffs
-  (`text-enrichers.mjs:1029-1031`), so mutation may be too late; and option keys pass through
-  element `dataset`, which lowercases them (`augmentBonus` → `augmentbonus`), which would break
-  `@item.dFlags.augmentBonus`. If either bites, keep a ported `@PsionicApply` enricher (same syntax,
-  v12 APIs, flags written as Set/record) — this is a justified custom enricher, not a hack. Builder
-  decides after the spike; content conversion rewrites links accordingly.
-- **Buff data** keeps reading `@item.level` and `@item.dFlags.*`; dictionary flags still exist in v12
-  roll data (`base-item-model.mjs` roll data `dFlags`). Converted buff YAML keeps these formulas.
-- **Quench test**: use *Expansion, Karak's* augmented twice → buff on target has expected `level`,
-  `dFlags.augmentBonus`, duration and size change.
+  into `rollData.augments`. Every PF1 consumer of message roll data (native `@Apply` `level=`,
+  `@Condition`, chat card inline rolls) then sees `@augments.<tag>` with no custom enricher.
+  Verified: `level=@augments.amp` from the card gave level 3.
+- **Apply links use PF1's native `@Apply`.** Conversion rewrites `@PsionicApply[<name>;opts]` to
+  `@Apply[<name>;opts]` and keeps the option text **unchanged**, camelCase included, e.g.
+  `@Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify]`. No custom apply
+  enricher.
+- **Buff flags via a `pf1.enricher.apply(itemData, context)` hook.** PF1's `setElementOptions`
+  lowercases every option key, so the hook sees `context.dataset["dflags.augmentbonus"]`. For each
+  `dflags.<name>` / `bflags.<name>` key, the hook:
+  1. Resolves `<name>` case-insensitively against the source buff's declared
+     `system.flags.dictionary` keys (for `dflags`) and its boolean flags (for `bflags`), and uses
+     the canonical camelCase key. The source buff is found by `context.dataset.uuid`.
+  2. Unknown keys are written as given (lowercase), with a `console.warn` naming the link and key.
+  3. Evaluates the value with `RollPF.safeRollSync(value, context.rollData)`. That roll data is the
+     message's (it includes `@augments`), or the target's when `vars=target`.
+  4. Writes the result into `itemData.system.flags.dictionary[key]`, or adds the key to
+     `system.flags.boolean` (a Set in v12) when the value is truthy.
+  For an existing buff, `itemData` is PF1's `activationData` (`{system: {active, level}}`); write
+  the flags into its `system.flags` the same way. Content formulas and hand-written camelCase links
+  keep working.
+- **Timing dependency (new buffs).** PF1 fires the hook *after* calling `Item.implementation.create()`
+  (`text-enrichers.mjs:1029-1033`). The mutation still lands only because Foundry's create path
+  awaits (`#configureCreate`) before it cleans or clones the data. That is Foundry-internal
+  ordering, not a contract (verified on 14.371 / PF1 12.0). Existing buffs are updated with the
+  mutated `activationData` after the hook, so that path is safe. If the timing breaks, fall back to
+  a ported `@PsionicApply` (same syntax, v12 APIs). It would be a justified custom enricher.
+- **Buff data** keeps reading `@item.level` and `@item.dFlags.*` with **unchanged camelCase**
+  names. Dictionary flags still exist in v12 roll data (`base-item-model.mjs` roll data `dFlags`).
+  Conversion **declares every dictionary flag a buff's formulas reference** (`@item.dFlags.X`) on
+  that buff with default `0`. This gives the hook canonical keys to resolve against, and buffs
+  applied without augments evaluate cleanly instead of erroring on a missing flag.
+- **Quench test (Task 13)** must cover all three paths:
+  1. New buff: *Expansion, Karak's* augmented twice and applied to an actor without the buff. The
+     created buff has the expected `level`, camelCase `dFlags.augmentBonus`, duration and size
+     change. This guards the timing dependency.
+  2. Existing buff: the same buff deactivated, then applied again with a different count. Flags and
+     level are updated.
+  3. Default actor resolution: a link **without** `as=speaker`, resolving through controlled tokens
+     or the user's assigned character. The spike only exercised `as=speaker`.
 
 ### Manifester item — `pf1-psionics.manifester`
 
@@ -329,16 +359,27 @@ One `pf1.change.targets` handler:
 
 ### Action use (augments, PP, focus)
 
-- `pf1.action.init`: for powers, seed `rollData.augments` (all tags = 0) and PP offset default.
-- Action dialog (`renderActionDialog`): augment counters (see Augments) and a PP offset input
-  (adds to `rollData.chargeCostBonus` or a `charges`-style mechanism — builder's call). Reuse PF1's
-  native CL/SL offset and concentration UI for powers if they can be enabled without wrapping
-  (check `ActionDialog._prepareContext` `isSpell` gating; one wrapper allowed if not).
-- Augment mechanics apply through PF1's own `handleConditionals()` — **no ActionUse wrapper**
-  unless the spike disproves it (then fall back to one `WRAPPER` on `handleConditionals`).
-- `pf1.action.configure`: reject if PP cost > manifester level (rule) or focus required but
-  unavailable; expend focus; add augment notes.
-- Cache applied augment counts on the chat message (see Augments → applied buffs).
+- `pf1.action.init`: for powers, seed `rollData.augments` (all tags = 0), record the base
+  `rollData.chargeCostBonus` for the PP offset, and **mark the use** (e.g.
+  `actionUse.shared["pf1-psionics"] = { initialized: true }`).
+- Action dialog (`renderActionDialog`): augment counters (the `conditionals.<id>` number inputs
+  described under Augments) and a PP offset input. The offset input sets
+  `rollData.chargeCostBonus = base + offset` and never adds with `+=` on change. Verified: the value
+  survives `applyConfig()`, and `handleConditionals()` adds the augment `charges` modifiers on top.
+  Reuse PF1's native CL/SL offset and concentration UI for powers if they can be enabled without
+  wrapping (check `ActionDialog._prepareContext` `isSpell` gating; one wrapper allowed if not).
+- Augment mechanics apply through PF1's own `handleConditionals()`. **No ActionUse wrapper**;
+  the spike confirmed it is not needed.
+- **`pf1.action.configure` fires twice** (spike finding):
+  1. Via `Hooks.callAll` from the `ActionUse` constructor (`_configure()`, experimental). This is
+     before `pf1.action.init`, the dialog, roll data and charge cost.
+  2. Via vetoable `Hooks.call` late in `process()`, after `handleConditionals()` and
+     `prepareChargeCost()`.
+  Mitigation: act only when the use carries the init mark, i.e. the post-dialog call. Ignore the
+  early call. On the post-dialog call: reject if PP cost > manifester level (rule) or focus is
+  required but unavailable; expend focus; add augment notes.
+- Cache applied augment counts on the chat message at `pf1.action.message.configure` (see
+  Augments → applied buffs).
 - PP spending happens through PF1's normal charge flow → `PowerModel.addCharges`.
 
 ### Sheets / UI
@@ -391,6 +432,13 @@ reviewed via git diff, then the script is deleted (or kept under `tools/` until 
 - Feats/races/buffs: `changes`/`contextNotes`/`scriptCalls`/`actions` → records; change `flags` →
   arrays; `flags.boolean` → sets; class skills → arrays; old skill ids renamed;
   `pf1-psionics.psionicResistance` → `spellResist`; drop `featType` junk.
+- Buffs: declare every dictionary flag the buff's formulas reference (`@item.dFlags.X`) in
+  `system.flags.dictionary` with default `0`, keeping the camelCase name. Formulas are unchanged.
+- Apply links: `@PsionicApply[...]` → native `@Apply[...]` with the option text unchanged, camelCase
+  `dFlags.*` / `bFlags.*` included (see Augments → applied buffs).
+- All output uses v12 shapes (id-keyed objects, not arrays). The spike showed that array-shaped
+  documents are flagged "pending fragile migrations", and PF1 then blocks every `update()` on them.
+  The same applies to Quench fixtures.
 - Macros: rewrite for 1.0 API; drop `clean-up-psionic-data`; V1 `Dialog` → `DialogV2`.
 - New `skills` pack.
 - Validation: after compile, every item loads in Foundry with **no `system._pending`** and no
@@ -404,8 +452,9 @@ imports stay consistent.
 - `PsionicPowerBrowser` registered in `CompendiumBrowser.BROWSERS` during **init**; PF1 builds the
   sidebar button. Filters get `static id`s; use `static booleanOperator`; class map from
   `pf1.utils.packs.classes`/`generateClassCache()`. Delete `compendium-directory.mjs`.
-- Enrichers: `@PsionicApply` → native `@Apply` + hook, or a ported enricher (see Augments → applied
-  buffs). `@PsionicCondition` → native `@Condition` if message roll data (via `pf1.message.rollData`)
+- Enrichers: `@PsionicApply` → native `@Apply` plus the `pf1.enricher.apply` flag hook, decided by
+  the spike (see Augments → applied buffs). A ported enricher is only the fallback if the new-buff
+  timing breaks. `@PsionicCondition` → native `@Condition` if message roll data (via `pf1.message.rollData`)
   covers it, else port. `@PsionicBrowse` → native `@Browse` with the registered psionic browser
   category if supported, else port using `browser.render({force, focus, filters})`.
 
@@ -416,8 +465,8 @@ No hard limit. Every wrapper needs a written justification (why no hook, data mo
 in a comment at the registration site. Prefer `WRAPPER` type. Known candidates, each only if the
 hook/override route fails:
 
-1. `ActionUse.handleConditionals` — only if dialog-set augment counts can't reach PF1's conditional
-   processing (spike decides).
+1. ~~`ActionUse.handleConditionals`~~: not needed. The spike showed that dialog-set counts reach
+   PF1's conditional processing through the form (see Spike results).
 2. `ActionDialog._prepareContext` — only to enable PF1's spell CL/SL/concentration UI for powers.
 3. Actor sheet tab/part plumbing — only if `_getTabsConfig`/`_preparePartContext` can't be extended
    by subclass or direct prototype override.
@@ -501,7 +550,7 @@ track a base value to stay idempotent. The `charges` modifier shows in the Actio
 tab and needs no bookkeeping. Keep `chargeCostBonus` for the non-augment PP offset input: set it
 to the init-time base plus the offset, never `+=` on change.
 
-**4. `@Apply` + `pf1.enricher.apply`: native `@Apply` + hook works. Use lowercase flag names.**
+**4. `@Apply` + `pf1.enricher.apply`: native `@Apply` + hook works.**
 (a) Keys are lowercased: `setElementOptions` does `key.toLowerCase()`. The link carries
 `data-dflags.augmentbonus="2"`, and `context.dataset` keys were
 `handler, level, dflags.augmentbonus, as, tooltipClass, name, uuid, tooltip`. (b) New buff:
@@ -511,14 +560,15 @@ mutating `itemData` in the hook **did** reach the created buff (`flags.dictionar
 `#configureCreate` before it cleans or clones the data, so the hook mutates the data first. This
 relies on Foundry's internal ordering, not on a guarantee. Existing buff (deactivated, then a
 second link `level=5;dFlags.augmentBonus=4`): `activationData` mutation applied, giving level 5
-and augmentBonus 4. **Decision:** native `@Apply` plus a hook that evaluates each
-`dflags.<name>` / `bflags.<name>` dataset entry against `context.rollData` and writes it into
-`system.flags.dictionary` / `system.flags.boolean`. Because PF1 lowercases keys, **flag names are
-lowercase in content**: conversion rewrites `dFlags.augmentBonus` →
-`@item.dFlags.augmentbonus` in buff formulas (and `augmentDuration`, `augmentDamage` likewise),
-and documents this for hand-authored links. The Karak's Expansion Quench test guards the timing
-dependency. If a Foundry/PF1 update breaks it, fall back to a ported `@PsionicApply` (same syntax,
-v12 APIs). No custom enricher for now.
+and augmentBonus 4. **Decision (controller ruling, applied in Augments → applied
+buffs):** native `@Apply` plus a hook that evaluates each `dflags.<name>` / `bflags.<name>` dataset
+entry against `context.rollData`. The hook resolves `<name>` case-insensitively against the source
+buff's declared flags and writes the canonical camelCase key. Unknown keys are written as given,
+with a `console.warn`. Content formulas and link keys stay camelCase. Conversion declares each
+referenced dictionary flag on the buff with default 0. My original suggestion to lowercase flag
+names in content was overruled. The Task 13 Quench test covers the new-buff path (timing), the
+existing-buff path, and default actor resolution. If the timing breaks, fall back to a ported
+`@PsionicApply` (same syntax, v12 APIs).
 
 **5. `pf1.message.rollData` exposes `@augments` to `@Apply` `level=`: yes.** The counts were
 written at `pf1.action.message.configure` into `shared.messageData.flags["pf1-psionics"].augments`.
@@ -546,9 +596,10 @@ hook must replace the DOM element (route above). Deleting entries from `app.cond
   `update()` on that document with a console error. The same applies to the conversion output.
 
 **libWrapper:** none added. The `handleConditionals` fallback is not needed.
-**Changes to the design above:** augment counter = `conditionals.<id>`-named number input
-replacing the checkbox; PP cost = `charges` modifier; buff flags via native `@Apply` + hook with
-lowercase flag names.
+**Folded into the design sections above:** the augment counter is a number input named
+`conditionals.<id>` that replaces the checkbox; PP cost is the `charges` modifier; buff flags come
+from native `@Apply` + hook with case-insensitive resolution to declared camelCase flags; and
+`pf1.action.configure` is guarded against firing twice.
 
 ## Decisions log
 
@@ -567,7 +618,7 @@ augment effects dropped.
 
 - Exact file layout (above is a suggestion).
 - `ManifesterModel` base class (`BaseItemModel` vs `TypeDataModel`).
-- Augment PP-cost mechanism and editing UI details (spike first).
+- Augment editing UI details (the PP-cost mechanism was decided by the spike: `charges` modifier).
 - How the skills pack gets into PF1's skill sources.
 - Whether the conversion script stays in `tools/` after 1.0.
 - Template/CSS details, as long as they reuse PF1 partials/actions where possible.
