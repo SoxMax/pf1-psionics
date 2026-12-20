@@ -50,7 +50,7 @@ Entry point `psionics.mjs`: one `init` hook wires everything, then sets `module.
 - `action/`: `action-use.mjs` (PP cost and focus at `pf1.action.*` hooks, augment counts into `@augments.<tag>`), `augments.mjs` (augment metadata read from conditionals), `action-dialog.mjs` (counter UI), `action-sheet.mjs` (augment editor on the Conditionals tab).
 - `sheets/`: `actor-psionics-tab.mjs` (Psionics tab and per-manifester sub-tabs), `manifester-sheet.mjs`, `power-sheet.mjs` (AppV2 item sheets).
 - `browser/`: psionic powers compendium browser and filters.
-- `enrichers.mjs`: `@Apply` augment flags hook and related enrichers. `skills.mjs`: adds the skills pack to PF1's skill sources. `api.mjs`: public API. `data/`: discipline map, PP tables.
+- `enrichers.mjs`: `@Apply` augment flags hook and related enrichers. `skills.mjs`: psionic skill presets in `pf1.config.skillPresets` plus a one-time GM notice (never writes `pf1.skills`). `api.mjs`: public API. `data/`: discipline map, PP tables.
 
 Templates in `templates/{action,actor,manifester,power}`, styles in `styles/`, strings in `lang/en.json` (`PF1-Psionics.*`; all user-facing strings go through `game.i18n`).
 
@@ -92,7 +92,7 @@ Double quotes, semicolons, ES modules (`.mjs`), unused variables prefixed `_`, J
 
 ## Workflow rules
 
-- Branch `rework/v1.0-pf1-v12` carries 1.0; `main` gets it by PR. Releases are cut by CI when `module.json` changes on `main`.
+- Branch `v1.0` is the 1.0 integration branch: feature/content branches are cut from it and merged back; `v1.0` merges to `main` when 1.0 is ready. Releases are cut by CI when `module.json` changes on `main`.
 - **Never commit `.superpowers/`** (agent working files). Stage files explicitly.
 - Docs: `docs/psionics-api-reference.md`, `docs/Psionics-Magic-Transparency.md`, `docs/compendium-upload-troubleshooting.md`; design spec in `docs/superpowers/specs/`.
 
@@ -101,4 +101,4 @@ Double quotes, semicolons, ES modules (`.mjs`), unused variables prefixed `_`, J
 - The PF1 config must be extended in `init`, not `ready`.
 - Flag deletion syntax: `"flags.pf1-psionics.-=name": null`.
 - `pf1.action.configure` fires twice per use; act only after the item is marked at `pf1.action.init`.
-- Once `pf1-psionics.skills` is in PF1's skill packs setting, disabling the module breaks PF1 skill loading until the GM removes it in Skill Presets.
+- Once the GM picks a psionic skill preset, disabling the module breaks PF1 skill loading until the GM switches preset (PF1 does not skip a missing pack). The Quench test world uses Core Skills + Psionics.

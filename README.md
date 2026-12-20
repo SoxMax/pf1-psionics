@@ -54,13 +54,22 @@ to the power's power point cost.
   behave the same way).
 * The NPC "lite" sheet has no Psionics tab; use the full NPC sheet for psionic NPCs.
 
+## Psionic skills
+
+Knowledge (Psionics) and Autohypnosis ship in the `pf1-psionics.skills` compendium. The module adds
+two presets to PF1's skill presets: **Core Skills + Psionics** and **Background Skills + Psionics**.
+Pick one in Configure Settings, System, Skill Preset Configuration (or in PF1's campaign setup
+wizard), save and reload. On the first login as GM the module shows a one-time reminder of this.
+The Custom preset also lists the pack, for worlds that mix other skill packs.
+
+New characters get the skills. For existing characters, add them from the character's skill
+settings. The Consolidated Skills preset has no psionic variant.
+
 ## Uninstalling / disabling
 
-On the first login as GM, the module adds its skills pack (`pf1-psionics.skills`) to PF1's skill
-packs setting, and asks you to reload once so the new skills load (that prompt repeats the note
-below). **Before disabling or
-uninstalling the module**, open PF1's System Settings, then Skill Presets, and remove
-`pf1-psionics.skills` from the list. If it stays in the list, PF1's skill loading breaks while the
+If you chose a psionic skill preset (see Psionic skills), **switch back to a preset without
+Psionics before disabling or uninstalling the module**: Configure Settings, System, Skill Preset
+Configuration. If `pf1-psionics.skills` stays in the list, PF1's skill loading breaks while the
 module is gone.
 
 Installing in FoundryVTT

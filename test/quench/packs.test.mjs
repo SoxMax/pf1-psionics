@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { reloadPrompt } from "../../scripts/skills.mjs";
+import { showSkillsNotice } from "../../scripts/skills.mjs";
 import { createTestActor, cleanupTestDocuments } from "./helpers.mjs";
 
 /**
@@ -89,29 +89,60 @@ export function registerPacksTests(quench) {
           assert.exists(actor.system.psionics?.manifesters?.psion, "manifester prepared on the actor");
         });
 
-        it("ships Knowledge (Psionics) and Autohypnosis in the skills pack, registered as a PF1 skill source", async () => {
+        it("ships Knowledge (Psionics) and Autohypnosis in the skills pack", async () => {
           const pack = /** @type {any} */ (game.packs.get(`${MODULE_ID}.skills`));
           assert.exists(pack, "skills pack");
           const index = await pack.getIndex({ fields: ["system.identifier", "system.grouping"] });
           const ids = index.map((e) => (e.system.grouping ? `${e.system.grouping}.${e.system.identifier}` : e.system.identifier));
           assert.includeMembers(ids, ["knowledge.psionics", "autohypnosis"]);
-          assert.isTrue(/** @type {any} */ (game.settings).get("pf1", "skills").packs.has(`${MODULE_ID}.skills`), "pack in pf1.skills packs");
+        });
+
+        it("offers psionic variants of PF1's core and background skill presets", () => {
+          const presets = /** @type {any} */ (pf1.config.skillPresets);
+          assert.sameMembers(presets.psionicsCore.packs, ["pf1.skills-core", `${MODULE_ID}.skills`]);
+          assert.notOk(presets.psionicsCore.background);
+          assert.sameMembers(presets.psionicsBackground.packs, ["pf1.skills-core", "pf1.skills-background", `${MODULE_ID}.skills`]);
+          assert.isTrue(presets.psionicsBackground.background);
+          assert.isTrue(presets.psionicsBackground.sets);
+          assert.strictEqual(presets.psionicsCore.label, "Core Skills + Psionics", "label localized by PF1");
+          assert.notProperty(presets, "psionicsConsolidated");
+        });
+
+        it("PF1's Skill Presets dialog recognizes the world's psionic preset", async () => {
+          // The test world uses Core Skills + Psionics (see test/README.md).
+          const config = /** @type {any} */ (game.settings).get("pf1", "skills");
+          assert.isTrue(config.packs.has(`${MODULE_ID}.skills`), "test world uses a psionic skill preset");
+          const app = new pf1.applications.settings.SkillPresetConfig();
+          await app.render({ force: true });
+          try {
+            /** @type {HTMLInputElement[]} */
+            const radios = await waitFor(() => {
+              const found = app.element?.querySelectorAll("input[name=preset]");
+              return found?.length ? [...found] : null;
+            });
+            assert.includeMembers(radios.map((r) => r.value), ["core", "psionicsCore", "psionicsBackground"]);
+            assert.strictEqual(radios.find((r) => r.checked)?.value, "psionicsCore");
+          }
+          finally {
+            await app.close();
+          }
           const skills = await pf1.utils.packs.generateSkillCache();
           assert.exists(skills["knowledge.psionics"]);
           assert.exists(skills.autohypnosis);
         });
 
-        it("the one-time reload prompt tells the GM to remove the pack from Skill Presets before uninstalling", async () => {
-          const prompt = reloadPrompt();
-          /** @type {any} */
-          const dialog = await waitFor(() => foundry.applications.instances.get(`${MODULE_ID}-skills-reload`)?.rendered
-            && foundry.applications.instances.get(`${MODULE_ID}-skills-reload`));
-          const text = dialog.element.textContent;
-          await dialog.close(); // closing declines: no reload
-          assert.isFalse(await prompt);
-          assert.include(text, game.i18n.localize("PF1-Psionics.Skills.UninstallNote"));
-          assert.include(text, `${MODULE_ID}.skills`);
-          assert.include(text, "Skill Presets");
+        it("the GM notice points at Skill Presets and warns about uninstalling", () => {
+          const notice = showSkillsNotice();
+          const text = game.i18n.localize("PF1-Psionics.Skills.Notice");
+          try {
+            assert.include(text, "Core Skills + Psionics");
+            assert.include(text, "Skill Preset");
+            assert.include(text, "uninstalling");
+            assert.strictEqual(notice.message, text);
+          }
+          finally {
+            ui.notifications.remove(notice);
+          }
         });
 
         it("gives new characters Knowledge (Psionics) and Autohypnosis", async () => {

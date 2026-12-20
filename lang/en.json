@@ -143,7 +143,11 @@
       "Label": "Power Resistance"
     },
     "Skills": {
-      "UninstallNote": "The Psionics skills pack (pf1-psionics.skills) was added to PF1's skill sources. Before disabling or uninstalling this module, open System Settings, Skill Presets and remove pf1-psionics.skills there, otherwise PF1's skill loading breaks while the module is gone."
+      "Presets": {
+        "Core": "Core Skills + Psionics",
+        "Background": "Background Skills + Psionics"
+      },
+      "Notice": "Psionics adds the skills Knowledge (Psionics) and Autohypnosis. To use them, open Configure Settings, System, Skill Preset Configuration (Configure Skills), choose \"Core Skills + Psionics\" or \"Background Skills + Psionics\", save and reload. Before disabling or uninstalling this module, switch back to a preset without Psionics there, otherwise PF1's skill loading breaks while the module is gone."
     }
   }
 }
