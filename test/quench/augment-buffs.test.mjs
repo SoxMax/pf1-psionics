@@ -175,6 +175,36 @@ export function registerAugmentBuffTests(quench) {
           assert.isFalse(applied.system.flags.boolean.has("isoff"));
         });
       });
+
+      // The size change formula follows Amplify on every apply, including a re-apply with a lower
+      // count while the buff is still active (a toggle script once froze the formula to a number).
+      describe("size buffs follow Amplify", () => {
+        for (const { name, id, sign } of [
+          { name: "Expansion, Karak's", id: "rLWfluK66XdaQeUw", sign: 1 },
+          { name: "Compression", id: "uSvCB6DvADQFqnyD", sign: -1 },
+        ]) {
+          it(`${name}: amplify 2 then re-apply with 0`, async function () {
+            this.timeout(20000);
+            const actor = await createTestActor();
+            const baseSize = actor.system.traits.size.value;
+            const buff = await game.packs.get(`${MODULE_ID}.buffs`).getDocument(id);
+
+            let link = await applyLink(buff, { amplify: 2, duration: 0 }, ";as=speaker");
+            await messages.at(-1).update({ speaker: { actor: actor.id } });
+            await click(link);
+            const applied = await waitFor(() => actor.itemTypes.buff.find((b) => b.name === name));
+            await waitFor(() => applied.isActive && applied.system.flags.dictionary.augmentBonus === 2);
+            assert.strictEqual(actor.system.traits.size.value, baseSize + sign * 3);
+
+            link = await applyLink(buff, { amplify: 0, duration: 0 }, ";as=speaker");
+            await messages.at(-1).update({ speaker: { actor: actor.id } });
+            await click(link);
+            await waitFor(() => applied.system.flags.dictionary.augmentBonus === 0);
+            assert.isTrue(applied.isActive);
+            assert.strictEqual(actor.system.traits.size.value, baseSize + sign * 1);
+          });
+        }
+      });
     },
     { displayName: "pf1-psionics: augment buffs" },
   );

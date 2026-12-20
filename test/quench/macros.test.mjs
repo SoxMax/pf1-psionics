@@ -94,7 +94,7 @@ export function registerMacroTests(quench) {
         this.timeout(30000);
 
         it("ships the 1.0 macros and not the 0.x clean-up macro", () => {
-          assert.strictEqual(macros.size, 15);
+          assert.strictEqual(macros.size, 14);
           assert.isFalse(macros.has("Clean Up Psionic Data"));
         });
 
@@ -213,20 +213,6 @@ export function registerMacroTests(quench) {
           await run(macros.get("Gain Psionic Focus"), { actor, item: await flagItem(actor, {}), shared });
           assert.notOk(shared.reject);
           assert.isTrue(actor.psionics.focus.isFocused);
-        });
-
-        it("Size Change Amplification scales the size change with augmentBonus", async () => {
-          const actor = await psionActor();
-          const buff = await createOwnedItem(actor, {
-            name: "Macro Test Expansion",
-            type: "buff",
-            system: {
-              flags: { dictionary: { augmentBonus: 2 } },
-              changes: { sizeChg1: { _id: "sizeChg1", formula: "1", target: "size", type: "untyped" } },
-            },
-          });
-          await run(macros.get("Size Change Amplification"), { actor, item: buff });
-          assert.strictEqual(buff.system.changes.sizeChg1.formula, "3");
         });
 
         it("Vigor Temp HP grants 5 + 5 per augment as temporary HP when toggled on", async function () {

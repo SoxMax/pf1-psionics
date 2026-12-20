@@ -62,18 +62,19 @@ system:
       augmentDuration: '1'
   hideFromToken: false
   level: 1
-  scriptCalls:
-    Ui39azRc:
-      _id: Ui39azRc
-      category: toggle
-      hidden: false
-      img: null
-      name: ''
-      type: macro
-      value: Compendium.pf1-psionics.macros.Macro.EMcVphS3WmIn5MFX
   showInQuickbar: false
   sources:
-    - id: PZO1110
-      pages: 330, 331
+    - date: '2010-08-01'
+      pages: 110–111
+      publisher: Dreamscarred Press
+      title: Psionics Unleashed
+    - date: '2013-12-24'
+      pages: '201'
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
+    - date: '2010-01-01'
+      pages: '42'
+      publisher: Dreamscarred Press
+      title: 'Psionics Augmented: Mythic Psionics'
   subType: spell
 type: buff
