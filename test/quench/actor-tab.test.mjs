@@ -325,6 +325,29 @@ export function registerActorTabTests(quench) {
       describe("manifester sub-tab", function () {
         this.timeout(20000);
 
+        it("the + on a level header creates a blank power at that level, linked to the sub-tab's manifester", async () => {
+          const actor = await psionActor({ wilder: true });
+          const sheet = actor.sheet;
+          await sheet.render({ force: true, editMode: true });
+          await waitForInputUnlock(sheet);
+          let created;
+          try {
+            await clickTab(sheet, "primary", "psionics");
+            await clickTab(sheet, "manifesters", "wilder");
+            const tab = sheet.element.querySelector('.tab[data-group="manifesters"][data-tab="wilder"]');
+            tab.querySelector('[data-action="createPower"][data-level="1"]').click();
+            created = await waitFor(() => actor.itemTypes[POWER_TYPE][0]);
+            assert.strictEqual(created.system.level, 1);
+            assert.strictEqual(created.system.manifester, "wilder");
+            assert.match(created.name, /\S/);
+            await waitFor(() => created.sheet.rendered);
+          }
+          finally {
+            await created?.sheet.close();
+            await sheet.close();
+          }
+        });
+
         it("caster level and concentration boxes roll through the manifester", async () => {
           const actor = await psionActor({ wilder: true });
           const wilder = actor.itemTypes[`${MODULE_ID}.manifester`].find((i) => i.system.identifier === "wilder");

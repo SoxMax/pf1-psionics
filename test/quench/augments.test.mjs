@@ -218,7 +218,7 @@ export function registerAugmentTests(quench) {
           const warnings = [];
           const warn = ui.notifications.warn;
           ui.notifications.warn = (message, options) => {
-            warnings.push(game.i18n.format(message, options?.format ?? {}));
+            warnings.push(game.i18n.format(String(message), options?.format ?? {}));
             return warn.call(ui.notifications, message, options);
           };
           try {

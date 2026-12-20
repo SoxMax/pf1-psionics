@@ -68,6 +68,11 @@
 
       {{#if @root.edit}}
       <div class="item-controls">
+        {{#if valid}}
+        <a class="item-control item-create" data-action="createPower" data-level="{{level}}" data-tooltip="PF1.Create.Item.Verb">
+          <i class="fa-solid fa-plus" inert></i>
+        </a>
+        {{/if}}
         <a data-action="browse" data-source="psionics.power" data-category="psionicPowers" data-filters="level={{level}}{{#if ../classId}};class={{../classId}}{{/if}}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-search" inert></i></a>
       </div>
       {{/if}}

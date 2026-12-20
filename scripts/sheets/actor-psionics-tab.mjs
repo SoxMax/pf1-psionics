@@ -250,6 +250,28 @@ function onRollConcentration(event, target) {
 }
 
 /**
+ * `createPower` action: a blank power at the header's level, linked to the clicked sub-tab's
+ * manifester, with its sheet opened (as PF1's spellbook "+" does for spells).
+ * @this {any} sheet
+ * @param {PointerEvent} event
+ * @param {HTMLElement} target
+ * @returns {Promise<any>} the created power
+ */
+async function onCreatePower(event, target) {
+  event.preventDefault();
+  const manifester = manifesterFromTarget(this, target);
+  if (!manifester) return null;
+
+  const level = Number(target.dataset.level) || 0;
+  const identifier = manifester.system.identifier;
+  const ItemClass = /** @type {any} */ (Item.implementation);
+  const name = ItemClass.defaultName({ type: POWER_TYPE, parent: this.actor });
+  console.log(`${MODULE_ID} | Creating level ${level} power for manifester ${identifier}`);
+  const data = { name, type: POWER_TYPE, system: { level, manifester: identifier } };
+  return ItemClass.create(data, { parent: this.actor, renderSheet: true });
+}
+
+/**
  * @param {any} sheet
  * @returns {boolean} whether this sheet class shows the Psionics tab at all
  */
@@ -365,6 +387,7 @@ export function registerActorPsionicsTab() {
       ...cls.DEFAULT_OPTIONS.actions,
       rollManifesterCasterLevel: onRollCasterLevel,
       rollManifesterConcentration: onRollConcentration,
+      createPower: onCreatePower,
     };
   }
 
