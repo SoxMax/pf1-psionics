@@ -55,11 +55,6 @@ system:
               formula: 8 * @augments.fullIncorporeal
               target: charges
           name: Full Incorporeal
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - untyped
       duration:
         units: round
         value: '1'

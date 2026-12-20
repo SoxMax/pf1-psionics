@@ -19,11 +19,6 @@ system:
         unchained:
           cost: 2
           type: action
-      damage:
-        parts:
-          - formula: 2d6
-            types:
-              - untyped
       duration:
         units: round
         value: '@cl'

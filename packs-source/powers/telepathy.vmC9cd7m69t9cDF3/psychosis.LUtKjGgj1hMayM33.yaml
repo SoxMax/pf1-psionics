@@ -15,7 +15,7 @@ system:
       ability:
         critMult: 2
         critRange: 20
-      actionType: heal
+      actionType: other
       activation:
         cost: 1
         type: standard
@@ -31,14 +31,6 @@ system:
               formula: 2 * @augments.dc
               target: charges
           name: DC
-      damage:
-        parts:
-          - formula: 1d8
-            types:
-              - untyped
-          - formula: 1d8
-            types:
-              - untyped
       duration:
         units: inst
       flags:

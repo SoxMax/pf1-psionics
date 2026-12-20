@@ -28,11 +28,6 @@ system:
               formula: 6 * @augments.moveAction
               target: charges
           name: Move Action
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - untyped
       duration:
         units: inst
       flags:

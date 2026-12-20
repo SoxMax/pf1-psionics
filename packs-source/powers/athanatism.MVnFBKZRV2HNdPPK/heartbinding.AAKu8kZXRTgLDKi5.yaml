@@ -33,10 +33,7 @@ system:
           name: Heartburst Heal
       damage:
         parts:
-          - formula: 3d8
-            types:
-              - untyped
-          - formula: 3d8
+          - formula: (3 * @augments.heartburstHeal)d8 + min(@cl, 25) * @augments.heartburstHeal
             types:
               - untyped
       duration:
