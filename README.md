@@ -53,6 +53,10 @@ to the power's power point cost.
   own values; a manifester level offset chosen in the use dialog is not carried over (PF1 spells
   behave the same way).
 * The NPC "lite" sheet has no Psionics tab; use the full NPC sheet for psionic NPCs.
+* A psion's discipline class skills (e.g. Seer's Perception) are not added automatically; mark them
+  on the character's skills.
+* Powers that grant natural attacks (e.g. Zikopathik's Form of Doom tentacles) describe the attack
+  in text; add the attack to the character yourself.
 
 ## Psionic skills
 
