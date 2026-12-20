@@ -66,6 +66,11 @@ export function registerManifesterSheetTests(quench) {
             assert.exists(m.sheet.element.querySelector('[data-derived="cl"]'));
             assert.strictEqual(m.sheet.element.querySelector('[data-derived="cl"]').textContent.trim(), "5");
             assert.strictEqual(m.sheet.element.querySelector('[data-derived="concentration"]').textContent.trim(), "8");
+            // Psionic terms, and the header keeps a space between label and value
+            assert.notInclude(text, "Caster Level");
+            const summary = m.sheet.element.querySelector(".summary").innerText.replace(/\s+/g, " ");
+            assert.include(summary, "ML: 5");
+            assert.include(summary, `Maximum Power Points: ${POINTS_PER_LEVEL.high[5] + 7}`);
           }
           finally { await m.sheet.close(); }
         });

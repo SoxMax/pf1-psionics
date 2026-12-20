@@ -4,9 +4,10 @@ import { getAugments, augmentTotals, clampAugmentCount } from "./augments.mjs";
 /**
  * Augments, power point offset and psionic focus during a power's action use.
  *
- * No ActionUse wrapper: augments are PF1 conditionals, so PF1's own `handleConditionals()` applies
- * their modifiers (damage, DC, the `charges` cost modifier...). This file only keeps the counts in
- * roll data (`@augments.<tag>`), checks the rules and adds the notes.
+ * Augments are PF1 conditionals, so PF1's own `handleConditionals()` applies their modifiers
+ * (damage, DC, the `charges` cost modifier...). This file only keeps the counts in roll data
+ * (`@augments.<tag>`), checks the rules and adds the notes. The one ActionUse wrapper replaces
+ * PF1's "insufficient charges" refusal with a power point one (see `registerActionUseHooks`).
  *
  * @typedef {object} UseState Per-use state, `actionUse.shared["pf1-psionics"]`
  * @property {boolean} initialized Set at `pf1.action.init`; marks the post-dialog configure call
@@ -244,10 +245,70 @@ export function onActionMessageConfigureAugments(actionUse) {
   messageData.flags[MODULE_ID].augments = getAugmentCounts(actionUse);
 }
 
-/** Register the action use hooks. Call from `init`. */
+/**
+ * `pf1.action.message.configure`: the chat card says "Power Points: 4" where PF1 writes
+ * "Charge Cost: 4" (`addGenericPropertyLabels`). The card is rendered after this hook.
+ * @param {any} actionUse
+ */
+export function onActionMessageConfigureCost(actionUse) {
+  if (!getUseState(actionUse)?.initialized) return;
+  const prefix = `${game.i18n.localize("PF1.Charge.Cost")}: `;
+  const label = `${game.i18n.localize("PF1-Psionics.PowerPoints.Plural")}: `;
+  const properties = actionUse.shared.templateData?.properties ?? [];
+  for (const group of properties) {
+    for (const property of group.value ?? []) {
+      if (typeof property.text === "string" && property.text.startsWith(prefix)) {
+        property.text = label + property.text.slice(prefix.length);
+      }
+    }
+  }
+}
+
+/**
+ * `ActionUse#checkAttackRequirements` for powers: refuse a use that costs more power points than
+ * the actor has, with a power point message instead of PF1's "insufficient charges".
+ * @param {any} actionUse
+ * @returns {number} 0 when affordable, else PF1's INSUFFICIENT_CHARGES error code
+ */
+export function checkPowerPoints(actionUse) {
+  const cost = actionUse.rollData?.chargeCost ?? 0;
+  const available = actionUse.item.charges ?? 0;
+  if (cost <= 0 || actionUse.action.alwaysUsable || cost <= available) return 0;
+
+  console.debug(`${MODULE_ID} | Refused: cost ${cost} PP > ${available} PP available`);
+  ui.notifications.warn("PF1-Psionics.Error.NotEnoughPowerPoints", {
+    format: { name: actionUse.item.name, cost, available },
+  });
+  return pf1.const.ACTION_ERRORS.INSUFFICIENT_CHARGES;
+}
+
+/**
+ * Register the action use hooks and the `checkAttackRequirements` wrapper. Call from `init`.
+ *
+ * libWrapper justification: PF1 refuses a use that costs more charges than the item has inside
+ * `ActionUse#checkAttackRequirements`, with a generic "insufficient charges" warning and no hook
+ * before it (`pf1.action.configure` runs after). For powers the charges are the actor's power
+ * points, so the wrapper runs `checkPowerPoints` first and returns its error without calling PF1's
+ * check, which would warn a second time. MIXED, not WRAPPER, for that reason only: every other
+ * item, and an affordable power, goes through PF1's check unchanged.
+ */
 export function registerActionUseHooks() {
   Hooks.on(/** @type {any} */ ("pf1.action.init"), onActionInit);
   Hooks.on(/** @type {any} */ ("pf1.action.configure"), onActionConfigure);
   Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigureAugments);
+  Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigureCost);
   Hooks.on(/** @type {any} */ ("pf1.action.finished"), onActionFinished);
+
+  libWrapper.register(
+    MODULE_ID,
+    "pf1.components.ActionUse.prototype.checkAttackRequirements",
+    function (/** @type {any} */ wrapped, /** @type {any[]} */ ...args) {
+      if (this.item?.type === POWER_TYPE) {
+        const error = checkPowerPoints(this);
+        if (error) return error;
+      }
+      return wrapped(...args);
+    },
+    "MIXED",
+  );
 }

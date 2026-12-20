@@ -111,7 +111,11 @@ export function registerBrowserTests(quench) {
 
           assert.deepEqual(activeKeys(browser(), "level"), [2]);
           assert.deepEqual(activeKeys(browser(), "class"), ["psion"]);
-          assert.strictEqual(browser().filters.get("class").choices.get("psion").label, pf1.utils.packs.classes.psion ?? "psion");
+          // Class tags show as names, including tags no indexed class pack has (archetypes, disciplines)
+          const classChoices = browser().filters.get("class").choices;
+          assert.strictEqual(classChoices.get("psion").label, "Psion");
+          assert.strictEqual(classChoices.get("psychicWarrior").label, "Psychic Warrior");
+          assert.strictEqual(classChoices.get("giftedBlade").label, "Gifted Blade");
 
           // Psion learns Mind Spike at 2, Force Screen at 3 (its own level is 1), Verve at 1
           assert.deepEqual(testNames(browser()), ["QB Mind Spike"]);

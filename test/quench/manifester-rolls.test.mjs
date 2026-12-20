@@ -31,6 +31,8 @@ export function registerManifesterRollsTests(quench) {
           // Parts keep their flavors: CL 5 and Int +3, not one opaque number
           assert.match(result.roll.formula, /5\[[^\]]+\]/);
           assert.match(result.roll.formula, /3\[[^\]]+\]/);
+          assert.include(result.roll.formula, "5[Manifester Level]");
+          assert.notInclude(result.roll.formula, "Caster Level");
         });
 
         it("a configure hook returning false cancels the roll", async () => {

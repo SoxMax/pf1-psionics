@@ -10,6 +10,10 @@
   "PF1-Psionics": {
     "ManifestingClass": "Manifesting Class",
     "ManifesterLevel": "Manifester Level",
+    "ManifesterLevelAbbr": "ML",
+    "ManifesterLevelCheck": "Manifester Level Check",
+    "ManifesterLevelOffset": "Manifester Level Offset",
+    "PowerLevelOffset": "Power Level Offset",
     "PsionicDC": "Psionic DC",
     "PsionicResistance": "Psionic Resistance",
     "SpellPowerResistance": "Spell / Power Resistance",
@@ -137,6 +141,7 @@
     },
     "Error": {
       "NotEnoughFocus": "Not enough Psionic Focus to manifest to complete this action.",
+      "NotEnoughPowerPoints": "Not enough power points: {name} costs {cost}, you have {available}.",
       "PowerCostTooHigh": "Power point cost exceeds current manifester level."
     },
     "PowerResistance": {

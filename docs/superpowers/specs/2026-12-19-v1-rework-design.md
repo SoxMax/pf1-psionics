@@ -372,8 +372,9 @@ Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBo
   `rollData.cl|sl` (`setLevelOffset`), the flags add the chat card buttons, which roll through the
   linked manifester (`PowerModel#getProfile()`), and the chat context menu gets the same two entries
   for power cards (`getChatMessageContextOptions` hook).
-- Augment mechanics apply through PF1's own `handleConditionals()`. **No ActionUse wrapper**;
-  the spike confirmed it is not needed.
+- Augment mechanics apply through PF1's own `handleConditionals()`; the spike confirmed no
+  ActionUse wrapper is needed for them. (The one ActionUse wrapper, libWrapper usage item 11,
+  only words the "not enough power points" refusal.)
 - **`pf1.action.configure` fires twice** (spike finding):
   1. Via `Hooks.callAll` from the `ActionUse` constructor (`_configure()`, experimental). This is
      before `pf1.action.init`, the dialog, roll data and charge cost.
@@ -477,7 +478,7 @@ imports stay consistent.
 
 Every wrapper has a written justification (why no hook, data model method, `PARTS`/`TABS` entry,
 supplement or subclass override can do the job), recorded here and in a comment at the
-registration site. All are `WRAPPER` type. Final list (ten registrations, matches
+registration site. All are `WRAPPER` type except item 11 (`MIXED`, see there). Final list (eleven registrations, matches
 `grep -rn "libWrapper.register" scripts` plus the `wrapSheetMethod` helper):
 
 1. `pf1.models.actor.abstract.BaseActorModel.prototype.getChangeTargets`
@@ -519,6 +520,14 @@ registration site. All are `WRAPPER` type. Final list (ten registrations, matche
    hook applies them to the use's roll data via `setLevelOffset`; the concentration / CL check
    flags become chat card buttons at `pf1.action.message.configure`, and `PowerModel#getProfile()`
    returns the linked manifester item so PF1's button handlers roll through it.)
+
+11. `pf1.components.ActionUse.prototype.checkAttackRequirements` (`scripts/action/action-use.mjs`),
+   `MIXED`. PF1 refuses a use costing more charges than the item has inside this method, with a
+   generic "insufficient charges" warning and no hook before it (`pf1.action.configure` runs
+   after). For powers the charges are the actor's power points, so the wrapper runs
+   `checkPowerPoints` first and, when the actor cannot pay, warns with a power point message and
+   returns PF1's `INSUFFICIENT_CHARGES` code without calling PF1's check (which would warn a second
+   time). Every other item, and an affordable power, goes through PF1's check unchanged.
 
 Not needed: `ActionUse.handleConditionals` (spike). `lib-wrapper` stays in `module.json`
 `relationships.requires`.

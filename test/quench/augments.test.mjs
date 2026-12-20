@@ -200,10 +200,36 @@ export function registerAugmentTests(quench) {
             assert.include(text, "Augment dice: 3");
             assert.include(text, "Augmented footer x3");
             assert.include(text, "Augmented effect");
+            // 1 + 3 PP, in psionic words
+            assert.include(text, "Power Points: 4");
+            assert.notInclude(text, "Charge Cost");
           }
           finally {
             await cleanup();
           }
+        });
+
+        it("a cost above the available power points is refused with a power point message", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          await actor.psionics.powerPoints.setCurrent(2);
+          const item = await energyRay(actor);
+          // Record warnings at the notifications boundary; PF1's own check would say "insufficient charges"
+          const warnings = [];
+          const warn = ui.notifications.warn;
+          ui.notifications.warn = (message, options) => {
+            warnings.push(game.i18n.format(message, options?.format ?? {}));
+            return warn.call(ui.notifications, message, options);
+          };
+          try {
+            const result = await useWithCount(item, 3); // 4 PP > 2
+            assert.notExists(result?.shared?.chatAttacks?.length, "the use is refused");
+          }
+          finally {
+            ui.notifications.warn = warn;
+          }
+          assert.deepEqual(warnings, ["Not enough power points: Energy Ray costs 4, you have 2."]);
+          assert.strictEqual(actor.psionics.powerPoints.available, 2);
         });
 
         it("a cost above the manifester level is refused", async function () {
@@ -421,6 +447,11 @@ export function registerAugmentTests(quench) {
             for (const name of ["config.clOffset", "config.slOffset", "config.concentration", "config.clCheck"]) {
               assert.exists(await waitFor(() => app.element.querySelector(`input[name="${name}"]`)), name);
             }
+            // In psionic terms
+            const text = (selector) => app.element.querySelector(selector)?.textContent.trim();
+            assert.strictEqual(text('label[for$="config.clOffset"]'), "Manifester Level Offset");
+            assert.strictEqual(text('label[for$="config.slOffset"]'), "Power Level Offset");
+            assert.strictEqual(text('input[name="config.clCheck"] + .label'), "Manifester Level Check");
           }
           finally {
             await app.close();
