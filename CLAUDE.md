@@ -63,7 +63,7 @@ Templates in `templates/{action,actor,manifester,power}`, styles in `styles/`, s
 
 ### libWrapper policy
 
-Prefer a hook, data model method, PARTS/TABS entry or supplement. Where none exists, `WRAPPER` registrations only, each with a justification comment at the registration site. Current list (ten): `BaseActorModel#getChangeTargets`, static `BaseActorModel.getChangeTargetOptions` (`actor/psionics-actor.mjs`); `Action#getDC` (`models/power-model.mjs`); `ActionDialog#_prepareContext` (`action/action-dialog.mjs`); six `BaseCharacterSheetPF` methods (`sheets/actor-psionics-tab.mjs`). Keep this list and the spec's "libWrapper usage" section in sync.
+Prefer a hook, data model method, PARTS/TABS entry or supplement. Where none exists, `WRAPPER` registrations, each with a justification comment at the registration site; `MIXED` only when calling PF1's method would repeat its side effect (one case, justified at its site). Current list (eleven): `BaseActorModel#getChangeTargets`, static `BaseActorModel.getChangeTargetOptions` (`actor/psionics-actor.mjs`); `Action#getDC` (`models/power-model.mjs`); `ActionDialog#_prepareContext` (`action/action-dialog.mjs`); `ActionUse#checkAttackRequirements`, MIXED (`action/action-use.mjs`); six `BaseCharacterSheetPF` methods (`sheets/actor-psionics-tab.mjs`). Keep this list and the spec's "libWrapper usage" section in sync.
 
 ## Testing
 

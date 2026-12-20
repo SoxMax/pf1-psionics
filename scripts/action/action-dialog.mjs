@@ -34,6 +34,20 @@ export function onRenderActionDialog(app, element) {
   injectAugmentCounters(app, element);
   injectPowerPointOffset(app, element);
   bindLevelOffsets(app, element);
+  relabelSpellOptions(element);
+}
+
+/**
+ * PF1's spell options (shown for powers by the `_prepareContext` wrapper) in psionic terms.
+ * @param {HTMLElement} element
+ */
+function relabelSpellOptions(element) {
+  const setText = (/** @type {Element | null} */ node, /** @type {string} */ key) => {
+    if (node) node.textContent = game.i18n.localize(key);
+  };
+  setText(element.querySelector('label[for$="config.clOffset"]'), "PF1-Psionics.ManifesterLevelOffset");
+  setText(element.querySelector('label[for$="config.slOffset"]'), "PF1-Psionics.PowerLevelOffset");
+  setText(element.querySelector('input[name="config.clCheck"] + .label'), "PF1-Psionics.ManifesterLevelCheck");
 }
 
 /**

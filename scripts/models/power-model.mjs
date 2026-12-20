@@ -1,5 +1,6 @@
 import { MODULE_ID } from "../const.mjs";
 import { DISCIPLINE_TO_SCHOOL } from "../data/disciplines.mjs";
+import { classLabel } from "../data/class-labels.mjs";
 
 /** @type {any} */
 let PowerModel;
@@ -475,9 +476,8 @@ export function definePowerModel() {
       result.learnedAt = {};
       const learnedAt = this.learnedAt?.class;
       if (learnedAt && Object.keys(learnedAt).length) {
-        const classNames = pf1.utils.packs.classes;
         result.learnedAt.class = pf1.utils.i18n.join(
-          Object.entries(learnedAt).map(([classId, level]) => `${classNames[classId] || classId} ${level}`),
+          Object.entries(learnedAt).map(([classId, level]) => `${classLabel(classId)} ${level}`),
         );
       }
 

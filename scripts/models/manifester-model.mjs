@@ -460,7 +460,8 @@ export function defineManifesterModel() {
 
       /** @type {string[]} */
       const parts = [];
-      const rollOptions = await this._buildRollOptions("cl", options, parts, _loc("PF1.CasterLevel.Check"));
+      const flavor = `${_loc("PF1-Psionics.ManifesterLevelCheck")} (${this.parent.name})`;
+      const rollOptions = await this._buildRollOptions("cl", options, parts, flavor);
 
       if (/** @type {any} */ (Hooks).call("pf1.roll.cl.configure", actor, this, rollOptions) === false) return null;
 
@@ -475,7 +476,7 @@ export function defineManifesterModel() {
       }
 
       // Parts are added after the dialog, as PF1 does, so hooks and dialog see the bare options.
-      if (base) parts.push(pf1.utils.formula.combineFlavor(base, baseLabel ?? _loc("PF1.CasterLevel.Label")));
+      if (base) parts.push(pf1.utils.formula.combineFlavor(base, baseLabel ?? _loc("PF1-Psionics.ManifesterLevel")));
       parts.push(...changeParts);
       const wound = this._woundThresholdRollParts();
       if (wound) parts.push(wound.part);
@@ -509,7 +510,8 @@ export function defineManifesterModel() {
 
       /** @type {string[]} */
       const parts = [];
-      const rollOptions = await this._buildRollOptions("concentration", options, parts, _loc("PF1.Concentration.Check.Label"));
+      const flavor = `${_loc("PF1.Concentration.Check.Label")} (${this.parent.name})`;
+      const rollOptions = await this._buildRollOptions("concentration", options, parts, flavor);
 
       if (/** @type {any} */ (Hooks).call("pf1.roll.concentration.configure", actor, this, rollOptions) === false) return null;
 
@@ -523,7 +525,7 @@ export function defineManifesterModel() {
         rollOptions.formData = formData;
       }
 
-      parts.push(pf1.utils.formula.combineFlavor(preWoundCL, _loc("PF1.CasterLevel.Label")));
+      parts.push(pf1.utils.formula.combineFlavor(preWoundCL, _loc("PF1-Psionics.ManifesterLevel")));
       if (abilityMod) parts.push(pf1.utils.formula.combineFlavor(abilityMod, pf1.config.abilities[this.ability] ?? this.ability));
       if (base) parts.push(pf1.utils.formula.combineFlavor(base, baseLabel ?? _loc("PF1-Psionics.Manifester.ConcentrationFormula")));
       parts.push(...changeParts);
