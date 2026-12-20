@@ -1,5 +1,6 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
 import { showSkillsNotice } from "../../scripts/skills.mjs";
+import { getAugments } from "../../scripts/action/augments.mjs";
 import { createTestActor, cleanupTestDocuments } from "./helpers.mjs";
 
 /**
@@ -169,6 +170,91 @@ export function registerPacksTests(quench) {
           });
           for (const entry of entries) assert.strictEqual(entry.system.learnedAt.class.psion, 2, entry.name);
           await browser.close();
+        });
+
+        it("rolls every power's damage formulas cleanly with no augments spent", async () => {
+          const actor = await createTestActor();
+          await actor.createEmbeddedDocuments("Item", [game.items.fromCompendium(await findPsionClass())]);
+          await waitFor(() => actor.system.psionics?.manifesters?.psion);
+          const pack = /** @type {any} */ (game.packs.get(`${MODULE_ID}.powers`));
+          const docs = await pack.getDocuments();
+          // Embedded, so actions are prepared and roll data has the manifester's @cl.
+          const items = await actor.createEmbeddedDocuments("Item", docs.map((doc) => game.items.fromCompendium(doc)));
+          const problems = [];
+          let parts = 0;
+          for (const item of /** @type {any[]} */ (items)) {
+            for (const action of item.actions) {
+              const rollData = action.getRollData();
+              rollData.augments = Object.fromEntries(getAugments(action).map((augment) => [augment.tag, 0]));
+              rollData.augment = { totalCost: 0 };
+              for (const part of action.damage?.parts ?? []) {
+                parts++;
+                const label = `${item.name} / ${action.name}: "${part.formula}"`;
+                try {
+                  /** @type {any} */
+                  const roll = await RollPF.create(part.formula, rollData).evaluate();
+                  if (roll.warning) problems.push(`${label} replaced a missing value`);
+                  if (!Number.isFinite(roll.total)) problems.push(`${label} total ${roll.total}`);
+                }
+                catch (err) {
+                  problems.push(`${label} ${err.message}`);
+                }
+                if (!part.types?.size && !part.types?.length) problems.push(`${item.name} / ${action.name}: untyped "${part.formula}"`);
+              }
+            }
+          }
+          assert.isAbove(parts, 100);
+          assert.isEmpty(problems, `${problems.length} problems:\n${problems.slice(0, 25).join("\n")}`);
+        });
+
+        it("rolls Sanguine Displacement's Constitution damage from its effect note, scaled by Amplify", async () => {
+          const pack = /** @type {any} */ (game.packs.get(`${MODULE_ID}.powers`));
+          const power = await pack.getDocument(pack.index.find((e) => e.name === "Sanguine Displacement")._id);
+          const action = power.actions.contents[0];
+          assert.isEmpty(action.damage.parts, "no hit point damage part");
+          const note = action.notes.effect.find((text) => text.includes("Constitution"));
+          const html = await foundry.applications.ux.TextEditor.implementation.enrichHTML(note, {
+            rollData: { augments: { amplify: 1 } },
+          });
+          const div = document.createElement("div");
+          div.innerHTML = html;
+          const roll = /** @type {HTMLElement} */ (div.querySelector(".inline-roll"));
+          assert.exists(roll, html);
+          const rolled = JSON.parse(decodeURIComponent(roll.dataset.roll));
+          assert.strictEqual(rolled.terms[0].number, 2, "Amplify x1 rolls 2d4");
+          assert.strictEqual(rolled.terms[0].faces, 4);
+        });
+
+        it("maps power activation to the unchained action economy", async () => {
+          const pack = /** @type {any} */ (game.packs.get(`${MODULE_ID}.powers`));
+          const entry = pack.index.find((e) => e.name === "Energy Ray");
+          const power = await pack.getDocument(entry._id);
+          const action = power.actions.contents[0];
+          assert.strictEqual(action.activation.type, "standard");
+          assert.strictEqual(action.activation.unchained.type, "action");
+          assert.strictEqual(action.activation.unchained.cost, 2);
+        });
+
+        it("gives class hit dice, BAB and class skills from the class item", async () => {
+          const pack = /** @type {any} */ (game.packs.get(`${MODULE_ID}.classes`));
+          const find = async (name) => pack.getDocument(pack.index.find((e) => e.type === "class" && e.name === name)._id);
+          const expected = {
+            Soulknife: { hd: 10, bab: "high", skills: 4, cs: ["acrobatics", "autohypnosis", "knowledge.psionics"] },
+            "Psychic Warrior": { hd: 8, bab: "med", skills: 4, cs: ["acrobatics", "climb", "swim", "knowledge.psionics"] },
+            Psion: { hd: 6, bab: "low", skills: 2, cs: ["autohypnosis", "spellcraft", "knowledge.arcana", "knowledge.psionics"] },
+          };
+          for (const [name, want] of Object.entries(expected)) {
+            const cls = await find(name);
+            assert.strictEqual(cls.system.hd, want.hd, `${name} hd`);
+            assert.strictEqual(cls.system.bab, want.bab, `${name} bab`);
+            assert.strictEqual(cls.system.skillsPerLevel, want.skills, `${name} skill ranks`);
+          }
+          const actor = await createTestActor();
+          await actor.createEmbeddedDocuments("Item", [game.items.fromCompendium(await find("Soulknife"))]);
+          await waitFor(() => actor.itemTypes.class.length);
+          assert.strictEqual(actor.system.attributes.bab.total, 1, "level 1 full BAB");
+          for (const id of expected.Soulknife.cs) assert.isTrue(actor.getSkillInfo(id).cs, `${id} is a Soulknife class skill`);
+          assert.isFalse(actor.getSkillInfo("spellcraft").cs, "spellcraft is not a Soulknife class skill");
         });
 
         it("enriches the converted @Condition links into PF1 condition links", async () => {
