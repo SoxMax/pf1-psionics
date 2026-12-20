@@ -27,21 +27,11 @@ system:
               _id: 3MfBAp9iNtpSQ58B
               formula: 2 * @augments.amplify
               target: dc
-            GUBzcRApo0T7hYyd:
-              _id: GUBzcRApo0T7hYyd
-              formula: (@augments.amplify)d4
-              subTarget: allDamage
-              target: damage
             UgjIkpoQcerDFlPG:
               _id: UgjIkpoQcerDFlPG
               formula: 4 * @augments.amplify
               target: charges
           name: Amplify
-      damage:
-        parts:
-          - formula: 1d4
-            types:
-              - untyped
       duration:
         units: inst
       flags:
@@ -55,6 +45,9 @@ system:
               requiresFocus: false
               tag: amplify
       name: Use
+      notes:
+        effect:
+          - '[[(1 + @augments.amplify)d4]] Constitution damage (Fortitude half)'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
