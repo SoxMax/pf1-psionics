@@ -9,6 +9,7 @@ import {
   manifesterForClass,
   rewriteLinks,
   createTag,
+  unchainedActivation,
 } from "../../tools/convert/transforms.mjs";
 import { getSkillId, replaceSkillPaths } from "../../tools/convert/skill-ids.mjs";
 
@@ -465,5 +466,35 @@ describe("convertDocument", () => {
     expect(isRecord(convertDocument(load("broker-buff"), ctx).doc.system.changes)).toBe(true);
     const folder = { _id: "pBiB2BsHL0SvoKHh", _key: "!folders!pBiB2BsHL0SvoKHh", name: "Psion", type: "Item" };
     expect(convertDocument(folder, ctx)).toEqual({ doc: folder, warnings: [] });
+  });
+});
+
+describe("unchained activation", () => {
+  it.each([
+    [{ type: "standard", cost: 1 }, { type: "action", cost: 2 }],
+    [{ type: "round", cost: 2 }, { type: "action", cost: 6 }],
+    [{ type: "full", cost: 1 }, { type: "action", cost: 3 }],
+    [{ type: "swift", cost: 1 }, { type: "action", cost: 1 }],
+    [{ type: "move", cost: 1 }, { type: "action", cost: 1 }],
+    [{ type: "immediate", cost: 1 }, { type: "reaction", cost: 1 }],
+    [{ type: "free", cost: 1 }, { type: "free", cost: 1 }],
+    [{ type: "minute", cost: 10 }, { type: "minute", cost: 10 }],
+    [{ type: "hour", cost: 8 }, { type: "hour", cost: 8 }],
+    [{ type: "nonaction", cost: 1 }, { type: "nonaction", cost: 1 }],
+  ])("maps %j to %j", (activation, expected) => {
+    expect(unchainedActivation(activation)).toEqual(expected);
+  });
+
+  it("convertPower sets unchained, fixes fullRound and drops cost 0", () => {
+    const power = load("mindlink");
+    const action = power.system.actions[0];
+    action.activation = { type: "fullRound", cost: 1 };
+    let converted = actionsOf(convertPower(power, ctx).doc)[0];
+    expect(converted.activation).toMatchObject({ type: "full", unchained: { type: "action", cost: 3 } });
+
+    action.activation = { type: "nonaction", cost: 0 };
+    converted = actionsOf(convertPower(power, ctx).doc)[0];
+    expect(converted.activation.cost).toBeUndefined();
+    expect(converted.activation.unchained).toEqual({ type: "nonaction", cost: 1 });
   });
 });

@@ -15,13 +15,13 @@ system:
       ability:
         critMult: 2
         critRange: 20
-      actionType: heal
+      actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       conditionals:
         N7o8P9q0R1s2T3u4:
           _id: N7o8P9q0R1s2T3u4
@@ -31,10 +31,6 @@ system:
               formula: 2 * @augments.dc
               target: charges
           name: DC
-      damage:
-        parts:
-          - formula: 1d8
-          - formula: 1d8
       duration:
         units: inst
       flags:

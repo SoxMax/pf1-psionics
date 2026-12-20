@@ -20,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       conditionals:
         Cf7HmBwKqT5rNs2V:
           _id: Cf7HmBwKqT5rNs2V
@@ -55,9 +55,6 @@ system:
               formula: 8 * @augments.fullIncorporeal
               target: charges
           name: Full Incorporeal
-      damage:
-        parts:
-          - formula: 1d6
       duration:
         units: round
         value: '1'

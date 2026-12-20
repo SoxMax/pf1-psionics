@@ -17,11 +17,13 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       damage:
         parts:
           - formula: 5d6
+            types:
+              - untyped
       name: Use
       powerAttack:
         critMultiplier: 1

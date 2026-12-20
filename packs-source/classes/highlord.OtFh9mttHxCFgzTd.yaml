@@ -7,11 +7,23 @@ name: Highlord
 system:
   armorProf:
     - hvy
-  bab: low
+  bab: med
   classSkills:
+    - autohypnosis
+    - bluff
+    - craft
+    - diplomacy
+    - heal
+    - intimidate
     - knowledge.nobility
     - knowledge.psionics
     - knowledge.religion
+    - perception
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - useMagicDevice
   description:
     value: >-
       </p><p>There are those who are meant to serve, and those who are meant to
@@ -54,8 +66,8 @@ system:
       Knowledge (Religion) (Int), Perception (Wis), Profession (Wis), Ride
       (Dex), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha).
       </p><p><b>Skill Ranks per level:</b> 4 + Int modifier </p>
-  hd: 6
-  hp: 6
+  hd: 8
+  hp: 8
   level: 1
   links:
     supplements:
@@ -92,7 +104,7 @@ system:
       value: low
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2010-01-01'
       pages: 2–6

@@ -5,9 +5,18 @@ _stats:
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Psychic Warrior
 system:
-  bab: low
+  bab: med
   classSkills:
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
     - knowledge.psionics
+    - perception
+    - profession
+    - ride
+    - spellcraft
+    - swim
   description:
     value: >-
       </p><p><span class="va-quotation-text"><i>Where the psion spends his days
@@ -27,8 +36,8 @@ system:
       (Str), Craft (Int), Knowledge (psionics) (Int), Perception (Wis),
       Profession (Wis), Ride (Dex), Spellcraft (Int), and Swim (Str).
       </p><p><b>Skill Ranks at each Level: </b>4 + Int modifier. </p>
-  hd: 6
-  hp: 6
+  hd: 8
+  hp: 8
   level: 1
   links:
     supplements:
@@ -61,7 +70,7 @@ system:
       value: low
     will:
       value: low
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2010-08-01'
       pages: 25–27

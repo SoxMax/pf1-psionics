@@ -5,9 +5,18 @@ _stats:
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Soulknife
 system:
-  bab: low
+  bab: high
   classSkills:
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
+    - intimidate
     - knowledge.psionics
+    - perception
+    - profession
+    - stealth
+    - swim
   description:
     value: >-
       </p> <table class="wikitable"> <tbody><tr> <td><b>Editor's Note:</b> It is
@@ -37,8 +46,8 @@ system:
       Autohypnosis (Wis), Climb (Str), Craft (Int), Intimidate (Cha), Knowledge
       (psionics) (Int), Perception (Wis), Profession (Wis), Stealth (Dex), and
       Swim (Str). </p><p><b>Skill Ranks per Level: </b>4 + Int modifier </p>
-  hd: 6
-  hp: 6
+  hd: 10
+  hp: 10
   level: 1
   links:
     supplements:
@@ -69,7 +78,7 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2010-08-01'
       pages: 28–33

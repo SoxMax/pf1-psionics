@@ -5,10 +5,20 @@ _stats:
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Aegis
 system:
-  bab: low
+  bab: high
   classSkills:
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
+    - fly
+    - intimidate
     - knowledge.engineering
     - knowledge.psionics
+    - profession
+    - spellcraft
+    - swim
+    - useMagicDevice
   description:
     value: >-
       </p><p>While the shaper is the master of manipulating ectoplasm and
@@ -26,8 +36,8 @@ system:
       (Psionics) (Int), Profession (Wis), Spellcraft (Int), Swim (Str), and Use
       Magic Device (Cha). </p><p><b>Skill Ranks per Level:</b> 4 + Int modifier.
       </p>
-  hd: 6
-  hp: 6
+  hd: 10
+  hp: 10
   level: 1
   links:
     supplements:
@@ -60,7 +70,7 @@ system:
       value: low
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2012-07-23'
       pages: 27–31

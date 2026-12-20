@@ -17,8 +17,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       conditionals:
         P7q8R9s0T1u2V3w4:
           _id: P7q8R9s0T1u2V3w4
@@ -28,9 +28,6 @@ system:
               formula: 2 * @augments.targets
               target: charges
           name: Targets
-      damage:
-        parts:
-          - formula: 1d8
       duration:
         concentration: true
         units: conc

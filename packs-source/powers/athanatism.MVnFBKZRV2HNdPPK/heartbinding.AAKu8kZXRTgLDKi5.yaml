@@ -21,7 +21,7 @@ system:
         type: minute
         unchained:
           cost: 1
-          type: nonaction
+          type: minute
       conditionals:
         Pv4JcKnMwB7rHt2F:
           _id: Pv4JcKnMwB7rHt2F
@@ -33,8 +33,9 @@ system:
           name: Heartburst Heal
       damage:
         parts:
-          - formula: 3d8
-          - formula: 3d8
+          - formula: (3 * @augments.heartburstHeal)d8 + min(@cl, 25) * @augments.heartburstHeal
+            types:
+              - untyped
       duration:
         dismiss: true
         units: hour

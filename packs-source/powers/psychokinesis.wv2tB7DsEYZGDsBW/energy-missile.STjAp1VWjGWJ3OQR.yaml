@@ -20,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       conditionals:
@@ -80,8 +80,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       conditionals:
@@ -139,8 +139,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       conditionals:
@@ -156,7 +156,7 @@ system:
         parts:
           - formula: (3+@augments.damage)d6+(3+@augments.damage)
             types:
-              - cold
+              - fire
       description: <p>A missile of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
@@ -196,8 +196,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       conditionals:

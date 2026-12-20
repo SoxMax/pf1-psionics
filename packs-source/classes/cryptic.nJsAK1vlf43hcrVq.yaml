@@ -7,7 +7,37 @@ name: Cryptic
 system:
   armorProf:
     - lgt
-  bab: low
+  bab: med
+  classSkills:
+    - acrobatics
+    - appraise
+    - autohypnosis
+    - climb
+    - craft
+    - disableDevice
+    - disguise
+    - escapeArtist
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.psionics
+    - knowledge.religion
+    - linguistics
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - stealth
+    - swim
+    - useMagicDevice
   description:
     value: >-
       </p><p>The very fabric of the world is visible through the eyes of the
@@ -31,8 +61,8 @@ system:
       (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex),
       Spellcraft (Int), Stealth (Dex), Swim (Str), and Use Magic Device(Cha).
       </p><p><b>Skill Ranks per Level</b>: 4 + Int modifier. </p>
-  hd: 6
-  hp: 6
+  hd: 8
+  hp: 8
   level: 1
   links:
     supplements:
@@ -75,7 +105,7 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2012-07-23'
       pages: 36–42
