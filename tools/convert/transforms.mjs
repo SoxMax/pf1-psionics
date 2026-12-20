@@ -434,6 +434,24 @@ function convertActions(actions, docId, warn) {
 }
 
 /**
+ * Unchained Action Economy equivalent of a standard activation, as PF1's own
+ * core spells map them: standard -> action (2), round/full N -> action (3N),
+ * swift/move -> action (1), immediate -> reaction; the rest keep type and cost.
+ * @param {{type?: string, cost?: number}} activation
+ * @returns {{type: string, cost: number}}
+ */
+export function unchainedActivation(activation) {
+  const type = activation?.type;
+  const cost = activation?.cost || 1;
+  if (type === "standard") return { type: "action", cost: 2 };
+  if (type === "round" || type === "full") return { type: "action", cost: 3 * cost };
+  if (type === "swift" || type === "move") return { type: "action", cost: 1 };
+  if (type === "immediate") return { type: "reaction", cost: 1 };
+  if (type === "free") return { type: "free", cost: 1 };
+  return { type: type ?? "nonaction", cost };
+}
+
+/**
  * One action, PF1 v12 shape. `action` is already a private copy.
  * @param {any} action
  * @param {string} docId
@@ -441,6 +459,14 @@ function convertActions(actions, docId, warn) {
  * @returns {any}
  */
 function convertAction(action, docId, warn) {
+  // Activation: PF1 key is `full` (not fullRound), cost minimum is 1, then derive unchained
+  if (action.activation) {
+    const activation = action.activation;
+    if (activation.type === "fullRound") activation.type = "full";
+    if (activation.cost === 0) delete activation.cost;
+    activation.unchained = unchainedActivation(activation);
+  }
+
   // Uses (Action.migrateData)
   if (action.uses) {
     const uses = action.uses;
