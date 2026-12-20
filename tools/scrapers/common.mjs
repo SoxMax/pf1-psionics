@@ -164,7 +164,7 @@ const MODULE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 let buffUuidCache = null;
 
 /**
- * Buff name -> compendium UUID, read from packs-source/buffs. Needed to rewrite @PsionicApply links.
+ * Buff name -> compendium UUID, read from packs-source/buffs (all subfolders). Used to write @Apply links by exact name.
  *
  * @param {string} [rootDir] - Module root
  * @returns {Record<string, string>}
@@ -174,7 +174,7 @@ export function loadBuffUuidsByName(rootDir = MODULE_ROOT) {
   const result = {};
   const buffsDir = join(rootDir, 'packs-source', 'buffs');
   if (fs.existsSync(buffsDir)) {
-    for (const file of fs.readdirSync(buffsDir)) {
+    for (const file of fs.readdirSync(buffsDir, { recursive: true })) {
       if (!file.endsWith('.yaml')) continue;
       const doc = yaml.load(fs.readFileSync(join(buffsDir, file), 'utf8'));
       if (doc?.type === 'buff') result[doc.name] = `Compendium.pf1-psionics.buffs.Item.${doc._id}`;

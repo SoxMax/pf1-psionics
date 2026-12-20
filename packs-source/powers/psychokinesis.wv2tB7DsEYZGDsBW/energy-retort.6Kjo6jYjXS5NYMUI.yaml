@@ -41,7 +41,7 @@ system:
           - +2 vs power resistance
         footer:
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=0]
+            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -83,7 +83,7 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=0]
+            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -128,7 +128,7 @@ system:
           - Ignores hardness
         footer:
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=0]
+            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -194,7 +194,7 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.Ha0tSxV2cW7xQa4Y;level=@cl;dFlags.augmentBonus=@augments.duration]
+            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

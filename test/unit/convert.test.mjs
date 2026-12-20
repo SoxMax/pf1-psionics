@@ -282,11 +282,11 @@ describe("convertPower: item fields", () => {
 });
 
 describe("links", () => {
-  it("@PsionicApply -> @Apply with the buff UUID and the options text unchanged", () => {
+  it("@PsionicApply -> @Apply with the buff name and the options text unchanged", () => {
     const { doc } = convertPower(load("expansion-karaks-power"), ctx);
     const footer = actionsOf(doc)[0].notes.footer[0];
     expect(footer).toBe(
-      "@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration, 10, 1)]",
+      "@Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration, 10, 1)]",
     );
   });
 
@@ -297,10 +297,11 @@ describe("links", () => {
     expect(warnings).toEqual([expect.stringMatching(/^apply-unresolved:.*Nope/)]);
   });
 
-  it("native @Apply naming one of our buffs gets the UUID; other native links stay", () => {
-    expect(rewriteLinks("@Apply[Expansion, Karak's;level=@cl]", ctx, [])).toBe(
-      "@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw;level=@cl]",
+  it("native @Apply to one of our buffs, by UUID or any-case name, gets its exact name; other native links stay", () => {
+    expect(rewriteLinks("@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw;level=@cl]", ctx, [])).toBe(
+      "@Apply[Expansion, Karak's;level=@cl]",
     );
+    expect(rewriteLinks("@Apply[expansion, karak's;level=@cl]", ctx, [])).toBe("@Apply[Expansion, Karak's;level=@cl]");
     const warnings = [];
     expect(rewriteLinks("@Apply[Haste;level=@cl]", ctx, warnings)).toBe("@Apply[Haste;level=@cl]");
     expect(rewriteLinks("@Apply[Compendium.pf1.buffs.Item.abc]", ctx, warnings)).toBe("@Apply[Compendium.pf1.buffs.Item.abc]");
@@ -308,9 +309,7 @@ describe("links", () => {
   });
 
   it("keeps the label of an @PsionicApply", () => {
-    expect(rewriteLinks("@PsionicApply[Expansion, Karak's]{Grow}", ctx, [])).toBe(
-      "@Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw]{Grow}",
-    );
+    expect(rewriteLinks("@PsionicApply[Expansion, Karak's]{Grow}", ctx, [])).toBe("@Apply[Expansion, Karak's]{Grow}");
   });
 
   it("@PsionicCondition -> @Condition", () => {

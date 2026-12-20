@@ -42,7 +42,9 @@ Augments are made with the **New Augment** button, not by converting a plain con
    formulas with the tag: for example damage `(@augments.<tag>)d6`, or a DC modifier
    `@augments.<tag>`. Duration, range and notes can reference `@augments.<tag>` too.
 4. In notes, an `@Apply` link can hand counts to a buff:
-   `@Apply[<buff uuid>;level=@cl;dFlags.augmentBonus=@augments.<tag>]`.
+   `@Apply[<buff name>;level=@cl;dFlags.augmentBonus=@augments.<tag>]`, e.g.
+   `@Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify]`. PF1 finds the buff by
+   exact name: world items first, then world, module and system compendiums.
 
 When the power is used, the use dialog shows a counter for each augment, and the total cost is added
 to the power's power point cost.

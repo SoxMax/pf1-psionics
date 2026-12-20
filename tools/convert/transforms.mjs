@@ -40,8 +40,8 @@ export const SPELL_DESCRIPTOR_KEYS = [
 
 /**
  * @typedef {object} ConvertContext
- * @property {Record<string, string> | Map<string, string>} [buffUuidsByName] Buff name -> UUID
- *   (`Compendium.pf1-psionics.buffs.Item.<id>`), for `@PsionicApply` links
+ * @property {Record<string, string> | Map<string, string>} [buffUuidsByName] Our buffs: name -> UUID
+ *   (`Compendium.pf1-psionics.buffs.Item.<id>`). `@Apply` links to them are written by name
  * @property {string[]} [subdisciplineKeys] Defaults to SUBDISCIPLINE_KEYS
  * @property {string[]} [descriptorKeys] Defaults to SPELL_DESCRIPTOR_KEYS
  */
@@ -177,25 +177,28 @@ const PSIONIC_CONDITION = /@PsionicCondition\[(?<condition>\w+)(?:;(?<options>.*
 const PSIONIC_BROWSE = /@PsionicBrowse\[(?<category>\w+)(?:;(?<options>.*?))?](?:\{(?<label>.*?)})?/g;
 
 /**
+ * Our buff's exact name for a link target: a buff name (any case) or our buff's UUID.
  * @param {ConvertContext["buffUuidsByName"]} table
- * @param {string} name
+ * @param {string} ident
  * @returns {string | undefined}
  */
-function lookupBuff(table, name) {
+function lookupBuffName(table, ident) {
   if (!table) return undefined;
   const entries = table instanceof Map ? [...table.entries()] : Object.entries(table);
-  const exact = entries.find(([key]) => key === name);
-  if (exact) return exact[1];
-  const lower = name.toLowerCase();
-  return entries.find(([key]) => key.toLowerCase() === lower)?.[1];
+  const exact = entries.find(([name, uuid]) => name === ident || uuid === ident);
+  if (exact) return exact[0];
+  const lower = ident.toLowerCase();
+  return entries.find(([name]) => name.toLowerCase() === lower)?.[0];
 }
 
 /**
  * Rewrite 0.x psionic enricher links to PF1 v12 native ones:
- * - `@PsionicApply[<buff name>;opts]{label}` -> `@Apply[<buff uuid>;opts]{label}` (options text kept
- *   verbatim, camelCase `dFlags.*` included). Unknown buff names are left as they are, with a warning.
- * - native `@Apply[<buff name>...]` naming one of our buffs gets the UUID too (PF1 resolves names
- *   through the world items first); other native `@Apply` links are left alone
+ * - `@PsionicApply[<buff name>;opts]{label}` -> `@Apply[<buff name>;opts]{label}` with our buff's exact
+ *   name (options text kept verbatim, camelCase `dFlags.*` included). Unknown buff names are left as
+ *   they are, with a warning.
+ * - native `@Apply[<our buff's name or UUID>...]` gets our buff's exact name too (PF1 resolves names
+ *   through the world items, then world, module and system packs); other native `@Apply` links are
+ *   left alone
  * - `@PsionicCondition[...]` -> `@Condition[...]` (same option syntax as PF1's enricher)
  * - `@PsionicBrowse[...]{label}` -> `@Browse[...]{label}`, with stray `[`/`]` removed from the label
  * @param {string} text
@@ -207,16 +210,15 @@ export function rewriteLinks(text, ctx = {}, warnings = []) {
   if (typeof text !== "string" || !/@Psionic|@Apply\[/.test(text)) return text;
 
   text = text.replaceAll(APPLY, (match, psionic, ident, options, label) => {
-    const name = ident.trim();
-    const isUuid = /^(Compendium|Item)\./.test(name);
-    const uuid = isUuid ? name : lookupBuff(ctx.buffUuidsByName, name);
-    if (!uuid) {
-      if (psionic) warnings.push(`apply-unresolved: ${name}`);
+    const target = ident.trim();
+    const name = lookupBuffName(ctx.buffUuidsByName, target);
+    if (!name) {
+      if (psionic) warnings.push(`apply-unresolved: ${target}`);
       return match;
     }
     const optionText = options !== undefined ? `;${options}` : "";
     const labelText = label !== undefined ? `{${label}}` : "";
-    return `@Apply[${uuid}${optionText}]${labelText}`;
+    return `@Apply[${name}${optionText}]${labelText}`;
   });
 
   text = text.replaceAll(PSIONIC_CONDITION, (match) => match.replace("@PsionicCondition[", "@Condition["));
