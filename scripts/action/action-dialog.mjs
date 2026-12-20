@@ -35,6 +35,55 @@ export function onRenderActionDialog(app, element) {
   injectPowerPointOffset(app, element);
   bindLevelOffsets(app, element);
   relabelSpellOptions(element);
+  showPowerPointTotal(app, element).catch((err) => console.error(`${MODULE_ID} | Failed to show the PP total`, err));
+}
+
+/**
+ * The PP the use will cost, as PF1 will charge it after the dialog (`prepareChargeCost` after
+ * `handleConditionals`): the action's charge cost + `chargeCostBonus` (base + PP offset) + the
+ * `charges` modifiers of the enabled conditionals, augments with their current counts. A preview:
+ * a cost override set later (`shared.cost`, e.g. by a script call) is not known here.
+ * @param {any} app PF1 ActionDialog
+ * @returns {Promise<number>}
+ */
+export async function previewPowerPointCost(app) {
+  const rollData = app.rollData;
+  const baseRoll = await app.action.getChargeCost({ rollData });
+  let cost = (baseRoll?.total ?? 0) + (rollData.chargeCostBonus ?? 0);
+  for (const { enabled, conditional } of Object.values(app.conditionals)) {
+    if (!enabled) continue;
+    for (const modifier of conditional.modifiers) {
+      if (modifier.target !== "charges") continue;
+      cost += RollPF.safeRollSync(modifier.formula, rollData).total ?? 0;
+    }
+  }
+  return Math.max(0, cost);
+}
+
+/**
+ * "Total: 5 PP (12 available)" under the PP offset input, refreshed on every render (PF1
+ * re-renders `main` after each input change). Marked `over` when the use would be refused: more
+ * than the available PP or than the manifester level.
+ * @param {any} app
+ * @param {HTMLElement} element
+ */
+async function showPowerPointTotal(app, element) {
+  if (app.item.system.atWill) return;
+  const anchor = element.querySelector("input.psionics-pp-offset")?.closest(".form-group");
+  if (!anchor) return;
+
+  const cost = await previewPowerPointCost(app);
+  const available = app.actor?.psionics?.powerPoints.available ?? 0;
+  const manifesterLevel = app.rollData.cl ?? 0;
+
+  let line = /** @type {HTMLElement | null} */ (element.querySelector(".psionics-pp-total"));
+  if (!line) {
+    line = document.createElement("p");
+    line.classList.add("psionics-pp-total");
+    anchor.after(line);
+  }
+  line.textContent = game.i18n.format("PF1-Psionics.PowerPoints.Total", { cost, available });
+  line.classList.toggle("over", cost > available || cost > manifesterLevel);
 }
 
 /**

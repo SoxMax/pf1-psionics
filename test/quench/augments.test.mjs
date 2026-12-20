@@ -438,6 +438,32 @@ export function registerAugmentTests(quench) {
           return { rolled, off: () => { for (const [kind, id] of ids) Hooks.off(/** @type {any} */ (`pf1.roll.${kind}.configure`), id); } };
         };
 
+        it("the use dialog shows the total PP cost, updated with the augment counter", async function () {
+          this.timeout(20000);
+          const actor = await psionActor();
+          const item = await energyRay(actor);
+          const [app, usePromise] = await openDialog(item);
+          const total = () => app.element.querySelector(".psionics-pp-total");
+          const counter = () => app.element.querySelector(`input[name="conditionals.${AUGMENT_ID}"]`);
+          try {
+            await waitFor(() => total()?.textContent === "Total: 1 PP (20 available)");
+            assert.isFalse(total().classList.contains("over"));
+
+            setInput(await waitFor(counter), "3");
+            await waitFor(() => total()?.textContent === "Total: 4 PP (20 available)");
+            assert.isFalse(total().classList.contains("over"));
+
+            // 1 + 5 PP is above manifester level 5: the use would be refused
+            setInput(await waitFor(counter), "5");
+            await waitFor(() => total()?.textContent === "Total: 6 PP (20 available)");
+            assert.isTrue(total().classList.contains("over"));
+          }
+          finally {
+            await app.close();
+            await usePromise;
+          }
+        });
+
         it("the use dialog shows the CL/SL offsets and the concentration and CL check options", async function () {
           this.timeout(20000);
           const actor = await psionActor();
