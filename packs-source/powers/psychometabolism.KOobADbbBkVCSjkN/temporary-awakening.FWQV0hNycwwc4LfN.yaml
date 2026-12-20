@@ -33,7 +33,7 @@ system:
           modifiers:
             WgkEgisOz2o8InPo:
               _id: WgkEgisOz2o8InPo
-              formula: 4 * @augments.ndlevelPower
+              formula: 4 * @augments.secondLevelPower
               target: charges
           name: 2nd-Level Power
       duration:
@@ -64,7 +64,7 @@ system:
                   power for the duration)
               maxUses: 1
               requiresFocus: false
-              tag: ndlevelPower
+              tag: secondLevelPower
       name: Use
       powerAttack:
         critMultiplier: 1

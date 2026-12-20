@@ -1,0 +1,46 @@
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import yaml from "js-yaml";
+import { createTag } from "../../tools/convert/transforms.mjs";
+
+const POWERS = path.join(import.meta.dirname, "../../packs-source/powers");
+
+function* powerFiles(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) yield* powerFiles(file);
+    else if (file.endsWith(".yaml")) yield file;
+  }
+}
+
+/** Augment tags as the runtime resolves them (scripts/action/augments.mjs getAugments). */
+function definedTags(power) {
+  const tags = new Set();
+  for (const action of Object.values(power.system?.actions ?? {})) {
+    const stored = action.flags?.["pf1-psionics"]?.augments ?? {};
+    for (const [conditionalId, data] of Object.entries(stored)) {
+      const conditional = action.conditionals?.[conditionalId];
+      if (!conditional) continue;
+      tags.add(data.tag || createTag(conditional.name));
+    }
+  }
+  return tags;
+}
+
+describe("power augment references", () => {
+  it("every @augments.<tag> resolves to an augment tag defined on the same power", () => {
+    const failures = [];
+    for (const file of powerFiles(POWERS)) {
+      const text = fs.readFileSync(file, "utf8");
+      const used = new Set([...text.matchAll(/@augments\.([A-Za-z0-9_]+)/g)].map((match) => match[1]));
+      if (used.size === 0) continue;
+      const power = yaml.load(text);
+      const defined = definedTags(power);
+      for (const tag of used) {
+        if (!defined.has(tag)) failures.push(`${power.name}: @augments.${tag} (defined: ${[...defined].join(", ") || "none"})`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+});
