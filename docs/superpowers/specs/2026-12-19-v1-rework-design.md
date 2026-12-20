@@ -422,9 +422,11 @@ Content usage: 106 `@PsionicApply` links (86 with `level=`, 54 `dFlags.augmentBo
 
 - Ship a `skills` compendium with `skill` items: Knowledge (Psionics) as `grouping: knowledge,
   identifier: psionics` (id `knowledge.psionics`) and Autohypnosis (`autohypnosis`), with journal
-  references to the rules pack. Register the pack in PF1's skill sources (setting
-  `pf1.skills.packs`, done once on ready by GM if absent, or documented as a setting step — builder
-  picks after checking how PF1 expects modules to add skill packs).
+  references to the rules pack. Offer the pack through PF1's skill presets: add
+  `pf1.config.skillPresets.psionicsCore` (`pf1.skills-core` + our pack) and `psionicsBackground`
+  (core + background + our pack, `background`/`sets` on) at init; no consolidated variant. The GM
+  picks one in Skill Preset Configuration or the campaign setup wizard (PF1's "Custom" preset also
+  lists the pack). The module never writes `pf1.skills`; a one-time GM notice points at the menu.
 - All pack data referencing `kps`/`ahp` (class skills, change targets, notes, formulas) is rewritten
   to the new ids. Old 3-letter PF1 skill ids in our packs are rewritten using PF1's
   `OLD_SKILL_DATA` map.
@@ -660,12 +662,14 @@ tab shown when manifester or PP or focus exists; manifesters created via class s
 aliased to SR; Vitest limited to pure logic, Quench as main suite; `durationMultiplier`/`damageMult`
 augment effects dropped.
 
+Post-1.0-rework (2026-12-20, user): skills pack offered through PF1 skill presets instead of the
+module editing `pf1.skills` itself.
+
 ## Left to the builder
 
 - Exact file layout (above is a suggestion).
 - `ManifesterModel` base class (`BaseItemModel` vs `TypeDataModel`).
 - Augment editing UI details (the PP-cost mechanism was decided by the spike: `charges` modifier).
-- How the skills pack gets into PF1's skill sources.
 - Whether the conversion script stays in `tools/` after 1.0.
 - Template/CSS details, as long as they reuse PF1 partials/actions where possible.
 - Order of phases in the plan, provided the module loads at each committed step.

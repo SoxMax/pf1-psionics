@@ -1,33 +1,39 @@
 import { MODULE_ID } from "./const.mjs";
 
 const SKILLS_PACK = `${MODULE_ID}.skills`;
-const ADDED_SETTING = "skillsPackAdded";
+const NOTICE_SETTING = "skillsNoticeShown";
 
 /**
- * Put the module's skills pack (Knowledge (Psionics), Autohypnosis) into PF1's skill sources.
+ * Offer the module's skills pack (Knowledge (Psionics), Autohypnosis) through PF1's skill presets.
  *
- * PF1 v12 builds actor skills and its skill cache from the packs in the world setting
- * `pf1.skills` (`packs`), which a GM edits in System Settings > Skill Presets. Modules have no
- * other hook into that list, so on the first ready as GM the pack is added to the setting once.
- * A hidden world setting remembers that, so a GM who later removes the pack keeps it removed.
+ * PF1 v12 builds actor skills from the packs in the world setting `pf1.skills`. The GM picks
+ * them in System Settings > Skill Presets (or the campaign setup wizard), both of which list
+ * `pf1.config.skillPresets`. So the module adds psionic variants of PF1's core and background
+ * presets and leaves the choice to the GM. The Skill Presets "Custom" option also lists this pack
+ * on its own, since PF1 offers every Item pack that holds skills.
  *
- * New characters then get both skills. Existing characters get them from PF1's character
- * settings (skills) dialog.
+ * The consolidated preset gets no psionic variant: it folds the Knowledge skills together, and
+ * Knowledge (Psionics) has no place there.
  *
- * PF1 regenerates its skill cache when the setting changes, but its cache function returns the
- * promise of the first build, so the new skills only show up after a reload, and until then
- * `pf1.utils.packs.skills` is left null (PF1 code reading it would throw). So the old cache is put
- * back and the GM is asked to reload, once per world.
+ * Disabling the module while a psionic preset is selected breaks PF1 skill loading (PF1 does not
+ * skip a missing pack) until the GM picks another preset. The notice and the README say so.
  *
- * Caveat: once the pack id is in PF1's `pf1.skills.packs` setting, disabling or
- * uninstalling this module breaks PF1 skill loading (PF1 calls getIndex on an
- * undefined pack) until the GM removes "pf1-psionics.skills" in PF1's Skill Presets.
- * The one-time reload prompt says so (`reloadPrompt`), as does the README.
- *
- * Call from `init`.
+ * Call from `init`, after PF1's init (PF1 localizes preset labels after init).
  */
 export function registerSkillsPack() {
-  /** @type {any} */ (game.settings).register(MODULE_ID, ADDED_SETTING, {
+  const presets = /** @type {Record<string, any>} */ (pf1.config.skillPresets);
+  presets.psionicsCore = {
+    label: "PF1-Psionics.Skills.Presets.Core",
+    packs: ["pf1.skills-core", SKILLS_PACK],
+  };
+  presets.psionicsBackground = {
+    label: "PF1-Psionics.Skills.Presets.Background",
+    packs: ["pf1.skills-core", "pf1.skills-background", SKILLS_PACK],
+    background: true,
+    sets: true,
+  };
+
+  /** @type {any} */ (game.settings).register(MODULE_ID, NOTICE_SETTING, {
     scope: "world",
     config: false,
     type: Boolean,
@@ -35,45 +41,26 @@ export function registerSkillsPack() {
   });
 
   Hooks.once("ready", () => {
-    addSkillsPack().catch((err) => console.error(`${MODULE_ID} | Failed to add ${SKILLS_PACK} to PF1 skill sources`, err));
+    noticeOnce().catch((err) => console.error(`${MODULE_ID} | Skills notice failed`, err));
   });
 }
 
-/** First ready as GM: add the pack to PF1's skill sources once, then ask for a reload. */
-async function addSkillsPack() {
+/** First ready as GM, when the pack is not in use yet: point the GM at Skill Presets, once per world. */
+async function noticeOnce() {
   if (!game.user.isGM) return;
   const settings = /** @type {any} */ (game.settings);
-  if (settings.get(MODULE_ID, ADDED_SETTING)) return;
+  if (settings.get(MODULE_ID, NOTICE_SETTING)) return;
 
-  const config = settings.get("pf1", "skills").toObject();
-  const missing = !config.packs.includes(SKILLS_PACK);
-  if (missing) {
-    config.packs.push(SKILLS_PACK);
-    await settings.set("pf1", "skills", config);
-    console.log(`${MODULE_ID} | Added ${SKILLS_PACK} to PF1 skill sources`);
-    // Connected non-GM clients' caches are nulled by the setting onChange and recover on reload.
-    pf1.utils.packs.skills ??= await pf1.utils.packs.generateSkillCache();
-  }
-  await settings.set(MODULE_ID, ADDED_SETTING, true);
-  if (missing) await reloadPrompt();
+  const inUse = settings.get("pf1", "skills").packs.has(SKILLS_PACK);
+  if (!inUse) showSkillsNotice();
+  await settings.set(MODULE_ID, NOTICE_SETTING, true);
 }
 
 /**
- * Foundry's world reload prompt (`SettingsConfig.reloadConfirm({world: true})`) plus the note on
- * removing the pack from Skill Presets before disabling or uninstalling the module.
- * @returns {Promise<boolean>} whether the GM chose to reload
+ * Tell the GM how to turn on the psionic skills, and how to turn them off before uninstalling.
+ * @returns {any} the notification
  */
-export async function reloadPrompt() {
-  const reload = await foundry.applications.api.DialogV2.confirm({
-    id: `${MODULE_ID}-skills-reload`,
-    modal: true,
-    window: { title: "SETTINGS.ReloadPromptTitle" },
-    position: { width: 440 },
-    content: `<p>${game.i18n.localize("SETTINGS.ReloadPromptBody")}</p>
-      <p>${game.i18n.localize("PF1-Psionics.Skills.UninstallNote")}</p>`,
-  });
-  if (!reload) return false;
-  if (game.user.can("SETTINGS_MODIFY")) game.socket.emit("reload");
-  foundry.utils.debouncedReload();
-  return true;
+export function showSkillsNotice() {
+  console.log(`${MODULE_ID} | Psionic skills not in PF1's skill packs; showing the Skill Presets notice`);
+  return ui.notifications.info("PF1-Psionics.Skills.Notice", { localize: true, permanent: true });
 }
