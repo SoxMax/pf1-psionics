@@ -22,11 +22,6 @@ system:
         unchained:
           cost: 2
           type: action
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - untyped
       duration:
         dismiss: true
         units: round

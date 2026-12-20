@@ -25,7 +25,9 @@ system:
         type: none
       damage:
         parts:
-          - formula: (1 + floor((@class.level - 1) / 3), 0)d6
+          - formula: (1 + floor((@class.level - 1) / 3))d6
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

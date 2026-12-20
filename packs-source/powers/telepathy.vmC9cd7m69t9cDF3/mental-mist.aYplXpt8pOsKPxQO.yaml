@@ -55,7 +55,7 @@ system:
           name: Wisdom Damage
       damage:
         parts:
-          - formula: 1d6
+          - formula: (@augments.mistDamage)d6
             types:
               - untyped
       duration:

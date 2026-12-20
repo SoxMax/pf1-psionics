@@ -28,11 +28,6 @@ system:
               formula: 1 * @augments.duration
               target: charges
           name: Duration
-      damage:
-        parts:
-          - formula: 2d8
-            types:
-              - bludgeoning
       duration:
         dismiss: true
         units: round

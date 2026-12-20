@@ -28,11 +28,6 @@ system:
               formula: 2 * @augments.familiarity
               target: charges
           name: Familiarity
-      damage:
-        parts:
-          - formula: 1d10
-            types:
-              - untyped
       duration:
         units: inst
       flags:

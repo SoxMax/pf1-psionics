@@ -15,21 +15,13 @@ system:
       ability:
         critMult: 2
         critRange: 20
-      actionType: heal
+      actionType: other
       activation:
         cost: 1
         type: round
         unchained:
           cost: 3
           type: action
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - untyped
-          - formula: 1d6
-            types:
-              - untyped
       duration:
         dismiss: true
         units: minute

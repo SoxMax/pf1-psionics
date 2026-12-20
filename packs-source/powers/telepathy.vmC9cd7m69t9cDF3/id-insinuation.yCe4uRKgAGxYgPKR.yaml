@@ -28,11 +28,6 @@ system:
               formula: 2 * @augments.targets
               target: charges
           name: Targets
-      damage:
-        parts:
-          - formula: 1d8
-            types:
-              - untyped
       duration:
         concentration: true
         units: conc

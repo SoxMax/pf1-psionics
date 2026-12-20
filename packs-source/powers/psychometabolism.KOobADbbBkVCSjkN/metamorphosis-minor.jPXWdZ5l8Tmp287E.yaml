@@ -30,13 +30,6 @@ system:
               formula: 2 * @augments.amplify
               target: charges
           name: Amplify
-      damage:
-        parts:
-          - formula: 1d8
-            types:
-              - slashing
-              - piercing
-              - bludgeoning
       duration:
         dismiss: true
         units: minute

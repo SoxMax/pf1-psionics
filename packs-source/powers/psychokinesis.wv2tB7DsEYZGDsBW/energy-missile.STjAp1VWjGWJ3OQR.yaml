@@ -156,7 +156,7 @@ system:
         parts:
           - formula: (3+@augments.damage)d6+(3+@augments.damage)
             types:
-              - cold
+              - fire
       description: <p>A missile of this energy type deals +1 point of damage per die.</p>
       duration:
         units: inst
