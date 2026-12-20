@@ -31,7 +31,7 @@ system:
       type: untyped
     wQ6lK0Ix:
       _id: wQ6lK0Ix
-      formula: '-1'
+      formula: '-(1 + @item.dFlags.augmentBonus)'
       operator: add
       priority: 0
       target: size
@@ -60,18 +60,19 @@ system:
       augmentDuration: '1'
   hideFromToken: false
   level: 1
-  scriptCalls:
-    wCqjXZDC:
-      _id: wCqjXZDC
-      category: toggle
-      hidden: false
-      img: null
-      name: ''
-      type: macro
-      value: Compendium.pf1-psionics.macros.Macro.EMcVphS3WmIn5MFX
   showInQuickbar: false
   sources:
-    - id: PZO1110
-      pages: 330, 331
+    - date: '2010-08-01'
+      pages: '87'
+      publisher: Dreamscarred Press
+      title: Psionics Unleashed
+    - date: '2013-12-24'
+      pages: '173'
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
+    - date: '2010-01-01'
+      pages: '33'
+      publisher: Dreamscarred Press
+      title: 'Psionics Augmented: Mythic Psionics'
   subType: spell
 type: buff
