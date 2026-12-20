@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../const.mjs";
-import { getAugments } from "./augments.mjs";
+import { getAugments, chargesFormula, isGeneratedCharges, uniqueAugmentName } from "./augments.mjs";
 
 const POWER_TYPE = `${MODULE_ID}.power`;
 const PANEL_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-panel.hbs`;
@@ -10,9 +10,8 @@ const PANEL_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-panel.hbs`
  * Every augment conditional on a power gets a panel with its psionic metadata. "New Augment" creates
  * the conditional, its metadata and its `charges` modifier in one `action.update()`.
  *
- * Tag strategy: the roll data key (`@augments.<tag>`) is stored in the metadata at creation, so
- * renaming the conditional never breaks the formulas that mention it. Tags are made unique at
- * creation; hand-edited duplicates get a warning in the panel.
+ * The roll data key (`@augments.<tag>`) comes from the conditional name (see augments.mjs). New
+ * augments get a name whose key is unique; duplicates made by hand get a warning in the panel.
  *
  * Deleting a conditional goes through PF1's own handler, so orphaned metadata is removed on the
  * next sheet render (`pruneOrphans`) rather than by wrapping PF1 code. `getAugments()` ignores
@@ -111,7 +110,7 @@ async function injectPanels(app, element) {
       effectNotes: augment.effectNotes.join("\n"),
       footerNotes: augment.footerNotes.join("\n"),
       duplicate,
-      formulaMismatch: !chargesFormulaMatches(augment),
+      formulaMismatch: !isGeneratedCharges(findCharges(augment)?.formula, augment.cost, augment.tag),
     });
     if (row.querySelector(".psionics-augment-panel")) continue; // a concurrent render got there first
 
@@ -133,7 +132,9 @@ async function injectPanels(app, element) {
  * @param {any} action
  */
 export async function addAugment(action) {
-  const tag = uniqueTag(action, game.i18n.localize("PF1-Psionics.Augments.New"));
+  const takenTags = new Set(getAugments(action).map((augment) => augment.tag));
+  const name = uniqueAugmentName(game.i18n.localize("PF1-Psionics.Augments.New"), takenTags, pf1.utils.createTag);
+  const tag = pf1.utils.createTag(name);
   const id = foundry.utils.randomID(16);
   const modifierId = foundry.utils.randomID(16);
   console.log(`${MODULE_ID} | New augment ${id} (@augments.${tag}) on action ${action.id}`);
@@ -142,39 +143,16 @@ export async function addAugment(action) {
     conditionals: {
       [id]: {
         _id: id,
-        name: game.i18n.localize("PF1-Psionics.Augments.New"),
+        name,
         modifiers: { [modifierId]: { _id: modifierId, target: "charges", formula: chargesFormula(1, tag) } },
       },
     },
     flags: {
       [MODULE_ID]: {
-        augments: { [id]: { cost: 1, maxUses: null, requiresFocus: false, effectNotes: [], footerNotes: [], tag } },
+        augments: { [id]: { cost: 1, maxUses: null, requiresFocus: false, effectNotes: [], footerNotes: [] } },
       },
     },
   });
-}
-
-/**
- * @param {number} cost
- * @param {string} tag
- * @returns {string}
- */
-export function chargesFormula(cost, tag) {
-  return `${cost} * @augments.${tag}`;
-}
-
-/**
- * A tag from `name` that no augment of the action uses yet.
- * @param {any} action
- * @param {string} name
- * @returns {string}
- */
-function uniqueTag(action, name) {
-  const taken = new Set(getAugments(action).map((augment) => augment.tag));
-  const base = pf1.utils.createTag(name);
-  let tag = base;
-  for (let n = 2; taken.has(tag); n++) tag = `${base}${n}`;
-  return tag;
 }
 
 /**
@@ -212,8 +190,6 @@ async function onPanelChange(action, id, input) {
       return;
   }
 
-  // Pin the tag so a metadata entry made without one keeps its roll data key
-  meta.tag = augment.tag;
   await action.update({ ...update, flags: { [MODULE_ID]: { augments: { [id]: meta } } } });
 }
 
@@ -227,21 +203,9 @@ function findCharges(augment) {
 }
 
 /**
- * Whether the charges formula is exactly "cost * augments.tag" in chargesFormula form (whitespace aside).
- * @param {import("./augments.mjs").Augment} augment
- * @returns {boolean}
- */
-export function chargesFormulaMatches(augment) {
-  const formula = findCharges(augment)?.formula;
-  if (typeof formula !== "string") return false;
-  const strip = (/** @type {string} */ text) => text.replace(/\s+/g, "");
-  return strip(formula) === strip(chargesFormula(augment.cost, augment.tag));
-}
-
-/**
- * The conditional update for a new cost. Only a formula still in the generated shape
- * "number * augments.tag" (see chargesFormula) gets its number replaced; a customized formula is left alone (the
- * panel warns about it). A conditional without a `charges` modifier gets one.
+ * The conditional update for a new cost. Only the generated formula (`chargesFormula`) is rewritten;
+ * a customized formula is left alone (the panel warns about it). A conditional without a `charges`
+ * modifier gets one.
  * @param {any} action
  * @param {import("./augments.mjs").Augment} augment
  * @param {number} cost
@@ -255,12 +219,9 @@ function chargesUpdate(action, augment, cost) {
     return { conditionals: { [augment.id]: { modifiers: { [modifierId]: modifier } } } };
   }
 
-  const tag = augment.tag.replace(/[^\w]/g, "\\$&");
-  const generated = new RegExp(`^(\\s*)\\d+(?:\\.\\d+)?(\\s*\\*\\s*@augments\\.${tag}\\s*)$`);
-  const formula = String(charges.formula ?? "");
-  if (!generated.test(formula)) return {};
-  const replaced = formula.replace(generated, `$1${cost}$2`);
-  return { conditionals: { [augment.id]: { modifiers: { [charges.id]: { formula: replaced } } } } };
+  if (!isGeneratedCharges(charges.formula, augment.cost, augment.tag)) return {};
+  const formula = chargesFormula(cost, augment.tag);
+  return { conditionals: { [augment.id]: { modifiers: { [charges.id]: { formula } } } } };
 }
 
 /**

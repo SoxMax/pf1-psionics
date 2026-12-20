@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { augmentTotals, clampAugmentCount } from "../../scripts/action/augments.mjs";
+import { augmentTotals, clampAugmentCount, isGeneratedCharges, uniqueAugmentName } from "../../scripts/action/augments.mjs";
+import { createTag } from "../../tools/convert/transforms.mjs";
 
 describe("augmentTotals", () => {
   const augments = [
@@ -40,5 +41,41 @@ describe("clampAugmentCount", () => {
     expect(clampAugmentCount(NaN, 3)).toBe(0);
     expect(clampAugmentCount("x", 3)).toBe(0);
     expect(clampAugmentCount(2.7, null)).toBe(2);
+  });
+});
+
+describe("isGeneratedCharges", () => {
+  it("matches the generated formula for the cost and key", () => {
+    expect(isGeneratedCharges("2 * @augments.damage", 2, "damage")).toBe(true);
+  });
+
+  it("ignores whitespace", () => {
+    expect(isGeneratedCharges("2*@augments.damage", 2, "damage")).toBe(true);
+  });
+
+  it("rejects a different cost", () => {
+    expect(isGeneratedCharges("3 * @augments.damage", 2, "damage")).toBe(false);
+  });
+
+  it("rejects a customized formula", () => {
+    expect(isGeneratedCharges("2 * @augments.damage + 1", 2, "damage")).toBe(false);
+  });
+
+  it("rejects a missing formula", () => {
+    expect(isGeneratedCharges(undefined, 2, "damage")).toBe(false);
+  });
+});
+
+describe("uniqueAugmentName", () => {
+  it("keeps the name when its key is free", () => {
+    expect(uniqueAugmentName("New Augment", new Set(), createTag)).toBe("New Augment");
+  });
+
+  it("numbers the name when its key is taken", () => {
+    expect(uniqueAugmentName("New Augment", new Set(["newAugment"]), createTag)).toBe("New Augment 2");
+  });
+
+  it("skips numbered names whose keys are taken", () => {
+    expect(uniqueAugmentName("New Augment", new Set(["newAugment", "newAugment2"]), createTag)).toBe("New Augment 3");
   });
 });
