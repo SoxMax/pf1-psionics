@@ -6,7 +6,7 @@ import { MODULE_ID } from "../const.mjs";
  * - `psionics` PART on `CharacterSheetPF` and `NPCSheetPF`; the main template places a part per
  *   primary tab, so the part shows up as soon as the primary tab exists.
  * - `manifesters` TABS group (one sub-tab per manifester item), like PF1's `spellcasting` group.
- * - Header: PP pool, psionic focus, active energy, SR (= power resistance, see transparency).
+ * - Header: PP pool, psionic focus with active energy.
  * - Unlinked powers: powers whose `system.manifester` matches no manifester (deleted or renamed
  *   manifester, dropped on an actor without manifesters) are listed in their own section.
  * - Combat tab: `showInCombat` powers in the `combat.power` sheet section (config.mjs).
@@ -210,7 +210,6 @@ function preparePsionicsContext(sheet, context) {
     focus: actor.psionics.focus.toObject(),
     activeEnergy: actor.getFlag(MODULE_ID, "activeEnergy") ?? "",
     activeEnergyChoices,
-    sr: actor.system.attributes?.sr?.total ?? 0,
     manifesters,
     unlinked,
   };

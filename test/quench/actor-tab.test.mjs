@@ -269,9 +269,8 @@ export function registerActorTabTests(quench) {
             const options = Array.from(select.options, (o) => o.value).filter(Boolean);
             assert.sameMembers(options, Object.keys(pf1.config.psionics.activeEnergyTypes));
 
-            assert.strictEqual(value("sr"), "15");
-            assert.include(header.textContent, game.i18n.localize("PF1-Psionics.SpellPowerResistance"));
-            assert.strictEqual(game.i18n.localize("PF1-Psionics.SpellPowerResistance"), "Spell / Power Resistance");
+            assert.isNotNull(header.querySelector(".psionic-focus .active-energy select"));
+            assert.isNull(header.querySelector('[data-psionics="sr"]'));
           });
         });
 

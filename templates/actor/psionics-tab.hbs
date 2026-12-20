@@ -31,22 +31,11 @@
           <h5>{{localize "PF1-Psionics.Focus.Maximum"}}</h5>
           <span class="value" data-psionics="focus.maximum">{{psionics.focus.maximum}}</span>
         </div>
-      </div>
-    </div>
-
-    {{! Active energy and SR/PR }}
-    <div class="info-box-header psionics-misc">
-      <h3>&nbsp;</h3>
-      <div class="info-box-joined">
         <div class="info-box active-energy">
           <h5>{{localize "PF1-Psionics.ActiveEnergy.Label"}}</h5>
           <select name="flags.pf1-psionics.activeEnergy" {{disabled (not @root.editable)}}>
             {{selectOptions psionics.activeEnergyChoices selected=psionics.activeEnergy blank=""}}
           </select>
-        </div>
-        <div class="info-box sr" data-tooltip-extended="sr">
-          <h5>{{localize "PF1-Psionics.SpellPowerResistance"}}</h5>
-          <span class="value" data-psionics="sr">{{psionics.sr}}</span>
         </div>
       </div>
     </div>
