@@ -17,8 +17,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       conditionals:
         Jj6kKl7lLm8mMn9o:
           _id: Jj6kKl7lLm8mMn9o
@@ -37,6 +37,11 @@ system:
               formula: 4 * @augments.amplify
               target: charges
           name: Amplify
+      damage:
+        parts:
+          - formula: 1d4
+            types:
+              - untyped
       duration:
         units: inst
       flags:

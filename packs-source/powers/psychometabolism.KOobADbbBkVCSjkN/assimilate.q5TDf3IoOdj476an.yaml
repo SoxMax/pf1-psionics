@@ -20,11 +20,13 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       damage:
         parts:
           - formula: 20d6
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

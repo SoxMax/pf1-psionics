@@ -15,10 +15,10 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: fullRound
+        type: full
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       conditionals:
         Dm6pKrN9wVxBs4tL:
           _id: Dm6pKrN9wVxBs4tL

@@ -16,6 +16,9 @@ system:
       activation:
         cost: 1
         type: standard
+        unchained:
+          cost: 2
+          type: action
       duration:
         units: minute
         value: '@cl'

@@ -20,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       conditionals:
         Lm3nP9qR5vS2wX7y:
           _id: Lm3nP9qR5vS2wX7y
@@ -52,6 +52,11 @@ system:
               formula: 5 * @augments.largestDice
               target: charges
           name: Largest Dice
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - cold
       duration:
         units: minute
         value: '1'
@@ -81,7 +86,7 @@ system:
               maxUses: 1
               requiresFocus: false
               tag: largestDice
-      name: Use
+      name: Cold
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -91,6 +96,270 @@ system:
       save:
         description: None
       sort: 0
+      target:
+        value: One weapon
+    ChargeElectric01:
+      _id: ChargeElectric01
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      conditionals:
+        Lm3nP9qR5vS2wX7y:
+          _id: Lm3nP9qR5vS2wX7y
+          modifiers:
+            VixmfirtKHLDzaY6:
+              _id: VixmfirtKHLDzaY6
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            wTy9lFkDRvuKZqJp:
+              _id: wTy9lFkDRvuKZqJp
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+        Nc4oQ0rS6wT3xY8z:
+          _id: Nc4oQ0rS6wT3xY8z
+          modifiers:
+            cHJOgGKa1hAcVEQW:
+              _id: cHJOgGKa1hAcVEQW
+              formula: 3 * @augments.largerDice
+              target: charges
+          name: Larger Dice
+        Od5pR1sT7xU4yZ9a:
+          _id: Od5pR1sT7xU4yZ9a
+          modifiers:
+            MuPiKno6arRVzWmk:
+              _id: MuPiKno6arRVzWmk
+              formula: 5 * @augments.largestDice
+              target: charges
+          name: Largest Dice
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - electric
+      duration:
+        units: minute
+        value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Lm3nP9qR5vS2wX7y:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Nc4oQ0rS6wT3xY8z:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d8
+              maxUses: 1
+              requiresFocus: false
+              tag: largerDice
+            Od5pR1sT7xU4yZ9a:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d10
+              maxUses: 1
+              requiresFocus: false
+              tag: largestDice
+      name: Electricity
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: touch
+        value: Touch
+      save:
+        description: None
+      sort: 100000
+      target:
+        value: One weapon
+    ChargeFire000001:
+      _id: ChargeFire000001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      conditionals:
+        Lm3nP9qR5vS2wX7y:
+          _id: Lm3nP9qR5vS2wX7y
+          modifiers:
+            VixmfirtKHLDzaY6:
+              _id: VixmfirtKHLDzaY6
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            wTy9lFkDRvuKZqJp:
+              _id: wTy9lFkDRvuKZqJp
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+        Nc4oQ0rS6wT3xY8z:
+          _id: Nc4oQ0rS6wT3xY8z
+          modifiers:
+            cHJOgGKa1hAcVEQW:
+              _id: cHJOgGKa1hAcVEQW
+              formula: 3 * @augments.largerDice
+              target: charges
+          name: Larger Dice
+        Od5pR1sT7xU4yZ9a:
+          _id: Od5pR1sT7xU4yZ9a
+          modifiers:
+            MuPiKno6arRVzWmk:
+              _id: MuPiKno6arRVzWmk
+              formula: 5 * @augments.largestDice
+              target: charges
+          name: Largest Dice
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - fire
+      duration:
+        units: minute
+        value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Lm3nP9qR5vS2wX7y:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Nc4oQ0rS6wT3xY8z:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d8
+              maxUses: 1
+              requiresFocus: false
+              tag: largerDice
+            Od5pR1sT7xU4yZ9a:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d10
+              maxUses: 1
+              requiresFocus: false
+              tag: largestDice
+      name: Fire
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: touch
+        value: Touch
+      save:
+        description: None
+      sort: 200000
+      target:
+        value: One weapon
+    ChargeSonic00001:
+      _id: ChargeSonic00001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      conditionals:
+        Lm3nP9qR5vS2wX7y:
+          _id: Lm3nP9qR5vS2wX7y
+          modifiers:
+            VixmfirtKHLDzaY6:
+              _id: VixmfirtKHLDzaY6
+              formula: (@augments.damage)d6
+              subTarget: allDamage
+              target: damage
+            wTy9lFkDRvuKZqJp:
+              _id: wTy9lFkDRvuKZqJp
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+        Nc4oQ0rS6wT3xY8z:
+          _id: Nc4oQ0rS6wT3xY8z
+          modifiers:
+            cHJOgGKa1hAcVEQW:
+              _id: cHJOgGKa1hAcVEQW
+              formula: 3 * @augments.largerDice
+              target: charges
+          name: Larger Dice
+        Od5pR1sT7xU4yZ9a:
+          _id: Od5pR1sT7xU4yZ9a
+          modifiers:
+            MuPiKno6arRVzWmk:
+              _id: MuPiKno6arRVzWmk
+              formula: 5 * @augments.largestDice
+              target: charges
+          name: Largest Dice
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - sonic
+      duration:
+        units: minute
+        value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Lm3nP9qR5vS2wX7y:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+              tag: damage
+            Nc4oQ0rS6wT3xY8z:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d8
+              maxUses: 1
+              requiresFocus: false
+              tag: largerDice
+            Od5pR1sT7xU4yZ9a:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - Damage dice increased to d10
+              maxUses: 1
+              requiresFocus: false
+              tag: largestDice
+      name: Sonic
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: touch
+        value: Touch
+      save:
+        description: None
+      sort: 300000
       target:
         value: One weapon
   description:

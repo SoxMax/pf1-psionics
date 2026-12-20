@@ -20,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       conditionals:
         Hu1qQjV9dM4aAk0t:
           _id: Hu1qQjV9dM4aAk0t
@@ -34,7 +34,11 @@ system:
       damage:
         parts:
           - formula: 2d10
+            types:
+              - untyped
           - formula: 2d10
+            types:
+              - untyped
       duration:
         units: inst
       flags:

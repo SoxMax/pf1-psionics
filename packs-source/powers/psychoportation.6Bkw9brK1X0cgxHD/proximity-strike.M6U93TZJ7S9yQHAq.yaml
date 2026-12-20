@@ -18,7 +18,7 @@ system:
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       conditionals:
         Dd0eEf1fFg2gGh3i:
           _id: Dd0eEf1fFg2gGh3i
@@ -31,6 +31,8 @@ system:
       damage:
         parts:
           - formula: 1d4
+            types:
+              - untyped
       duration:
         units: spec
         value: 1 round; see text
