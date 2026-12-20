@@ -44,3 +44,28 @@ describe("power augment references", () => {
     expect(failures).toEqual([]);
   });
 });
+
+describe("@Apply links", () => {
+  // Links name the buff (`@Apply[Expansion, Karak's;...]`); PF1 resolves the name through the
+  // world items, then world, module and system packs. The name must match one of our buffs exactly.
+  it("every @Apply link names exactly one buff in the buffs pack", () => {
+    const buffNames = [];
+    for (const file of powerFiles(path.join(import.meta.dirname, "../../packs-source/buffs"))) {
+      buffNames.push(yaml.load(fs.readFileSync(file, "utf8")).name);
+    }
+    const failures = [];
+    let checked = 0;
+    for (const file of powerFiles(path.join(import.meta.dirname, "../../packs-source"))) {
+      // Read the parsed document so YAML quoting ('' escapes, folding) is undone.
+      const text = JSON.stringify(yaml.load(fs.readFileSync(file, "utf8")));
+      for (const match of text.matchAll(/@Apply\[(.*?)(?:;.*?)?\]/g)) {
+        checked++;
+        const name = match[1];
+        const count = buffNames.filter((buffName) => buffName === name).length;
+        if (count !== 1) failures.push(`${path.basename(file)}: "${name}" matches ${count} buffs`);
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+    expect(failures).toEqual([]);
+  });
+});

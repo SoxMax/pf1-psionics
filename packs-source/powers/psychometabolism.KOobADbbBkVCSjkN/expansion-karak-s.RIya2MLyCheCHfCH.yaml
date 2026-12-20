@@ -80,7 +80,7 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.rLWfluK66XdaQeUw;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
       powerAttack:
         critMultiplier: 1

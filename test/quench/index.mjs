@@ -16,8 +16,30 @@ import { registerBrowserTests } from "./browser.test.mjs";
 import { registerPacksTests } from "./packs.test.mjs";
 import { registerMacroTests } from "./macros.test.mjs";
 
+/**
+ * Mocha's default 2 s test timeout is too short in this world: creating a PF1 actor takes about
+ * 1 s, and the first one in a session about 10 s (PF1 loads the skill packs). Each batch gets a
+ * `beforeEach` giving its tests 15 s; a test that calls `this.timeout()` itself still overrides it.
+ * @param {any} quench
+ * @returns {any} quench, with `registerBatch` wrapped
+ */
+function withTestTimeout(quench) {
+  return {
+    registerBatch(key, fn, options) {
+      const wrapped = (/** @type {any} */ context) => {
+        context.beforeEach(function () {
+          this.currentTest?.timeout(15000);
+        });
+        return fn(context);
+      };
+      return quench.registerBatch(key, wrapped, options);
+    },
+  };
+}
+
 // fvtt-types does not know the quenchReady hook name.
-Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quench) => {
+Hooks.on(/** @type {any} */ ("quenchReady"), (/** @type {any} */ quenchApi) => {
+  const quench = withTestTimeout(quenchApi);
   registerSmokeTests(quench);
   registerPowerModelTests(quench);
   registerManifesterModelTests(quench);

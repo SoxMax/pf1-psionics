@@ -145,8 +145,9 @@ export function registerAugmentBuffTests(quench) {
           const actor = await createTestActor();
           const buff = await createBuff();
           const previous = game.user.character?.id ?? null;
-          canvas.tokens?.releaseAll();
           await game.user.update({ character: actor.id });
+          // Release after the update: changing the user's character makes Foundry control tokens again.
+          canvas.tokens?.releaseAll();
           try {
             const link = await applyLink(buff, { amplify: 1, duration: 1 });
             await click(link);

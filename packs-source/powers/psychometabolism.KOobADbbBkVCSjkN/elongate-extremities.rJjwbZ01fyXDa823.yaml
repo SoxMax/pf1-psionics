@@ -115,10 +115,10 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.yG5thVQ8t1utG0Ce;level=@cl;dFlags.augmentBonus=@augments.longerArms;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Elongate Extremities (Arms);level=@cl;dFlags.augmentBonus=@augments.longerArms;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
           - >-
-            @Apply[Compendium.pf1-psionics.buffs.Item.YGisPIvoxmNPmrRg;level=@cl;dFlags.augmentBonus=@augments.longerLegs;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Elongate Extremities (Legs);level=@cl;dFlags.augmentBonus=@augments.longerLegs;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
       powerAttack:
         critMultiplier: 1

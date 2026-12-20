@@ -42,7 +42,8 @@ export function registerTransparencyTests(quench) {
       const arcane = (actor) => actor.system.spells.arcane;
 
       describe("PF1-native targets reach manifesters", () => {
-        it("fixture: both casters exist", async () => {
+        it("fixture: both casters exist", async function () {
+          this.timeout(15000);
           const actor = await mixedCaster();
           assert.isDefined(psion(actor));
           assert.isDefined(arcane(actor));
@@ -140,7 +141,8 @@ export function registerTransparencyTests(quench) {
           assert.isUndefined(pf1.config.buffTargets[`${MODULE_ID}.discipline.psychoportation.cl`]);
         });
 
-        it("offers per-manifester targets for an actor's manifesters", async () => {
+        it("offers per-manifester targets for an actor's manifesters", async function () {
+          this.timeout(15000);
           const actor = await mixedCaster();
           const options = pf1.utils.internal.getBuffTargets("buffs", { actor });
           assert.isDefined(options["cl.manifester.psion"]);
@@ -148,7 +150,8 @@ export function registerTransparencyTests(quench) {
           assert.isUndefined(targets()["cl.manifester.psion"]);
         });
 
-        it("offers per-manifester note targets, not change targets, for context notes", async () => {
+        it("offers per-manifester note targets, not change targets, for context notes", async function () {
+          this.timeout(15000);
           const actor = await mixedCaster();
           const options = pf1.utils.internal.getBuffTargets("contextNotes", { actor });
           assert.isDefined(options[`${MODULE_ID}.cl.psion`]);
