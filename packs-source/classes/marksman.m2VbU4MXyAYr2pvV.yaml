@@ -7,9 +7,22 @@ name: Marksman
 system:
   armorProf:
     - lgt
-  bab: low
+  bab: high
   classSkills:
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
+    - escapeArtist
+    - intimidate
     - knowledge.psionics
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - stealth
+    - survival
+    - useMagicDevice
   description:
     value: >-
       </p><p>Masters of ranged weapons, marksmen are the elite wielders of any
@@ -30,7 +43,7 @@ system:
       (psionics) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense
       Motive (Wis), Stealth (Dex), Survival (Wis), and Use Magic Device (Cha)
       </p><p><b>Skill Ranks Per Level:</b> 4 + Int modifier </p>
-  hd: 6
+  hd: 10
   hp: 6
   level: 1
   links:
@@ -70,7 +83,7 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2012-07-23'
       pages: 47–50

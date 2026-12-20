@@ -317,43 +317,6 @@ function extractClassDescription(html) {
 }
 
 /**
- * Extract saves from infobox horizontal table
- * @param {string} html - Class page HTML
- * @returns {object} - {fort, ref, will} save values
- */
-function extractSaves(html) {
-  const saves = {};
-
-  // Find the horizontal table with save data
-  const tableRegex = /<table class="pi-horizontal-group">[\s\S]*?<\/table>/;
-  const tableMatch = html.match(tableRegex);
-
-  if (!tableMatch) return { fort: undefined, ref: undefined, will: undefined };
-
-  const table = tableMatch[0];
-
-  // Extract each save type from <td> elements (not <th>)
-  const fortMatch = table.match(/<td[^>]+data-source="savefort"[^>]*>([^<]*(?:<[^>]+>[^<]*<\/[^>]+>)*[^<]*)<\/td>/);
-  const refMatch = table.match(/<td[^>]+data-source="saveref"[^>]*>([^<]*(?:<[^>]+>[^<]*<\/[^>]+>)*[^<]*)<\/td>/);
-  const willMatch = table.match(/<td[^>]+data-source="savewill"[^>]*>([^<]*(?:<[^>]+>[^<]*<\/[^>]+>)*[^<]*)<\/td>/);
-
-  if (fortMatch) {
-    const text = fortMatch[1].replace(/<[^>]+>/g, '').trim();
-    saves.fort = text.includes('Good') ? 'Good' : 'Poor';
-  }
-  if (refMatch) {
-    const text = refMatch[1].replace(/<[^>]+>/g, '').trim();
-    saves.ref = text.includes('Good') ? 'Good' : 'Poor';
-  }
-  if (willMatch) {
-    const text = willMatch[1].replace(/<[^>]+>/g, '').trim();
-    saves.will = text.includes('Good') ? 'Good' : 'Poor';
-  }
-
-  return saves;
-}
-
-/**
  * Extract starting wealth from page text
  * @param {string} html - Class page HTML
  * @returns {string} - Starting wealth formula (e.g., "4d4 * 10")
@@ -369,104 +332,151 @@ function extractStartingWealth(html) {
   return '2d6 * 10'; // Default
 }
 
+/** Wiki page text with tags removed and block ends turned into newlines */
+function pageText(html) {
+  return html
+    .replace(/<\/(p|dt|dl|li|div|tr)>|<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+}
+
 /**
- * Extract class skills from page text
+ * Text of an infobox table cell (`<td data-source="bab">`). The header cell shares the
+ * data-source attribute, so only `<td>` counts.
  * @param {string} html - Class page HTML
- * @returns {string[]} - Array of skill names
+ * @param {string} key - data-source value
+ * @returns {string | null}
+ */
+function infoboxCell(html, key) {
+  const match = html.match(new RegExp(`<td[^>]*data-source="${key}"[^>]*>([\\s\\S]*?)</td>`, 'i'));
+  return match ? match[1].replace(/<[^>]+>/g, '').trim() : null;
+}
+
+/**
+ * Hit die, BAB, saves and skill ranks of a class page.
+ * Hit die and skill ranks come from the body text ("Hit Die: d8."), falling back to the infobox
+ * (the Marksman infobox says d8 and 6 ranks, its text d10 and 4). BAB and saves come from the
+ * infobox table.
+ * @param {string} html - Class page HTML
+ * @returns {{hd: string, bab: string, saves: {fort: string, ref: string, will: string}, skillsPerLevel: string}}
+ */
+function parseClassStats(html) {
+  const text = pageText(html);
+  const hdText = text.match(/Hit Die:\s*d(\d+)/i);
+  const hdInfobox = (infoboxDivValue(html, 'hitdie') || '').match(/d(\d+)/i);
+  const ranksText = text.match(/Skill Ranks (?:at each|per) Level:\s*(\d+)/i);
+  const ranksInfobox = (infoboxDivValue(html, 'skilleachlevel') || '').match(/(\d+)/);
+  const hd = hdText?.[1] ?? hdInfobox?.[1];
+  const ranks = ranksText?.[1] ?? ranksInfobox?.[1];
+  return {
+    hd: hd ? `d${hd}` : 'd6',
+    bab: infoboxCell(html, 'bab') || '1/2',
+    saves: {
+      fort: infoboxCell(html, 'savefort'),
+      ref: infoboxCell(html, 'saveref'),
+      will: infoboxCell(html, 'savewill'),
+    },
+    skillsPerLevel: ranks || '2',
+  };
+}
+
+/** Value of an infobox row (`<div class="pi-data-value">`) */
+function infoboxDivValue(html, key) {
+  const match = html.match(new RegExp(`data-source="${key}"[^>]*>[\\s\\S]*?<div class="pi-data-value[^"]*">([\\s\\S]*?)</div>`, 'i'));
+  return match ? match[1].replace(/<[^>]+>/g, '').trim() : null;
+}
+
+/**
+ * Extract the class skill names from the page text ("The X's class skills are A (Dex), B (Int), and C.").
+ * @param {string} html - Class page HTML
+ * @returns {string[]} - Skill names without the key ability, e.g. "Knowledge (psionics)"
  */
 function extractClassSkills(html) {
-  const skillsRegex = /<b>Class Skills:?\s*<\/b>\s*(?:The [^']+?'s class skills are\s+)?([^<]+)/i;
-  const match = html.match(skillsRegex);
-
+  const match = pageText(html).match(/class skills\b[^\n]*?\bare\b[ \t]*([^\n]*)/i);
   if (!match) return [];
 
-  // Parse skill names from the text
-  const skillText = match[1];
-  const skills = skillText
-    .split(/,\s*(?:and\s+)?/)
-    .map(s => s.trim())
-    .map(s => s.replace(/\.$/, ''))
-    .filter(s => s.length > 0);
+  // Text up to the first sentence end ("... (Int). In addition, ...")
+  const list = match[1].split(/\.(?:\s|$)/)[0];
 
-  return skills;
+  // Split on commas outside parentheses: "Knowledge (all skills, taken individually)"
+  const items = list.split(/,(?![^(]*\))/);
+  return items
+    .map(s => s.trim().replace(/^and\s+/i, ''))
+    .map(s => s.replace(/\s*\((?:Str|Dex|Con|Int|Wis|Cha)\)/g, '').replace(/\*/g, '').trim())
+    .filter(s => s.length > 0);
 }
+
+/** Lowercase wiki skill name to legacy skill code */
+const SKILL_CODES = {
+  'acrobatics': 'acr',
+  'appraise': 'apr',
+  'artistry': 'art',
+  'autohypnosis': 'ahp',
+  'bluff': 'blf',
+  'climb': 'clm',
+  'craft': 'crf',
+  'diplomacy': 'dip',
+  'disable device': 'dev',
+  'disguise': 'dis',
+  'escape artist': 'esc',
+  'fly': 'fly',
+  'handle animal': 'han',
+  'heal': 'hea',
+  'intimidate': 'int',
+  'linguistics': 'lin',
+  'lore': 'lor',
+  'perception': 'per',
+  'perform': 'prf',
+  'profession': 'pro',
+  'ride': 'rid',
+  'sense motive': 'sen',
+  'sleight of hand': 'slt',
+  'spellcraft': 'spl',
+  'stealth': 'ste',
+  'survival': 'sur',
+  'swim': 'swm',
+  'use magic device': 'umd',
+};
+
+const KNOWLEDGE_CODES = {
+  arcana: 'kar',
+  dungeoneering: 'kdu',
+  engineering: 'ken',
+  geography: 'kge',
+  history: 'khi',
+  local: 'klo',
+  nature: 'kna',
+  nobility: 'kno',
+  planes: 'kpl',
+  psionics: 'kps',
+  religion: 'kre',
+};
 
 /**
- * Map skill names to PF1 skill codes
- * @param {string[]} skillNames - Array of skill names
- * @returns {object} - Object mapping skill codes to boolean
+ * Map skill names to legacy skill codes (converted to v12 ids by toV12Class).
+ * "Knowledge (all)" and "Knowledge (all skills, taken individually)" expand to every knowledge skill.
+ * @param {string[]} skillNames - Names from extractClassSkills
+ * @returns {Record<string, boolean>} - Legacy skill code to true
  */
 function mapSkillsToCodes(skillNames) {
-  const skillMap = {
-    'Acrobatics': 'acr',
-    'Appraise': 'apr',
-    'Artistry': 'art',
-    'Autohypnosis': 'ahp',
-    'Bluff': 'blf',
-    'Climb': 'clm',
-    'Craft': 'crf',
-    'Diplomacy': 'dip',
-    'Disable Device': 'dev',
-    'Disguise': 'dis',
-    'Escape Artist': 'esc',
-    'Fly': 'fly',
-    'Handle Animal': 'han',
-    'Heal': 'hea',
-    'Intimidate': 'int',
-    'Knowledge (arcana)': 'kar',
-    'Knowledge (dungeoneering)': 'kdu',
-    'Knowledge (engineering)': 'ken',
-    'Knowledge (geography)': 'kge',
-    'Knowledge (history)': 'khi',
-    'Knowledge (local)': 'klo',
-    'Knowledge (nature)': 'kna',
-    'Knowledge (nobility)': 'kno',
-    'Knowledge (planes)': 'kpl',
-    'Knowledge (psionics)': 'kps',
-    'Knowledge (religion)': 'kre',
-    'Linguistics': 'lin',
-    'Lore': 'lor',
-    'Perception': 'per',
-    'Perform': 'prf',
-    'Profession': 'pro',
-    'Ride': 'rid',
-    'Sense Motive': 'sen',
-    'Sleight of Hand': 'slt',
-    'Spellcraft': 'spl',
-    'Stealth': 'ste',
-    'Survival': 'sur',
-    'Swim': 'swm',
-    'Use Magic Device': 'umd'
-  };
-
-  // Initialize all skills to false
   const result = {};
-  for (const code of Object.values(skillMap)) {
-    result[code] = false;
-  }
-
-  // Set matched skills to true
   for (const skillName of skillNames) {
-    const code = skillMap[skillName];
-    if (code) {
-      result[code] = true;
+    const name = skillName.toLowerCase();
+    const knowledge = name.match(/^knowledge \(([^)]+)\)/);
+    if (knowledge && knowledge[1].startsWith('all')) {
+      for (const code of Object.values(KNOWLEDGE_CODES)) result[code] = true;
+    } else if (knowledge && KNOWLEDGE_CODES[knowledge[1]]) {
+      result[KNOWLEDGE_CODES[knowledge[1]]] = true;
+    } else if (SKILL_CODES[name]) {
+      result[SKILL_CODES[name]] = true;
     } else {
-      // Try partial matching for Knowledge skills
-      const knowledgeMatch = skillName.match(/Knowledge \(([^)]+)\)/i);
-      if (knowledgeMatch) {
-        const subject = knowledgeMatch[1].toLowerCase();
-        for (const [fullName, skillCode] of Object.entries(skillMap)) {
-          if (fullName.toLowerCase().includes(subject)) {
-            result[skillCode] = true;
-            break;
-          }
-        }
-      }
+      console.warn(`  ⚠ unknown class skill "${skillName}"`);
     }
   }
-
   return result;
 }
+
 
 /**
  * Extract source information from infobox
@@ -805,8 +815,7 @@ async function scrapeClass(url, className, rootDir = null) {
  * @returns {{classItem: object, abilities: object[], manifester: object | null}}
  */
 function buildClassFromHtml(html, className, rootDir = null) {
-  // Extract infobox data
-  const infoboxData = extractInfoboxData(html, 'name');
+  const stats = parseClassStats(html);
 
   // Extract additional data
   const description = extractClassDescription(html);
@@ -814,21 +823,16 @@ function buildClassFromHtml(html, className, rootDir = null) {
   const skillNames = extractClassSkills(html);
   const classSkills = mapSkillsToCodes(skillNames);
   const proficiencies = extractProficiencies(html);
-  const saves = extractSaves(html);
   const sources = extractSources(html);
 
   // Build class data object
   const classData = {
     name: className,
-    hd: infoboxData.hitdie || 'd6',
-    bab: infoboxData.bab || '1/2',
-    saves: {
-      fort: saves.fort || infoboxData.savefort,
-      ref: saves.ref || infoboxData.saveref,
-      will: saves.will || infoboxData.savewill
-    },
-    skillsPerLevel: infoboxData.skilleachlevel || '2',
-    alignment: infoboxData.alignment || 'Any',
+    hd: stats.hd,
+    bab: stats.bab,
+    saves: stats.saves,
+    skillsPerLevel: stats.skillsPerLevel,
+    alignment: extractInfoboxData(html, 'alignment') || 'Any',
     description: description,
     wealth: wealth,
     classSkills: classSkills,
@@ -1214,4 +1218,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
 }
 
-export { buildClassFromHtml };
+export { buildClassFromHtml, parseClassStats, extractClassSkills, mapSkillsToCodes };

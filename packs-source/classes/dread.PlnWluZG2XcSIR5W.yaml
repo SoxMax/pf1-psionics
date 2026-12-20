@@ -5,9 +5,22 @@ _stats:
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Dread
 system:
-  bab: low
+  bab: med
   classSkills:
+    - acrobatics
+    - autohypnosis
+    - bluff
+    - climb
+    - craft
+    - escapeArtist
+    - intimidate
     - knowledge.psionics
+    - perception
+    - stealth
+    - profession
+    - senseMotive
+    - spellcraft
+    - swim
   description:
     value: >-
       </p><p>Most creatures must learn to deal with fear in some fashion. For
@@ -29,7 +42,7 @@ system:
       (Wis), Stealth (Dex), Profession (Wis), Sense Motive (Wis), Spellcraft
       (Int), and Swim (Str). </p><p><b>Skill Points Per Level:</b> 6 + Int
       modifier. </p>
-  hd: 6
+  hd: 8
   hp: 6
   level: 1
   links:
@@ -65,7 +78,7 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 6
   sources:
     - date: '2012-07-23'
       pages: 43–47

@@ -7,7 +7,27 @@ name: Voyager
 system:
   armorProf:
     - lgt
-  bab: low
+  bab: med
+  classSkills:
+    - acrobatics
+    - autohypnosis
+    - bluff
+    - climb
+    - craft
+    - disableDevice
+    - escapeArtist
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.psionics
+    - knowledge.planes
+    - perception
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - stealth
+    - survival
+    - useMagicDevice
   description:
     value: >-
       </p><p>The voyager is an explorer at heart. She traverses not only the
@@ -107,7 +127,7 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 6
   sources:
     - date: '2010-01-01'
       pages: 2–8

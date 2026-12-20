@@ -9,7 +9,8 @@ import path from "node:path";
 import { parsePowerData } from "../../tools/scrapers/powers-scraper.mjs";
 import { parseFeatData } from "../../tools/scrapers/feats-scraper.mjs";
 import { parseRaceData } from "../../tools/scrapers/races-scraper.mjs";
-import { buildClassFromHtml } from "../../tools/scrapers/classes-scraper.mjs";
+import { buildClassFromHtml, parseClassStats, extractClassSkills, mapSkillsToCodes } from "../../tools/scrapers/classes-scraper.mjs";
+import { getSkillId } from "../../tools/convert/skill-ids.mjs";
 
 const FIXTURES = path.join(import.meta.dirname, "../fixtures/scrapers");
 const html = (name) => fs.readFileSync(path.join(FIXTURES, name), "utf8");
@@ -109,5 +110,92 @@ describe("classes scraper", () => {
     const uuids = built.classItem.system.links.supplements.map((link) => link.uuid);
     expect(uuids.some((uuid) => uuid.includes(built.abilities[0]._id))).toBe(true);
     expect(uuids.every((uuid) => uuid.startsWith("Compendium.pf1-psionics.classes.Item."))).toBe(true);
+  });
+});
+
+describe("class stats and skills parsing", () => {
+  // Snippets copied from metzo.miraheze.org class pages
+  const infobox = (hd, ranks, bab, fort, ref, will) => `
+    <div class="pi-item pi-data" data-source="hitdie"><h3 class="pi-data-label">Hit Die</h3>
+    <div class="pi-data-value pi-font">${hd}</div></div>
+    <div class="pi-item pi-data" data-source="skilleachlevel"><h3 class="pi-data-label">Skill Points each Level</h3>
+    <div class="pi-data-value pi-font">${ranks}</div></div>
+    <table class="pi-horizontal-group"><thead><tr>
+    <th data-source="bab">BAB</th><th data-source="savefort">Fort<br />Save</th></tr></thead><tbody><tr>
+    <td class="pi-horizontal-group-item" data-source="bab">${bab}</td>
+    <td class="pi-horizontal-group-item" data-source="savefort"><span title="Base Good: 1/2 + 2">${fort}</span></td>
+    <td class="pi-horizontal-group-item" data-source="saveref"><span title="Base Poor: 1/3">${ref}</span></td>
+    <td class="pi-horizontal-group-item" data-source="savewill"><span title="Base Poor: 1/3">${will}</span></td>
+    </tr></tbody></table>`;
+
+  const psychicWarrior = `${infobox("d8", "4 + Int modifier", "3/4", "Good", "Poor", "Poor")}
+    <p><b>Hit Die: </b>d8.\n</p><dl><dt>Class Skills</dt></dl>
+    <p>The psychic warrior's class skills are <a href="/wiki/Acrobatics">Acrobatics</a> (<a href="/wiki/Dexterity">Dex</a>), <a href="/wiki/Autohypnosis">Autohypnosis</a> (<a href="/wiki/Wisdom">Wis</a>), <a href="/wiki/Knowledge">Knowledge</a> (<a href="/wiki/Knowledge_(psionics)">psionics</a>) (<a href="/wiki/Intelligence">Int</a>), and <a href="/wiki/Swim">Swim</a> (<a href="/wiki/Strength">Str</a>).
+    </p><p><b>Skill Ranks at each Level: </b>4 + Int modifier.\n</p>`;
+
+  it("reads hit die, BAB, saves and ranks from the page", () => {
+    expect(parseClassStats(psychicWarrior)).toEqual({
+      hd: "d8",
+      bab: "3/4",
+      saves: { fort: "Good", ref: "Poor", will: "Poor" },
+      skillsPerLevel: "4",
+    });
+  });
+
+  it("prefers the body text over the infobox (Marksman says d8 and 6 in the infobox, d10 and 4 in the text)", () => {
+    const marksman = `${infobox("d8", "6 + Int modifier", "1", "Poor", "Good", "Good")}
+      <p>Hit Die: d10\n</p><p>Skill Ranks Per Level: 4 + Int modifier\n</p>`;
+    const stats = parseClassStats(marksman);
+    expect(stats.hd).toBe("d10");
+    expect(stats.skillsPerLevel).toBe("4");
+    expect(stats.bab).toBe("1");
+  });
+
+  it("falls back to the infobox when the text has no hit die", () => {
+    const dread = infobox("d8", "6 + Int modifier", "3/4", "Poor", "Good", "Good");
+    const stats = parseClassStats(dread);
+    expect(stats.hd).toBe("d8");
+    expect(stats.skillsPerLevel).toBe("6");
+  });
+
+  it("maps class skills to v12 skill ids", () => {
+    const names = extractClassSkills(psychicWarrior);
+    expect(names).toEqual(["Acrobatics", "Autohypnosis", "Knowledge (psionics)", "Swim"]);
+    const codes = Object.keys(mapSkillsToCodes(names));
+    expect(codes.map((code) => getSkillId(code))).toEqual(["acrobatics", "autohypnosis", "knowledge.psionics", "swim"]);
+  });
+
+  it("parses the (and the key ability for each skill) wording and entries without abilities", () => {
+    const aegis = "<p>Class Skills: The aegis's class skills (and the key ability for each skill) are Fly (Dex), Knowledge (Engineering) (Int), and Use Magic Device (Cha).</p>";
+    expect(extractClassSkills(aegis)).toEqual(["Fly", "Knowledge (Engineering)", "Use Magic Device"]);
+    const vitalist = "<p>Class Skills: The vitalist's class skills are Autohypnosis, Bluff, Knowledge (history), and Survival.</p>";
+    expect(extractClassSkills(vitalist)).toEqual(["Autohypnosis", "Bluff", "Knowledge (history)", "Survival"]);
+  });
+
+  it("expands Knowledge (all) to every knowledge skill and stops at the end of the sentence", () => {
+    const psion = "<p>Class Skills: The psion's class skills are Craft (Int), Knowledge (all skills, taken individually)* (Int), and Spellcraft (Int). In addition, a psion gains access to additional class skills based on his discipline:</p>";
+    const names = extractClassSkills(psion);
+    expect(names).toEqual(["Craft", "Knowledge (all skills, taken individually)", "Spellcraft"]);
+    const ids = Object.keys(mapSkillsToCodes(names)).map((code) => getSkillId(code));
+    expect(ids).toContain("knowledge.arcana");
+    expect(ids).toContain("knowledge.psionics");
+    expect(ids.filter((id) => id.startsWith("knowledge."))).toHaveLength(11);
+    expect(ids).not.toContain("disguise");
+
+    const cryptic = "<p>The cryptic's class skills are Disable Device (Dex), Knowledge (all) (Int), and Use Magic Device(Cha).</p>";
+    const crypticNames = extractClassSkills(cryptic);
+    expect(crypticNames).toEqual(["Disable Device", "Knowledge (all)", "Use Magic Device"]);
+    expect(Object.keys(mapSkillsToCodes(crypticNames))).toHaveLength(13);
+  });
+
+  it("gives the built class item the parsed values", () => {
+    const { classItem } = buildClassFromHtml(psychicWarrior, "Psychic Warrior");
+    const system = classItem.system;
+    expect(system.hd).toBe(8);
+    expect(system.bab).toBe("med");
+    expect(system.skillsPerLevel).toBe(4);
+    expect(system.savingThrows.fort.value).toBe("high");
+    expect(system.savingThrows.ref.value).toBe("low");
+    expect(system.classSkills).toEqual(["acrobatics", "autohypnosis", "knowledge.psionics", "swim"]);
   });
 });

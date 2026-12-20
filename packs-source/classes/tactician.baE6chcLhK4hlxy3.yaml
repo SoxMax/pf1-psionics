@@ -7,11 +7,26 @@ name: Tactician
 system:
   armorProf:
     - med
-  bab: low
+  bab: med
   classSkills:
+    - autohypnosis
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - intimidate
     - knowledge.engineering
     - knowledge.history
     - knowledge.psionics
+    - linguistics
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - swim
+    - useMagicDevice
   description:
     value: >-
       </p><p>Joining allies into a single cohesive unit, the tactician uses his
@@ -32,7 +47,7 @@ system:
       (Int), Perception (Wis), Perform (Cha), Profession (Wis), Ride (Dex),
       Sense Motive (Wis), Spellcraft (Int), Swim (Str), Use Magic Device (Cha).
       </p><p><b>Skill Ranks at each Level:</b> 4 + Int modifier. </p>
-  hd: 6
+  hd: 8
   hp: 6
   level: 1
   links:
@@ -70,7 +85,7 @@ system:
       value: low
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
     - date: '2012-07-23'
       pages: 52–57
