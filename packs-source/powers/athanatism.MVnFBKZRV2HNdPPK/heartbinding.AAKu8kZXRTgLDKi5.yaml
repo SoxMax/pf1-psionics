@@ -34,7 +34,11 @@ system:
       damage:
         parts:
           - formula: 3d8
+            types:
+              - untyped
           - formula: 3d8
+            types:
+              - untyped
       duration:
         dismiss: true
         units: hour

@@ -56,6 +56,8 @@ system:
       damage:
         parts:
           - formula: 1d6
+            types:
+              - untyped
       duration:
         units: minute
         value: '@cl'

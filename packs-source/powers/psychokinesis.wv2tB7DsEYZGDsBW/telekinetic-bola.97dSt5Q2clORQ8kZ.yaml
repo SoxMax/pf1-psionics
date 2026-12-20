@@ -31,6 +31,8 @@ system:
       damage:
         parts:
           - formula: 1d3
+            types:
+              - bludgeoning
       duration:
         dismiss: true
         units: minute

@@ -36,6 +36,8 @@ system:
       damage:
         parts:
           - formula: (1+@augments.damage)d4
+            types:
+              - untyped
       duration:
         units: inst
       flags:
@@ -91,6 +93,8 @@ system:
       damage:
         parts:
           - formula: (1+@augments.damage)d4
+            types:
+              - untyped
       duration:
         units: inst
       flags:

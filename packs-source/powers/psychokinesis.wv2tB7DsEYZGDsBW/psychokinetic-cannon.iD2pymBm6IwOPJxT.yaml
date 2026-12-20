@@ -44,6 +44,8 @@ system:
       damage:
         parts:
           - formula: 1d8
+            types:
+              - piercing
       duration:
         units: inst
       flags:

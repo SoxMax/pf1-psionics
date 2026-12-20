@@ -34,7 +34,11 @@ system:
       damage:
         parts:
           - formula: 1d8
+            types:
+              - untyped
           - formula: 1d8
+            types:
+              - untyped
       duration:
         units: inst
       flags:

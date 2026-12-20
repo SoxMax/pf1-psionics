@@ -24,10 +24,12 @@ system:
       damage:
         parts:
           - formula: 1d6
+            types:
+              - cold
       duration:
         units: round
         value: '@cl'
-      name: Use
+      name: Cold
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -37,6 +39,68 @@ system:
       save:
         description: None
       sort: 0
+      target:
+        value: You
+    ClawElectric0001:
+      _id: ClawElectric0001
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - electric
+      duration:
+        units: round
+        value: '@cl'
+      name: Electricity
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: personal
+        value: Personal
+      save:
+        description: None
+      sort: 100000
+      target:
+        value: You
+    ClawFire00000001:
+      _id: ClawFire00000001
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        units: round
+        value: '@cl'
+      name: Fire
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: personal
+        value: Personal
+      save:
+        description: None
+      sort: 200000
       target:
         value: You
   description:

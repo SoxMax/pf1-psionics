@@ -36,6 +36,8 @@ system:
       damage:
         parts:
           - formula: (1+@augments.amplify[Augment])d6
+            types:
+              - fire
       duration:
         dismiss: true
         units: round

@@ -25,6 +25,8 @@ system:
       damage:
         parts:
           - formula: 20d6
+            types:
+              - untyped
       duration:
         units: inst
       name: Use

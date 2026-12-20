@@ -25,7 +25,11 @@ system:
       damage:
         parts:
           - formula: 1d6
+            types:
+              - untyped
           - formula: 1d6
+            types:
+              - untyped
       duration:
         dismiss: true
         units: minute

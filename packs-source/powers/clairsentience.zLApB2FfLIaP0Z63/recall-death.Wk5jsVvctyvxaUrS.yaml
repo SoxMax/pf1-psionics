@@ -22,6 +22,8 @@ system:
       damage:
         parts:
           - formula: 5d6
+            types:
+              - untyped
       name: Use
       powerAttack:
         critMultiplier: 1

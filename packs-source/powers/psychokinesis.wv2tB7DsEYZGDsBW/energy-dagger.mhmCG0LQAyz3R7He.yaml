@@ -49,6 +49,9 @@ system:
       damage:
         parts:
           - formula: 1d4
+            types:
+              - piercing
+              - slashing
       duration:
         units: minute
         value: '@cl'

@@ -27,6 +27,8 @@ system:
       damage:
         parts:
           - formula: 1d3
+            types:
+              - untyped
       duration:
         units: inst
       img: icons/magic/control/voodoo-doll-pain-damage-yellow.webp

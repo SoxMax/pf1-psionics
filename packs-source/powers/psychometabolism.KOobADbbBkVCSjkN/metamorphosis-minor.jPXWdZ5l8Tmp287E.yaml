@@ -33,6 +33,10 @@ system:
       damage:
         parts:
           - formula: 1d8
+            types:
+              - slashing
+              - piercing
+              - bludgeoning
       duration:
         dismiss: true
         units: minute

@@ -31,6 +31,8 @@ system:
       damage:
         parts:
           - formula: 7d6
+            types:
+              - untyped
       duration:
         units: inst
       flags:

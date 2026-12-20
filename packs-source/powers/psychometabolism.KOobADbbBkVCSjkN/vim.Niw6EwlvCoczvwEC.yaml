@@ -27,6 +27,8 @@ system:
       damage:
         parts:
           - formula: '1'
+            types:
+              - untyped
       duration:
         units: minute
         value: '@cl'
