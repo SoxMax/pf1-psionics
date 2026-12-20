@@ -508,7 +508,7 @@ registration site. All are `WRAPPER` type except item 11 (`MIXED`, see there). F
    `psionics` PART (character, NPC; not `NPCLiteSheetPF`), except `_applySectionFilter`, which
    only touches the module's own section. Data additions, not wrappers:
    `CharacterSheetPF.PARTS.psionics`, `NPCSheetPF.PARTS.psionics`,
-   `BaseCharacterSheetPF.TABS.manifesters`, two roll actions in both classes' `DEFAULT_OPTIONS`.
+   `BaseCharacterSheetPF.TABS.manifesters`, two roll actions and `createPower` in both classes' `DEFAULT_OPTIONS`.
 
 10. `pf1.applications.ActionDialog.prototype._prepareContext` (`scripts/action/action-dialog.mjs`).
    PF1's use dialog shows its CL offset, SL offset, concentration and caster level check options
