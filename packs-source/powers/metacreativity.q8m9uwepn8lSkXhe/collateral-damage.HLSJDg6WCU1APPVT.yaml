@@ -35,6 +35,11 @@ system:
               subTarget: allDamage
               target: damage
           name: Damage
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - piercing
       duration:
         units: round
         value: '1'

@@ -37,6 +37,11 @@ system:
               formula: 4 * @augments.amplify
               target: charges
           name: Amplify
+      damage:
+        parts:
+          - formula: 1d4
+            types:
+              - untyped
       duration:
         units: inst
       flags:

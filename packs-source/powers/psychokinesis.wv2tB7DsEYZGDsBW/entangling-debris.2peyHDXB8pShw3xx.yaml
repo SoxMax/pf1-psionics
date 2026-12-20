@@ -32,13 +32,6 @@ system:
         8HZKrbyYT39fwOn6:
           _id: 8HZKrbyYT39fwOn6
           modifiers:
-            3TTUVKVz8I94jZaG:
-              _id: 3TTUVKVz8I94jZaG
-              damageType:
-                - untyped
-              formula: (2 * @augments.damage)d6
-              subTarget: allDamage
-              target: damage
             G5gWDkJVIYpdmtC4:
               _id: G5gWDkJVIYpdmtC4
               formula: 4 * @augments.damage
@@ -52,6 +45,11 @@ system:
               formula: 2 * @augments.area
               target: charges
           name: Area
+      damage:
+        parts:
+          - formula: (2 * @augments.damage)d6
+            types:
+              - untyped
       duration:
         concentration: true
         dismiss: true

@@ -58,6 +58,11 @@ system:
               formula: 1 * @augments.dc
               target: dc
           name: DC
+      damage:
+        parts:
+          - formula: '150'
+            types:
+              - untyped
       duration:
         units: inst
       flags:

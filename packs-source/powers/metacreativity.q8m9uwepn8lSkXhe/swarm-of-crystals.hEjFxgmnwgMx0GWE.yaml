@@ -38,6 +38,11 @@ system:
               subTarget: allDamage
               target: damage
           name: Damage
+      damage:
+        parts:
+          - formula: 3d4
+            types:
+              - slashing
       duration:
         units: inst
       flags:
