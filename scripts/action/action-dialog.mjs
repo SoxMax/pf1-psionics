@@ -140,16 +140,18 @@ function injectAugmentCounters(app, element) {
   const rollData = app.rollData; // the same object as `shared.rollData`
   for (const augment of getAugments(app.action)) {
     const checkbox = element.querySelector(`input[type="checkbox"][name="conditionals.${augment.id}"]`);
-    if (!checkbox) continue; // part not re-rendered: the counter is still there
+    if (!checkbox || checkbox.closest(".psionics-augment")) continue; // part not re-rendered: the counter is still there
 
     const count = rollData.augments?.[augment.tag] ?? 0;
 
     const html = pf1.utils.handlebars.renderCachedTemplate(COUNTER_TEMPLATE, {
       id: augment.id,
+      inputId: `${app.id}-augment-${augment.id}`,
       tag: augment.tag,
       name: augment.conditional.name || augment.id,
       count,
       maxUses: augment.maxUses,
+      isToggle: augment.maxUses === 1,
       hint: augmentHint(augment),
     });
     const template = document.createElement("template");
@@ -163,21 +165,33 @@ function injectAugmentCounters(app, element) {
     // Runs before PF1's form change handler (target phase vs. bubbling), which then re-renders
     // `main` and refreshes the attack bonus preview with the updated state.
     input.addEventListener("change", () => {
-      const newCount = setAugmentCount(app.actionUse, augment.id, input.valueAsNumber);
-      input.value = String(newCount);
+      const requested = input.type === "checkbox" ? Number(input.checked) : input.valueAsNumber;
+      const newCount = setAugmentCount(app.actionUse, augment.id, requested);
+      if (input.type === "checkbox") input.checked = newCount > 0;
+      else input.value = String(newCount);
       app.conditionals[augment.id].enabled = newCount > 0;
     });
+
+    // The +/- buttons only change the input and fire its change event; the handler above does the rest.
+    for (const button of Array.from(counter.querySelectorAll("button[data-step]"))) {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const step = Number(/** @type {HTMLElement} */ (button).dataset.step);
+        input.value = String((input.valueAsNumber || 0) + step);
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
   }
 }
 
 /**
- * "1 PP each, max 4, focus"
+ * "1 PP each, focus"
  * @param {import("./augments.mjs").Augment} augment
  * @returns {string}
  */
 function augmentHint(augment) {
-  const parts = [game.i18n.format("PF1-Psionics.Augments.CostEach", { cost: augment.cost })];
-  if (augment.maxUses) parts.push(game.i18n.format("PF1-Psionics.Augments.MaxShort", { max: augment.maxUses }));
+  const costKey = augment.maxUses === 1 ? "CostOnce" : "CostEach";
+  const parts = [game.i18n.format(`PF1-Psionics.Augments.${costKey}`, { cost: augment.cost })];
   if (augment.requiresFocus) parts.push(game.i18n.localize("PF1-Psionics.Augments.FocusShort"));
   return parts.join(", ");
 }
