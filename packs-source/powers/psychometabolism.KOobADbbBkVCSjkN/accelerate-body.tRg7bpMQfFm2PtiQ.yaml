@@ -1,7 +1,7 @@
 _id: tRg7bpMQfFm2PtiQ
 _key: '!items!tRg7bpMQfFm2PtiQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Accelerate_Body
@@ -66,8 +66,8 @@ system:
               effectNotes: []
               footerNotes:
                 - 'Range: Close([[25+5*floor(@cl/2)]])'
-              maxUses: null
-              requiresFocus: true
+              maxUses: 1
+              requiresFocus: false
             ZGUnRQdc7NpcdZuh:
               cost: 2
               effectNotes: []

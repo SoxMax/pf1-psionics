@@ -1,7 +1,7 @@
 _id: fARKxWOyDemrurw4
 _key: '!items!fARKxWOyDemrurw4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Aura_Sight
@@ -30,8 +30,8 @@ system:
           name: Range
       duration:
         concentration: true
-        units: conc
-        value: up to 10 min./level
+        units: spec
+        value: concentration, up to 10 min./level
       flags:
         pf1-psionics:
           augments:

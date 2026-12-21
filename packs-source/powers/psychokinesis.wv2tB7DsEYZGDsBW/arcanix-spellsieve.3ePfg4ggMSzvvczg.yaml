@@ -1,7 +1,7 @@
 _id: 3ePfg4ggMSzvvczg
 _key: '!items!3ePfg4ggMSzvvczg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Arcanix_Spellsieve
@@ -56,8 +56,8 @@ system:
               cost: 2
               effectNotes: []
               footerNotes: []
-              maxUses: null
-              requiresFocus: true
+              maxUses: 1
+              requiresFocus: false
             NTnL5Mx6BAzOqIuj:
               cost: 2
               effectNotes: []
@@ -70,8 +70,8 @@ system:
               effectNotes: []
               footerNotes:
                 - Augmenting spells is a free action.
-              maxUses: null
-              requiresFocus: true
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/unholy/hands-circle-light-green.webp
       name: Use
       powerAttack:

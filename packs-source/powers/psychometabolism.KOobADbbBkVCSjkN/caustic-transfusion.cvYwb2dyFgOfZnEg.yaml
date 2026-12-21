@@ -1,7 +1,7 @@
 _id: cvYwb2dyFgOfZnEg
 _key: '!items!cvYwb2dyFgOfZnEg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Caustic_Transfusion
@@ -43,7 +43,8 @@ system:
               - acid
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       flags:
         pf1-psionics:
           augments:

@@ -1,7 +1,7 @@
 _id: DKGYooQaLFJ29JRf
 _key: '!items!DKGYooQaLFJ29JRf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Apathetic_Aura
@@ -45,8 +45,8 @@ system:
               effectNotes: []
               footerNotes:
                 - 'Duration: [[@cl *10]] minutes'
-              maxUses: null
-              requiresFocus: true
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/perception/shadow-stealth-eyes-purple.webp
       name: Use
       powerAttack:

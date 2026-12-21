@@ -1,7 +1,7 @@
 _id: fvnJihliiJRzfGdj
 _key: '!items!fvnJihliiJRzfGdj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Heal_Injuries
@@ -65,6 +65,7 @@ system:
       save:
         description: Fort negates (harmless)
         harmless: true
+        type: fort
       sort: 0
       target:
         value: Living creature touched

@@ -1,7 +1,7 @@
 _id: 0t9n7NSBA3OXuyqR
 _key: '!items!0t9n7NSBA3OXuyqR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/False_Sensory_Input
@@ -31,8 +31,8 @@ system:
       duration:
         concentration: true
         dismiss: true
-        units: conc
-        value: up to 1 min./level (D)
+        units: spec
+        value: concentration, up to 1 min./level (D)
       flags:
         pf1-psionics:
           augments:

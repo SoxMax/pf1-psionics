@@ -1,7 +1,7 @@
 _id: yzvcqO0PWTT94XV1
 _key: '!items!yzvcqO0PWTT94XV1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Body_Slam
@@ -62,8 +62,8 @@ system:
               effectNotes: []
               footerNotes:
                 - '@Condition[prone]'
-              maxUses: null
-              requiresFocus: true
+              maxUses: 1
+              requiresFocus: false
       img: icons/skills/movement/arrow-upward-yellow.webp
       name: Use
       powerAttack:

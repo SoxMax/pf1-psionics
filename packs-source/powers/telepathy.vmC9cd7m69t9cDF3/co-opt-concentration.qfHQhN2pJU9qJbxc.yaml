@@ -1,7 +1,7 @@
 _id: qfHQhN2pJU9qJbxc
 _key: '!items!qfHQhN2pJU9qJbxc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Co-opt_Concentration
@@ -21,8 +21,8 @@ system:
           type: action
       duration:
         concentration: true
-        units: conc
-        value: up to 1 round/level
+        units: spec
+        value: concentration, up to 1 round/level
       name: Use
       powerAttack:
         critMultiplier: 1

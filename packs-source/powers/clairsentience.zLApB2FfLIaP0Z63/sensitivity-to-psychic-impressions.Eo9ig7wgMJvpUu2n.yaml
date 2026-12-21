@@ -1,7 +1,7 @@
 _id: Eo9ig7wgMJvpUu2n
 _key: '!items!Eo9ig7wgMJvpUu2n'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sensitivity_to_Psychic_Impressions
@@ -24,8 +24,8 @@ system:
           type: hour
       duration:
         concentration: true
-        units: conc
-        value: up to 10 min./level
+        units: spec
+        value: concentration, up to 10 min./level
       name: Use
       powerAttack:
         critMultiplier: 1

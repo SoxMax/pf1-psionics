@@ -1,7 +1,7 @@
 _id: vB0fXInLfHhfFlsE
 _key: '!items!vB0fXInLfHhfFlsE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Body
@@ -38,8 +38,8 @@ system:
           name: Unstaggered
       duration:
         concentration: true
-        units: conc
-        value: up to 1 min./level
+        units: spec
+        value: concentration, up to 1 min./level
       flags:
         pf1-psionics:
           augments:

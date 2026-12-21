@@ -1,7 +1,7 @@
 _id: DgdtSpKOkEtOLOlS
 _key: '!items!DgdtSpKOkEtOLOlS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Power_Leech
@@ -21,8 +21,8 @@ system:
           type: action
       duration:
         concentration: true
-        units: conc
-        value: up to 1 round/level; see text
+        units: spec
+        value: concentration, up to 1 round/level; see text
       name: Use
       range:
         units: close

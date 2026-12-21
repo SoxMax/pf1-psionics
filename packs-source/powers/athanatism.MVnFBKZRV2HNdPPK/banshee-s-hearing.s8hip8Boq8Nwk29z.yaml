@@ -1,7 +1,7 @@
 _id: s8hip8Boq8Nwk29z
 _key: '!items!s8hip8Boq8Nwk29z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Banshee's_Hearing
@@ -56,8 +56,8 @@ system:
               effectNotes: []
               footerNotes:
                 - 'Duration: [[@cl]] hours'
-              maxUses: null
-              requiresFocus: true
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/death/skull-weapon-staff-glow-pink.webp
       name: Use
       powerAttack:

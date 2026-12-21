@@ -1,7 +1,7 @@
 _id: qvbd1hUViITL64b2
 _key: '!items!qvbd1hUViITL64b2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Circumstance_Shield
@@ -31,7 +31,7 @@ system:
               target: charges
           name: Amplify
       duration:
-        units: hour
+        units: spec
         value: One hour/level or until discharged
       flags:
         pf1-psionics:

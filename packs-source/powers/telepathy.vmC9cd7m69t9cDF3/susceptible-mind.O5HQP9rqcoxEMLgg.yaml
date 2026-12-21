@@ -1,7 +1,7 @@
 _id: O5HQP9rqcoxEMLgg
 _key: '!items!O5HQP9rqcoxEMLgg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Susceptible_Mind
@@ -38,7 +38,7 @@ system:
           name: Additional Target
       duration:
         units: hour
-        value: One hour/level
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

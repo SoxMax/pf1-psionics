@@ -1,7 +1,7 @@
 _id: I8QzyazmLBT9M7hc
 _key: '!items!I8QzyazmLBT9M7hc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Regenerative_Aura
@@ -49,10 +49,11 @@ system:
         damageBonus: 2
       range:
         units: ft
-        value: 30 ft
+        value: '30'
       save:
         description: Fort negates (harmless)
         harmless: true
+        type: fort
       sort: 0
       target:
         value: 30 ft. radius sphere centered on you

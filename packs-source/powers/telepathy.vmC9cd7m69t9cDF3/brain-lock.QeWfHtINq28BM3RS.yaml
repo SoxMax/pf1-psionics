@@ -1,7 +1,7 @@
 _id: QeWfHtINq28BM3RS
 _key: '!items!QeWfHtINq28BM3RS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Brain_Lock
@@ -38,7 +38,8 @@ system:
           name: Broader Creature Types II
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       flags:
         pf1-psionics:
           augments:
