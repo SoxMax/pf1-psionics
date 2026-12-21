@@ -59,7 +59,6 @@ system:
                   +[[2+@augments.amplify]])
               maxUses: null
               requiresFocus: false
-              tag: amplify
             Pk2jFwAbCuTsOi4z:
               cost: 2
               effectNotes: []
@@ -69,7 +68,6 @@ system:
                   (harmless); PR becomes Yes (harmless)
               maxUses: 1
               requiresFocus: false
-              tag: network
             Vc5hLyNmSdWqXr7e:
               cost: 4
               effectNotes: []
@@ -77,7 +75,6 @@ system:
                 - 'Duration: 10 minutes/level'
               maxUses: 1
               requiresFocus: false
-              tag: duration
       name: Use
       notes:
         footer:

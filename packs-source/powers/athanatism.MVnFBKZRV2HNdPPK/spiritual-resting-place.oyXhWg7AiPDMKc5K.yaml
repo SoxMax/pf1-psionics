@@ -63,7 +63,6 @@ system:
                   (instead of one)
               maxUses: 1
               requiresFocus: false
-              tag: moreTargets
             Xa9FfHiIjK4oRb7V:
               cost: 2
               effectNotes: []
@@ -71,7 +70,6 @@ system:
                 - Send only the willing creatures touched, excluding yourself
               maxUses: 1
               requiresFocus: false
-              tag: othersOnly
             Yb1GgIjJkL5pSc8W:
               cost: 10
               effectNotes: []
@@ -82,7 +80,6 @@ system:
                   action)
               maxUses: 1
               requiresFocus: false
-              tag: unwillingTarget
       name: Use
       notes:
         footer: []

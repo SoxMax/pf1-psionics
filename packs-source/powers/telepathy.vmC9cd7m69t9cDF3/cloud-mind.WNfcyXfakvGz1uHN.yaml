@@ -57,7 +57,6 @@ system:
                 - Manifest this power as an immediate action
               maxUses: 1
               requiresFocus: false
-              tag: immediate
             O5p6Q7r8S9t0U1v2:
               cost: 2
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - +[[@augments.targets]] additional creature(s)
               maxUses: null
               requiresFocus: false
-              tag: targets
             P6q7R8s9T0u1V2w3:
               cost: 8
               effectNotes: []
@@ -73,7 +71,6 @@ system:
                 - Affects one creature per manifester level
               maxUses: 1
               requiresFocus: false
-              tag: mass
       name: Use
       powerAttack:
         critMultiplier: 1

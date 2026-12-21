@@ -68,7 +68,6 @@ system:
                   remove conditions
               maxUses: null
               requiresFocus: false
-              tag: checkBonus
             Rp5zAtG3mW8nJx4d:
               cost: 1
               effectNotes: []
@@ -76,7 +75,6 @@ system:
                 - Affected allies gain 2 temp HP per augment (1 min)
               maxUses: null
               requiresFocus: false
-              tag: tempHp
             Tf7cCvI5pY0mMw6f:
               cost: 2
               effectNotes: []
@@ -84,7 +82,6 @@ system:
                 - +[[@augments.targets]] additional creatures affected
               maxUses: null
               requiresFocus: false
-              tag: targets
             Ug8dDwJ6qZ1nNx7g:
               cost: 4
               effectNotes: []
@@ -92,7 +89,6 @@ system:
                 - +[[@augments.conditions]] additional condition removed
               maxUses: null
               requiresFocus: false
-              tag: conditions
       img: icons/magic/life/heart-hand-gold-green-light.webp
       name: Use
       notes:

@@ -83,7 +83,6 @@ system:
                   DC +[[@augments.stunDuration]]
               maxUses: null
               requiresFocus: false
-              tag: stunDuration
             Iy5hDzOmKwSbPg7c:
               cost: 2
               effectNotes: []
@@ -93,7 +92,6 @@ system:
                   creatures; DC +1
               maxUses: 1
               requiresFocus: false
-              tag: lowerIntelligence
             Qn2tBwJrCpMfXv6s:
               cost: 5
               effectNotes: []
@@ -103,7 +101,6 @@ system:
                   targets within range)
               maxUses: 1
               requiresFocus: false
-              tag: areaEffect
             Ub4wNkPrJcTmXe9f:
               cost: 0
               effectNotes: []
@@ -111,7 +108,6 @@ system:
                 - 'Range: Long (400 ft. + 40 ft./level)'
               maxUses: 1
               requiresFocus: true
-              tag: longRange
             Zo6vRsGdBnWqHy2a:
               cost: 1
               effectNotes: []
@@ -119,7 +115,6 @@ system:
                 - +[[@augments.targets]] additional target(s)
               maxUses: null
               requiresFocus: false
-              tag: targets
       name: Use
       notes:
         footer:

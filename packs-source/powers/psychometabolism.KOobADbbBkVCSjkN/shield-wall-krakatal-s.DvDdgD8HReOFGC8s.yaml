@@ -60,7 +60,6 @@ system:
                 - Reduce tower shield armor check penalty by [[@augments.acp]]
               maxUses: null
               requiresFocus: false
-              tag: acp
             VL1tHzYGBRehKrX5:
               cost: 4
               effectNotes: []
@@ -68,7 +67,6 @@ system:
                 - +[[@augments.ac]] tower shield AC
               maxUses: null
               requiresFocus: false
-              tag: ac
             veVFGbTAwuS6JHOe:
               cost: 4
               effectNotes: []
@@ -78,7 +76,6 @@ system:
                   [[@augments.attackPenalty]]
               maxUses: null
               requiresFocus: false
-              tag: attackPenalty
       name: Use
       notes:
         footer:

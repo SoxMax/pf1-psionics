@@ -56,7 +56,6 @@ system:
                   [[@augments.levelIncrease]] (base 3 + this value)
               maxUses: null
               requiresFocus: false
-              tag: levelIncrease
             Rp5NwKqJtY8mLv2A:
               cost: 2
               effectNotes: []
@@ -64,7 +63,6 @@ system:
                 - +[[@augments.targets]] additional target(s)
               maxUses: null
               requiresFocus: false
-              tag: targets
       name: Use
       notes:
         footer: []

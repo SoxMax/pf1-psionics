@@ -63,7 +63,6 @@ system:
                 - +[[@augments.targets]] targets
               maxUses: null
               requiresFocus: false
-              tag: targets
             ZDcyahw5Eie2WSHc:
               cost: 4
               effectNotes: []
@@ -71,7 +70,6 @@ system:
                 - '@Condition[frightened]'
               maxUses: 1
               requiresFocus: false
-              tag: frighten
             eEcArhhBDKNySQHP:
               cost: 1
               effectNotes: []
@@ -79,7 +77,6 @@ system:
                 - '@Condition[panicked]'
               maxUses: null
               requiresFocus: false
-              tag: panic
       img: icons/magic/death/skull-flames-white-blue.webp
       name: Use
       notes:

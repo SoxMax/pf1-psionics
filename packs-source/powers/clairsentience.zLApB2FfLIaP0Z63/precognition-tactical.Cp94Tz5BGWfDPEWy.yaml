@@ -66,7 +66,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: amplify
             eLjhKQw07qtyTvIm:
               cost: 6
               effectNotes: []
@@ -74,7 +73,6 @@ system:
                 - 'Casting Time: Immediate'
               maxUses: 1
               requiresFocus: false
-              tag: immediate
             pHtpkJM0DMcQ1IIM:
               cost: 3
               effectNotes: []
@@ -82,7 +80,6 @@ system:
                 - +[[@augments.maneuver]] type affected
               maxUses: null
               requiresFocus: false
-              tag: maneuver
             qUFy4NCYrOXqlMND:
               cost: 4
               effectNotes: []
@@ -90,7 +87,6 @@ system:
                 - Selected maneuvers don't provide Attacks of Opportunity
               maxUses: 1
               requiresFocus: false
-              tag: safeManeuver
       name: Use
       notes:
         footer:

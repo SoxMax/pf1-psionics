@@ -62,7 +62,6 @@ system:
                   venerable) per augment
               maxUses: 2
               requiresFocus: false
-              tag: ageCategory
             Fs6oOhU4bK0yYi5r:
               cost: 3
               effectNotes: []
@@ -70,7 +69,6 @@ system:
                 - Duration becomes 1 day/level
               maxUses: 1
               requiresFocus: false
-              tag: duration
             Gt7pPiV5cL1zZj6s:
               cost: 2
               effectNotes: []
@@ -78,7 +76,6 @@ system:
                 - Range becomes Touch; target becomes one living creature
               maxUses: 1
               requiresFocus: false
-              tag: range
       name: Use
       powerAttack:
         critMultiplier: 1

@@ -77,7 +77,6 @@ system:
                   as a move action (no AoO)
               maxUses: 1
               requiresFocus: false
-              tag: positionSwap
             Bb8cCd9dDe0eEf1g:
               cost: 8
               effectNotes: []
@@ -87,7 +86,6 @@ system:
                   (you take half the damage they do, unreducible)
               maxUses: 1
               requiresFocus: false
-              tag: redirectCenter
             Xx4yYz5zZa6aAb7c:
               cost: 1
               effectNotes: []
@@ -97,7 +95,6 @@ system:
                   you (max 50%)
               maxUses: 10
               requiresFocus: false
-              tag: missChance
             Yy5zZa6aAb7bBc8d:
               cost: 1
               effectNotes: []
@@ -107,7 +104,6 @@ system:
                   per round
               maxUses: null
               requiresFocus: false
-              tag: extraAoo
             Zz6aAb7bBc8cCd9e:
               cost: 4
               effectNotes: []
@@ -117,7 +113,6 @@ system:
                   reaches from you and collective members
               maxUses: null
               requiresFocus: false
-              tag: reach
       img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
       name: Use
       notes:

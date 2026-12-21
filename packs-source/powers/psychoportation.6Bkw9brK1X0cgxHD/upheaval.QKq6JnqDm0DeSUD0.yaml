@@ -41,7 +41,6 @@ system:
                 - 'Area radius: [[20 + @augments.amplify * 5]] ft.'
               maxUses: null
               requiresFocus: false
-              tag: amplify
       name: Use
       powerAttack:
         critMultiplier: 1

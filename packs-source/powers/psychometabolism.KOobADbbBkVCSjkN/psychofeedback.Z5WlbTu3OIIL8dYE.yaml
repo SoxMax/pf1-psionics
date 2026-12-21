@@ -60,7 +60,6 @@ system:
                   power fades
               maxUses: 1
               requiresFocus: false
-              tag: delayedDamage
             Yl4hHaN7uD2rRb9k:
               cost: 4
               effectNotes: []
@@ -68,7 +67,6 @@ system:
                 - Power's duration increases to 1 minute/level (D)
               maxUses: 1
               requiresFocus: false
-              tag: duration
             Zm5iIbO8vE3sSc0l:
               cost: 6
               effectNotes: []
@@ -78,7 +76,6 @@ system:
                   power's duration expires
               maxUses: 1
               requiresFocus: false
-              tag: noLastingDamage
       name: Use
       powerAttack:
         critMultiplier: 1

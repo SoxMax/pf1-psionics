@@ -63,7 +63,6 @@ system:
                 - 'Duration: 1 day'
               maxUses: 1
               requiresFocus: false
-              tag: duration
             mQn8MIktKG4zltxm:
               cost: 2
               effectNotes: []
@@ -71,7 +70,6 @@ system:
                 - +[[@augments.weight * @cl]] lbs. in pocket
               maxUses: null
               requiresFocus: false
-              tag: weight
             woffLIVLBkpT8ScF:
               cost: 2
               effectNotes: []
@@ -79,7 +77,6 @@ system:
                 - +[[@augments.itemQuantity]] items in pocket
               maxUses: null
               requiresFocus: false
-              tag: itemQuantity
       held: 1h
       img: icons/magic/movement/portal-vortex-orange.webp
       name: Use

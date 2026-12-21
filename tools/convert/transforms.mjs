@@ -591,12 +591,16 @@ function convertAugments(action, augments, docId, warn) {
   for (const [index, augment] of augments.entries()) {
     const taken = new Set(Object.keys(action.conditionals));
     const id = pickId(taken, augment._id, `${docId}.${action._id}.augment.${index}`, 16, isFoundryId);
-    const name = augment.name || `Augment ${index + 1}`;
-
-    let tag = augment.tag || createTag(name);
+    // The runtime key is always createTag(conditional name), so the name must yield one
+    let name = augment.name || `Augment ${index + 1}`;
+    let tag = createTag(name);
     if (!tag) {
-      tag = `augment${index + 1}`;
-      warn("augment-tag", `${where}: no tag from name "${augment.name}", using "${tag}"`);
+      name = `Augment ${index + 1}`;
+      tag = createTag(name);
+      warn("augment-tag", `${where}: no tag from name "${augment.name}", renamed to "${name}"`);
+    }
+    if (augment.tag && augment.tag !== tag) {
+      warn("augment-tag-name", `${where}: 0.x tag "${augment.tag}" differs from name "${name}" (@augments.${tag}); rename the augment`);
     }
     if (tags.has(tag)) warn("augment-duplicate-tag", `${where}: @augments.${tag} used by two augments`);
     tags.add(tag);
@@ -670,9 +674,18 @@ function convertAugments(action, augments, docId, warn) {
       requiresFocus: augment.requiresFocus === true,
       effectNotes,
       footerNotes,
-      tag,
     };
   }
+}
+
+/**
+ * Keys of an action's augments: `createTag(conditional name)`, as the runtime derives them.
+ * @param {any} action
+ * @returns {Set<string>}
+ */
+function augmentTags(action) {
+  const ids = Object.keys(action.flags?.[MODULE_ID]?.augments ?? {});
+  return new Set(ids.map((id) => createTag(action.conditionals?.[id]?.name ?? "")).filter(Boolean));
 }
 
 /**
@@ -704,7 +717,7 @@ function rewriteAugmentRefs(system, tags, warn) {
  */
 function checkAugmentRefs(actions, warn) {
   for (const action of Object.values(actions ?? {})) {
-    const tags = new Set(Object.values(action.flags?.[MODULE_ID]?.augments ?? {}).map((entry) => entry.tag));
+    const tags = augmentTags(action);
     const found = new Set([...JSON.stringify(action).matchAll(/@augments\.(\w+)/g)].map((match) => match[1]));
     for (const tag of found) {
       if (!tags.has(tag)) warn("augments-ref-unknown", `action "${action.name ?? action._id}": @augments.${tag}`);
@@ -816,7 +829,7 @@ export function convertPower(input, ctx = {}) {
   // Text rewrites over the whole system data
   const tags = new Set();
   for (const action of Object.values(system.actions ?? {})) {
-    for (const entry of Object.values(action.flags?.[MODULE_ID]?.augments ?? {})) tags.add(entry.tag);
+    for (const tag of augmentTags(action)) tags.add(tag);
   }
   const linkWarnings = [];
   let rewritten = rewriteAugmentRefs(system, tags, warn);

@@ -61,7 +61,6 @@ system:
                 - Manifest on a willing creature you touch instead of yourself
               maxUses: 1
               requiresFocus: false
-              tag: otherTarget
             Wq7GjMcZaE5wRf1T:
               cost: 4
               effectNotes: []
@@ -71,14 +70,12 @@ system:
                   (attacker believes they killed you)
               maxUses: 1
               requiresFocus: false
-              tag: immediateAction
             Xs9KnDpLuO2vAb4C:
               cost: 4
               effectNotes: []
               footerNotes: []
               maxUses: 1
               requiresFocus: false
-              tag: duration
       name: Use
       notes:
         footer: []

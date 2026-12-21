@@ -73,7 +73,6 @@ system:
                   inside the area
               maxUses: 1
               requiresFocus: true
-              tag: selfexclusion
             X5y6Z7a8B9c0D1e2:
               cost: 4
               effectNotes: []
@@ -83,7 +82,6 @@ system:
                   attack and melee damage rolls; cannot take 5-ft.-step
               maxUses: 1
               requiresFocus: false
-              tag: mentalDrain
             Y6z7A8b9C0d1E2f3:
               cost: 4
               effectNotes: []
@@ -93,7 +91,6 @@ system:
                   each round
               maxUses: 1
               requiresFocus: false
-              tag: mistDamage
             Z7a8B9c0D1e2F3g4:
               cost: 6
               effectNotes: []
@@ -103,7 +100,6 @@ system:
                   on success)
               maxUses: 1
               requiresFocus: false
-              tag: wisdomDamage
       name: Use
       powerAttack:
         critMultiplier: 1

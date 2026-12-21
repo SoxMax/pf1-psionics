@@ -57,7 +57,6 @@ system:
                 - 'Shaken duration: [[1 + @augments.duration]] rounds'
               maxUses: null
               requiresFocus: false
-              tag: duration
             O6p7Q8r9S0t1U2v3:
               cost: 4
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - 'Cascade radius: [[20 + 10 * @augments.range]] ft.'
               maxUses: null
               requiresFocus: false
-              tag: range
       name: Use
       powerAttack:
         critMultiplier: 1

@@ -62,7 +62,6 @@ system:
                 - 'Duration: [[@cl]] hours'
               maxUses: null
               requiresFocus: false
-              tag: hours
             lY1TuKyc2LRdx2Kr:
               cost: 4
               effectNotes: []
@@ -70,7 +69,6 @@ system:
                 - 'Duration: [[@cl]] days'
               maxUses: 1
               requiresFocus: false
-              tag: days
             pfQNDXkMxMHhJ1as:
               cost: 2
               effectNotes: []
@@ -80,7 +78,6 @@ system:
                   [[@augments.deathDelay]] hit points
               maxUses: null
               requiresFocus: false
-              tag: deathDelay
       img: icons/magic/death/bones-crossed-orange.webp
       name: Use
       notes:

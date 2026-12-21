@@ -48,7 +48,6 @@ system:
                 - Can target unwilling creatures
               maxUses: 1
               requiresFocus: false
-              tag: unwillingTargets
             Gg3hHi4iIj5jJk6l:
               cost: 8
               effectNotes: []
@@ -56,7 +55,6 @@ system:
                 - 'Casting Time: Immediate'
               maxUses: 1
               requiresFocus: false
-              tag: immediate
       name: Use
       powerAttack:
         critMultiplier: 1

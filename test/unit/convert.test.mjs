@@ -134,7 +134,6 @@ describe("convertPower: augments -> conditionals", () => {
       requiresFocus: false,
       effectNotes: [],
       footerNotes: ["+[[@augments.targets]] targets, 15 ft. max distance between targets"],
-      tag: "targets",
     });
     expect(action.flags["pf1-psionics"].augments.ewsKpFdjggB2SQSq.maxUses).toBe(1);
   });
@@ -210,13 +209,14 @@ describe("convertPower: augments -> conditionals", () => {
     expect(warnings.some((w) => w.startsWith("augment-special:"))).toBe(true);
   });
 
-  it("an explicit augment tag wins over the name", () => {
+  it("an explicit 0.x tag that differs from the name warns and the key comes from the name", () => {
     const power = load("mindlink");
     power.system.actions[0].augments[1].tag = "extra";
-    const { doc } = convertPower(power, ctx);
+    const { doc, warnings } = convertPower(power, ctx);
     const action = doc.system.actions.Dzu6GNs5NxnfkOHb;
-    expect(action.flags["pf1-psionics"].augments.y6DFaRKb15k9aeT3.tag).toBe("extra");
-    expect(modifiersOf(action.conditionals.y6DFaRKb15k9aeT3)[0].formula).toBe("1 * @augments.extra");
+    expect(action.flags["pf1-psionics"].augments.y6DFaRKb15k9aeT3).not.toHaveProperty("tag");
+    expect(modifiersOf(action.conditionals.y6DFaRKb15k9aeT3)[0].formula).toBe("1 * @augments.targets");
+    expect(warnings.some((w) => w.startsWith("augment-tag-name:"))).toBe(true);
   });
 
   it("an invalid augment _id gets a generated 16-character id", () => {

@@ -58,7 +58,6 @@ system:
                 - Radius increased by +[[@augments.radius * 5]] ft.
               maxUses: null
               requiresFocus: false
-              tag: radius
             Ps2VwOyZcD5gKt8M:
               cost: 4
               effectNotes: []
@@ -66,7 +65,6 @@ system:
                 - 'Failed save: panicked instead of frightened'
               maxUses: 1
               requiresFocus: false
-              tag: panicked
             dNqopAKGbyTfNb1P:
               cost: 4
               effectNotes: []
@@ -74,7 +72,6 @@ system:
                 - 'Successful save: shaken for an additional round'
               maxUses: 1
               requiresFocus: false
-              tag: extraShaken
       name: Use
       notes:
         footer:

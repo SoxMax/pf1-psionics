@@ -45,7 +45,6 @@ system:
                 - 'Duration: [[1 + @augments.dc]] rounds (+1 round per +1 DC)'
               maxUses: null
               requiresFocus: false
-              tag: dc
       name: Use
       powerAttack:
         critMultiplier: 1

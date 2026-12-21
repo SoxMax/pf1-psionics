@@ -50,7 +50,6 @@ system:
                 - +[[@augments.duration]] round(s) duration
               maxUses: null
               requiresFocus: false
-              tag: duration
             Od1pQ7sT3xU0yZ5a:
               cost: 4
               effectNotes: []
@@ -58,7 +57,6 @@ system:
                 - Also halves damage from breath weapons
               maxUses: 1
               requiresFocus: false
-              tag: breathWeapons
       name: Use
       notes:
         footer:

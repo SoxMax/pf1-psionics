@@ -67,7 +67,6 @@ system:
                   [[1+@augments.duration]] rounds)
               maxUses: null
               requiresFocus: false
-              tag: duration
             Js6vGxDtPmZeLo2u:
               cost: 2
               effectNotes: []
@@ -77,7 +76,6 @@ system:
                   +[[@augments.amplify]] (total +[[4+@augments.amplify]])
               maxUses: null
               requiresFocus: false
-              tag: amplify
             Nf3cKwYrHqAbMd8p:
               cost: 5
               effectNotes: []
@@ -87,7 +85,6 @@ system:
                   (stacks with Improved Critical/keen)
               maxUses: 1
               requiresFocus: false
-              tag: critical
             Ph8mLsVwBrEuQa5n:
               cost: 1
               effectNotes: []
@@ -97,7 +94,6 @@ system:
                   of opportunity
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       notes:
         footer:

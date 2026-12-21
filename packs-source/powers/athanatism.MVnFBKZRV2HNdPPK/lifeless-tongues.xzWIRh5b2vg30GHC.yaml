@@ -58,7 +58,6 @@ system:
                 - Ask [[@augments.questions]] additional question(s)
               maxUses: null
               requiresFocus: false
-              tag: questions
             Jm5PqIsUwX8aEn2G:
               cost: 4
               effectNotes: []
@@ -68,7 +67,6 @@ system:
                   if it fails save); DC +[[floor(@augment.totalCost / 2)]] total
               maxUses: 1
               requiresFocus: false
-              tag: incorporealTarget
       name: Use
       notes:
         footer:

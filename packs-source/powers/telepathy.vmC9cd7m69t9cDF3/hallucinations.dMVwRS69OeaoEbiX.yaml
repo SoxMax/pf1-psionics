@@ -80,7 +80,6 @@ system:
                 - 'Duration: Permanent'
               maxUses: 1
               requiresFocus: false
-              tag: permanant
             Lw3h25qaIGjYc50w:
               cost: 5
               effectNotes: []
@@ -90,7 +89,6 @@ system:
                 - 'Hallucination Duration: [[@cl]] minutes'
               maxUses: 1
               requiresFocus: false
-              tag: triggered
             PtDfGbAkoxUHmU1n:
               cost: 6
               effectNotes: []
@@ -99,7 +97,6 @@ system:
                 - 'Image AC: [[10+floor(@cl/2)]]'
               maxUses: 1
               requiresFocus: false
-              tag: fullHallucination
             acXzPVVdhai7VqJf:
               cost: 2
               effectNotes: []
@@ -107,7 +104,6 @@ system:
                 - 'Duration: [[@augments.duration]] minutes'
               maxUses: 1
               requiresFocus: false
-              tag: duration
             oVKqXvDXUfKiAUhH:
               cost: 4
               effectNotes: []
@@ -116,7 +112,6 @@ system:
                 - 'Image AC: [[10 + floor(@cl/2)]]'
               maxUses: 1
               requiresFocus: false
-              tag: images
       img: icons/magic/control/hypnosis-mesmerism-watch.webp
       name: Use
       powerAttack:

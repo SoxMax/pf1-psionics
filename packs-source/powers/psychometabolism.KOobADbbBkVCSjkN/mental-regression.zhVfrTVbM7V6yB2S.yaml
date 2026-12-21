@@ -57,7 +57,6 @@ system:
                 - Range increases to Medium (100 ft. + 10 ft./level)
               maxUses: 1
               requiresFocus: false
-              tag: range
             Jw9sSlY2fO7cCm4v:
               cost: 2
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - Penalty increases by 1d6 per augment
               maxUses: null
               requiresFocus: false
-              tag: penalty
             Kx0tTmZ3gP8dDn5w:
               cost: 2
               effectNotes: []
@@ -75,7 +73,6 @@ system:
                   psychic surgery, heal, wish, reality revision or similar
               maxUses: 1
               requiresFocus: false
-              tag: permanent
       name: Use
       powerAttack:
         critMultiplier: 1

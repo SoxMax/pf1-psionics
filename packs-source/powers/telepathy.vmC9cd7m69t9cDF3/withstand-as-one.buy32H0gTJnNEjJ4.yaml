@@ -69,7 +69,6 @@ system:
                 - Choose a second save type to share
               maxUses: 1
               requiresFocus: false
-              tag: additionalSaveType
             M2n3O4p5Q6r7S8t9:
               cost: 4
               effectNotes: []
@@ -79,7 +78,6 @@ system:
                   save(s) and grant it to willing targets
               maxUses: null
               requiresFocus: false
-              tag: shareSavemodifyingFeature
             Wn4tQp7vMr2sZk8b:
               cost: 6
               effectNotes: []
@@ -87,7 +85,6 @@ system:
                 - Share all three save types with all targets
               maxUses: 1
               requiresFocus: false
-              tag: allSaveTypes
       name: Use
       notes:
         footer:

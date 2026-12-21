@@ -49,7 +49,6 @@ system:
                 - 'Duration: [[1+@augments.duration]] round(s)'
               maxUses: null
               requiresFocus: false
-              tag: duration
             Mv6bHtJrKfNsWp9q:
               cost: 4
               effectNotes: []
@@ -57,7 +56,6 @@ system:
                 - 'Deflection bonus to AC: +[[4+@augments.amplify]]'
               maxUses: null
               requiresFocus: false
-              tag: amplify
       name: Use
       notes:
         footer:

@@ -55,7 +55,6 @@ system:
                 - '@Condition[staggered;duration=@cl]'
               maxUses: null
               requiresFocus: false
-              tag: debuff
             T2F3uVRojXSaRBVS:
               cost: 4
               effectNotes: []
@@ -63,7 +62,6 @@ system:
                 - '@Condition[nauseated;duration=@cl]'
               maxUses: null
               requiresFocus: false
-              tag: nauseate
       img: icons/magic/control/silhouette-fall-slip-prone.webp
       name: Use
       notes:

@@ -57,7 +57,6 @@ system:
                 - Strength and Intimidate bonuses increase by 2
               maxUses: 1
               requiresFocus: false
-              tag: greaterBonus
             Na7wWpB5jS0gGq6z:
               cost: 2
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - +[[@augments.bleed]] additional bleed damage per round
               maxUses: null
               requiresFocus: false
-              tag: bleed
             Ob8xXqC6kT1hHr7a:
               cost: 2
               effectNotes: []
@@ -75,7 +73,6 @@ system:
                   augment
               maxUses: null
               requiresFocus: false
-              tag: naturalArmor
       name: Use
       notes:
         footer:
