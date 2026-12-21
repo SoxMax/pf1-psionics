@@ -62,7 +62,6 @@ system:
                 - Target may be unwilling
               maxUses: 1
               requiresFocus: false
-              tag: unwilling
             3LSEPfwpiO0c2SDq:
               cost: 2
               effectNotes: []
@@ -70,14 +69,12 @@ system:
                 - +[[@augments.skills]] skills shared
               maxUses: null
               requiresFocus: false
-              tag: skills
             5tMajrImRZBiYjOf:
               cost: 2
               effectNotes: []
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: ranks
       img: icons/magic/defensive/illusion-evasion-echo-purple.webp
       name: Use
       powerAttack:

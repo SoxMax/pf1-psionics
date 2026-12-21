@@ -57,7 +57,6 @@ system:
                 - Attack penalty reduced by 10 instead of 5
               maxUses: 1
               requiresFocus: false
-              tag: greaterReduction
             Dq0mMfS4zI8wWg5p:
               cost: 10
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - Attack penalty reduced by 15 instead of 5
               maxUses: 1
               requiresFocus: false
-              tag: superiorReduction
             Er1nNgT5aJ9xXh6q:
               cost: 4
               effectNotes: []
@@ -73,7 +71,6 @@ system:
                 - Duration increased by 1 round per augment
               maxUses: null
               requiresFocus: false
-              tag: duration
       name: Use
       notes:
         footer:

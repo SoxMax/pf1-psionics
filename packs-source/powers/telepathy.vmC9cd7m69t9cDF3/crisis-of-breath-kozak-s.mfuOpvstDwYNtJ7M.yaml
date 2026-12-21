@@ -27,18 +27,10 @@ system:
               _id: HHLZ8Xxtu2Pk0zvA
               formula: 2 * @augments.broaderCreatureTypesI
               target: charges
-            WPrLOjBaPKLk7wes:
-              _id: WPrLOjBaPKLk7wes
-              formula: 1 * @augments.broaderCreatureTypesI
-              target: dc
           name: Broader Creature Types I
         V2w3X4y5Z6a7B8c9:
           _id: V2w3X4y5Z6a7B8c9
           modifiers:
-            bv9AH10pJ6C5OdDG:
-              _id: bv9AH10pJ6C5OdDG
-              formula: 2 * @augments.broaderCreatureTypesIi
-              target: dc
             wMGDYMLnZyLzpcpC:
               _id: wMGDYMLnZyLzpcpC
               formula: 4 * @augments.broaderCreatureTypesIi
@@ -51,10 +43,6 @@ system:
               _id: 5GGy1zIx0qTypDkm
               formula: 6 * @augments.areaBurst
               target: charges
-            ivKlIZMrdylWgHmQ:
-              _id: ivKlIZMrdylWgHmQ
-              formula: 3 * @augments.areaBurst
-              target: dc
           name: Area Burst
       duration:
         units: round
@@ -71,7 +59,6 @@ system:
                   humanoids
               maxUses: 1
               requiresFocus: false
-              tag: broaderCreatureTypesI
             V2w3X4y5Z6a7B8c9:
               cost: 4
               effectNotes: []
@@ -79,7 +66,6 @@ system:
                 - Also affects aberrations, dragons, elementals, and outsiders
               maxUses: 1
               requiresFocus: false
-              tag: broaderCreatureTypesIi
             W3x4Y5z6A7b8C9d0:
               cost: 6
               effectNotes: []
@@ -87,7 +73,6 @@ system:
                 - Affect up to 4 creatures in a 20-ft.-radius burst
               maxUses: 1
               requiresFocus: false
-              tag: areaBurst
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -96,6 +81,9 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
+        dc: >-
+          1 * @augments.broaderCreatureTypesI + 2 *
+          @augments.broaderCreatureTypesIi + 3 * @augments.areaBurst
         description: Will negates, Fortitude partial; see text;
         harmless: false
         type: fort

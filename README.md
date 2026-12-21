@@ -28,21 +28,22 @@ existing world, re-add psionic classes and powers from the compendiums.
 
 ### Authoring augments
 
-Augments are made with the **New Augment** button, not by converting a plain conditional.
+Augments live in their own **Augments** section at the top of the action's **Conditional Modifiers**
+tab, above PF1's ordinary conditionals.
 
-1. Open the power, open its action, go to the **Conditionals** tab and click **New Augment**. This
-   creates an augment conditional with a power point `charges` modifier (`1 * @augments.<tag>`) and
-   an augment panel under it. The panel header shows the augment's tag, `@augments.<tag>`; the tag
-   is fixed when the augment is created.
-2. In the panel, set the **Power Point Cost** (per use), **Maximum Uses**, **Requires Psionic Focus**,
-   and one-per-line **Effect Notes** and **Footer Notes**. Changing the cost rewrites the charges
-   formula only while it still has the generated `<n> * @augments.<tag>` shape; if you customized
-   it, the panel warns and leaves the formula alone.
-3. Rename the conditional and add its effects as ordinary conditional modifiers, using per-use
-   formulas with the tag: for example damage `(@augments.<tag>)d6`, or a DC modifier
-   `@augments.<tag>`. Duration, range and notes can reference `@augments.<tag>` too.
+1. Open the power, open its action, go to the **Conditional Modifiers** tab and click
+   **New Augment**. The new augment's card shows its key, `@augments.<name>`: the key is always made
+   from the augment's name (`Extra Dice` → `@augments.extraDice`), so renaming changes it. Formulas
+   that still use the old key are not updated; fix them by hand.
+2. In the card, set the **Power Point Cost** (power points per use), **Maximum Uses**, **Expends Psionic Focus**,
+   and the **Effect Notes** and **Footer Notes** (one line per note, **+ Add Note**). The power
+   point cost is a hidden `charges` formula (`<cost> * @augments.<key>`) kept in step with the cost
+   and the name.
+3. Put the augment's effects in the action's own formulas with per-use terms: for example damage
+   `1d6 + (@augments.<key>)d6` on the Details tab, or the save DC offset `1 * @augments.<key>`.
+   Duration, range and notes can reference `@augments.<key>` too.
 4. In notes, an `@Apply` link can hand counts to a buff:
-   `@Apply[<buff name>;level=@cl;dFlags.augmentBonus=@augments.<tag>]`, e.g.
+   `@Apply[<buff name>;level=@cl;dFlags.augmentBonus=@augments.<key>]`, e.g.
    `@Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify]`. PF1 finds the buff by
    exact name: world items first, then world, module and system compendiums.
 

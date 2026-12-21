@@ -57,7 +57,6 @@ system:
                 - Penalty to d20 rolls increases by 1 per 2 PP spent
               maxUses: null
               requiresFocus: false
-              tag: increasedPenalty
             Y2z3A4b5C6d7E8f9:
               cost: 2
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - Affect one creature per manifester level
               maxUses: 1
               requiresFocus: false
-              tag: massEffect
             Z3a4B5c6D7e8F9g0:
               cost: 2
               effectNotes: []
@@ -73,7 +71,6 @@ system:
                 - Range increases to Medium (100 ft. + 10 ft./level)
               maxUses: 1
               requiresFocus: false
-              tag: increasedRange
       name: Use
       powerAttack:
         critMultiplier: 1

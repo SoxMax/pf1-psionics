@@ -67,7 +67,6 @@ system:
                 - Duration increased to 10 minutes/level
               maxUses: 1
               requiresFocus: false
-              tag: tenMinuteDuration
             Be5HiAkLnP8sWf2Y:
               cost: 4
               effectNotes: []
@@ -75,7 +74,6 @@ system:
                 - Center on a held object so the area moves with the object
               maxUses: 1
               requiresFocus: false
-              tag: mobileArea
             Yb2EfXhIkM5pTc8V:
               cost: 4
               effectNotes: []
@@ -83,7 +81,6 @@ system:
                 - Radius increased by 10 feet
               maxUses: 1
               requiresFocus: false
-              tag: radius
             Zc3FgYiJlN6qUd9W:
               cost: 4
               effectNotes: []
@@ -91,7 +88,6 @@ system:
                 - Duration increased to 1 minute/level
               maxUses: 1
               requiresFocus: false
-              tag: minuteDuration
       name: Use
       notes:
         footer: []

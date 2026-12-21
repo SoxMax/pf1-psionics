@@ -27,18 +27,10 @@ system:
               _id: WPRTaOLTakhKPZKw
               formula: 2 * @augments.duration
               target: charges
-            wFX2KEDvjqHjZRDT:
-              _id: wFX2KEDvjqHjZRDT
-              formula: 1 * @augments.duration
-              target: dc
           name: Duration
         O6p7Q8r9S0t1U2v3:
           _id: O6p7Q8r9S0t1U2v3
           modifiers:
-            7Hg37Dle7rsH1aUc:
-              _id: 7Hg37Dle7rsH1aUc
-              formula: 2 * @augments.range
-              target: dc
             zsFMRqPQtKcKdkdv:
               _id: zsFMRqPQtKcKdkdv
               formula: 4 * @augments.range
@@ -57,7 +49,6 @@ system:
                 - 'Shaken duration: [[1 + @augments.duration]] rounds'
               maxUses: null
               requiresFocus: false
-              tag: duration
             O6p7Q8r9S0t1U2v3:
               cost: 4
               effectNotes: []
@@ -65,7 +56,6 @@ system:
                 - 'Cascade radius: [[20 + 10 * @augments.range]] ft.'
               maxUses: null
               requiresFocus: false
-              tag: range
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -74,6 +64,7 @@ system:
         units: long
         value: Long (400 ft. + 40 ft./level)
       save:
+        dc: 1 * @augments.duration + 2 * @augments.range
         description: Will negates or no; see text
         harmless: false
         type: will

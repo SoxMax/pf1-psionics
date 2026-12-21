@@ -66,7 +66,6 @@ system:
                 - Duration increased to 1 day/level
               maxUses: 1
               requiresFocus: false
-              tag: dayDuration
             Gz8WsDqYeL5tAf9N:
               cost: 4
               effectNotes: []
@@ -74,7 +73,6 @@ system:
                 - Duration increased to 1 hour/level
               maxUses: 1
               requiresFocus: false
-              tag: hourDuration
             Jm4VbRnXkP7wHc2T:
               cost: 2
               effectNotes: []
@@ -84,7 +82,6 @@ system:
                   additional week(s)
               maxUses: null
               requiresFocus: false
-              tag: extraWeeks
             Sp2LqNtFvR9xKm7Y:
               cost: 10
               effectNotes: []
@@ -94,7 +91,6 @@ system:
                   levels; manifester suffers 1 permanent negative level
               maxUses: 1
               requiresFocus: false
-              tag: raise
       name: Use
       notes:
         footer: []

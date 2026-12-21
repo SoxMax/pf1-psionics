@@ -57,7 +57,6 @@ system:
                 - +1 DC per 2 PP spent
               maxUses: null
               requiresFocus: false
-              tag: dc
             V3w4X5y6Z7a8B9c0:
               cost: 2
               effectNotes: []
@@ -65,7 +64,6 @@ system:
                 - Range and area radius increase by 5 ft. per 2 PP spent
               maxUses: null
               requiresFocus: false
-              tag: increasedRangeAndArea
             W4x5Y6z7A8b9C0d1:
               cost: 4
               effectNotes: []
@@ -73,7 +71,6 @@ system:
                 - Dazed condition lasts one additional round per 4 PP spent
               maxUses: null
               requiresFocus: false
-              tag: extendedDaze
       name: Use
       powerAttack:
         critMultiplier: 1

@@ -49,7 +49,6 @@ system:
                 - Attacker suffers damage equal to half the damage dealt to you
               maxUses: 1
               requiresFocus: false
-              tag: halfDamageReturned
             J1k2L3m4N5o6P7q8:
               cost: 6
               effectNotes: []
@@ -57,7 +56,6 @@ system:
                 - Attacker suffers damage equal to the full damage dealt to you
               maxUses: 1
               requiresFocus: false
-              tag: fullDamageReturned
       name: Use
       powerAttack:
         critMultiplier: 1

@@ -68,7 +68,6 @@ system:
                   with movement ability
               maxUses: null
               requiresFocus: false
-              tag: movementTargets
             Lo7RsKuVyZ1cGp4I:
               cost: 4
               effectNotes: []
@@ -76,7 +75,6 @@ system:
                 - Hallucinations include full sound, smell, and thermal elements
               maxUses: 1
               requiresFocus: false
-              tag: fullHallucinations
             Mp8StLvWzA2dHq5J:
               cost: 2
               effectNotes: []
@@ -86,7 +84,6 @@ system:
                   (or fewer, larger objects per control object)
               maxUses: null
               requiresFocus: false
-              tag: animateMore
             Nq9TuMwXaB3eIr6K:
               cost: 6
               effectNotes: []
@@ -96,7 +93,6 @@ system:
                   sustain effects as move action instead of standard
               maxUses: 1
               requiresFocus: false
-              tag: duration
       name: Use
       notes:
         footer:

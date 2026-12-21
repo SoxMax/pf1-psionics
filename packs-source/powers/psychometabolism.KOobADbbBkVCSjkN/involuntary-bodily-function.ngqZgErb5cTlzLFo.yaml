@@ -54,7 +54,6 @@ system:
                 - 'Target: [[@cl]] living creatures'
               maxUses: 1
               requiresFocus: false
-              tag: targets
             tPXYR70U6qXgRxNA:
               cost: 3
               effectNotes: []
@@ -63,7 +62,6 @@ system:
                 - '@Save[ref;dc=10+@sl+@ablMod] or @Condition[prone]'
               maxUses: null
               requiresFocus: false
-              tag: nauseated
       img: icons/magic/acid/dissolve-vomit-green-brown.webp
       name: Use
       notes:

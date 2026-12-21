@@ -27,10 +27,6 @@ system:
               _id: 0aRgZdmnI5mau5MX
               formula: 2 * @augments.dc
               target: charges
-            4hkNGq4bPgcBvZdp:
-              _id: 4hkNGq4bPgcBvZdp
-              formula: 1 * @augments.dc
-              target: dc
           name: DC
       duration:
         units: inst
@@ -43,7 +39,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: dc
       name: Use
       notes:
         footer: []
@@ -54,6 +49,7 @@ system:
         units: touch
         value: Touch
       save:
+        dc: 1 * @augments.dc
         description: Fortitude partial
         harmless: false
         type: fort

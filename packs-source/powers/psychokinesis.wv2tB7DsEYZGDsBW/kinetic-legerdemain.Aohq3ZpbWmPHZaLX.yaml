@@ -54,7 +54,6 @@ system:
                 - '=[[@augments.amplify]] competence bons on Disable Device'
               maxUses: null
               requiresFocus: false
-              tag: amplify
             bYkQ6W24IlLGh1yL:
               cost: 6
               effectNotes: []
@@ -64,7 +63,6 @@ system:
                   floor(5*@cl/2)]]
               maxUses: 1
               requiresFocus: false
-              tag: range
       held: 1h
       img: icons/magic/light/hand-sparks-smoke-green.webp
       name: Use

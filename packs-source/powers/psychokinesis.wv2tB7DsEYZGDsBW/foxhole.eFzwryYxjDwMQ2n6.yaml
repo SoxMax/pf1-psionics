@@ -61,7 +61,6 @@ system:
                 - 'Casting Time: Swift'
               maxUses: null
               requiresFocus: false
-              tag: swift
             VoRRkWZwHBeu03GU:
               cost: 2
               effectNotes: []
@@ -71,7 +70,6 @@ system:
                   @augments.hardness]]
               maxUses: null
               requiresFocus: false
-              tag: hardness
             cgWGXUXrJUCQazUV:
               cost: 1
               effectNotes: []
@@ -82,7 +80,6 @@ system:
                   with the surface when you start manifesting.
               maxUses: null
               requiresFocus: false
-              tag: cubes
       img: icons/magic/earth/projectile-stone-landslide.webp
       name: Use
       powerAttack:

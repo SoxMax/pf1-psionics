@@ -30,17 +30,10 @@ system:
               _id: KyBfRgTGCfQOXdLL
               formula: 1 * @augments.damage
               target: charges
-            STnYzdl3JxDqXxrK:
-              _id: STnYzdl3JxDqXxrK
-              damageType:
-                - slashing
-              formula: (@augments.damage)d4
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 3d4
+          - formula: 3d4 + (@augments.damage)d4
             types:
               - slashing
       duration:
@@ -54,7 +47,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       notes:
         footer: []

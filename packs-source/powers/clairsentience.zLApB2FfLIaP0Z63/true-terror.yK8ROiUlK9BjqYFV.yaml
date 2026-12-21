@@ -27,18 +27,10 @@ system:
               _id: RleZMa4yJhqSLSUd
               formula: 2 * @augments.stunDuration
               target: charges
-            dxhFtFURnFBlYIlS:
-              _id: dxhFtFURnFBlYIlS
-              formula: 1 * @augments.stunDuration
-              target: dc
           name: Stun Duration
         Iy5hDzOmKwSbPg7c:
           _id: Iy5hDzOmKwSbPg7c
           modifiers:
-            Bbckjd5HioZQAxxz:
-              _id: Bbckjd5HioZQAxxz
-              formula: 1 * @augments.lowerIntelligence
-              target: dc
             HdeRyEWltUMxSEOe:
               _id: HdeRyEWltUMxSEOe
               formula: 2 * @augments.lowerIntelligence
@@ -83,7 +75,6 @@ system:
                   DC +[[@augments.stunDuration]]
               maxUses: null
               requiresFocus: false
-              tag: stunDuration
             Iy5hDzOmKwSbPg7c:
               cost: 2
               effectNotes: []
@@ -93,7 +84,6 @@ system:
                   creatures; DC +1
               maxUses: 1
               requiresFocus: false
-              tag: lowerIntelligence
             Qn2tBwJrCpMfXv6s:
               cost: 5
               effectNotes: []
@@ -103,7 +93,6 @@ system:
                   targets within range)
               maxUses: 1
               requiresFocus: false
-              tag: areaEffect
             Ub4wNkPrJcTmXe9f:
               cost: 0
               effectNotes: []
@@ -111,7 +100,6 @@ system:
                 - 'Range: Long (400 ft. + 40 ft./level)'
               maxUses: 1
               requiresFocus: true
-              tag: longRange
             Zo6vRsGdBnWqHy2a:
               cost: 1
               effectNotes: []
@@ -119,7 +107,6 @@ system:
                 - +[[@augments.targets]] additional target(s)
               maxUses: null
               requiresFocus: false
-              tag: targets
       name: Use
       notes:
         footer:
@@ -131,6 +118,7 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
+        dc: 1 * @augments.stunDuration + 1 * @augments.lowerIntelligence
         description: Will negates
         harmless: false
         type: will

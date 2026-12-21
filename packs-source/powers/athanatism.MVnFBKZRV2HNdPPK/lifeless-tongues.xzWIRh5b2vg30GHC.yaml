@@ -27,18 +27,10 @@ system:
               _id: YDTVSuTx2DQ8gLdC
               formula: 2 * @augments.questions
               target: charges
-            bEzBS0g0qmzACcLa:
-              _id: bEzBS0g0qmzACcLa
-              formula: 1 * @augments.questions
-              target: dc
           name: Questions
         Jm5PqIsUwX8aEn2G:
           _id: Jm5PqIsUwX8aEn2G
           modifiers:
-            0sOLwOBfG0f567Lh:
-              _id: 0sOLwOBfG0f567Lh
-              formula: 2 * @augments.incorporealTarget
-              target: dc
             KG1mYX3fjdhqhgih:
               _id: KG1mYX3fjdhqhgih
               formula: 4 * @augments.incorporealTarget
@@ -58,7 +50,6 @@ system:
                 - Ask [[@augments.questions]] additional question(s)
               maxUses: null
               requiresFocus: false
-              tag: questions
             Jm5PqIsUwX8aEn2G:
               cost: 4
               effectNotes: []
@@ -68,7 +59,6 @@ system:
                   if it fails save); DC +[[floor(@augment.totalCost / 2)]] total
               maxUses: 1
               requiresFocus: false
-              tag: incorporealTarget
       name: Use
       notes:
         footer:
@@ -80,6 +70,7 @@ system:
         units: ft
         value: 10
       save:
+        dc: 1 * @augments.questions + 2 * @augments.incorporealTarget
         description: Will negates; see text
         harmless: false
         type: will

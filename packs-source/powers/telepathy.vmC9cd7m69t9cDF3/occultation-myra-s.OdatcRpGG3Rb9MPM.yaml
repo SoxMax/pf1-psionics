@@ -50,7 +50,6 @@ system:
                 - Knowledge check penalty increases by 2 per PP spent
               maxUses: null
               requiresFocus: false
-              tag: increasedPenalty
             W0x1Y2z3A4b5C6d7:
               cost: 2
               effectNotes: []
@@ -60,7 +59,6 @@ system:
                   failing Knowledge checks
               maxUses: 1
               requiresFocus: false
-              tag: controlledMisinformation
       name: Use
       powerAttack:
         critMultiplier: 1

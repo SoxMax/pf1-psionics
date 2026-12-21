@@ -32,10 +32,6 @@ system:
               _id: IwqLtHLHCjjYdTn9
               formula: 2 * @augments.dcBonus
               target: charges
-            pSeG02NJqIdJeKZT:
-              _id: pSeG02NJqIdJeKZT
-              formula: 1 * @augments.dcBonus
-              target: dc
           name: DC Bonus
         K2rdHMShYXMR1Hat:
           _id: K2rdHMShYXMR1Hat
@@ -44,10 +40,6 @@ system:
               _id: 8gIVw0zKoCv6JBMq
               formula: 4 * @augments.frighten
               target: charges
-            H8rA1pEUe5F9Mcc0:
-              _id: H8rA1pEUe5F9Mcc0
-              formula: 2 * @augments.frighten
-              target: dc
           name: Frighten
         tSw87pcAsyNTKLoq:
           _id: tSw87pcAsyNTKLoq
@@ -69,7 +61,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: dcBonus
             K2rdHMShYXMR1Hat:
               cost: 4
               effectNotes:
@@ -79,7 +70,6 @@ system:
               footerNotes: []
               maxUses: 1
               requiresFocus: false
-              tag: frighten
             tSw87pcAsyNTKLoq:
               cost: 8
               effectNotes:
@@ -89,7 +79,6 @@ system:
               footerNotes: []
               maxUses: 1
               requiresFocus: false
-              tag: panic
       name: Use
       notes:
         footer:
@@ -101,6 +90,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.dcBonus + 2 * @augments.frighten
         description: Will negates or Will partial (see text);
         harmless: false
         type: will

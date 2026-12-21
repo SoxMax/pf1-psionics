@@ -27,17 +27,10 @@ system:
               _id: dMrmUWM3bxAM7o70
               formula: 1 * @augments.damage
               target: charges
-            xghHTx33WHigm4s5:
-              _id: xghHTx33WHigm4s5
-              damageType:
-                - slashing
-              formula: (@augments.damage)d4
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 9d4
+          - formula: 9d4 + (@augments.damage)d4
             types:
               - slashing
       duration:
@@ -51,7 +44,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Burst
       notes:
         footer: []

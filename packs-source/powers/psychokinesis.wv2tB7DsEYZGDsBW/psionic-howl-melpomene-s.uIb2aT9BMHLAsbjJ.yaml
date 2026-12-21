@@ -28,17 +28,6 @@ system:
               _id: DaSdDnaHmyghaUJE
               formula: 1 * @augments.damage
               target: charges
-            EJALiaa2lKb4FrqA:
-              _id: EJALiaa2lKb4FrqA
-              formula: 1 * @augments.damage
-              target: dc
-            kWfvkbAVVpgBkufW:
-              _id: kWfvkbAVVpgBkufW
-              damageType:
-                - sonic
-              formula: (@augments.damage)d4
-              subTarget: allDamage
-              target: damage
           name: Damage
         Yn1zA7eE3hF0iJ5k:
           _id: Yn1zA7eE3hF0iJ5k
@@ -50,7 +39,7 @@ system:
           name: Selective
       damage:
         parts:
-          - formula: 3d4
+          - formula: 3d4 + (@augments.damage)d4
             types:
               - sonic
       duration:
@@ -65,7 +54,6 @@ system:
                 - +1d4 damage per purchase; +1 DC per 2 extra dice
               maxUses: null
               requiresFocus: false
-              tag: damage
             Yn1zA7eE3hF0iJ5k:
               cost: 4
               effectNotes: []
@@ -73,7 +61,6 @@ system:
                 - Can exclude any number of allies and/or objects from effect
               maxUses: 1
               requiresFocus: false
-              tag: selective
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -82,6 +69,7 @@ system:
         units: ft
         value: 30
       save:
+        dc: 1 * @augments.damage
         description: Fortitude half
         harmless: false
         type: fort

@@ -41,7 +41,6 @@ system:
                 - 'Duration: [[10 * @cl]] minutes (instead of @cl rounds)'
               maxUses: 1
               requiresFocus: false
-              tag: duration
       name: Use
       powerAttack:
         critMultiplier: 1

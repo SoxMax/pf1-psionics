@@ -26,10 +26,6 @@ system:
         Y5z6A7b8C9d0E1f2:
           _id: Y5z6A7b8C9d0E1f2
           modifiers:
-            Odau8ERmuqgodUiH:
-              _id: Odau8ERmuqgodUiH
-              formula: 1 * @augments.dc
-              target: dc
             mDWMBZznFcuN5jfi:
               _id: mDWMBZznFcuN5jfi
               formula: 2 * @augments.dc
@@ -60,7 +56,6 @@ system:
                 - Both Will and Fortitude DCs increase by [[@augments.dc]]
               maxUses: null
               requiresFocus: false
-              tag: dc
             Z6a7B8c9D0e1F2g3:
               cost: 5
               effectNotes: []
@@ -70,7 +65,6 @@ system:
                   may be more than 30 ft. apart
               maxUses: null
               requiresFocus: false
-              tag: targets
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -79,6 +73,7 @@ system:
         units: medium
         value: Medium (100 feet + 10 feet/level)
       save:
+        dc: 1 * @augments.dc
         description: Will disbelief (if interacted with), then Fortitude partial; see text
         harmless: false
         type: fort

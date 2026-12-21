@@ -591,12 +591,16 @@ function convertAugments(action, augments, docId, warn) {
   for (const [index, augment] of augments.entries()) {
     const taken = new Set(Object.keys(action.conditionals));
     const id = pickId(taken, augment._id, `${docId}.${action._id}.augment.${index}`, 16, isFoundryId);
-    const name = augment.name || `Augment ${index + 1}`;
-
-    let tag = augment.tag || createTag(name);
+    // The runtime key is always createTag(conditional name), so the name must yield one
+    let name = augment.name || `Augment ${index + 1}`;
+    let tag = createTag(name);
     if (!tag) {
-      tag = `augment${index + 1}`;
-      warn("augment-tag", `${where}: no tag from name "${augment.name}", using "${tag}"`);
+      name = `Augment ${index + 1}`;
+      tag = createTag(name);
+      warn("augment-tag", `${where}: no tag from name "${augment.name}", renamed to "${name}"`);
+    }
+    if (augment.tag && augment.tag !== tag) {
+      warn("augment-tag-name", `${where}: 0.x tag "${augment.tag}" differs from name "${name}" (@augments.${tag}); rename the augment`);
     }
     if (tags.has(tag)) warn("augment-duplicate-tag", `${where}: @augments.${tag} used by two augments`);
     tags.add(tag);
@@ -670,9 +674,64 @@ function convertAugments(action, augments, docId, warn) {
       requiresFocus: augment.requiresFocus === true,
       effectNotes,
       footerNotes,
-      tag,
     };
   }
+
+  foldAugmentEffects(action, warn);
+}
+
+/**
+ * Move augment effects into the action's own formulas: the augment editor shows no effects, so an
+ * augment conditional keeps only its `charges` modifier. `dc` effects join the save DC offset,
+ * `damage` effects the damage part of the same type (or a new part). Other targets stay, with a
+ * warning. Mutates `action` (v12 source).
+ * @param {any} action
+ * @param {(kind: string, detail: string) => void} warn
+ */
+export function foldAugmentEffects(action, warn) {
+  const where = `action "${action.name ?? action._id}"`;
+  const augmentIds = Object.keys(action.flags?.[MODULE_ID]?.augments ?? {});
+  const join = (/** @type {unknown} */ old, /** @type {string} */ formula) => (old ? `${old} + ${formula}` : formula);
+
+  for (const id of augmentIds) {
+    const modifiers = action.conditionals?.[id]?.modifiers ?? {};
+    for (const [modifierId, modifier] of Object.entries(modifiers)) {
+      if (modifier.target === "charges") continue;
+
+      if (modifier.target === "dc") {
+        action.save = isPlainObject(action.save) ? action.save : {};
+        action.save.dc = join(action.save.dc, modifier.formula);
+      }
+      else if (modifier.target === "damage") {
+        action.damage = isPlainObject(action.damage) ? action.damage : {};
+        action.damage.parts = Array.isArray(action.damage.parts) ? action.damage.parts : [];
+        const parts = action.damage.parts;
+        const types = Array.isArray(modifier.damageType) ? modifier.damageType : [];
+        const sameTypes = (/** @type {any} */ part) => {
+          const partTypes = [...(part.types ?? [])];
+          return partTypes.length === types.length && types.every((type) => partTypes.includes(type));
+        };
+        const part = types.length ? parts.find(sameTypes) : parts[0];
+        if (part) part.formula = join(part.formula, modifier.formula);
+        else parts.push({ formula: modifier.formula, types: [...types] });
+      }
+      else {
+        warn("augment-effect-unfolded", `${where}, augment "${action.conditionals[id].name}": ${modifier.target} "${modifier.formula}" kept on the conditional`);
+        continue;
+      }
+      delete modifiers[modifierId];
+    }
+  }
+}
+
+/**
+ * Keys of an action's augments: `createTag(conditional name)`, as the runtime derives them.
+ * @param {any} action
+ * @returns {Set<string>}
+ */
+function augmentTags(action) {
+  const ids = Object.keys(action.flags?.[MODULE_ID]?.augments ?? {});
+  return new Set(ids.map((id) => createTag(action.conditionals?.[id]?.name ?? "")).filter(Boolean));
 }
 
 /**
@@ -704,7 +763,7 @@ function rewriteAugmentRefs(system, tags, warn) {
  */
 function checkAugmentRefs(actions, warn) {
   for (const action of Object.values(actions ?? {})) {
-    const tags = new Set(Object.values(action.flags?.[MODULE_ID]?.augments ?? {}).map((entry) => entry.tag));
+    const tags = augmentTags(action);
     const found = new Set([...JSON.stringify(action).matchAll(/@augments\.(\w+)/g)].map((match) => match[1]));
     for (const tag of found) {
       if (!tags.has(tag)) warn("augments-ref-unknown", `action "${action.name ?? action._id}": @augments.${tag}`);
@@ -816,7 +875,7 @@ export function convertPower(input, ctx = {}) {
   // Text rewrites over the whole system data
   const tags = new Set();
   for (const action of Object.values(system.actions ?? {})) {
-    for (const entry of Object.values(action.flags?.[MODULE_ID]?.augments ?? {})) tags.add(entry.tag);
+    for (const tag of augmentTags(action)) tags.add(tag);
   }
   const linkWarnings = [];
   let rewritten = rewriteAugmentRefs(system, tags, warn);

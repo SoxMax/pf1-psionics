@@ -35,17 +35,10 @@ system:
               _id: Rle4of85l0PKInJB
               formula: 1 * @augments.damage
               target: charges
-            okhTPD8Xxed9IwQg:
-              _id: okhTPD8Xxed9IwQg
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 9d6
+          - formula: 9d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -62,14 +55,12 @@ system:
                   throw
               maxUses: 1
               requiresFocus: false
-              tag: guaranteedEruption
             Zm6iIbO9vE4sSc1l:
               cost: 1
               effectNotes: []
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1

@@ -51,10 +51,6 @@ system:
               _id: 3jA7ZhFqMZS6eato
               formula: 2 * @augments.pacify
               target: charges
-            ql4SPk6Nyowq99E8:
-              _id: ql4SPk6Nyowq99E8
-              formula: 1 * @augments.pacify
-              target: dc
           name: Pacify
         Uj7vW3zA9dE6fF1g:
           _id: Uj7vW3zA9dE6fF1g
@@ -80,7 +76,6 @@ system:
                   standard action
               maxUses: 1
               requiresFocus: false
-              tag: duration
             Rg4sT0wX6aB3cC8d:
               cost: 2
               effectNotes: []
@@ -88,7 +83,6 @@ system:
                 - 'Range: Medium (100 ft. + 10 ft./level)'
               maxUses: 1
               requiresFocus: false
-              tag: range
             Sh5tU1xY7bC4dD9e:
               cost: 2
               effectNotes: []
@@ -98,7 +92,6 @@ system:
                   calm/intense zones allowed
               maxUses: 1
               requiresFocus: false
-              tag: enhancedControl
             Ti6uV2yZ8cD5eE0f:
               cost: 2
               effectNotes: []
@@ -108,7 +101,6 @@ system:
                   pacifying; +1 DC per 2 PP spent
               maxUses: null
               requiresFocus: false
-              tag: pacify
             Uj7vW3zA9dE6fF1g:
               cost: 1
               effectNotes: []
@@ -118,7 +110,6 @@ system:
                   deflection
               maxUses: null
               requiresFocus: false
-              tag: weightLimit
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -127,6 +118,7 @@ system:
         units: close
         value: Close (25 ft. +5 ft/level)
       save:
+        dc: 1 * @augments.pacify
         description: None, see text
       sort: 0
       target:

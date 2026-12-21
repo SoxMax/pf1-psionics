@@ -23,13 +23,6 @@ system:
         Ee5fFg6hHi7jJk8l:
           _id: Ee5fFg6hHi7jJk8l
           modifiers:
-            NOgYyVQTnMWHXADh:
-              _id: NOgYyVQTnMWHXADh
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             Q6iUXj9wZIW8CzvI:
               _id: Q6iUXj9wZIW8CzvI
               formula: 1 * @augments.damage
@@ -37,7 +30,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 9d6
+          - formula: 9d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -54,7 +47,6 @@ system:
                   PR) increase by 1.
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1

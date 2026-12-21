@@ -61,7 +61,6 @@ system:
                 - +[[@augments.amplify]] effective days passed
               maxUses: null
               requiresFocus: false
-              tag: amplify
             Td5ceWVad2AueFGh:
               cost: 2
               effectNotes: []
@@ -69,7 +68,6 @@ system:
                 - 'Range: Close([[25+5*floor(@cl/2)]])'
               maxUses: null
               requiresFocus: true
-              tag: range
             ZGUnRQdc7NpcdZuh:
               cost: 2
               effectNotes: []
@@ -77,7 +75,6 @@ system:
                 - 'Targets: +[[@augments.targets]]'
               maxUses: null
               requiresFocus: false
-              tag: targets
       held: 1h
       img: icons/magic/time/hourglass-yellow-green.webp
       name: Use

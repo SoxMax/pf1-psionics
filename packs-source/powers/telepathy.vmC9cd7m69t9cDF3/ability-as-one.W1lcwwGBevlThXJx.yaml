@@ -23,10 +23,6 @@ system:
         A1b2C3d4E5f6G7h8:
           _id: A1b2C3d4E5f6G7h8
           modifiers:
-            PtPklKhbCEMyct6S:
-              _id: PtPklKhbCEMyct6S
-              formula: 1 * @augments.hostileShare
-              target: dc
             du4AmbQm7PJSZb4e:
               _id: du4AmbQm7PJSZb4e
               formula: 2 * @augments.hostileShare
@@ -35,10 +31,6 @@ system:
         B2c3D4e5F6g7H8i9:
           _id: B2c3D4e5F6g7H8i9
           modifiers:
-            I8j2BGtpuMk8YgVk:
-              _id: I8j2BGtpuMk8YgVk
-              formula: 1 * @augments.amplify
-              target: dc
             rb0QueMYY3mZjUAQ:
               _id: rb0QueMYY3mZjUAQ
               formula: 2 * @augments.amplify
@@ -59,7 +51,6 @@ system:
                   targets may Will save each round to ignore
               maxUses: 1
               requiresFocus: false
-              tag: hostileShare
             B2c3D4e5F6g7H8i9:
               cost: 2
               effectNotes: []
@@ -67,7 +58,6 @@ system:
                 - +[[@augments.amplify]] additional ability score(s) affected
               maxUses: null
               requiresFocus: false
-              tag: amplify
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -76,6 +66,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.hostileShare + 1 * @augments.amplify
         description: Will negates (harmless, see text)
         harmless: true
         type: will

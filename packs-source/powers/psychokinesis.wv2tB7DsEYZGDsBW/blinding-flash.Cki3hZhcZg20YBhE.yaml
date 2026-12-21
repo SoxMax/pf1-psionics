@@ -54,14 +54,12 @@ system:
                 - '@Condition[blind;duration=1+@augments.duration]'
               maxUses: 1
               requiresFocus: false
-              tag: blind
             zJdAL3H3aREGekZG:
               cost: 1
               effectNotes: []
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: duration
       name: Use
       notes:
         footer:

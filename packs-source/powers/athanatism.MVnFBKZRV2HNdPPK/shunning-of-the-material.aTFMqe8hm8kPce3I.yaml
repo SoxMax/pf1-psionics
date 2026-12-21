@@ -47,7 +47,6 @@ system:
                 - 'Duration: [[@cl]] hours'
               maxUses: null
               requiresFocus: false
-              tag: duration
       img: icons/magic/death/skull-energy-light-white.webp
       name: Area
       powerAttack:
@@ -99,7 +98,6 @@ system:
                 - 'Duration: [[@cl]] hours'
               maxUses: 1
               requiresFocus: false
-              tag: duration
       held: 1h
       img: icons/magic/death/skull-energy-light-white.webp
       name: Target

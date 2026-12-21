@@ -7,6 +7,9 @@ import { MODULE_ID } from "../const.mjs";
  * `action.flags["pf1-psionics"].augments[conditionalId]`. The count chosen in the dialog lives in
  * roll data as `@augments.<tag>`; the conditional's modifier formulas multiply by it.
  *
+ * The tag (key) is never stored: it is always `createTag(conditional.name)`, so renaming an
+ * augment changes its key. Formulas elsewhere that use the old key are not rewritten.
+ *
  * No Foundry globals at module top level: Vitest imports this file.
  */
 
@@ -18,14 +21,13 @@ import { MODULE_ID } from "../const.mjs";
  * @property {boolean} [requiresFocus] Using the augment expends psionic focus
  * @property {string[]} [effectNotes] Added to the attack's effect notes when used
  * @property {string[]} [footerNotes] Added to the card's footer notes when used
- * @property {string} [tag] Roll data key; defaults to the conditional name as a tag
  */
 
 /**
  * @typedef {object} Augment
  * @property {string} id Conditional id
  * @property {any} conditional PF1 Conditional
- * @property {string} tag `@augments.<tag>`
+ * @property {string} tag `@augments.<tag>`, from the conditional name
  * @property {number} cost Power points per use
  * @property {number | null} maxUses null when unlimited
  * @property {boolean} requiresFocus
@@ -51,7 +53,7 @@ export function getAugments(action) {
     augments.push({
       id: conditional.id,
       conditional,
-      tag: data.tag || pf1.utils.createTag(conditional.name),
+      tag: pf1.utils.createTag(conditional.name),
       cost: Number(data.cost) || 0,
       maxUses,
       requiresFocus: data.requiresFocus === true,
@@ -91,4 +93,41 @@ export function clampAugmentCount(value, maxUses) {
   if (!Number.isFinite(number) || number < 0) return 0;
   if (maxUses && number > maxUses) return maxUses;
   return number;
+}
+
+/**
+ * The generated PP cost formula of an augment.
+ * @param {number} cost
+ * @param {string} tag
+ * @returns {string}
+ */
+export function chargesFormula(cost, tag) {
+  return `${cost} * @augments.${tag}`;
+}
+
+/**
+ * Whether a `charges` formula is exactly the generated one for this cost and tag (whitespace aside).
+ * Only such a formula is hidden in the sheet and rewritten when the cost or name changes.
+ * @param {unknown} formula
+ * @param {number} cost
+ * @param {string} tag
+ * @returns {boolean}
+ */
+export function isGeneratedCharges(formula, cost, tag) {
+  if (typeof formula !== "string") return false;
+  const strip = (/** @type {string} */ text) => text.replace(/\s+/g, "");
+  return strip(formula) === strip(chargesFormula(cost, tag));
+}
+
+/**
+ * `base`, or `"<base> 2"`, `"<base> 3"`... : the first name whose key is not taken.
+ * @param {string} base
+ * @param {Set<string>} takenTags
+ * @param {(name: string) => string} createTag
+ * @returns {string}
+ */
+export function uniqueAugmentName(base, takenTags, createTag) {
+  let name = base;
+  for (let n = 2; takenTags.has(createTag(name)); n++) name = `${base} ${n}`;
+  return name;
 }

@@ -10,6 +10,7 @@ import {
   rewriteLinks,
   createTag,
   unchainedActivation,
+  foldAugmentEffects,
 } from "../../tools/convert/transforms.mjs";
 import { getSkillId, replaceSkillPaths } from "../../tools/convert/skill-ids.mjs";
 
@@ -134,7 +135,6 @@ describe("convertPower: augments -> conditionals", () => {
       requiresFocus: false,
       effectNotes: [],
       footerNotes: ["+[[@augments.targets]] targets, 15 ft. max distance between targets"],
-      tag: "targets",
     });
     expect(action.flags["pf1-psionics"].augments.ewsKpFdjggB2SQSq.maxUses).toBe(1);
   });
@@ -152,35 +152,38 @@ describe("convertPower: augments -> conditionals", () => {
     }
   });
 
-  it("damage 1d6 per augment becomes (@augments.<tag>)d6, dc 0.5 becomes floor(0.5 * @augments.<tag>)", () => {
+  it("damage 1d6 per augment and dc 0.5 fold into the action's damage and save DC", () => {
     const { doc, warnings } = convertPower(load("spasm"), ctx);
     const action = actionsOf(doc)[0];
     const damage = action.conditionals.Kx1tTmZ9gP5dDn6w;
-    const byTarget = Object.fromEntries(modifiersOf(damage).map((m) => [m.target, m]));
-    expect(byTarget.damage).toMatchObject({ formula: "(@augments.damage)d6", subTarget: "allDamage" });
-    expect(byTarget.dc.formula).toBe("floor(0.5 * @augments.damage)");
-    expect(byTarget.charges.formula).toBe("1 * @augments.damage");
+    expect(modifiersOf(damage).map((m) => [m.target, m.formula])).toEqual([["charges", "1 * @augments.damage"]]);
+    expect(action.damage.parts[0].formula).toBe("5d6 + (@augments.damage)d6");
+    expect(action.save.dc).toBe(
+      "floor(0.5 * @augments.damage) + floor(0.5 * @augments.targets) + floor(0.5 * @augments.range)",
+    );
     // Spasm's damage part has no type: warn so the type can be filled in by hand
     expect(warnings.some((w) => w.startsWith("damage-type-missing:"))).toBe(true);
   });
 
-  it("a damage modifier takes the action's first damage part types", () => {
+  it("a damage bonus of the same type folds into the action's first damage part", () => {
     const power = load("energy-ray");
     power.system.actions[0].augments[0].effects = { damageBonus: "2d6" };
     const { doc } = convertPower(power, ctx);
-    const conditional = doc.system.actions.cuz2rDTlH2QViFrl.conditionals.TNQHtin5kCvA3HXH;
-    const damage = modifiersOf(conditional).find((m) => m.target === "damage");
-    expect(damage.formula).toBe("(2 * @augments.damage)d6");
-    expect(damage.damageType).toEqual(["cold"]);
+    const action = doc.system.actions.cuz2rDTlH2QViFrl;
+    expect(action.damage.parts).toHaveLength(1);
+    expect(action.damage.parts[0].formula).toBe("(1+@augments.damage)d6+(1+@augments.damage) + (2 * @augments.damage)d6");
+    expect(action.damage.parts[0].types).toEqual(["cold"]);
   });
 
-  it("flat damage and whole-number DC bonuses scale with the count", () => {
+  it("flat damage and whole-number DC bonuses scale with the count in the action formulas", () => {
     const power = load("energy-ray");
     power.system.actions[0].augments[0].effects = { damageBonus: "10", dcBonus: 2 };
     const { doc } = convertPower(power, ctx);
-    const conditional = doc.system.actions.cuz2rDTlH2QViFrl.conditionals.TNQHtin5kCvA3HXH;
-    const formulas = Object.fromEntries(modifiersOf(conditional).map((m) => [m.target, m.formula]));
-    expect(formulas).toEqual({ damage: "10 * @augments.damage", dc: "2 * @augments.damage", charges: "1 * @augments.damage" });
+    const action = doc.system.actions.cuz2rDTlH2QViFrl;
+    const conditional = action.conditionals.TNQHtin5kCvA3HXH;
+    expect(modifiersOf(conditional).map((m) => m.target)).toEqual(["charges"]);
+    expect(action.damage.parts[0].formula).toMatch(/ \+ 10 \* @augments\.damage$/);
+    expect(action.save.dc).toBe("2 * @augments.damage");
   });
 
   it("warns when an augment's damage is already in the action formula (0.x added both)", () => {
@@ -210,13 +213,14 @@ describe("convertPower: augments -> conditionals", () => {
     expect(warnings.some((w) => w.startsWith("augment-special:"))).toBe(true);
   });
 
-  it("an explicit augment tag wins over the name", () => {
+  it("an explicit 0.x tag that differs from the name warns and the key comes from the name", () => {
     const power = load("mindlink");
     power.system.actions[0].augments[1].tag = "extra";
-    const { doc } = convertPower(power, ctx);
+    const { doc, warnings } = convertPower(power, ctx);
     const action = doc.system.actions.Dzu6GNs5NxnfkOHb;
-    expect(action.flags["pf1-psionics"].augments.y6DFaRKb15k9aeT3.tag).toBe("extra");
-    expect(modifiersOf(action.conditionals.y6DFaRKb15k9aeT3)[0].formula).toBe("1 * @augments.extra");
+    expect(action.flags["pf1-psionics"].augments.y6DFaRKb15k9aeT3).not.toHaveProperty("tag");
+    expect(modifiersOf(action.conditionals.y6DFaRKb15k9aeT3)[0].formula).toBe("1 * @augments.targets");
+    expect(warnings.some((w) => w.startsWith("augment-tag-name:"))).toBe(true);
   });
 
   it("an invalid augment _id gets a generated 16-character id", () => {
@@ -495,5 +499,81 @@ describe("unchained activation", () => {
     converted = actionsOf(convertPower(power, ctx).doc)[0];
     expect(converted.activation.cost).toBeUndefined();
     expect(converted.activation.unchained).toEqual({ type: "nonaction", cost: 1 });
+  });
+});
+
+describe("foldAugmentEffects", () => {
+  const AUG = "augment000000001";
+  const PLAIN = "plain00000000001";
+  /** A v12 action source with one augment conditional holding `modifiers` (plus charges) and a plain conditional. */
+  const actionWith = (modifiers, extra = {}) => ({
+    _id: "action0000000001",
+    name: "Use",
+    damage: { parts: [{ formula: "2d10", types: ["fire"] }] },
+    save: { type: "fort" },
+    ...extra,
+    conditionals: {
+      [AUG]: {
+        _id: AUG,
+        name: "Damage",
+        modifiers: {
+          chg: { _id: "chg", target: "charges", formula: "1 * @augments.damage" },
+          ...modifiers,
+        },
+      },
+      [PLAIN]: { _id: PLAIN, name: "Plain", modifiers: { dc: { _id: "dc", target: "dc", formula: "1" } } },
+    },
+    flags: { "pf1-psionics": { augments: { [AUG]: { cost: 1 } } } },
+  });
+  const noWarn = () => {
+    throw new Error("unexpected warning");
+  };
+
+  it("a dc effect becomes the save DC offset when there is none", () => {
+    const action = actionWith({ m: { _id: "m", target: "dc", formula: "1 * @augments.dc" } });
+    foldAugmentEffects(action, noWarn);
+    expect(action.save.dc).toBe("1 * @augments.dc");
+  });
+
+  it("a dc effect is added to an existing save DC offset", () => {
+    const action = actionWith({ m: { _id: "m", target: "dc", formula: "1 * @augments.dc" } }, { save: { dc: "2" } });
+    foldAugmentEffects(action, noWarn);
+    expect(action.save.dc).toBe("2 + 1 * @augments.dc");
+  });
+
+  it("a damage effect of the same type is added to that damage part", () => {
+    const action = actionWith({ m: { _id: "m", target: "damage", formula: "(@augments.damage)d10", damageType: ["fire"] } });
+    foldAugmentEffects(action, noWarn);
+    expect(action.damage.parts).toEqual([{ formula: "2d10 + (@augments.damage)d10", types: ["fire"] }]);
+  });
+
+  it("a damage effect of another type becomes its own damage part", () => {
+    const action = actionWith({ m: { _id: "m", target: "damage", formula: "(@augments.damage)d6", damageType: ["cold"] } });
+    foldAugmentEffects(action, noWarn);
+    expect(action.damage.parts).toEqual([
+      { formula: "2d10", types: ["fire"] },
+      { formula: "(@augments.damage)d6", types: ["cold"] },
+    ]);
+  });
+
+  it("a damage effect without a type is added to the first damage part", () => {
+    const action = actionWith({ m: { _id: "m", target: "damage", formula: "(@augments.damage)d10" } });
+    foldAugmentEffects(action, noWarn);
+    expect(action.damage.parts[0].formula).toBe("2d10 + (@augments.damage)d10");
+  });
+
+  it("other targets stay on the conditional with a warning", () => {
+    const action = actionWith({ m: { _id: "m", target: "cl", formula: "@augments.damage" } });
+    const warnings = [];
+    foldAugmentEffects(action, (kind) => warnings.push(kind));
+    expect(Object.keys(action.conditionals[AUG].modifiers)).toEqual(["chg", "m"]);
+    expect(warnings).toEqual(["augment-effect-unfolded"]);
+  });
+
+  it("removes folded effects; charges and plain conditionals are untouched", () => {
+    const action = actionWith({ m: { _id: "m", target: "dc", formula: "1 * @augments.dc" } });
+    foldAugmentEffects(action, noWarn);
+    expect(Object.keys(action.conditionals[AUG].modifiers)).toEqual(["chg"]);
+    expect(action.conditionals[PLAIN].modifiers.dc.formula).toBe("1");
   });
 });

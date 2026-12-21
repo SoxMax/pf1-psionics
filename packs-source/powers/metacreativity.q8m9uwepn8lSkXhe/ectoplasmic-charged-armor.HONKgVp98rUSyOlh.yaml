@@ -57,7 +57,6 @@ system:
                 - Each discharge reduces damage by 1d6 instead of halving
               maxUses: 1
               requiresFocus: false
-              tag: slowDischarge
             Rv4kMnP8xLqTs3wB:
               cost: 2
               effectNotes: []
@@ -67,7 +66,6 @@ system:
                   (discharge minimum 1d6)
               maxUses: null
               requiresFocus: false
-              tag: damage
             Xb9fAkG5rCzVn1hQ:
               cost: 2
               effectNotes: []
@@ -77,7 +75,6 @@ system:
                   2*@augments.damage)]] temp HP)
               maxUses: 1
               requiresFocus: false
-              tag: tempHp
       name: Use
       notes:
         footer:

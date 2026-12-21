@@ -1,41 +1,90 @@
-/* Augment panel (Action Sheet, Conditionals tab) */
-.psionics-augment-panel {
-    margin: 0.25em 0 0.5em;
+/* Augments section (Action Sheet, top of the Conditionals tab) */
+.psionics-augments .psionics-augment {
+    margin: 0 0 0.5em;
     padding: 0.5em;
     border: 1px solid var(--color-border-light-tertiary, #999);
     border-radius: 4px;
 }
 
-.psionics-augment-panel header {
-    font-weight: bold;
-    margin-bottom: 0.25em;
+.psionics-augments .psionics-augment-header {
+    align-items: center;
+    gap: 0.5em;
 }
 
-.psionics-augment-panel .psionics-augment-fields {
+.psionics-augments .psionics-augment-header input[data-field="name"] {
+    flex: 2;
+    font-weight: bold;
+}
+
+.psionics-augments .psionics-augment-key {
+    flex: 1;
+    font-size: 0.85em;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.psionics-augments .psionics-augment-header .conditional-control {
+    flex: 0 0 auto;
+}
+
+.psionics-augments .psionics-augment-fields {
     display: flex;
     gap: 0.75em;
     align-items: end;
+    margin: 0.5em 0;
 }
 
-.psionics-augment-panel label {
+.psionics-augments .psionics-augment-fields label {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.psionics-augment-panel label.checkbox {
+.psionics-augments .psionics-augment-fields label.checkbox {
     flex-direction: row;
     align-items: center;
 }
 
-.psionics-augment-panel .psionics-augment-hint {
+/* Notes: like PF1's Usage tab notes, one line per note */
+.psionics-augments .psionics-augment-notes {
+    list-style: none;
     margin: 0.25em 0 0;
-    font-size: 0.85em;
-    opacity: 0.8;
+    padding: 0;
 }
 
-.psionics-augment-panel .psionics-augment-warning {
+.psionics-augments .psionics-augment-notes-header {
+    align-items: center;
+}
+
+.psionics-augments .psionics-augment-notes-header h4 {
+    margin: 0;
+    border: none;
+    font-size: var(--font-size-14, 14px);
+}
+
+.psionics-augments .psionics-note-add {
+    flex: 0 0 auto;
+}
+
+.psionics-augments .psionics-note {
+    align-items: center;
+    gap: 0.25em;
+    margin-top: 2px;
+}
+
+.psionics-augments .psionics-note-delete {
+    flex: 0 0 auto;
+}
+
+.psionics-augments .psionics-augment-warning {
     margin: 0.25em 0 0;
     font-weight: bold;
     color: var(--color-level-error, #b00);
+}
+
+.psionics-augments .psionics-add-augment {
+    display: block;
+    margin: 0.25em 0 0.75em;
 }

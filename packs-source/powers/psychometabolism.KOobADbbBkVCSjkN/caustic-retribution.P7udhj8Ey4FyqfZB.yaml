@@ -23,13 +23,6 @@ system:
         Vh9eExK7rA2oOy8h:
           _id: Vh9eExK7rA2oOy8h
           modifiers:
-            lcQJriLkL6keEpgr:
-              _id: lcQJriLkL6keEpgr
-              damageType:
-                - acid
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             mvchv6qHjKg9qRQ1:
               _id: mvchv6qHjKg9qRQ1
               formula: 2 * @augments.damage
@@ -45,7 +38,7 @@ system:
           name: Blind
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.damage)d6
             types:
               - acid
       duration:
@@ -60,7 +53,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
             Wj0fFyL8sB3pPz9i:
               cost: 4
               effectNotes: []
@@ -70,12 +62,12 @@ system:
                   beginning of their next turn
               maxUses: 1
               requiresFocus: false
-              tag: blind
       name: Use
       notes:
         footer:
           - >-
-            @Apply[Caustic Retribution;level=@cl;dFlags.augmentBonus=@augments.damage]
+            @Apply[Caustic
+            Retribution;level=@cl;dFlags.augmentBonus=@augments.damage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

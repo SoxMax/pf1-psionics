@@ -27,25 +27,10 @@ system:
               _id: c95c8ScaX66N55IQ
               formula: 2 * @augments.size
               target: charges
-            pADO4EoaRSaDglXK:
-              _id: pADO4EoaRSaDglXK
-              formula: 1 * @augments.size
-              target: dc
           name: Size
         Wf9hJkL3mQvBn5xY:
           _id: Wf9hJkL3mQvBn5xY
           modifiers:
-            KadEl5yCMQqWcPxl:
-              _id: KadEl5yCMQqWcPxl
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
-            R6Mx6G15Ah0PRD1m:
-              _id: R6Mx6G15Ah0PRD1m
-              formula: 1 * @augments.damage
-              target: dc
             TcMexpsOlakWbgId:
               _id: TcMexpsOlakWbgId
               formula: 2 * @augments.damage
@@ -53,7 +38,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -72,7 +57,6 @@ system:
                   +[[@augments.size]] to save DC and break-free DCs)
               maxUses: null
               requiresFocus: false
-              tag: size
             Wf9hJkL3mQvBn5xY:
               cost: 2
               effectNotes: []
@@ -82,7 +66,6 @@ system:
                   +[[@augments.damage]] to save DC and break-free DCs)
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       notes:
         footer: []
@@ -93,6 +76,7 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
+        dc: 1 * @augments.size + 1 * @augments.damage
         description: Reflex negates
         harmless: false
         type: ref

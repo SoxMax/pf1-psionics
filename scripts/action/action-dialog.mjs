@@ -138,18 +138,11 @@ function bindLevelOffsets(app, element) {
  */
 function injectAugmentCounters(app, element) {
   const rollData = app.rollData; // the same object as `shared.rollData`
-  let previewChanged = false;
   for (const augment of getAugments(app.action)) {
     const checkbox = element.querySelector(`input[type="checkbox"][name="conditionals.${augment.id}"]`);
     if (!checkbox) continue; // part not re-rendered: the counter is still there
 
-    // Keep PF1's attack-bonus preview in line with the counter, also for `default: true` conditionals
     const count = rollData.augments?.[augment.tag] ?? 0;
-    const enabled = count > 0;
-    if (app.conditionals[augment.id].enabled !== enabled) {
-      app.conditionals[augment.id].enabled = enabled;
-      previewChanged = true;
-    }
 
     const html = pf1.utils.handlebars.renderCachedTemplate(COUNTER_TEMPLATE, {
       id: augment.id,
@@ -174,13 +167,6 @@ function injectAugmentCounters(app, element) {
       input.value = String(newCount);
       app.conditionals[augment.id].enabled = newCount > 0;
     });
-  }
-
-  // PF1 computed the preview before this render (only differs for `default: true` augments on the
-  // first render). Refresh it and render `main` once more; the next pass changes nothing.
-  if (previewChanged) {
-    app._refreshAttackBonuses();
-    app.render({ parts: ["main"] });
   }
 }
 

@@ -62,21 +62,18 @@ system:
                 - '@Condition[stunned;duration=1+@augments.duration]'
               maxUses: 1
               requiresFocus: false
-              tag: stunned
             jH34MZHYPenOjNl9:
               cost: 1
               effectNotes: []
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: duration
             jMBk7SBq5aW3QXH6:
               cost: 1
               effectNotes: []
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: hitDice
       img: icons/magic/control/energy-stream-link-large-blue.webp
       name: Use
       notes:

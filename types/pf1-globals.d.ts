@@ -13,6 +13,8 @@ declare const pf1: {
     components: {
       Action: any;
       Change: any;
+      Conditional: any;
+      ConditionalModifier: any;
     };
     item: {
       ActionItemModel: any;

@@ -39,13 +39,6 @@ system:
         Wp7kNtR3vLqCm6hJ:
           _id: Wp7kNtR3vLqCm6hJ
           modifiers:
-            KfU8BGzGwRmzeH0J:
-              _id: KfU8BGzGwRmzeH0J
-              damageType:
-                - piercing
-              formula: (@augments.damage)d4
-              subTarget: allDamage
-              target: damage
             hy5YaBcyNLR64Wwa:
               _id: hy5YaBcyNLR64Wwa
               formula: 4 * @augments.damage
@@ -53,7 +46,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 1d4
+          - formula: 1d4 + (@augments.damage)d4
             types:
               - piercing
       duration:
@@ -69,7 +62,6 @@ system:
                 - Enhancement bonus on attack rolls also applies to damage rolls
               maxUses: 1
               requiresFocus: false
-              tag: damageBonus
             Gv9cLfT4hBzMx7wN:
               cost: 4
               effectNotes: []
@@ -79,7 +71,6 @@ system:
                   same time)
               maxUses: null
               requiresFocus: false
-              tag: bolts
             Wp7kNtR3vLqCm6hJ:
               cost: 4
               effectNotes: []
@@ -89,12 +80,12 @@ system:
                   enhancement bonus on attack rolls
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       notes:
         footer:
           - >-
-            @Apply[Ephemeral Bolt;level=@cl;dFlags.augmentBonus=@augments.damage]
+            @Apply[Ephemeral
+            Bolt;level=@cl;dFlags.augmentBonus=@augments.damage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

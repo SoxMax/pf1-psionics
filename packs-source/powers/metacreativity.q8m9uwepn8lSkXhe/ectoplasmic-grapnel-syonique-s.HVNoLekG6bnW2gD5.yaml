@@ -83,7 +83,6 @@ system:
                 - Range increases to Medium (100 ft. + 10 ft./level)
               maxUses: 1
               requiresFocus: false
-              tag: range
             Hg7vKrM2nWtBp5xQ:
               cost: 2
               effectNotes: []
@@ -93,7 +92,6 @@ system:
                   this power
               maxUses: null
               requiresFocus: false
-              tag: amplify
             Kf2rNxT5mLpBv8wC:
               cost: 2
               effectNotes: []
@@ -103,7 +101,6 @@ system:
                   5 hp, Str DC 26 to burst)
               maxUses: 1
               requiresFocus: false
-              tag: duration
             Rp3tJwK8dBzNs5vE:
               cost: 4
               effectNotes: []
@@ -111,7 +108,6 @@ system:
                 - Manifest as a move action
               maxUses: 1
               requiresFocus: false
-              tag: move
             Ub6nFqL2kCyTx9mW:
               cost: 4
               effectNotes: []
@@ -122,7 +118,6 @@ system:
                   [[5+10*@augments.drag]], break DC [[26+2*@augments.drag]]
               maxUses: null
               requiresFocus: false
-              tag: drag
             Vd4pMcG7nXwRf1hS:
               cost: 4
               effectNotes: []
@@ -132,7 +127,6 @@ system:
                   target adjacent
               maxUses: 1
               requiresFocus: false
-              tag: retract
       name: Use
       notes:
         footer: []

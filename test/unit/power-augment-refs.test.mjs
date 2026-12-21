@@ -14,18 +14,26 @@ function* powerFiles(dir) {
   }
 }
 
+/** Augment conditionals of an action with their metadata. */
+function augmentsOf(action) {
+  const stored = action.flags?.["pf1-psionics"]?.augments ?? {};
+  return Object.entries(stored)
+    .filter(([conditionalId]) => action.conditionals?.[conditionalId])
+    .map(([conditionalId, data]) => ({ conditional: action.conditionals[conditionalId], data }));
+}
+
 /** Augment tags as the runtime resolves them (scripts/action/augments.mjs getAugments). */
 function definedTags(power) {
   const tags = new Set();
   for (const action of Object.values(power.system?.actions ?? {})) {
-    const stored = action.flags?.["pf1-psionics"]?.augments ?? {};
-    for (const [conditionalId, data] of Object.entries(stored)) {
-      const conditional = action.conditionals?.[conditionalId];
-      if (!conditional) continue;
-      tags.add(data.tag || createTag(conditional.name));
-    }
+    for (const { conditional } of augmentsOf(action)) tags.add(createTag(conditional.name));
   }
   return tags;
+}
+
+/** Every power in the pack, parsed. */
+function* powers() {
+  for (const file of powerFiles(POWERS)) yield yaml.load(fs.readFileSync(file, "utf8"));
 }
 
 describe("power augment references", () => {
@@ -39,6 +47,46 @@ describe("power augment references", () => {
       const defined = definedTags(power);
       for (const tag of used) {
         if (!defined.has(tag)) failures.push(`${power.name}: @augments.${tag} (defined: ${[...defined].join(", ") || "none"})`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  it("no two augments on one action share a key", () => {
+    const failures = [];
+    for (const power of powers()) {
+      for (const action of Object.values(power.system?.actions ?? {})) {
+        const seen = new Set();
+        for (const { conditional } of augmentsOf(action)) {
+          const tag = createTag(conditional.name);
+          if (seen.has(tag)) failures.push(`${power.name}: @augments.${tag}`);
+          seen.add(tag);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  it("augment conditionals carry only the charges modifier (effects live in the action formulas)", () => {
+    const failures = [];
+    for (const power of powers()) {
+      for (const action of Object.values(power.system?.actions ?? {})) {
+        for (const { conditional } of augmentsOf(action)) {
+          const targets = Object.values(conditional.modifiers ?? {}).map((modifier) => modifier.target);
+          if (targets.some((target) => target !== "charges")) failures.push(`${power.name}: ${conditional.name} (${targets.join(", ")})`);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  it("augment metadata stores no tag (the key comes from the name)", () => {
+    const failures = [];
+    for (const power of powers()) {
+      for (const action of Object.values(power.system?.actions ?? {})) {
+        for (const { conditional, data } of augmentsOf(action)) {
+          if ("tag" in data) failures.push(`${power.name}: ${conditional.name}`);
+        }
       }
     }
     expect(failures).toEqual([]);

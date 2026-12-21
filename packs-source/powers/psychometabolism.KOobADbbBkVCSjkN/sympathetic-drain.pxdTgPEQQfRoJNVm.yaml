@@ -27,10 +27,6 @@ system:
               _id: KT2uUFmW930Iowix
               formula: 2 * @augments.sickenedDuration
               target: charges
-            mVQH5gfnmiq9CGOj:
-              _id: mVQH5gfnmiq9CGOj
-              formula: 1 * @augments.sickenedDuration
-              target: dc
           name: Sickened Duration
       duration:
         units: inst
@@ -46,7 +42,6 @@ system:
                   +1 DC per augment
               maxUses: null
               requiresFocus: false
-              tag: sickenedDuration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -55,6 +50,7 @@ system:
         units: close
         value: Close (25 ft. plus 5 ft. per 2 levels)
       save:
+        dc: 1 * @augments.sickenedDuration
         description: Will partial
         harmless: false
         type: will

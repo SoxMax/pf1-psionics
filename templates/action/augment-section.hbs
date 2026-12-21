@@ -1,0 +1,56 @@
+{{#*inline "noteList"}}
+{{!-- Like PF1's Usage tab notes: one line per note --}}
+<ul class="psionics-augment-notes">
+  <li class="psionics-augment-notes-header flexrow">
+    <h4>{{localize title}}</h4>
+    <a class="psionics-note-add" data-note-add="{{field}}"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddNote"}}</a>
+  </li>
+  {{#each notes}}
+  <li class="psionics-note flexrow">
+    <input type="text" data-field="{{../field}}" data-index="{{@index}}" value="{{this}}">
+    <a class="psionics-note-delete" data-note-delete="{{../field}}" data-index="{{@index}}" data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-minus fa-fw" inert></i></a>
+  </li>
+  {{/each}}
+</ul>
+{{/inline}}
+
+<div class="psionics-augments">
+  <h3 class="form-header">{{localize "PF1-Psionics.Augments.Section.Title"}}</h3>
+
+  {{#each augments}}
+  <div class="psionics-augment" data-conditional="{{id}}">
+    <div class="psionics-augment-header flexrow">
+      <input type="text" data-field="name" value="{{name}}" placeholder="{{localize "PF1.Name"}}">
+      <code class="psionics-augment-key">@augments.{{key}}</code>
+      <a class="conditional-control" data-action="removeConditional" data-tooltip="PF1-Psionics.Augments.Delete"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+    </div>
+
+    <div class="psionics-augment-fields">
+      <label>{{localize "PF1-Psionics.Augments.Cost"}}
+        <input type="number" data-field="cost" value="{{cost}}" min="0" step="1">
+      </label>
+      <label>{{localize "PF1-Psionics.Augments.MaxUses"}}
+        <input type="number" data-field="maxUses" value="{{maxUses}}" min="0" step="1" placeholder="{{localize "PF1-Psionics.Augments.Unlimited"}}">
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" data-field="requiresFocus" {{checked requiresFocus}}>
+        {{localize "PF1-Psionics.Augments.RequiresFocus"}}
+      </label>
+    </div>
+
+    {{> noteList field="effectNotes" title="PF1-Psionics.Augments.EffectNotes" notes=effectNotes}}
+    {{> noteList field="footerNotes" title="PF1-Psionics.Augments.FooterNotes" notes=footerNotes}}
+
+    {{#if formulaWarning}}
+    <p class="psionics-augment-warning psionics-augment-formula-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Warning.FormulaMismatch" formula=customCharges cost=cost key=key}}</p>
+    {{/if}}
+    {{#if duplicate}}
+    <p class="psionics-augment-warning psionics-augment-duplicate"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Warning.DuplicateKey" key=key}}</p>
+    {{/if}}
+  </div>
+  {{/each}}
+
+  <a class="conditional-control psionics-add-augment" data-action="psionicsAddAugment"><i class="fa-solid fa-brain fa-fw" inert></i> {{localize "PF1-Psionics.Augments.New"}}</a>
+
+  <h3 class="form-header psionics-conditionals-heading">{{localize "PF1-Psionics.Augments.Section.Conditionals"}}</h3>
+</div>

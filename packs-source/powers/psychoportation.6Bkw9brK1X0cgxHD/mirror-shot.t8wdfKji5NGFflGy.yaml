@@ -58,7 +58,6 @@ system:
                   equivalent) bestowed on reflection projectiles
               maxUses: null
               requiresFocus: false
-              tag: enhancement
             Vv2wWx3xXy4yYz5a:
               cost: 4
               effectNotes: []
@@ -66,7 +65,6 @@ system:
                 - +[[@augments.projectiles]] additional mirrored projectile(s)
               maxUses: null
               requiresFocus: false
-              tag: projectiles
             Ww3xXy4yYz5zZa6b:
               cost: 10
               effectNotes: []
@@ -76,7 +74,6 @@ system:
                   boulders). All reflections strike same area.
               maxUses: 1
               requiresFocus: false
-              tag: massiveProjectiles
       name: Use
       powerAttack:
         critMultiplier: 1

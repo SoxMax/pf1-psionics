@@ -119,6 +119,14 @@ export function registerPowerBehaviourTests(quench) {
           assert.strictEqual(item.defaultAction.getDC(), 18);
         });
 
+        it("an unlinked power adds the action offset to its fallback DC", async function () {
+          this.timeout(15000);
+          const actor = await createTestActor();
+          const item = await power(actor, { manifester: "", learnedAt: { class: { psion: 3 } } });
+          // Fallback 10 + level 3 + floor(3 / 2), plus action offset 2 (augment DC effects live there)
+          assert.strictEqual(item.defaultAction.getDC(), 16);
+        });
+
         it("a spell action is unaffected", async function () {
           this.timeout(15000);
           const actor = await createTestActor();

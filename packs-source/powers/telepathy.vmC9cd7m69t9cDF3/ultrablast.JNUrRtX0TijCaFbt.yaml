@@ -24,13 +24,6 @@ system:
         K0l1M2n3O4p5Q6r7:
           _id: K0l1M2n3O4p5Q6r7
           modifiers:
-            2MsppvcxvhAEnWq6:
-              _id: 2MsppvcxvhAEnWq6
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             5Wg32GeP5unV3A5Y:
               _id: 5Wg32GeP5unV3A5Y
               formula: 1 * @augments.damage
@@ -38,7 +31,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 13d6
+          - formula: 13d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -52,7 +45,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1

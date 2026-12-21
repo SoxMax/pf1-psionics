@@ -27,10 +27,6 @@ system:
               _id: U61HEglEkmCGXX0c
               formula: 2 * @augments.broaderCreatureTypesI
               target: charges
-            ZRERSn1LFG56mSTK:
-              _id: ZRERSn1LFG56mSTK
-              formula: 1 * @augments.broaderCreatureTypesI
-              target: dc
           name: Broader Creature Types I
         F3g4H5i6J7k8L9m0:
           _id: F3g4H5i6J7k8L9m0
@@ -39,10 +35,6 @@ system:
               _id: G4ZTZplw2ozFjbao
               formula: 4 * @augments.broaderCreatureTypesIi
               target: charges
-            SUHpDxa38Sb0g0K3:
-              _id: SUHpDxa38Sb0g0K3
-              formula: 2 * @augments.broaderCreatureTypesIi
-              target: dc
           name: Broader Creature Types II
         G4h5I6j7K8l9M0n1:
           _id: G4h5I6j7K8l9M0n1
@@ -51,10 +43,6 @@ system:
               _id: Ol5Igz5fZcYOTmA8
               formula: 2 * @augments.targets
               target: charges
-            vWogdwFaYv4bPgeD:
-              _id: vWogdwFaYv4bPgeD
-              formula: 1 * @augments.targets
-              target: dc
           name: Targets
       duration:
         units: spec
@@ -71,7 +59,6 @@ system:
                   humanoids
               maxUses: 1
               requiresFocus: false
-              tag: broaderCreatureTypesI
             F3g4H5i6J7k8L9m0:
               cost: 4
               effectNotes: []
@@ -79,7 +66,6 @@ system:
                 - Also affects aberrations, dragons, elementals, and outsiders
               maxUses: 1
               requiresFocus: false
-              tag: broaderCreatureTypesIi
             G4h5I6j7K8l9M0n1:
               cost: 2
               effectNotes: []
@@ -89,7 +75,6 @@ system:
                   within 15 ft. of another target
               maxUses: null
               requiresFocus: false
-              tag: targets
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -98,6 +83,9 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level); see text
       save:
+        dc: >-
+          1 * @augments.broaderCreatureTypesI + 2 *
+          @augments.broaderCreatureTypesIi + 1 * @augments.targets
         description: Will negates
         harmless: false
         type: will

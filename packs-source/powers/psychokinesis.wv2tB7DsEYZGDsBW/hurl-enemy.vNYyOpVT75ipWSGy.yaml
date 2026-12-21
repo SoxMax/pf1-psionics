@@ -26,13 +26,6 @@ system:
         Mb9nO5qR1vS8wX3y:
           _id: Mb9nO5qR1vS8wX3y
           modifiers:
-            40d06OTbvxgZ8KTZ:
-              _id: 40d06OTbvxgZ8KTZ
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             aheKwHay4o1Wxfzj:
               _id: aheKwHay4o1Wxfzj
               formula: 1 * @augments.damage
@@ -40,7 +33,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 7d6
+          - formula: 7d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -55,7 +48,6 @@ system:
                 - +1d6 damage per purchase; +1 DC per 2d6
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1

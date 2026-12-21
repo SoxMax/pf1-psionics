@@ -35,7 +35,7 @@ system:
               _id: WgkEgisOz2o8InPo
               formula: 4 * @augments.secondLevelPower
               target: charges
-          name: 2nd-Level Power
+          name: Second Level Power
       duration:
         dismiss: true
         units: spec
@@ -53,7 +53,6 @@ system:
                   access to them for the duration)
               maxUses: null
               requiresFocus: false
-              tag: extra1stlevelPowers
             Tg0cCvI3qZ8nNx5g:
               cost: 4
               effectNotes: []
@@ -64,7 +63,6 @@ system:
                   power for the duration)
               maxUses: 1
               requiresFocus: false
-              tag: secondLevelPower
       name: Use
       powerAttack:
         critMultiplier: 1

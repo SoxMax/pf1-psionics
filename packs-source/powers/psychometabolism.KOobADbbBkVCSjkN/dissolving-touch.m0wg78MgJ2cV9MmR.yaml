@@ -30,17 +30,10 @@ system:
               _id: SydUofYP66z89Eep
               formula: 2 * @augments.damage
               target: charges
-            XfHs9WLK0gN1GmAD:
-              _id: XfHs9WLK0gN1GmAD
-              damageType:
-                - acid
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 4d6
+          - formula: 4d6 + (@augments.damage)d6
             types:
               - acid
       duration:
@@ -54,7 +47,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       powerAttack:
         critMultiplier: 1

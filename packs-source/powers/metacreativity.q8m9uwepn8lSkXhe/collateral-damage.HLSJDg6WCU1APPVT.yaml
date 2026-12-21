@@ -27,17 +27,10 @@ system:
               _id: X46EHBLFeXGLzqZs
               formula: 2 * @augments.damage
               target: charges
-            qZcYFFIGIZoSsqqB:
-              _id: qZcYFFIGIZoSsqqB
-              damageType:
-                - piercing
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.damage)d6
             types:
               - piercing
       duration:
@@ -52,7 +45,6 @@ system:
               footerNotes: []
               maxUses: null
               requiresFocus: false
-              tag: damage
       name: Use
       notes:
         footer: []

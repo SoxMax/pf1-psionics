@@ -60,7 +60,6 @@ system:
                   this power is active
               maxUses: 1
               requiresFocus: false
-              tag: evolutions
             Nq8VvMxXzC2eHs6L:
               cost: 2
               effectNotes: []
@@ -70,7 +69,6 @@ system:
                   or as undead)
               maxUses: 1
               requiresFocus: false
-              tag: livingTarget
             Or9WwNyYaD3fIt7M:
               cost: 4
               effectNotes: []
@@ -78,7 +76,6 @@ system:
                 - Make the target appear as a different creature type
               maxUses: 1
               requiresFocus: false
-              tag: differentType
       name: Use
       notes:
         footer: []
