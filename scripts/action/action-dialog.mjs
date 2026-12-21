@@ -189,7 +189,8 @@ function injectAugmentCounters(app, element) {
  * @returns {string}
  */
 function augmentHint(augment) {
-  const parts = [game.i18n.format("PF1-Psionics.Augments.CostEach", { cost: augment.cost })];
+  const costKey = augment.maxUses === 1 ? "CostOnce" : "CostEach";
+  const parts = [game.i18n.format(`PF1-Psionics.Augments.${costKey}`, { cost: augment.cost })];
   if (augment.requiresFocus) parts.push(game.i18n.localize("PF1-Psionics.Augments.FocusShort"));
   return parts.join(", ");
 }
