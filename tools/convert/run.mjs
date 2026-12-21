@@ -20,13 +20,12 @@ import fs from "node:fs";
 import path from "node:path";
 import url from "node:url";
 import yaml from "js-yaml";
-import { convertClass, convertDocument, normalizeLearnedAt, stableId } from "./transforms.mjs";
+import { CORE_VERSION, convertClass, convertDocument, normalizeLearnedAt, stableId } from "./transforms.mjs";
 
 const rootDir = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "../..");
 const PACK_SRC = path.join(rootDir, "packs-source");
 const MANIFESTER_FOLDER_ID = stableId("pf1-psionics.classes.manifesters");
 const MANIFESTER_FOLDER = path.join(PACK_SRC, "classes", `manifesters.${MANIFESTER_FOLDER_ID}`);
-const CORE_VERSION = "14.371";
 
 const dryRun = process.argv.includes("--dry-run");
 

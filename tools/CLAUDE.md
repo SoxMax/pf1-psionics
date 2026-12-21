@@ -1,475 +1,128 @@
-# Tools Directory - CLAUDE.md
+# tools/ - CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with the tools in this directory.
-
-## Overview
-
-The `tools/` directory contains a comprehensive suite for scraping, importing, and managing psionic content from metzo.miraheze.org using a YAML-based workflow.
+Guidance for Claude Code when working on the scrapers, the 0.x -> 1.0 converter and the pack tools.
+User-facing usage is in `tools/README.md`; the step-by-step import workflow in `tools/docs/IMPORT-GUIDE.md`.
 
 ## Prerequisites
 
-**IMPORTANT**: Before working with these tools, understand:
+- Read the PF1 v12 source (`node tools/extract-pf1-source.mjs`, default `/tmp/pf1src`) before changing
+  what the scrapers emit: `module/config.mjs` (unit and target keys), `module/models/components/action.mjs`,
+  `module/models/components/source-model.mjs`, `module/models/item/*`.
+- `packs-source/` YAML is the source of truth; `packs/` LevelDB is generated (`npm run packs:compile`,
+  Foundry stopped).
 
-1. **PF1 System Architecture** - How the Pathfinder 1e system structures data
-   - Action objects within items (range, duration, target, saves)
-   - Item data models and schemas
-   - See PF1 system source: https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1
-
-2. **YAML-Based Workflow** - This module uses YAML files as the source of truth
-   - YAML files in `packs-source/` are committed to git
-   - LevelDB files in `packs/` are gitignored and generated from YAML
-   - Edit YAML directly or edit in Foundry and extract back to YAML
-
-3. **Compendium Structure** - How FoundryVTT organizes content
-   - Compendium packs are LevelDB databases
-   - Each item has a unique ID and document type
-   - Folder structure for organizing class abilities
-
-## Output shape (PF1 v12)
-
-Scrapers still parse pages into 0.x shaped items, then pass every document through `tools/convert/transforms.mjs` (the same transforms as the one-shot pack conversion, `tools/convert/run.mjs`): `toV12()` / `toV12Class()` in `scrapers/common.mjs`. Scraped content is therefore v12 data (actions record, `links.supplements`, skill-id arrays, manifester items, `coreVersion` 14.371). The exported parsers (`parsePowerData`, `parseFeatData`, `parseRaceData`, `buildClassFromHtml`) take HTML, so they are tested without network against `test/fixtures/scrapers/` (`test/unit/scrapers.test.mjs`). Conversion warnings are printed with a warning sign; review them.
-
-## Directory Structure
+## Layout
 
 ```
 tools/
-├── scrapers/              # Web scrapers (output YAML)
-│   ├── powers-scraper.mjs    # Scrape psionic powers
-│   ├── feats-scraper.mjs     # Scrape psionic feats
-│   ├── classes-scraper.mjs   # Scrape classes and abilities
-│   └── common.mjs            # Shared utilities
-├── packs.mjs              # Extract/compile tool for YAML ↔ LevelDB
-├── data/                  # URL lists and reference data
-│   ├── power-urls.txt        # 535+ power URLs
-│   └── feat-urls.txt         # Psionic feat URLs
-├── docs/                  # Documentation
-│   ├── IMPORT-GUIDE.md       # Complete workflow guide
-│   ├── AVAILABLE-ICONS.md    # Foundry icon reference
-│   └── PF1-Duration-Units-Reference.md
-└── README.md              # User-facing documentation
+├── scrapers/            # metzo.miraheze.org -> packs-source YAML
+│   ├── common.mjs       # fetch, infobox/description parsing, sources, wiki links, YAML writer, toV12()
+│   ├── powers-scraper.mjs
+│   ├── feats-scraper.mjs
+│   ├── classes-scraper.mjs   # classes, class features, manifester items
+│   └── races-scraper.mjs     # races and racial traits
+├── convert/             # 0.x -> PF1 v12 transforms (pure), used by the scrapers and run.mjs
+│   ├── transforms.mjs
+│   ├── skill-ids.mjs
+│   └── run.mjs          # one-shot conversion of a 0.x packs-source (already done for 1.0)
+├── data/
+│   └── dsp-publications.json # canonical DSP titles, aliases and release dates for sources
+├── docs/                # IMPORT-GUIDE.md, PF1-Duration-Units-Reference.md, AVAILABLE-ICONS.md
+├── packs.mjs            # YAML <-> LevelDB (npm run packs:compile / packs:extract)
+├── extract-pf1-source.mjs, i18n-audit.mjs, run-quench.mjs
+└── macros/              # helper macros for inspecting data in Foundry
 ```
 
-## Key Tools
+There are no URL list files in `data/`: scrapers take a page URL, a `--list <file>` you provide, or walk
+the wiki category.
 
-### 1. `scrapers/common.mjs` - Shared Scraping Utilities
+## Output shape (PF1 v12)
 
-**Core Functions:**
-- `fetchHTML(url)` - HTTP fetching with curl (handles redirects reliably)
-- `extractInfoboxData(html, fieldName)` - MediaWiki PortableInfobox parsing
-- `writeYAMLPack(packName, items, rootDir)` - YAML output to `packs-source/`
-- `sluggify(name)` - Convert names to filename-safe slugs
-- `delay(ms)` - Rate limiting for web requests (1 second default)
+The page parsers build 0.x shaped items, then every document goes through `tools/convert/transforms.mjs`
+(`toV12()` / `toV12Class()` in `scrapers/common.mjs`). Scraped content is therefore v12 data: id-keyed
+`actions`/`changes`/`contextNotes`, `links.supplements`, skill-id arrays, manifester items,
+`_stats.coreVersion` 14.371 (`CORE_VERSION` in transforms.mjs). The exported parsers (`parsePowerData`,
+`parseFeatData`, `parseRaceData`, `buildClassFromHtml`, `parseRange`, `parseDuration`,
+`extractProficiencies`, `parseManifesting`, `parseSourceInfo`, `rewriteWikiLinks`) take HTML or text, so
+they are tested without network in `test/unit/scrapers.test.mjs` against `test/fixtures/scrapers/`.
+Conversion warnings are printed with a warning sign; review them.
 
-**HTML Processing:**
-- `extractTitle(html)` - Extract title from infobox or page heading
-- `extractDescription(html)` - Extract and clean description HTML
-- `extractCategoryLinks(html)` - Extract links from category pages
-- `decodeHTMLEntities(text)` - Decode HTML entities
+`test/unit/pack-data.test.mjs` checks all of `packs-source/` against the PF1 v12 key lists below. Run
+`npm test` after scraping.
 
-**Design Patterns:**
-- Uses curl for HTTP fetching (more reliable redirect handling than node-fetch)
-- Parses MediaWiki's PortableInfobox format for structured data
-- Outputs YAML directly to `packs-source/` with format: `{slug}.{id}.yaml`
-- Preserves IDs across scraping runs (checks existing files)
-- Rate limits requests (1-second delay between fetches)
+## Data rules (what PF1 v12 accepts)
 
-### 2. `scrapers/powers-scraper.mjs` - Psionic Powers Scraper
+Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists.
 
-**Usage:**
-```bash
-cd tools/scrapers
+- **Action duration units** (`timePeriods`): `inst`, `turn`, `round`, `minute`, `hour`, `day`, `week`,
+  `month`, `year`, `perm`, `seeText`, `spec`. There is no `conc`. "Concentration, up to 1 min./level (D)"
+  is `units: minute`, `value: "@cl"`, `concentration: true`, `dismiss: true`: PF1 builds the
+  "Concentration, up to ..." label itself, but not for `spec`. Only concentration text without a timed
+  limit ("Concentration", "...; see text") is `units: spec` + `concentration: true` with the text as value.
+- **Timed values are formulas**: round/minute/hour/day durations and `ft`/`mi` ranges are rolled, so the
+  value is a number or formula (`"@cl"`, `"10 * @cl"`, `"floor(@cl / 2)"`). Prose ("One day/level or until
+  discharged", "One plane") goes in `units: spec` with the text as `value` (PF1 shows it as the label).
+- **Range units** (`distanceUnits`): `none`, `personal`, `touch`, `melee`, `reach`, `close`, `medium`,
+  `long`, `ft`, `mi`, `spec`, `seeText`, `unlimited`. `medium`, not `med`. Close/medium/long need no value.
+- **Activation / manifestTime units** (`abilityActivationTypes`): `nonaction`, `passive`, `free`, `swift`,
+  `immediate`, `move`, `standard`, `full`, `attack`, `aoo`, `round`, `minute`, `hour`, `special`.
+  `full`, not `fullRound`.
+- **Buff durations** (`effectDurations`): `turn`, `round`, `minute`, `hour`, `combat` (the converter warns
+  on anything else).
+- **Change targets**: `buffTargets` keys (`fort`/`ref`/`will`, not `fortSave`...), PF1's id targets
+  (`skill.<id>`, `dc.school.<id>`, `cl.school.<id>`, ...), or the module's `pf1-psionics.*` targets
+  (`scripts/config.mjs`). Energy resistance is the item field `system.eres: [{formula, types}]`, not an
+  `eres.<type>` change.
+- **Context note targets**: `contextNoteTargets` keys (`allSavingThrows`, `skills`, `attack`, ...; no
+  `savingThrow`, `skill`, `damage` or `misc`), `skill.<id>` and the other contexts PF1 builds from ids, or
+  `pf1-psionics.cl` / `pf1-psionics.concentration`.
+- **Sources** (`SourceModel`): `title`, `pages`, `publisher`, `release` (YYYY-MM-DD, from
+  `dsp-publications.json`), optionally `id`, `edition`, `errata`, `url`. No `date` key (PF1 drops it), no
+  blank strings (the string fields are `blank: false`: omit a field instead). Unknown titles warn: add
+  them to `dsp-publications.json` (with `aliases` for misspellings) rather than inventing dates.
+- **abilityType** (`abilityTypes`): `na`, `ex`, `su`, `sp`, or omitted. Not `none`.
+- **Racial trait categories** (`racialTraitCategories`): `defense`, `featSkills`, `magical`, `movement`,
+  `senses`, `offense`, `other`, `weakness`, or omitted. "Alternate" is not a category: alternate traits
+  live in the race's `Alternate` folder and are not linked from the race.
+- **Tags**: `createTag()` from transforms.mjs (PF1's `pf1.utils.createTag`), never `sluggify`: PF1 strips
+  hyphens on edit, which breaks links. Feature names carry no "(Ex)/(Su)/(Sp)"; that goes in `abilityType`.
+- **Links**: no relative `/wiki/` links or the private mirror host `172.26.135.170:30000`.
+  `rewriteWikiLinks()` turns links to our powers, feats, classes and races into `@UUID[...]{label}` and the
+  rest into absolute metzo.miraheze.org links. Formulas use `RollPF`-safe syntax; inline rolls `[[...]]`
+  must be balanced.
 
-# Scrape from URL list (recommended)
-node powers-scraper.mjs --list ../data/power-urls.txt
+## Scraper notes
 
-# Scrape single power
-node powers-scraper.mjs "https://metzo.miraheze.org/wiki/Mind_Thrust"
+- `fetchHTML(url)` shells out to curl (rendered page HTML, not `action=raw`). Rate limit: 1 second
+  between requests (`delay`); keep it.
+- `writeItemsWithDeduplication(pack, items, rootDir, { getSubdirectoryName })` keeps existing ids (matched
+  by slug) and writes `{slug}.{id}.yaml`; `getSubdirectoryName` may return a folder name, a list for nested
+  folders (`['Xeph', 'Alternate']`) or nothing for the pack root. Never put helper keys on items to route
+  them (a `_raceName` key used to end up in the YAML).
+- Powers: range/duration via `parseRange` / `parseDuration`; augments are not scraped (add them by hand
+  as conditionals, see the spec). Action inference from the description (`inferActionData`) is a rough
+  guess: review attack type, damage and area.
+- Feats: type tags from the infobox or the wiki categories (`psionic`, `metapsionic`, `combat`, ...;
+  `feat` when only "General feats").
+- Classes: proficiencies from the "Weapon and Armor Proficiency" text (PF1 keys plus custom strings such as
+  `Rapier`, `Buckler`, `Mind Blade`); manifesting from the class table (power points at 20th: 343 high,
+  128 med, 70 low; no power points column, no manifester), the key ability from the "score of at least 10
+  + the power's level" text, talents from a Talents feature or "gains N talents from the ... list".
+- Races: traits are split by the page headings: standard traits, "Alternate Racial Traits" (each its own
+  item, in the `Alternate` folder), and variants such as "Duergar Tyrant" (ONE alternate trait holding the
+  whole section).
 
-# Scrape all from category (slow, 10+ minutes)
-node powers-scraper.mjs
-```
-
-**What It Extracts:**
-- Discipline and subdiscipline
-- Manifester levels by class (Psion 1, Wilder 1, etc.)
-- Display components (auditory, material, mental, olfactory, visual)
-- Manifesting time → PF1 activation type (standard, swift, immediate, full)
-- Range → PF1 range units (personal, touch, close, med, long, unlimited, ft)
-- Duration → PF1 duration units (inst, conc, round, minute, hour, day, perm, spec)
-- Target/Effect/Area → Action target field
-- Saving throws → Action save object (type, DC formula, description)
-- Power resistance → Boolean flag
-- Description with formatting preserved
-- Augment text (additional effects when spending more power points)
-- Source attribution (book and page number)
-
-**PF1 Integration:**
-- Creates Action objects with proper schema structure
-- Sets power point cost formula: `max(0, @sl * 2 - 1)` (1 PP at level 1, 3 PP at level 2, etc.)
-- Populates `learnedAt.class` array with manifester levels
-- Maps wiki infobox fields to PF1 item schema
-- Handles multiple action types (attack, save, utility)
-
-**Output Location:** `../../packs-source/powers/` (relative to scrapers directory)
-
-### 3. `scrapers/feats-scraper.mjs` - Psionic Feats Scraper
-
-**Usage:**
-```bash
-cd tools/scrapers
-
-# Scrape from URL list (recommended)
-node feats-scraper.mjs --list ../data/feat-urls.txt
-
-# Scrape single feat
-node feats-scraper.mjs "https://metzo.miraheze.org/wiki/Psionic_Meditation"
-
-# Scrape all psionic feats
-node feats-scraper.mjs
-```
-
-**What It Extracts:**
-- Prerequisites (text and structured tags)
-- Benefits text
-- Special notes
-- Feat types (Psionic, Metapsionic, Combat, General, etc.)
-- Source attribution (book and page number)
-
-**Filtering:**
-- Only scrapes feats from Dreamscarred Press source books:
-  - Psionics Unleashed
-  - Ultimate Psionics
-  - Psionics Augmented series
-  - Path of War series
-- Skips feats from Paizo or other publishers
-
-**Type Classification:**
-- Auto-detects feat types from wiki categories
-- Maps to PF1 feat type system
-- Handles multiple types (e.g., Psionic + Combat)
-
-**Output Location:** `../../packs-source/feats/`
-
-### 4. `scrapers/classes-scraper.mjs` - Classes and Abilities Scraper
-
-**Usage:**
-```bash
-cd tools/scrapers
-
-# Scrape all classes from Psionic (system) page
-node classes-scraper.mjs
-
-# Scrape single class
-node classes-scraper.mjs "https://metzo.miraheze.org/wiki/Psion"
-
-# Run tests
-node classes-scraper.mjs --test
-```
-
-**What It Extracts:**
-
-**For Classes:**
-- HD (hit die)
-- BAB (base attack bonus progression)
-- Saves (good/poor progression)
-- Skills per level
-- Class features list with levels
-- Powers per day / known tables
-- Class description
-- Source attribution
-
-**For Class Abilities:**
-- Ability name and description
-- Level acquired
-- Type (Ex, Su, Sp)
-- Links to parent class via `classAssociations`
-- Progressive abilities (single item with multiple levels)
-
-**Special Features:**
-- Unified scraper outputs both classes and abilities
-- Automatic UUID linking between classes and abilities
-- Filters for Ultimate Psionics and Psionics Augmented sources
-- Handles collective abilities with proper class associations
-- Organizes abilities into folders by class
-
-**Output Locations:**
-- Classes: `../../packs-source/classes/` (flat structure)
-- Abilities: `../../packs-source/classes/<Class>/` (folder per class, same pack)
-- Manifesters: `../../packs-source/classes/manifesters.<id>/` (one `pf1-psionics.manifester` item per class, linked from the class `links.supplements`)
-
-### 5. `packs.mjs` - Compendium Management Tool
-
-Adapted from the official PF1 system tools.
-
-**Extract** - LevelDB → YAML:
-```bash
-npm run packs:extract                     # All packs
-npm run packs:extract:powers              # Specific pack
-npm run packs:extract:feats
-npm run packs:extract:classes
-```
-
-**Compile** - YAML → LevelDB:
-```bash
-npm run packs:compile                     # All packs
-```
-
-**Features:**
-- Data sanitization (removes defaults, cleans HTML)
-- Schema validation
-- ID preservation across extract/compile cycles
-- Sorted keys for consistent git diffs
-- Folder structure support for class abilities
-- Handles class `links.supplements` UUID links (PF1 v12; replaces `classAssociations`)
-- Strips `system._pending` (PF1 v12 marker for unmigrated data) on extract and compile, with a warning
-
-**When to Use:**
-- After scraping → compile to LevelDB
-- After editing in Foundry → extract to YAML
-- Before committing → extract to get latest changes
-- After pulling changes → compile to update Foundry
-
-**Important Notes:**
-- Close Foundry before running (LevelDB database locking)
-- YAML files in `packs-source/` are the source of truth
-- LevelDB files in `packs/` are gitignored (generated from YAML)
-
-## Scraper Architecture
-
-All scrapers share a common architecture:
-
-### 1. HTML Fetching
-- Uses curl subprocess for reliable redirect handling
-- Adds `?action=raw` param for wiki pages (gets clean HTML)
-- Handles HTTP → HTTPS upgrades automatically
-
-### 2. Infobox Parsing
-- Extracts structured data from MediaWiki PortableInfobox format
-- Uses JSDOM to parse HTML and query DOM
-- Handles multiple data formats (lists, templates, text)
-
-### 3. PF1 Schema Mapping
-- Converts wiki infobox fields to PF1 item schema
-- Creates proper Action objects with:
-  - `activation` - Parsed from manifesting time
-  - `range` - Converted to PF1 units
-  - `duration` - Converted to PF1 units
-  - `target` - What the power/ability affects
-  - `save` - Type, DC formula, description
-  - `actionType` - Determines behavior (save, attack, other)
-
-### 4. Action Object Creation
-
-**CRITICAL**: Powers and abilities include Action objects that store combat/usage mechanics:
-
-```javascript
-{
-  activation: {
-    cost: 1,
-    type: "standard"  // standard, swift, immediate, full, move, free
-  },
-  range: {
-    value: null,
-    units: "close"    // personal, touch, close, med, long, unlimited, ft, mi
-  },
-  duration: {
-    value: null,
-    units: "inst"     // inst, conc, round, minute, hour, day, perm, spec
-  },
-  target: {
-    value: "One creature"
-  },
-  save: {
-    type: "Will",     // Fort, Ref, Will
-    dc: "0",          // Formula for DC calculation
-    description: "Negates"
-  },
-  actionType: "save"  // save, attack, other, utility
-}
-```
-
-See `tools/docs/PF1-Duration-Units-Reference.md` for valid unit values.
-
-### 5. YAML Output
-- Direct output to `packs-source/` directory
-- Filename format: `{slug}.{id}.yaml`
-- IDs preserved if file already exists
-- Sorted keys for consistent git diffs
-
-### 6. Rate Limiting
-- 1-second delay between requests (respectful scraping)
-- Prevents overwhelming the source wiki
-
-### 7. Source Attribution
-- Tracks source book and page numbers
-- Filters content by publisher/license
-
-## Standard Workflow
-
-### Scraping New Content
+## Workflow
 
 ```bash
-# 1. Navigate to scrapers directory
-cd tools/scrapers
-
-# 2. Run appropriate scraper
-node powers-scraper.mjs --list ../data/power-urls.txt
-# or
-node feats-scraper.mjs --list ../data/feat-urls.txt
-# or
-node classes-scraper.mjs
-
-# 3. Return to root
-cd ../..
-
-# 4. Review changes
-git diff packs-source/
-
-# 5. Commit source files
-git add packs-source/
-git commit -m "Import new powers"
-
-# 6. Compile to LevelDB
-npm run packs:compile
-
-# 7. Test in Foundry (F5 refresh)
+node tools/scrapers/powers-scraper.mjs "https://metzo.miraheze.org/wiki/Mind_Thrust"
+git diff packs-source/          # review; fix by hand where the parsers guessed
+npm test                        # pack-data.test.mjs and the scraper tests
+npm run packs:compile           # Foundry stopped
 ```
 
-### Editing Existing Content
+## Reminders
 
-**Option 1: Edit YAML Directly (Recommended)**
-```bash
-# Find the file
-find packs-source/ -name "*crystal-shard*"
-
-# Edit in your editor
-vim packs-source/powers/crystal-shard.5g5ozwSXLRDNZUFi.yaml
-
-# Compile
-npm run packs:compile
-
-# Test in Foundry (F5)
-```
-
-**Option 2: Edit in Foundry, Then Extract**
-```bash
-# 1. Make changes in Foundry UI
-# 2. Extract back to YAML
-npm run packs:extract:powers
-
-# 3. Review changes
-git diff packs-source/
-
-# 4. Commit if satisfied
-git add packs-source/
-git commit -m "Update power descriptions"
-```
-
-## Data Files
-
-Located in `data/` directory:
-
-- **`power-urls.txt`** - 535+ power URLs from metzo.miraheze.org
-  - Format: one URL per line
-  - Source: https://metzo.miraheze.org/wiki/Category:Powers
-
-- **`feat-urls.txt`** - Psionic feat URLs
-  - Format: one URL per line
-  - Source: https://metzo.miraheze.org/wiki/Category:Psionic_Feats
-
-## Documentation
-
-Located in `docs/` directory:
-
-- **`IMPORT-GUIDE.md`** - Step-by-step workflow for scraping and importing content
-- **`AVAILABLE-ICONS.md`** - Reference of all Foundry VTT icons (prevents broken images)
-- **`PF1-Duration-Units-Reference.md`** - Valid duration units in PF1 system
-
-## Troubleshooting
-
-### Scraper Issues
-
-**"Database locked" error:**
-- Close Foundry before running extract/compile
-- LevelDB can only be accessed by one process at a time
-
-**Scraped data looks wrong:**
-- Edit the YAML file directly to fix it
-- Or delete the file and re-scrape just that item
-- Run `npm run packs:compile` after fixing
-
-**Scraper fails partway through:**
-- Already-scraped YAML files are preserved
-- Remove completed items from URL list
-- Re-run scraper to continue where it left off
-
-**Network/timeout errors:**
-- Scrapers use 1-second delay between requests
-- Some pages may take longer to load
-- Re-run scraper (it skips existing files)
-
-### Compilation Issues
-
-**Compile fails with YAML syntax error:**
-- Check YAML syntax: `npm install -g js-yaml; js-yaml packs-source/powers/*.yaml`
-- Look for console error messages
-- Fix the specific YAML file mentioned in error
-- Common issues: unescaped quotes, incorrect indentation
-
-**Changes not appearing in Foundry:**
-- Ensure you ran `npm run packs:compile`
-- Hard refresh Foundry (Ctrl+F5 / Cmd+Shift+R)
-- Check LevelDB was updated: `ls -lt packs/powers/`
-- Check console for errors (F12)
-
-**ID conflicts / duplicate items:**
-- IDs are preserved across scraping runs
-- Delete old YAML file before re-scraping
-- Or manually edit the ID in YAML file
-
-## Development Notes
-
-### Code Style
-- All scrapers use ES6 modules (`.mjs` extension)
-- Async/await for asynchronous operations
-- JSDOM for HTML parsing
-- js-yaml for YAML output
-- Shared utilities in `common.mjs`
-
-### Content Filtering
-- All content is OGL-licensed from metzo.miraheze.org
-- Feats filtered by source book (Dreamscarred Press only)
-- Classes filtered by source book (Ultimate Psionics, Psionics Augmented)
-- Powers include all from wiki (comprehensive coverage)
-
-### YAML Format
-- Uses sorted keys for consistent diffs
-- Human-readable indentation (2 spaces)
-- IDs preserved across extract/compile cycles
-- Filename format: `{slug}.{id}.yaml`
-- Folders supported for class abilities
-
-### Integration with PF1 System
-- Action objects follow PF1 schema exactly
-- Duration units match PF1 system units
-- Range units match PF1 system units
-- Activation types match PF1 action types
-- Formula syntax uses PF1 roll data variables (`@sl`, `@cl`, etc.)
-
-## External References
-
-- **PF1 System Source**: https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1
-  - Study `module/models/item/spell-model.mjs` for spell structure
-  - Study `module/components/action.mjs` for Action schema
-- **Content Source**: https://metzo.miraheze.org (OGL-licensed psionic content)
-- **FoundryVTT API**: https://foundryvtt.com/api/
-
-## Important Reminders
-
-- **YAML is source of truth** - LevelDB files are generated, not edited
-- **Close Foundry before extract/compile** - Database locking issues
-- **Always review changes** - Use `git diff` before committing
-- **Test in Foundry** - After compiling, verify items work correctly
-- **Preserve IDs** - Don't change IDs in YAML files (breaks links)
-- **Follow PF1 schema** - Action objects must match PF1 structure exactly
-- **Rate limit scraping** - 1-second delay is built in, don't remove it
+- Do not change YAML filenames or ids (they are in links).
+- Keep the 1-second delay between wiki requests.
+- New PF1 keys: update the lists in `pack-data.test.mjs` and the rules above together.
