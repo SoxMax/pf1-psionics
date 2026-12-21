@@ -11,20 +11,30 @@
   text-transform: capitalize;
 }
 
-/* Action dialog: augment counters */
-.pf1.action-dialog label.psionics-augment {
-  display: flex;
+/* Action dialog: augment counters. The label has PF1's `checkbox` class so it lays out like the
+   standard conditional modifiers; the stepper or checkbox takes the checkbox's place. */
+.pf1.action-dialog label.psionics-augment .psionics-stepper {
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
-.pf1.action-dialog label.psionics-augment input[type="number"] {
-  flex: 0 0 3.5em;
-  width: 3.5em;
+.pf1.action-dialog label.psionics-augment .psionics-stepper input[type="number"] {
+  flex: 0 0 3em;
+  width: 3em;
   text-align: center;
+}
+.pf1.action-dialog label.psionics-augment .psionics-stepper button {
+  flex: 0 0 auto;
+  width: 1.6em;
+  height: 1.6em;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
 }
 .pf1.action-dialog label.psionics-augment .hint {
   color: var(--color-text-secondary);
   font-size: var(--font-size-12);
+  margin-left: 4px;
 }
 
 /* Action dialog: power point total */

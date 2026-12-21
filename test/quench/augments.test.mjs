@@ -360,6 +360,13 @@ export function registerAugmentTests(quench) {
             await waitFor(() => app.rollData.augments.damage === 2);
             assert.isTrue(app.conditionals[AUGMENT_ID].enabled);
 
+            // The +/- buttons step the count
+            const stepSelector = (/** @type {string} */ step) => `.psionics-augment[data-augment-tag="damage"] button[data-step="${step}"]`;
+            (await waitFor(() => app.element.querySelector(stepSelector("1")))).click();
+            await waitFor(() => app.rollData.augments.damage === 3);
+            (await waitFor(() => app.element.querySelector(stepSelector("-1")))).click();
+            await waitFor(() => app.rollData.augments.damage === 2);
+
             // Toggling another conditional re-renders the main part
             const other = app.element.querySelector(`input[type="checkbox"][name="conditionals.${OTHER_ID}"]`);
             other.checked = true;
@@ -387,6 +394,37 @@ export function registerAugmentTests(quench) {
           // base 1 + augment 2 + offset 1
           assert.strictEqual(actionUse.shared.rollData.chargeCost, 4);
           assert.strictEqual(actor.psionics.powerPoints.available, 16);
+        });
+      });
+
+      describe("action dialog toggle", () => {
+        it("a max-1 augment is a checkbox without +/- buttons", async function () {
+          this.timeout(30000);
+          const actor = await psionActor();
+          const item = await energyRay(actor, { maxUses: 1 });
+          const usePromise = item.use({ actionId: ACTION_ID, chatMessage: false });
+          /** @type {any} */
+          const app = await waitFor(() => [...foundry.applications.instances.values()].find(
+            (/** @type {any} */ a) => a instanceof pf1.applications.ActionDialog && a.item === item && a.rendered,
+          ));
+          try {
+            const row = await waitFor(() => app.element.querySelector('.psionics-augment[data-augment-tag="damage"]'));
+            assert.isNull(row.querySelector('input[type="number"]'));
+            assert.isNull(row.querySelector("button"));
+            const box = row.querySelector(`input[type="checkbox"][name="conditionals.${AUGMENT_ID}"]`);
+            assert.isOk(box);
+            box.checked = true;
+            box.dispatchEvent(new Event("change", { bubbles: true }));
+            await waitFor(() => app.rollData.augments.damage === 1);
+            app.element.querySelector('button[data-action="fullAttack"]').click();
+          }
+          catch (err) {
+            await app.close();
+            throw err;
+          }
+          const actionUse = await usePromise;
+          assert.include(actionUse.shared.conditionals, AUGMENT_ID);
+          assert.match(damageFormulas(actionUse), /\(?1\)?d6/);
         });
       });
 

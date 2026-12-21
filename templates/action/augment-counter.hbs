@@ -1,5 +1,13 @@
-<label class="psionics-augment" data-augment-tag="{{tag}}">
-  <input type="number" name="conditionals.{{id}}" value="{{count}}" min="0" {{#if maxUses}}max="{{maxUses}}"{{/if}} step="1">
+<label class="checkbox psionics-augment" data-augment-tag="{{tag}}">
+  {{#if isToggle}}
+  <input type="checkbox" name="conditionals.{{id}}" {{checked count}}>
+  {{else}}
+  <span class="psionics-stepper">
+    <button type="button" data-step="-1" aria-label="-1"><i class="fa-solid fa-minus"></i></button>
+    <input type="number" name="conditionals.{{id}}" value="{{count}}" min="0" {{#if maxUses}}max="{{maxUses}}"{{/if}} step="1">
+    <button type="button" data-step="1" aria-label="+1"><i class="fa-solid fa-plus"></i></button>
+  </span>
+  {{/if}}
   <span class="name">{{name}}</span>
   <span class="hint">{{hint}}</span>
 </label>
