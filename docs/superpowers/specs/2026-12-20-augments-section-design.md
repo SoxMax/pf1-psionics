@@ -129,3 +129,17 @@ passes. Vitest only if a pure helper is added (e.g. the generated-shape check).
 
 Template/CSS structure, i18n key names (old panel keys pruned with
 `npm run i18n:audit -- --prune`).
+
+## Revision (2026-12-20, after UI review)
+
+- **No Effects list on augment cards.** Augment mechanics live in the action's own formulas via
+  `@augments.<key>` (damage parts, save DC offset, duration, range, notes). The 82 existing augment
+  effects in the compendium (48 DC, 34 damage, 54 powers) are folded into those formulas by the
+  converter (`foldAugmentEffects`) and a one-off content rewrite. Augment conditionals keep only
+  the generated `charges` modifier.
+- **Notes** are PF1 Usage-tab style single-line lists ("+ Add Note", one input per note, minus to
+  remove) instead of textareas.
+- **PP each** always writes the generated `charges` formula; a customized one (no longer editable
+  anywhere) is replaced, and the card warns while it is present.
+- Unlinked powers add the action's `save.dc` offset to their fallback DC, so a folded DC effect is
+  not lost.

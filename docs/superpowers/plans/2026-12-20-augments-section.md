@@ -121,3 +121,47 @@
 - [ ] `npx vitest run` → PASS; full `npm run test:quench` once → PASS (several minutes; never two at once).
 - [ ] Whole-branch review (fresh reviewer), fix findings, re-run affected checks.
 - [ ] Report to the user; merging into `v1.0` is their call.
+
+---
+
+## Addendum (2026-12-20, user review of the UI)
+
+User: augments do not need conditional-style Effects; note boxes should be small like the Usage
+tab's Notes. Decision: move the 82 existing augment effects (48 `dc`, 34 `damage`, 54 powers) into
+the action's own formulas; authors write `@augments.<key>` in the Details tab, as duration and range
+already do. Task 4 (final check) runs after these.
+
+### Task 5: Fold augment effects into action formulas (converter + content)
+
+**Files:**
+- Modify: `tools/convert/transforms.mjs` (new exported `foldAugmentEffects(action, warn)`, called at the end of `convertAugments`)
+- Modify: `packs-source/powers/**` (54 powers; one-off scratchpad script using `foldAugmentEffects`, dumped with `yaml.dump(doc, { sortKeys: true })` like `tools/convert/run.mjs`)
+- Modify: `scripts/models/power-model.mjs` `getDC` unlinked branch: add the action's `save.dc` offset too (a folded DC effect must not vanish on unlinked powers)
+- Test: `test/unit/convert.test.mjs`, `test/unit/power-augment-refs.test.mjs`, `test/quench/augments.test.mjs`
+
+**Interfaces:**
+- Produces: `foldAugmentEffects(action: object, warn: (kind: string, detail: string) => void): void` — mutates a v12 action source object. For each augment conditional (id in `flags.pf1-psionics.augments`), every modifier except `charges`:
+  - `dc` → `action.save.dc` = `F` when empty, else `"<old> + F"`.
+  - `damage` → first `action.damage.parts` entry whose `types` set-equals the modifier's `damageType` (or the first part when the modifier has none) gets `"<old> + F"`; else a new part `{ formula: F, types: damageType ?? [] }`.
+  - anything else → kept, `warn("augment-effect-unfolded", …)`.
+  - folded modifiers are deleted.
+
+- [ ] **Step 1: Failing tests.** Unit `foldAugmentEffects`: dc into empty save.dc → `"1 * @augments.dc"`; dc into `"2"` → `"2 + 1 * @augments.dc"`; damage with matching type → `"2d10 + (@augments.damage)d10"`; damage with other type → new part; `cl` modifier kept with warning; charges modifier and non-augment conditionals untouched. `convert.test.mjs` spasm: augment conditionals carry only `charges`, action damage/save carry the formulas. `power-augment-refs.test.mjs`: new test "augment conditionals carry only the charges modifier". Quench `augments`: Energy Ray fixture moves `(@augments.damage)d6` into the damage part (`1d6 + (@augments.damage)d6`); count-0 assertion becomes "no `([1-9]…)d6`"; new test "a DC augment in the save DC offset raises the card DC per use" (save.dc `1 * @augments.damage`, count 2 → `shared.saveDC` = count-0 DC + 2).
+- [ ] **Step 2:** `npx vitest run` → new tests FAIL.
+- [ ] **Step 3:** Implement `foldAugmentEffects`, call it in `convertAugments`; content script (parse-compare every touched file: equal to the original apart from folded modifiers / save.dc / damage parts); `getDC` unlinked fix.
+- [ ] **Step 4:** `npx vitest run` PASS; stop Foundry, `npm run packs:compile`, start Foundry; `npm run test:quench -- "pf1-psionics.augments"` and `"pf1-psionics.packs"` PASS.
+- [ ] **Step 5: Commit** `content(augments): move augment effects into action formulas`.
+
+### Task 6: Card without Effects; notes as single-line lists
+
+**Files:** `templates/action/augment-section.hbs`, `scripts/action/action-sheet.mjs`, `styles/augment-editor.css`, `lang/en.json`, `test/quench/augment-sheet.test.mjs`, `README.md`, spec.
+
+- Card: header (name, key, delete), fields row (PP each, Max uses, Expends focus), then Effect Notes and Footer Notes as PF1 Usage-tab style lists: header line with "+ Add Note", one `input[type=text][data-field="effectNotes"|"footerNotes"][data-index]` per note with a minus control; warnings. No effect rows; `modifierContext`/`conditionalTargets` removed.
+- PP each always writes the generated `charges` formula (a customized one can no longer be edited anywhere, so it is replaced); the warning on a customized formula says so and shows it.
+- Note handlers: add appends `""`, minus removes that index, change sets that index (empty lines kept while editing, trimmed-empty dropped on save of the list).
+
+- [ ] **Step 1: Failing Quench tests:** "cards show no effect rows" (no `.conditional-modifier` in `.psionics-augments`); "notes: add, edit and delete single-line notes"; "PP each replaces a customized charges formula" (replaces the old keep-and-warn test); drop the effect-row test.
+- [ ] **Step 2:** run `pf1-psionics.augment-sheet` → FAIL.
+- [ ] **Step 3:** implement; README authoring steps updated (effects go in the action's formulas).
+- [ ] **Step 4:** lint, typecheck, i18n audit, `augment-sheet` + `augments` + `smoke` PASS; screenshot check.
+- [ ] **Step 5: Commit** `ux(augments): drop effect rows; notes as single-line lists`.
