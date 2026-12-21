@@ -159,6 +159,47 @@ export function registerAugmentSheetTests(quench) {
             assert.strictEqual(chargesOf(item, conditional.id).formula, "1 * @augments.newAugment");
             const input = sheet.element.querySelector(`${card(conditional.id)} [data-field="name"]`);
             assert.strictEqual(input.value, "New Augment");
+
+            const message = game.i18n.localize("PF1-Psionics.Augments.Warning.NoKey");
+            const shown = Array.from(document.querySelectorAll("#notifications .notification"), (el) => el.textContent.trim());
+            assert.include(shown, message, "the whole warning is shown");
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("editing a card keeps the tab's scroll position", async () => {
+          const item = await itemWithAction();
+          const sheet = await openSheet(item);
+          try {
+            for (let i = 0; i < 4; i++) await clickNewAugment(sheet);
+            const tab = sheet.element.querySelector('section.tab[data-tab="conditionals"]');
+            tab.scrollTop = tab.scrollHeight;
+            await wait(200);
+            const scrolled = tab.scrollTop;
+            assert.isAbove(scrolled, 100, "the tab scrolls with four augments");
+
+            const last = conditionalsOf(item).at(-1);
+            await edit(sheet, `${card(last.id)} [data-field="cost"]`, "2");
+            const after = sheet.element.querySelector('section.tab[data-tab="conditionals"]');
+            assert.approximately(after.scrollTop, scrolled, 5);
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("a re-render keeps focus on the focused card field", async () => {
+          const item = await itemWithAction();
+          const sheet = await openSheet(item);
+          try {
+            await clickNewAugment(sheet);
+            const [conditional] = conditionalsOf(item);
+            sheet.element.querySelector(`${card(conditional.id)} [data-field="maxUses"]`).focus();
+            await actionOf(item).update({ flags: { [MODULE_ID]: { augments: { [conditional.id]: { cost: 2 } } } } });
+            await wait(700);
+
+            const focused = sheet.element.querySelector(`${card(conditional.id)} [data-field="maxUses"]`);
+            assert.strictEqual(document.activeElement, focused);
           } finally {
             await sheet.close();
           }

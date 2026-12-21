@@ -44,7 +44,11 @@ export function onRenderActionSheet(app, element) {
   if (!app.isEditable) return;
 
   pruneOrphans(app.action);
-  injectAugmentSection(app, element).catch((err) => console.error(`${MODULE_ID} | Failed to render the augments section`, err));
+  try {
+    injectAugmentSection(app, element);
+  } catch (err) {
+    console.error(`${MODULE_ID} | Failed to render the augments section`, err);
+  }
 }
 
 /** Uuids of actions whose orphan prune is in flight; renders landing meanwhile must not repeat it. */
@@ -73,12 +77,13 @@ async function pruneOrphans(action) {
 }
 
 /**
- * Replace PF1's rows for augment conditionals with the Augments section.
+ * Replace PF1's rows for augment conditionals with the Augments section. Synchronous: the section
+ * must be in place before the hook returns, so the scroll and focus restore below sees it.
  * @param {any} app
  * @param {HTMLElement} element
  */
-async function injectAugmentSection(app, element) {
-  const tab = element.querySelector('section.tab[data-tab="conditionals"]');
+function injectAugmentSection(app, element) {
+  const tab = /** @type {HTMLElement | null} */ (element.querySelector('section.tab[data-tab="conditionals"]'));
   const list = tab?.querySelector("ol.conditionals");
   if (!tab || !list || tab.querySelector(".psionics-augments")) return;
 
@@ -86,9 +91,7 @@ async function injectAugmentSection(app, element) {
   const augments = getAugments(action);
   for (const augment of augments) list.querySelector(`li.conditional[data-conditional="${augment.id}"]`)?.remove();
 
-  const html = await foundry.applications.handlebars.renderTemplate(SECTION_TEMPLATE, sectionContext(action, augments));
-  if (tab.querySelector(".psionics-augments")) return; // a concurrent render got there first
-
+  const html = pf1.utils.handlebars.renderCachedTemplate(SECTION_TEMPLATE, sectionContext(action, augments));
   const template = document.createElement("template");
   template.innerHTML = html.trim();
   const section = /** @type {HTMLElement} */ (template.content.firstElementChild);
@@ -108,6 +111,53 @@ async function injectAugmentSection(app, element) {
   });
 
   list.before(section);
+  restoreViewState(app, tab);
+  trackViewState(app, tab);
+}
+
+/**
+ * Per sheet: the Conditionals tab's last scroll position and the last focused card field.
+ *
+ * Every save re-renders the sheet. Foundry restores scroll and focus before the render hook, when
+ * the tab does not hold the section yet (scroll is clamped to the short PF1 list) and card fields
+ * have no `name` to find them by. So the section keeps its own record and re-applies it.
+ * @type {WeakMap<object, {scrollTop: number, focus: {id: string, field: string, at: number} | null}>}
+ */
+const viewStates = new WeakMap();
+
+/** A focus older than this was not lost to the re-render (the user moved on); leave it. */
+const FOCUS_RESTORE_MS = 2000;
+
+/**
+ * @param {any} app
+ * @param {HTMLElement} tab
+ */
+function trackViewState(app, tab) {
+  const state = viewStates.get(app) ?? { scrollTop: 0, focus: null };
+  viewStates.set(app, state);
+  tab.addEventListener("scroll", () => (state.scrollTop = tab.scrollTop), { passive: true });
+  tab.addEventListener("focusin", (event) => {
+    const input = /** @type {HTMLElement} */ (event.target);
+    const id = input.closest(".psionics-augment")?.getAttribute("data-conditional");
+    const field = input.dataset?.field;
+    state.focus = id && field ? { id, field, at: Date.now() } : null;
+  });
+}
+
+/**
+ * @param {any} app
+ * @param {HTMLElement} tab
+ */
+function restoreViewState(app, tab) {
+  const state = viewStates.get(app);
+  if (!state) return;
+  if (state.scrollTop) tab.scrollTop = state.scrollTop;
+
+  const focus = state.focus;
+  const focusLost = !document.activeElement || document.activeElement === document.body;
+  if (!focus || !focusLost || Date.now() - focus.at > FOCUS_RESTORE_MS) return;
+  const selector = `.psionics-augment[data-conditional="${focus.id}"] [data-field="${focus.field}"]`;
+  /** @type {HTMLElement | null} */ (tab.querySelector(selector))?.focus();
 }
 
 /**

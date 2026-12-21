@@ -139,7 +139,7 @@
         "Conditionals": "Conditionals"
       },
       "Warning": {
-        "NoKey": "An augment name needs at least one letter: it becomes @augments.<name>.",
+        "NoKey": "An augment name needs at least one letter: the name becomes its @augments key.",
         "FormulaMismatch": "The power point charges formula is not \"{cost} * @augments.{key}\", so the dialog total may not match it. Editing PP each or the name leaves a customized formula alone.",
         "DuplicateKey": "Another augment also uses @augments.{key}; they share one count. Give each augment its own name."
       }
