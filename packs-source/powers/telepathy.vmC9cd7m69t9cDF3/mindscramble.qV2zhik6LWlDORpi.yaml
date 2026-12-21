@@ -89,13 +89,13 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: '78'
+    - pages: '78'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

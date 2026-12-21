@@ -104,21 +104,21 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '162'
+    - pages: '162'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '202'
+    - pages: '202'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '42'
+    - pages: '42'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

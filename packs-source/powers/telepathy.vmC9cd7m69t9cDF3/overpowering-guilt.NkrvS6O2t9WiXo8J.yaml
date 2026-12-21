@@ -126,9 +126,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 11–12
+    - pages: 11–12
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

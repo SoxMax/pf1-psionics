@@ -44,8 +44,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Physical Acceleration;level=@cl]
+          - '@Apply[Physical Acceleration;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -116,29 +115,29 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '21'
+    - pages: '21'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2010-01-01'
-      pages: 17–18
+    - pages: 17–18
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2010-01-01'
-      pages: 24–25
+    - pages: 24–25
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: 172–173
+    - pages: 172–173
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 228–229
+    - pages: 228–229
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 49–50
+    - pages: 49–50
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

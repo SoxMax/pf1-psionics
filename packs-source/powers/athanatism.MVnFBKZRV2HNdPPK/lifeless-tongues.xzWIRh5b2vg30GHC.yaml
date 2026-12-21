@@ -138,9 +138,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -168,13 +168,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 10–11
+    - pages: 10–11
       publisher: Dreamscarred Press
+      release: '2017-03-01'
       title: 'Psionics Augmented: Psychic Warrior'
-    - date: '2010-01-01'
-      pages: '62'
+    - pages: '62'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

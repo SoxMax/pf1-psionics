@@ -99,8 +99,7 @@ system:
           - >-
             If 6+ power points spent augmenting, sustain effects as move action
             instead of standard action
-          - >-
-            @Apply[Living Haunter;level=@cl]
+          - '@Apply[Living Haunter;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -185,9 +184,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 35–36
+    - pages: 35–36
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

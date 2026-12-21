@@ -73,7 +73,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Kinetic Legerdemain;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Kinetic
+            Legerdemain;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -117,17 +118,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '38'
+    - pages: '38'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '168'
+    - pages: '168'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '214'
+    - pages: '214'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

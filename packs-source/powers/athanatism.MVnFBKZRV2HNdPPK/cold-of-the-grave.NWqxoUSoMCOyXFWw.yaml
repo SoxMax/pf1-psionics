@@ -77,8 +77,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Cold of the Grave;level=@cl]
+          - '@Apply[Cold of the Grave;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -131,9 +130,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '26'
+    - pages: '26'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

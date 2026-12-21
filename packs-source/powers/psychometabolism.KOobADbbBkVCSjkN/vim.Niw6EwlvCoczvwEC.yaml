@@ -75,25 +75,25 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2010-01-01'
-      pages: '26'
+    - pages: '26'
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '185'
+    - pages: '185'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '256'
+    - pages: '256'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

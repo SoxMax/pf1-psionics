@@ -126,13 +126,13 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 13–14
+    - pages: 13–14
       publisher: Dreamscarred Press
+      release: '2015-02-07'
       title: 'Psionics Augmented: Wilders'
-    - date: '2010-01-01'
-      pages: '73'
+    - pages: '73'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

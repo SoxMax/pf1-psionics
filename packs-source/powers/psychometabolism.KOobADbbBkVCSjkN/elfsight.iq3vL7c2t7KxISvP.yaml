@@ -28,8 +28,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Elfsight;level=@cl]
+          - '@Apply[Elfsight;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -75,13 +74,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '101'
+    - pages: '101'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '191'
+    - pages: '191'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

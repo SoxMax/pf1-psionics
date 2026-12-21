@@ -153,17 +153,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 18–19
+    - pages: 18–19
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: 163–164
+    - pages: 163–164
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '206'
+    - pages: '206'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

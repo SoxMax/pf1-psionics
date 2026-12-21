@@ -33,7 +33,9 @@ system:
           name: Heartburst Heal
       damage:
         parts:
-          - formula: (3 * @augments.heartburstHeal)d8 + min(@cl, 25) * @augments.heartburstHeal
+          - formula: >-
+              (3 * @augments.heartburstHeal)d8 + min(@cl, 25) *
+              @augments.heartburstHeal
             types:
               - untyped
       duration:
@@ -48,16 +50,15 @@ system:
               effectNotes: []
               footerNotes:
                 - >-
-                  End as standard action (touch): heal target [[3d8+min(@cl,25)]]
-                  HP; can return recently dead to life; you take damage equal to
-                  amount healed
+                  End as standard action (touch): heal target
+                  [[3d8+min(@cl,25)]] HP; can return recently dead to life; you
+                  take damage equal to amount healed
               maxUses: 1
               requiresFocus: false
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Heartbinding;level=@cl]
+          - '@Apply[Heartbinding;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -114,9 +115,9 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 32–33
+    - pages: 32–33
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

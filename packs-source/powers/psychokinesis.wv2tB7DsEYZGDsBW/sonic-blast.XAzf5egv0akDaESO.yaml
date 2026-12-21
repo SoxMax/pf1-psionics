@@ -77,17 +77,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '180'
+    - pages: '180'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 246–247
+    - pages: 246–247
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

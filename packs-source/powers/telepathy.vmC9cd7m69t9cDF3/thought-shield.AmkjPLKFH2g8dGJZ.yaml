@@ -45,7 +45,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Thought Shield;level=@cl;dFlags.augmentBonus=@augments.extendedDurationAndPowerResistance]
+            @Apply[Thought
+            Shield;level=@cl;dFlags.augmentBonus=@augments.extendedDurationAndPowerResistance]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -93,17 +94,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '150'
+    - pages: '150'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '251'
+    - pages: '251'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '58'
+    - pages: '58'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

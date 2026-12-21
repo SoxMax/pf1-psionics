@@ -48,7 +48,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Animal Affinity, Lanis's;level=@cl;dFlags.augmentBonus=@augments.abilities]
+            @Apply[Animal Affinity,
+            Lanis's;level=@cl;dFlags.augmentBonus=@augments.abilities]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -101,17 +102,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 75–76
+    - pages: 75–76
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

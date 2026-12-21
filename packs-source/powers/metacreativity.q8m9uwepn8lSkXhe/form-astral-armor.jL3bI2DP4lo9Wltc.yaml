@@ -48,7 +48,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Form Astral Armor;level=@cl;dFlags.augmentBonus=@augments.customization]
+            @Apply[Form Astral
+            Armor;level=@cl;dFlags.augmentBonus=@augments.customization]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -62,18 +63,19 @@ system:
         value: Astral Suit; see text
   description:
     value: >-
-      <p>You form a suit of astral armor, similar to an <a href="https://metzo.miraheze.org/wiki/Aegis"
-      title="Aegis">aegis</a>, of the astral skin, astral armor or astral
-      juggernaut type over your body. The astral suit has the free
-      customizations of associated suit at the appropriate manifester levels
-      (see aegis base class for details) plus an additional 5 customization
-      points. Use your manifester level to determine your aegis level when
-      gaining free customizations from this power. If you already possess the
-      ability to manifest an astral suit you may add these customization points
-      to your astral suit when you manifest this power. If you possess the mind
-      armaments class feature (see armored blade soulknife archetype), you may
-      use these customization points (and any purchased through augmenting this
-      power) to add astral suit customizations to your mind armor.
+      <p>You form a suit of astral armor, similar to an <a
+      href="https://metzo.miraheze.org/wiki/Aegis" title="Aegis">aegis</a>, of
+      the astral skin, astral armor or astral juggernaut type over your body.
+      The astral suit has the free customizations of associated suit at the
+      appropriate manifester levels (see aegis base class for details) plus an
+      additional 5 customization points. Use your manifester level to determine
+      your aegis level when gaining free customizations from this power. If you
+      already possess the ability to manifest an astral suit you may add these
+      customization points to your astral suit when you manifest this power. If
+      you possess the mind armaments class feature (see armored blade soulknife
+      archetype), you may use these customization points (and any purchased
+      through augmenting this power) to add astral suit customizations to your
+      mind armor.
 
       </p>
 
@@ -98,13 +100,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 12–13
+    - pages: 12–13
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: 72–73
+    - pages: 72–73
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

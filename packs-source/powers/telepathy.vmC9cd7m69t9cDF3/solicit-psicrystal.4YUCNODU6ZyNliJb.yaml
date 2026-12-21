@@ -55,15 +55,16 @@ system:
         value: Your psicrystal
   description:
     value: >-
-      <p>Your <a href="https://metzo.miraheze.org/wiki/Psicrystal" title="Psicrystal">psicrystal</a> takes
-      over the responsibility of maintaining concentration on any single power
-      you have manifested and are concentrating on. While maintaining this
-      concentration, the psicrystal is limited to move actions in each round, as
-      normal, unless the maintaining concentration on the power would not allow
-      a move action. When the duration of solicit psicrystal expires, the power
-      you transferred to the psicrystal ends (even if this would mean that the
-      power ends earlier than normal). If necessary, the psicrystal makes
-      concentration checks using your modifier.
+      <p>Your <a href="https://metzo.miraheze.org/wiki/Psicrystal"
+      title="Psicrystal">psicrystal</a> takes over the responsibility of
+      maintaining concentration on any single power you have manifested and are
+      concentrating on. While maintaining this concentration, the psicrystal is
+      limited to move actions in each round, as normal, unless the maintaining
+      concentration on the power would not allow a move action. When the
+      duration of solicit psicrystal expires, the power you transferred to the
+      psicrystal ends (even if this would mean that the power ends earlier than
+      normal). If necessary, the psicrystal makes concentration checks using
+      your modifier.
 
       </p>
 
@@ -97,17 +98,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '146'
+    - pages: '146'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '246'
+    - pages: '246'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '56'
+    - pages: '56'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

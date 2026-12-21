@@ -87,9 +87,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2016-11-29'
       title: 'Psionics Augmented: Psicrystals'
   uses:
     cost: max(0, @sl * 2 - 1)

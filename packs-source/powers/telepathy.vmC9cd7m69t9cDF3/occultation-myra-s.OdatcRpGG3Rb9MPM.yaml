@@ -115,9 +115,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-05-05'
       title: Lords of the Night
   uses:
     cost: max(0, @sl * 2 - 1)

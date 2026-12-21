@@ -80,7 +80,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Shield Wall, Krakatal's;level=@cl;dFlags.augmentBonus=@augments.ac;dFlags.attackPenalty=@augments.attackPenalty;dFlags.acp=@augments.acp]
+            @Apply[Shield Wall,
+            Krakatal's;level=@cl;dFlags.augmentBonus=@augments.ac;dFlags.attackPenalty=@augments.attackPenalty;dFlags.acp=@augments.acp]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -132,13 +133,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2012-01-01'
-      pages: '50'
+    - pages: '50'
       publisher: Dreamscarred Press
+      release: '2013-10-14'
       title: Psionics Augmented
-    - date: '2013-12-24'
-      pages: '244'
+    - pages: '244'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

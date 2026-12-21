@@ -75,8 +75,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Ardent Legion, T'Nail's;level=@cl]
+          - '@Apply[Ardent Legion, T''Nail''s;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -135,13 +134,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2012-01-01'
-      pages: '50'
+    - pages: '50'
       publisher: Dreamscarred Press
+      release: '2013-10-14'
       title: Psionics Augmented
-    - date: '2013-12-24'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

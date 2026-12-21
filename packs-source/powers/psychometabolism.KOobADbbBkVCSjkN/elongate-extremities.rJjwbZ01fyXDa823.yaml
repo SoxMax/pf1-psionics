@@ -110,10 +110,12 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Elongate Extremities (Arms);level=@cl;dFlags.augmentBonus=@augments.longerArms;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Elongate Extremities
+            (Arms);level=@cl;dFlags.augmentBonus=@augments.longerArms;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
           - >-
-            @Apply[Elongate Extremities (Legs);level=@cl;dFlags.augmentBonus=@augments.longerLegs;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Elongate Extremities
+            (Legs);level=@cl;dFlags.augmentBonus=@augments.longerLegs;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
       powerAttack:
         critMultiplier: 1
@@ -166,9 +168,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 70–71
+    - pages: 70–71
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)
