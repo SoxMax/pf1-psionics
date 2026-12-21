@@ -9,6 +9,12 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Focused Swiftness
 system:
   acquired: false
+  changes:
+    fogBBSQp:
+      _id: fogBBSQp
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p><em>You imbue your body with the essence of speed, psionically

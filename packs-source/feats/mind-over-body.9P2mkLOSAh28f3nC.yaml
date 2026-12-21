@@ -4,33 +4,36 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Mind_Over_Body_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Mind_Over_Body
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Mind Over Body
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Your body recovers quickly from ability damage.</em></p>
+      <p><em>Your ability damage heals more rapidly.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.9P2mkLOSAh28f3nC]{Mind
-      Over Body}.
+      <p><strong>Prerequisite:</strong> Con 13.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> You heal ability damage and ability burn
+      damage more quickly than normal. You heal a number of ability points per
+      day equal to 1 + your Constitution bonus.</p>
 
-      <p><strong>Benefit:</strong> When you heal ability damage for the day, you
-      heal all ability damage and ability burn damage.
-
-      </p>
+      <p><strong>Normal:</strong> You heal ability damage and ability burn
+      damage at a rate of 1 point per day.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '19'
+    - date: '2013-12-24'
+      pages: '107'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Ultimate Psionics
+    - date: '2015-06-01'
+      pages: '54'
+      publisher: Dreamscarred Press
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:

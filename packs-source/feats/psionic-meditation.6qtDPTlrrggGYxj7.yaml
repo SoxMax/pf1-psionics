@@ -4,40 +4,43 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Meditation_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Meditation
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Psionic Meditation
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Gaining psionic focus comes second nature to you.</em></p>
+      <p><em>You can focus your mind faster than normal, even under
+      duress.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.6qtDPTlrrggGYxj7]{Psionic
-      Meditation}.
+      <p><strong>Prerequisites:</strong> Wis 13, Autohypnosis 4 ranks.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> You can take a move action to become
+      psionically focused.</p>
 
-      <p><strong>Benefit:</strong> You no longer provoke attacks of opportunity
-      when meditating to gain psionic focus. Should you have multiple psionic
-      foci, such as from
-      @UUID[Compendium.pf1-psionics.feats.Item.kGpvGuisNh7zVh0g]{Deep Focus},
-      you regain any psionic focus you are not currently maintaining anytime you
-      meditate to gain psionic focus. In addition, you can expend a use of
-      mythic power to regain your psionic focus as a free action.
+      <p><strong>Normal:</strong> A character without this feat must take a
+      full-round action to become psionically focused.</p>
 
-      </p>
+      <p><strong>Special:</strong> This feat works on other methods of psionic
+      focus, such as that permitted by
+      @UUID[Compendium.pf1-psionics.feats.Item.V1CagkWoRvEsPXhr]{Psicrystal
+      Containment}.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: 20–21
+    - date: '2013-12-24'
+      pages: '112'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Ultimate Psionics
+    - date: '2015-06-01'
+      pages: '57'
+      publisher: Dreamscarred Press
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

@@ -4,36 +4,43 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Psicrystal_Affinity_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Psicrystal_Affinity
 img: icons/commodities/gems/gem-faceted-diamond-blue.webp
 name: Psicrystal Affinity
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Your psicrystal is infused with your mythic power.</em></p>
+      <p><em>You have created a psicrystal.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.pwkovU22CjU6Z5kN]{Psicrystal
-      Affinity}.
+      <p><strong>Prerequisite:</strong> Manifester level 1st.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> This feat allows you to gain a psicrystal.
+      Should your psicrystal be destroyed, you gain a new one after 24 hours. A
+      new psicrystal must have the same personality as the original.</p>
 
-      <p><strong>Benefit:</strong> Your psicrystal can use the surge ability a
-      number of times per day equal to your tier. Its surge ability uses the
-      same bonus die type as you do when you use your surge ability.
-
-      </p>
+      <p><strong>Special:</strong> For the purposes of this feat, all feats that
+      depend on it and all abilities that stem from it, all psionic class levels
+      count as manifester levels.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '20'
+    - date: '2013-12-24'
+      pages: '109'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Ultimate Psionics
+    - date: '2015-06-01'
+      pages: '55'
+      publisher: Dreamscarred Press
+      title: 'Psionics Unleashed: Revised'
+    - date: '2018-01-01'
+      pages: '4'
+      publisher: Dreamscarred Press
+      title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

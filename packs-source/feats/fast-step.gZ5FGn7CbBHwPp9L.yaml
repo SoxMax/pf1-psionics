@@ -10,37 +10,13 @@ name: Fast Step
 system:
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You are able to teleport more easily.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Nomad’s Step class feature.
-
       </p>
-
       <p><strong>Benefit: </strong>You may use Nomad’s Step as a move action,
-
       instead of as a standard action.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You can rapidly alter your location.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Fast Step.
-
-      </p>
-
-      <p><strong>Benefit:</strong> You can use the nomad’s step class feature as
-      a swift action. Alternatively, you can spend one use of mythic power to
-      use nomad’s step as an immediate action. In addition, you add your mythic
-      tier to your psion class level when determining the distance you can
-      travel while using nomad’s step. 
-
       </p>
   disabled: false
   inherited: false
@@ -50,9 +26,6 @@ system:
     - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: '2015-04-30'
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
     - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat

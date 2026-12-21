@@ -9,6 +9,12 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Warrior's Focus
 system:
   acquired: false
+  changes:
+    fo1pJiRQ:
+      _id: fo1pJiRQ
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p><em>You have mastered a subdivision within your psyche that thinks only

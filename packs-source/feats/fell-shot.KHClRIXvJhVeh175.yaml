@@ -4,37 +4,44 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Fell_Shot_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Fell_Shot
 img: icons/weapons/thrown/bomb-fuse-black.webp
 name: Fell Shot
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Your ranged attacks are exceptionally accurate.</em></p>
+      <p><em>You can strike your foe with a ranged weapon as if making a touch
+      attack.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.KHClRIXvJhVeh175]{Fell
-      Shot}.
+      <p><strong>Prerequisites:</strong> Dex 13,
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot},
+      @UUID[Compendium.pf1-psionics.feats.Item.SvxneaewYQNywU6M]{Psionic Shot},
+      base attack bonus +6.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your
+      psionic focus as part of a ranged attack. You can resolve that ranged
+      attack as a ranged touch attack.</p>
 
-      <p><strong>Benefit:</strong> When you make an attack using Fell Shot, add
-      half your tier (minimum 1) to the attack roll. In addition, you can expend
-      a use of mythic power when using Fell Shot to treat all ranged attacks
-      made during your turn as ranged touch attacks.
-
-      </p>
+      <p>You must decide whether or not to use this feat prior to making an
+      attack. If your attack misses, you still expend your psionic focus.
+      Abilities that do not work on touch attacks similarly do not work with
+      this feat.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '18'
+    - date: '2010-12-16'
+      pages: '46'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Psionics Unleashed
+    - date: '2013-12-24'
+      pages: '101'
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

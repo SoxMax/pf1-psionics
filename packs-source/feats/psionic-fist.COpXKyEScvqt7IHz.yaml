@@ -4,38 +4,42 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Fist_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Fist
 img: icons/sundries/books/book-embossed-blue.webp
 name: Psionic Fist
 system:
   acquired: false
   description:
     value: >-
-      <p><em>You imbue your unarmed attacks with your mythic power.</em></p>
+      <p><em>You can charge your unarmed strike or natural weapon with
+      additional damage potential.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.COpXKyEScvqt7IHz]{Psionic
-      Fist}.
+      <p><strong>Prerequisite:</strong> Str 13.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> While you maintain psionic focus, your
+      unarmed strikes or attacks with a natural weapon deal an extra 1 point of
+      damage.</p>
 
-      <p>Double the damage added to your attacks when using Psionic Fist or
-      @UUID[Compendium.pf1-psionics.feats.Item.LxJGK6YIuU2GXGVc]{Greater Psionic
-      Fist}. In addition, you can expend a use of mythic power as a swift action
-      to reroll any extra damage dice from Psionic Fist or Greater Psionic Fist
-      and take the better result.
-
-      </p>
+      <p>Additionally, if you expend your psionic focus as part of an unarmed
+      strike or an attack with a natural weapon, that attack instead deals an
+      extra 2d6 points of damage. You must decide whether or not to use this
+      option prior to making an attack. If your attack misses, you still expend
+      your psionic focus.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '20'
+    - date: '2013-12-24'
+      pages: '112'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Ultimate Psionics
+    - date: '2015-06-01'
+      pages: '57'
+      publisher: Dreamscarred Press
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

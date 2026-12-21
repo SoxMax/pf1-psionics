@@ -10,44 +10,17 @@ name: Favored Energy
 system:
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You prefer a certain energy type over all others.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Ability to manifest any power that
-
       deals fire, cold, electricity, or sonic damage, manifester
-
       level 3rd.
-
       </p>
-
       <p><strong>Benefit: </strong>Choose one type of energy to become your
-
       favored energy: cold, electricity, fire, or sonic. Any time
-
       you manifest a power that deals damage of your favored
-
       energy type, the damage is increased by +1 per die.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>Powers using your favored energy are particularly damaging.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Favored Energy.
-
-      </p>
-
-      <p><strong>Benefit:</strong> When manifesting a power that deals damage of
-      your favored energy type, the power’s damage is increased by an additional
-      50% (round down.) This stacks with the effects of Empower Power to
-      increase the damage by 100%. 
-
       </p>
   disabled: false
   inherited: false
@@ -57,9 +30,6 @@ system:
     - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: '2015-04-30'
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
     - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat

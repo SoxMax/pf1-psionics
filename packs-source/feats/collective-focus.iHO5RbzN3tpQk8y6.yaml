@@ -9,6 +9,12 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Collective Focus
 system:
   acquired: false
+  changes:
+    foiHO5Rb:
+      _id: foiHO5Rb
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p><em>You can store a psionic focus within your collective's minds for

@@ -4,38 +4,44 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Unavoidable_Strike_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Unavoidable_Strike
 img: icons/sundries/books/book-embossed-blue.webp
 name: Unavoidable Strike
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Your mythic power guides your unarmed strikes and natural
-      attacks.</em></p>
+      <p><em>You can make an unarmed strike or use a natural weapon against your
+      foe as if delivering a touch attack.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.t5w2IKu53muTYE0G]{Unavoidable
-      Strike}.
+      <p><strong>Prerequisites:</strong> Str 13,
+      @UUID[Compendium.pf1-psionics.feats.Item.COpXKyEScvqt7IHz]{Psionic Fist},
+      base attack bonus +6.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your
+      psionic focus as part of either an unarmed strike or an attack with a
+      natural weapon. You can resolve that unarmed strike or attack with a
+      natural weapon as a touch attack.</p>
 
-      <p><strong>Benefit: </strong>When you make an attack using Unavoidable
-      Strike, add half your tier (minimum 1) to the attack roll. In addition,
-      you can expend a use of mythic power when using Unavoidable Strike to
-      treat all attacks made during your turn as melee touch attacks
-
-      </p>
+      <p>You must decide whether or not to use this feat prior to making an
+      attack. If your attack misses, you still expend your psionic focus.
+      Abilities that do not work on touch attacks similarly do not work with
+      this feat.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '23'
+    - date: '2013-12-24'
+      pages: 118–119
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Ultimate Psionics
+    - date: '2015-06-01'
+      pages: '59'
+      publisher: Dreamscarred Press
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

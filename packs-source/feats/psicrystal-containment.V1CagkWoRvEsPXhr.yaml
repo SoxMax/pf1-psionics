@@ -9,6 +9,12 @@ img: icons/commodities/gems/gem-faceted-diamond-blue.webp
 name: Psicrystal Containment
 system:
   acquired: false
+  changes:
+    foV1Cagk:
+      _id: foV1Cagk
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p>Your psicrystal has advanced enough that it can hold a
@@ -37,7 +43,7 @@ system:
 
       when you need to maintain psionic focus for an effect,
 
-      you can use your psicrysta’s psionic focus instead, as long
+      you can use your psicrystal’s psionic focus instead, as long
 
       as the crystal is within 5 feet of you. Psionically focusing
 
@@ -48,25 +54,6 @@ system:
       the time to focus the crystal.
 
       </p>
-
-      <p><br /></p>
-
-      <p>Your psicrystal’s presence grants you focus.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Psicrystal Containment.
-
-      </p>
-
-      <p><strong>Benefit:</strong> So long as your psicrystal is within 5 feet
-      of you, you are always treated as if you are maintaining psionic focus for
-      abilities powered by maintaining psionic focus. You may still only expend
-      your psionic focus if you are actually maintaining psionic focus. In
-      addition, you can expend a use of mythic power as a swift action to regain
-      both your own and your psicrystal’s psionic focus. 
-
-      </p>
   disabled: false
   inherited: false
   showInQuickbar: false
@@ -75,9 +62,6 @@ system:
     - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: '2015-04-30'
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
     - date: '2010-12-16'
       publisher: Dreamscarred Press
       title: Psionics Unleashed

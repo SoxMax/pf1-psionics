@@ -10,38 +10,15 @@ name: Extra Reconfiguration
 system:
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You are able to modify your astral suit more often.
-
       </p>
-
       <p><strong>Prerequisites: </strong>Astral suit class ability, reconfigure
-
       class ability
-
       </p>
-
       <p><strong>Benefit: </strong>You gain one additional daily use of your
-
       reconfigure class ability.
-
       </p>
-
-      <p><br /></p>
-
-      <p>Your mythic energies grant you additional opportunities to reconfigure
-      your astral suit.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Extra Reconfiguration.
-
-      <strong>Benefit:</strong> You gain one additional daily use of your
-      reconfigure ability. Additionally, if you have no uses of reconfigure
-      remaining, you may expend two uses of mythic power to use your reconfigure
-      ability  Additionally, if you have no uses of reconfigure remaining, you
-      may expend two uses of mythic power to use your reconfigure ability <br
-      /></p>
   disabled: false
   inherited: false
   showInQuickbar: false
@@ -50,9 +27,6 @@ system:
     - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: '2015-04-30'
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
     - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat

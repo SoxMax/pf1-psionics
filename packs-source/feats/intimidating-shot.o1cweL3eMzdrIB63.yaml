@@ -4,38 +4,38 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Intimidating_Shot_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Intimidating_Shot
 img: icons/weapons/thrown/bomb-fuse-black.webp
 name: Intimidating Shot
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Your thrown and ranged attacks strike fear into the hearts of your
-      enemies.</em></p>
+      <p><em>Your ranged and thrown attacks are charged with such force that
+      they can demoralize your enemies.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.o1cweL3eMzdrIB63]{Intimidating
-      Shot}.
+      <p><strong>Prerequisite:</strong>
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot}.</p>
 
-      </p>
-
-      <p><strong>Benefit:</strong> Any ranged or thrown attack you make while
-      maintaining psionic focus grants you a free Intimidate check to demoralize
-      the target. You can expend one use of mythic power while making an
-      Intimidate check to cause the target to be frightened instead of shaken. 
-
-      </p>
+      <p><strong>Benefit:</strong> As long as you maintain psionic focus, as a
+      standard action, you may make a single ranged or thrown attack at an
+      enemy. If the attack is successful, deal damage normally and you may make
+      a free Intimidate check to demoralize the target.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '19'
+    - date: '2012-07-23'
+      pages: '116'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Psionics Expanded
+    - date: '2013-12-24'
+      pages: '104'
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

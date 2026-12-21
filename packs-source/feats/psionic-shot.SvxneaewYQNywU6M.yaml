@@ -4,39 +4,41 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Shot_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Shot
 img: icons/weapons/thrown/bomb-fuse-black.webp
 name: Psionic Shot
 system:
   acquired: false
   description:
     value: >-
-      <p><em>Your ranged attacks are infused with your mythic power.</em></p>
+      <p><em>You can charge your ranged attacks with additional damage
+      potential.</em></p>
 
-      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.SvxneaewYQNywU6M]{Psionic
-      Shot}.
+      <p><strong>Prerequisite:</strong>
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot}.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> While you maintain psionic focus, your
+      attacks with a ranged weapon deal an extra 1 point of damage.</p>
 
-      <p><strong>Benefit:</strong> Double the damage added to your attacks when
-      using Psionic Shot or
-      @UUID[Compendium.pf1-psionics.feats.Item.SC1AM8Jt3yrDlBU8]{Greater Psionic
-      Shot}. In addition, you can expend a use of mythic power as a swift action
-      to reroll any extra damage dice from Psionic Shot or Greater Psionic Shot
-      and take the better result.
-
-      </p>
+      <p>Additionally, if you expend your psionic focus as part of an attack
+      with a ranged weapon, that attack instead deals an extra 2d6 points of
+      damage. You must decide whether or not to use this feat prior to making an
+      attack. If your attack misses, you still expend your psionic focus.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-04-30'
-      pages: '21'
+    - date: '2010-12-16'
+      pages: '51'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      title: Psionics Unleashed
+    - date: '2013-12-24'
+      pages: 112–113
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat
