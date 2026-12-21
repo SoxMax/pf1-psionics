@@ -35,9 +35,11 @@ import {
   delay,
   extractCategoryLinks,
   parseSourcebooks,
+  parseSourceInfo,
   extractPageCategories,
   sluggify,
-  generateFoundryId
+  generateFoundryId,
+  toV12,
 } from './common.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -57,7 +59,8 @@ const PSIONIC_SOURCES = [
   'Psionic Items of Legend',
   'Seventh Path',
   'Psionic Power Cards',
-  'Occult Compilation'
+  'Occult Compilation',
+  'Lords of the Night'
 ];
 
 /**
@@ -119,14 +122,9 @@ function extractSourcesFromCategories(categories) {
       .replace(/^Source:\s*/, '')
       .trim();
 
-    sources.push({
-      title: sourceName,
-      pages: '', // Can't extract pages from categories
-      id: '',
-      errata: '',
-      date: '',
-      publisher: 'Dreamscarred Press'
-    });
+    // No page numbers in categories; parseSourceInfo adds the canonical title and release date
+    const source = parseSourceInfo(sourceName);
+    if (source) sources.push(source);
   }
 
   return sources;
@@ -235,7 +233,7 @@ function selectFeatIcon(feat) {
 /**
  * Parse feat data from HTML page
  */
-function parseFeatData(html, url) {
+function parseLegacyFeatData(html, url) {
   const feat = {
     name: '',
     type: 'feat',
@@ -246,7 +244,6 @@ function parseFeatData(html, url) {
       tags: [],
       sources: [], // Will be populated from sourcebook field
       featType: 'feat',
-      abilityType: 'none',
       // Required PF1 feat fields
       subType: 'feat',
       acquired: false,
@@ -335,11 +332,7 @@ function parseFeatData(html, url) {
   // Store type subcategories in tags
   feat.system.tags.push(...types);
 
-  // Extract prerequisites
-  const prerequisitesText = extractInfoboxData(html, 'prerequisites');
-  if (prerequisitesText && !prerequisitesText.toLowerCase().includes('none')) {
-    feat.system.tags.push(`Prerequisite: ${prerequisitesText}`);
-  }
+  // Prerequisites stay in the description text: PF1 tags are identifiers, not prose
 
   // Extract description using shared function
   feat.system.description.value = extractDescription(html);
@@ -372,6 +365,18 @@ function parseFeatData(html, url) {
   feat.img = selectFeatIcon(feat);
 
   return feat;
+}
+
+/**
+ * Parse a feat page into a PF1 v12 feat document.
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object | null} - v12 feat item, or null when the page is not a psionic feat
+ */
+function parseFeatData(html, url) {
+  const feat = parseLegacyFeatData(html, url);
+  return feat ? toV12(feat) : null;
 }
 
 /**

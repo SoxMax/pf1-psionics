@@ -1,25 +1,14 @@
 _id: JDfNYjd0RCsEzTx5
 _key: '!items!JDfNYjd0RCsEzTx5'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Shield_Bash
 img: icons/equipment/shield/heater-crystal-blue.webp
 name: Psionic Shield Bash
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: |-
       <p>Your shield bash attacks can strike both the body and
@@ -40,22 +29,14 @@ system:
       stunned for 1 round.
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

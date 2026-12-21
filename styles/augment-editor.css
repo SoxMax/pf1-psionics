@@ -1,208 +1,90 @@
-/* Augments Tab Styles (Power Sheet) */
-/* Relies on PF1's .item-list, .item, .flexrow patterns - no custom styling needed */
-
-/* Augment Selector Styles (Attack Dialog) */
-section.augments {
-    margin-top: 0.5em;
+/* Augments section (Action Sheet, top of the Conditionals tab) */
+.psionics-augments .psionics-augment {
+    margin: 0 0 0.5em;
     padding: 0.5em;
+    border: 1px solid var(--color-border-light-tertiary, #999);
+    border-radius: 4px;
 }
 
-section.augments header h3 {
-    margin: 0 0 0.5em 0;
-    font-size: 1em;
-    font-weight: bold;
-    color: inherit;
-}
-
-section.augments .augment-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-}
-
-section.augments .augment-option {
-    padding: 0 3px;
-    background: rgba(0, 0, 0, 0.05);
-    border-radius: 3px;
-    min-height: 26px;
-}
-
-section.augments .augment-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-section.augments .augment-info {
-    display: flex;
+.psionics-augments .psionics-augment-header {
     align-items: center;
     gap: 0.5em;
-    flex-grow: 1;
 }
 
-section.augments .augment-controls {
+.psionics-augments .psionics-augment-header input[data-field="name"] {
+    flex: 2;
+    font-weight: bold;
+}
+
+.psionics-augments .psionics-augment-key {
+    flex: 1;
+    font-size: 0.85em;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.psionics-augments .psionics-augment-header .conditional-control {
+    flex: 0 0 auto;
+}
+
+.psionics-augments .psionics-augment-fields {
     display: flex;
+    gap: 0.75em;
+    align-items: end;
+    margin: 0.5em 0;
+}
+
+.psionics-augments .psionics-augment-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.psionics-augments .psionics-augment-fields label.checkbox {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Notes: like PF1's Usage tab notes, one line per note */
+.psionics-augments .psionics-augment-notes {
+    list-style: none;
+    margin: 0.25em 0 0;
+    padding: 0;
+}
+
+.psionics-augments .psionics-augment-notes-header {
+    align-items: center;
+}
+
+.psionics-augments .psionics-augment-notes-header h4 {
+    margin: 0;
+    border: none;
+    font-size: var(--font-size-14, 14px);
+}
+
+.psionics-augments .psionics-note-add {
+    flex: 0 0 auto;
+}
+
+.psionics-augments .psionics-note {
     align-items: center;
     gap: 0.25em;
+    margin-top: 2px;
 }
 
-section.augments .augment-adjust {
-    background: var(--color-button-primary);
-    color: black;
-    border: none;
-    border-radius: 3px;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8em;
+.psionics-augments .psionics-note-delete {
+    flex: 0 0 auto;
 }
 
-section.augments .augment-adjust:hover {
-    background: var(--color-button-primary-hover);
-}
-
-section.augments .augment-adjust:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-section.augments .augment-count {
-    width: 40px;
-    text-align: center;
-    border: 1px solid #7a7971;
-    border-radius: 3px;
-    padding: 0.125em;
-    font-size: 1em;
-    background: white;
-}
-
-section.augments .augment-limit {
-    font-size: 0.85em;
-    color: var(--color-text-dark-5);
-    font-style: italic;
-}
-
-section.augments .augment-name {
+.psionics-augments .psionics-augment-warning {
+    margin: 0.25em 0 0;
     font-weight: bold;
-    flex-grow: 1;
+    color: var(--color-level-error, #b00);
 }
 
-section.augments .augment-cost {
-    color: var(--color-text-dark-secondary);
-    font-style: italic;
-    margin-left: auto;
-}
-
-section.augments .augment-description {
-    margin-top: 0.25em;
-    margin-left: 1.5em;
-    font-size: 0.9em;
-    color: var(--color-text-dark-secondary);
-}
-
-section.augments .augment-condition {
-    margin-top: 2px;
-    margin-left: 1.5em;
-    font-size: 0.85em;
-    color: var(--color-text-dark-5);
-    font-style: italic;
-}
-
-section.augments .augment-special {
-    margin-top: 2px;
-    margin-left: 1.5em;
-    font-size: 0.85em;
-    color: var(--color-text-dark-primary);
-    background: rgba(150, 100, 50, 0.1);
-    padding: 2px 4px;
-    border-radius: 3px;
-}
-
-/**
- * Augment Editor Sheet Styles
- * Minimal overrides - relies on PF1 action sheet defaults
- */
-
-/* Match action sheet dimensions */
-.pf1.sheet.augment {
-  min-width: 520px;
-  min-height: 520px;
-}
-
-/* Tab management - PF1 pattern for tab visibility */
-.pf1.sheet.augment .tab .editor .editor-content {
-  min-height: 200px;
-}
-
-/* Apply PF1 card-notes styles to augment editor */
-.pf1.sheet.augment-editor form .card-notes {
-  /* Undo Foundry stylings */
-  flex: 0;
-  margin: 0;
-  line-height: inherit;
-
-  display: flex;
-  flex-flow: column nowrap;
-  gap: 2px;
-}
-
-.pf1.sheet.augment-editor form .card-notes > * {
-  width: 100%;
-  flex: 0;
-  padding: 0.2em 0.3em;
-  align-self: center;
-}
-
-.pf1.sheet.augment-editor form .card-notes > .header {
-  display: flex;
-  flex-flow: row nowrap;
-  background-color: var(--pf1-header-background);
-  color: var(--pf1-header-text);
-  text-shadow: var(--pf1-header-shadow);
-}
-
-.pf1.sheet.augment-editor form .card-notes > .header > label {
-  flex: 1;
-  margin: 0;
-  border: unset;
-}
-
-.pf1.sheet.augment-editor form .card-notes > .header .header.controls {
-  margin-left: auto;
-  white-space: nowrap;
-}
-
-/* Tighten spacing: remove bottom padding on note lists */
-.pf1.sheet.augment-editor form .card-notes > .note-list {
-  padding: 0; /* ensure no extra padding */
-  margin: 0;  /* already set, reiterate for clarity */
-}
-
-/* Remove any residual bottom padding from the last child inside card-notes */
-.pf1.sheet.augment-editor form .card-notes > :last-child {
-  padding-bottom: 0;
-}
-
-/* Ensure note rows are single-line with controls on the right */
-.pf1.sheet.augment-editor form .card-notes > .note-list {
-  display: flex;
-  flex-flow: column nowrap;
-  gap: 2px; /* match PF1 action notes spacing */
-  margin-top: 0; /* no extra spacing above header */
-  margin-bottom: 0; /* no extra spacing below list */
-}
-.pf1.sheet.augment-editor form .card-notes > .note-list > li {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  padding: 0; /* remove added vertical padding to match PF1 */
-}
-.pf1.sheet.augment-editor form .card-notes > .note-list > li > .controls.entry {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
+.psionics-augments .psionics-add-augment {
+    display: block;
+    margin: 0.25em 0 0.75em;
 }

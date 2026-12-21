@@ -1,7 +1,7 @@
 _id: WLfmnFGowhikA0Kn
 _key: '!items!WLfmnFGowhikA0Kn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mindhunter
@@ -10,14 +10,15 @@ img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Mindhunter
 system:
   actions:
-    - _id: cNHAqOOuDszZjNXQ
+    cNHAqOOuDszZjNXQ:
+      _id: cNHAqOOuDszZjNXQ
       actionType: other
       activation:
         cost: 8
         type: hour
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 8
+          type: hour
       duration:
         units: inst
       name: Use
@@ -25,10 +26,11 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: spec
         value: One plane
       save:
         description: None
+      sort: 0
       target:
         value: One creature on the same plane
   description:
@@ -69,17 +71,11 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
       psion: 3
-      sighted seeker: 3
+      sightedSeeker: 3
       thug: 3
       voyager: 3
       wilder: 3
@@ -87,21 +83,20 @@ system:
   manifestTime:
     units: hour
     value: 8
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '171'
+    - pages: '171'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '224'
+    - pages: '224'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

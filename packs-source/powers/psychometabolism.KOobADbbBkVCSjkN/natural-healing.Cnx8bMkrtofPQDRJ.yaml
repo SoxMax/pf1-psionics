@@ -1,7 +1,7 @@
 _id: Cnx8bMkrtofPQDRJ
 _key: '!items!Cnx8bMkrtofPQDRJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Natural_Healing
@@ -10,7 +10,8 @@ img: icons/magic/life/heart-cross-blue.webp
 name: Natural Healing
 system:
   actions:
-    - _id: FM9cFgGKdrzn40V9
+    FM9cFgGKdrzn40V9:
+      _id: FM9cFgGKdrzn40V9
       ability:
         critMult: 2
         critRange: 20
@@ -19,20 +20,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 7gZVsb2ULGw5iFcL
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/heart-cross-strong-blue.webp
-          maxUses: null
+      conditionals:
+        7gZVsb2ULGw5iFcL:
+          _id: 7gZVsb2ULGw5iFcL
+          modifiers:
+            ayBgS2Rlwq8Yhyl9:
+              _id: ayBgS2Rlwq8Yhyl9
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       damage:
         parts:
           - formula: 3 + 3*@augments.amplify
@@ -40,6 +40,15 @@ system:
               - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            7gZVsb2ULGw5iFcL:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/life/heart-cross-blue.webp
       name: Use
       powerAttack:
@@ -50,17 +59,9 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
-  augments:
-    - _id: 7gZVsb2ULGw5iFcL
-      cost: 1
-      effects:
-        damageBonus: '3'
-      img: icons/magic/life/heart-cross-strong-blue.webp
-      maxUses: null
-      name: Improve Healing
-      requiresFocus: false
   description:
     value: >-
       <p>You rapidly accelerate your natural healing ability. You heal 3 hit
@@ -79,12 +80,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 1
@@ -93,23 +88,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '131'
+    - pages: '131'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '226'
+    - pages: '226'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '49'
+    - pages: '49'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

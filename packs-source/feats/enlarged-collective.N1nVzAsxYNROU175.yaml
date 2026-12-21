@@ -1,25 +1,14 @@
 _id: N1nVzAsxYNROU175
 _key: '!items!N1nVzAsxYNROU175'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Enlarged_Collective
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Enlarged Collective
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>Your collective has a longer range than normal.
@@ -65,30 +54,22 @@ system:
 
       </p>
 
-      <p><strong>Special: </strong>If you have the <a
-      href="/wiki/Expansive_Collective" title="Expansive Collective">Expansive
-      Collective</a> feat,
+      <p><strong>Special: </strong>If you have the
+      @UUID[Compendium.pf1-psionics.feats.Item.X98KcURXkXosTFu2]{Expansive
+      Collective} feat,
 
       use your total Hit Dice instead of your class level.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation I'
   subType: feat
   summons: false

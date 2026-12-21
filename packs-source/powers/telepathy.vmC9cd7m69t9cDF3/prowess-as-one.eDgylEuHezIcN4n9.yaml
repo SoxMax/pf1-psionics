@@ -1,7 +1,7 @@
 _id: eDgylEuHezIcN4n9
 _key: '!items!eDgylEuHezIcN4n9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Prowess_as_One
@@ -10,17 +10,73 @@ img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Prowess as One
 system:
   actions:
-    - _id: hhCC21r0TnnIvohG
+    hhCC21r0TnnIvohG:
+      _id: hhCC21r0TnnIvohG
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        C6d7E8f9G0h1I2j3:
+          _id: C6d7E8f9G0h1I2j3
+          modifiers:
+            q9d7juBTNkMCJajo:
+              _id: q9d7juBTNkMCJajo
+              formula: 3 * @augments.shareWeaponProficiency
+              target: charges
+          name: Share Weapon Proficiency
+        D7e8F9g0H1i2J3k4:
+          _id: D7e8F9g0H1i2J3k4
+          modifiers:
+            2YSxHXBoAEGuDiED:
+              _id: 2YSxHXBoAEGuDiED
+              formula: 4 * @augments.shareLowestBab
+              target: charges
+          name: Share Lowest BAB
+        E8f9G0h1I2j3K4l5:
+          _id: E8f9G0h1I2j3K4l5
+          modifiers:
+            iMbru5MNY64wxW2H:
+              _id: iMbru5MNY64wxW2H
+              formula: 4 * @augments.shareBabmodifyingFeature
+              target: charges
+          name: Share BAB-Modifying Feature
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            C6d7E8f9G0h1I2j3:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Share one target weapon proficiency with all other willing
+                  targets per 3 PP spent
+              maxUses: null
+              requiresFocus: false
+            D7e8F9g0H1i2J3k4:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Share lowest BAB instead of highest; unwilling recipients may
+                  Will save each round to ignore
+              maxUses: 1
+              requiresFocus: false
+            E8f9G0h1I2j3K4l5:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Select one class feature that directly modifies BAB; grant it
+                  to any willing targets per 4 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,39 +88,9 @@ system:
         description: Will negates (harmless, see text)
         harmless: true
         type: will
+      sort: 0
       target:
         value: You plus one creature
-      augments:
-        - _id: C6d7E8f9G0h1I2j3
-          name: Share Weapon Proficiency
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Share one target weapon proficiency with all other willing targets per 3 PP spent'
-        - _id: D7e8F9g0H1i2J3k4
-          name: Share Lowest BAB
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Share lowest BAB instead of highest; unwilling recipients may Will save each round to ignore'
-        - _id: E8f9G0h1I2j3K4l5
-          name: Share BAB-Modifying Feature
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Select one class feature that directly modifies BAB; grant it to any willing targets per 4 PP spent'
   description:
     value: >-
       <p>This power links the fighting prowess of one to another. Treat all
@@ -104,7 +130,7 @@ system:
       modifying the base attack bonus, those additional benefits are not
       included.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
     - shared
   discipline: telepathy
@@ -114,12 +140,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
@@ -128,21 +148,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 19–20
+    - pages: 19–20
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: 173–174
+    - pages: 173–174
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 231–232
+    - pages: 231–232
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

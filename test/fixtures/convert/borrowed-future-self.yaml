@@ -1,0 +1,128 @@
+_id: fvcgGsu7fiJQpbvg
+_key: '!items!fvcgGsu7fiJQpbvg'
+_stats:
+  coreVersion: '13.351'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Borrowed_Future_Self
+folder: 6Bkw9brK1X0cgxHD
+img: icons/magic/time/arrows-circling-pink.webp
+name: Borrowed Future Self
+system:
+  actions:
+    - _id: 4F5z3zXjflboBpMo
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      augments:
+        - _id: Gg7hHi8jJk9lLm0n
+          cost: 2
+          effectNotes: []
+          effects: {}
+          footerNotes:
+            - 'Duplicate acts autonomously by general orders (you retain remote senses but cannot influence actions)'
+          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
+          maxUses: 1
+          name: Autonomous
+          requiresFocus: false
+        - _id: Hh8iIj9kKl0mMn1o
+          cost: 2
+          effectNotes: []
+          effects:
+            durationMultiplier: 10
+          footerNotes: []
+          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
+          maxUses: 1
+          name: Duration
+          requiresFocus: false
+      duration:
+        units: minute
+        value: '@cl'
+      name: Use
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
+      save:
+        description: None
+      target:
+        value: One future self
+  description:
+    value: >-
+      <p>You reach out into all your possible futures and for a short while, you
+      draw a fragment of your future self into this time. Your duplicate has no
+      actual substance, it only looks like you, and you cannot use it to alter
+      its surroundings or to attack or otherwise harm creatures it encounters.
+      You can use the duplicate to speak, and interact verbally with creatures
+      using the Bluff, Diplomacy, and Intimidate skills.
+
+      </p>
+
+      <p>You can see, hear, taste, and smell your duplicate's surroundings as if
+      you are actually present in its location using your Perception or Sense
+      Motive skills. While you also remain aware of your own immediate
+      surroundings when controlling your duplicate, controlling it does take a
+      toll on your senses. You take a –4 penalty on Perception checks while you
+      control your duplicate.
+
+      </p>
+
+      <p>The duplicate moves under your mental command, and while you need not
+      act out its movements, you must take a standard action to control your
+      duplicate for 1 round (concentrating on the power) or it winks out of
+      existence. You can maintain control of your duplicate even if you have no
+      line of sight or line of effect to it.
+
+      </p>
+
+      <p>The duplicate immediately winks out of existence if it is hit by an
+      attack or in the area of a damaging effect, or if it moves beyond the
+      maximum range of the power.
+
+      </p>
+
+      <p><strong>Augment:</strong> This power can be augmented in one or more of
+      the following ways.
+
+      </p><ol><li>If you spend 2 additional power points, you can define what
+      your duplicate should do and general orders and it will do this by it's
+      own volition, as if you were the duplicate. You can still use your senses
+      through the duplicate if you manifest it like this, but cannot influence
+      its actions once triggered.</li><li>If you spend 2 additional power
+      points, the duration increases to 10 minutes/level.</li></ol>
+  discipline: psychoportation
+  display:
+    auditory: true
+    material: false
+    mental: true
+    olfactory: false
+    visual: true
+  filePathFields:
+    img:
+      - IMAGE
+  htmlFields:
+    - description.value
+  known: false
+  learnedAt:
+    class:
+      seer: 3
+  level: 3
+  manifestTime:
+    units: standard
+    value: 1
+  prepared: false
+  sources:
+    - date: '2010-01-01'
+      pages: '65'
+      publisher: Dreamscarred Press
+      title: 'Psionics Augmented: Compilation II'
+  sr: false
+  uses:
+    autoDeductChargesCost: max(0, @sl * 2 - 1)
+type: pf1-psionics.power

@@ -1,57 +1,45 @@
 _id: rfbteVPPs7ukjtTO
 _key: '!items!rfbteVPPs7ukjtTO'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Metapsionic_Animus
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Metapsionic Animus
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You are capable of great talent with your animus reserves, being
       able to influence and modify your powers with it.</em></p>
 
       <p><strong>Prerequisites:</strong> Knowledge (psionics) 5 ranks, must
-      possess an <a href="/wiki/Animus_(system)" title="Animus (system)">animus
-      pool</a>.
+      possess an <a
+      href="https://metzo.miraheze.org/wiki/Animus_(system)">animus pool</a>.
 
       </p>
 
-      <p>When you manifest a power and apply a <a href="/wiki/Metapsionic_feat"
-      title="Metapsionic feat">metapsionic feat</a>, you may spend points of
-      animus equal to twice that metapsionic feat's normal cost adjustment
-      instead of the power points it would normally cost. This still counts as
-      spending the power points for the purposes of the maximum power points
-      spent on the power.
+      <p>When you manifest a power and apply a <a
+      href="https://metzo.miraheze.org/wiki/Metapsionic_feat">metapsionic
+      feat</a>, you may spend points of animus equal to twice that metapsionic
+      feat's normal cost adjustment instead of the power points it would
+      normally cost. This still counts as spending the power points for the
+      purposes of the maximum power points spent on the power.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '7'
+    - pages: '7'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Psychic Warriors II'
-    - date: '2010-01-01'
-      pages: '39'
+      release: '2017-03-22'
+      title: 'Psionics Augmented: Psychic Warrior II'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

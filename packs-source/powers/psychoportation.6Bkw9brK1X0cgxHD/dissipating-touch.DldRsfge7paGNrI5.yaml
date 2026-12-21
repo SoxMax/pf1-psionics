@@ -1,7 +1,7 @@
 _id: DldRsfge7paGNrI5
 _key: '!items!DldRsfge7paGNrI5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dissipating_Touch
@@ -10,7 +10,8 @@ img: icons/magic/unholy/hand-light-pink.webp
 name: Dissipating Touch
 system:
   actions:
-    - _id: ciPmVUzaYrmYInHG
+    ciPmVUzaYrmYInHG:
+      _id: ciPmVUzaYrmYInHG
       ability:
         attack: _default
         critMult: 2
@@ -20,25 +21,35 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: Vjlr00wwmR1MLXuG
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/hand-light-pink.webp
-          maxUses: null
+      conditionals:
+        Vjlr00wwmR1MLXuG:
+          _id: Vjlr00wwmR1MLXuG
+          modifiers:
+            yPUsSDaFBAo4c0Hu:
+              _id: yPUsSDaFBAo4c0Hu
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d6
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Vjlr00wwmR1MLXuG:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       held: 1h
       img: icons/magic/unholy/hand-light-pink.webp
       name: Use
@@ -54,6 +65,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Creature or object touched
       touch: true
@@ -76,40 +88,33 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       voyager: 6
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '98'
+    - pages: '98'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

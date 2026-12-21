@@ -1,7 +1,7 @@
 _id: d8NLTbCxWGkglLSM
 _key: '!items!d8NLTbCxWGkglLSM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychoport
@@ -10,30 +10,38 @@ img: icons/magic/air/wind-tornado-cyclone-purple-blue.webp
 name: Psychoport
 system:
   actions:
-    - _id: yq7CMyTD5ru7g4bA
+    yq7CMyTD5ru7g4bA:
+      _id: yq7CMyTD5ru7g4bA
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Ee1fFg2gGh3hHi4j
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.familiarity]] step(s) of familiarity improvement for destination (not false destinations)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Ee1fFg2gGh3hHi4j:
+          _id: Ee1fFg2gGh3hHi4j
+          modifiers:
+            FZ9so9iRCLEtoVWQ:
+              _id: FZ9so9iRCLEtoVWQ
+              formula: 2 * @augments.familiarity
+              target: charges
           name: Familiarity
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: 1d10
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ee1fFg2gGh3hHi4j:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.familiarity]] step(s) of familiarity improvement
+                  for destination (not false destinations)
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -45,6 +53,7 @@ system:
         description: None or Will negates (object)
         harmless: false
         type: will
+      sort: 0
       target:
         value: You and touched objects or other touched willing creatures
   description:
@@ -178,12 +187,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
@@ -193,23 +196,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 138–139
+    - pages: 138–139
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 236–237
+    - pages: 236–237
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '52'
+    - pages: '52'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,12 +1,12 @@
 _id: TQVOnufKappxaNNh
 _key: '!items!TQVOnufKappxaNNh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: vB44mLAuVxEJLzeN
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Lifeblood Siphon
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Highlord
@@ -30,10 +30,10 @@ system:
 
       </p>
   sources:
-    - date: '2010-01-01'
-      pages: 2–6
+    - pages: 2–6
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   subType: classFeat
-  tag: lifeblood-siphon
+  tag: lifebloodSiphon
 type: feat

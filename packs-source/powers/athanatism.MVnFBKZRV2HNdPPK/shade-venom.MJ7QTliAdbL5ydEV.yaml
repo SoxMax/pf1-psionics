@@ -1,7 +1,7 @@
 _id: MJ7QTliAdbL5ydEV
 _key: '!items!MJ7QTliAdbL5ydEV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shade_Venom
@@ -10,32 +10,43 @@ img: icons/magic/death/skull-poison-green.webp
 name: Shade Venom
 system:
   actions:
-    - _id: edszlxbPlE04MsXq
+    edszlxbPlE04MsXq:
+      _id: edszlxbPlE04MsXq
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Jm4QrItTvY7aDo2H
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Poison save DC +[[@augments.dc]] vs. incorporeal creatures'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Jm4QrItTvY7aDo2H:
+          _id: Jm4QrItTvY7aDo2H
+          modifiers:
+            33YWEtZ6nEJCJWKa:
+              _id: 33YWEtZ6nEJCJWKa
+              formula: 2 * @augments.dc
+              target: charges
           name: DC
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Jm4QrItTvY7aDo2H:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Poison save DC +[[@augments.dc]] vs. incorporeal creatures
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - 'For every 2 additional pp spent, save DC +1 against incorporeal creatures'
+          - >-
+            For every 2 additional pp spent, save DC +1 against incorporeal
+            creatures
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -46,6 +57,7 @@ system:
         description: Fortitude negates (harmless)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: One dose of poison or poisonous natural weapon touched
   description:
@@ -68,31 +80,24 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
-      gifted blade: 3
+      giftedBlade: 3
       psion: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 3
       wilder: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

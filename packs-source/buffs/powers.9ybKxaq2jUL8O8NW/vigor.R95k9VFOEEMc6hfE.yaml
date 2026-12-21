@@ -1,25 +1,12 @@
 _id: R95k9VFOEEMc6hfE
 _key: '!items!R95k9VFOEEMc6hfE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
 name: Vigor
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  contextNotes:
-    - target: misc
-      text: '[[5 + 5 * @item.dFlags.augmentBonus]] temporary hit points (Vigor)'
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.nKWLcQYKEgG30JpA]{Vigor}</p><p>[[5
@@ -34,7 +21,8 @@ system:
   hideFromToken: false
   level: 1
   scriptCalls:
-    - _id: QGkjjnHI
+    QGkjjnHI:
+      _id: QGkjjnHI
       category: toggle
       hidden: false
       img: null

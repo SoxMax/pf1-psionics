@@ -1,7 +1,7 @@
 _id: Dr6QHpYIMhiPDMJ5
 _key: '!items!Dr6QHpYIMhiPDMJ5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Skills_as_One
@@ -10,7 +10,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Skills as One
 system:
   actions:
-    - _id: 9BrxEWvl7aUB2vY6
+    9BrxEWvl7aUB2vY6:
+      _id: 9BrxEWvl7aUB2vY6
       ability:
         critMult: 2
         critRange: 20
@@ -19,43 +20,61 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 3LSEPfwpiO0c2SDq
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.skills]] skills shared
-          img: icons/magic/defensive/illusion-evasion-echo-purple.webp
-          maxUses: null
-          name: Skills
-          requiresFocus: false
-        - _id: 5tMajrImRZBiYjOf
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/illusion-evasion-echo-purple.webp
-          maxUses: null
-          name: Ranks
-          requiresFocus: false
-        - _id: 1uvDMIysq197NiEw
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Target may be unwilling
-          img: icons/magic/defensive/illusion-evasion-echo-purple.webp
-          maxUses: 1
+      conditionals:
+        1uvDMIysq197NiEw:
+          _id: 1uvDMIysq197NiEw
+          modifiers:
+            KGbAtHjgJhF9mbcR:
+              _id: KGbAtHjgJhF9mbcR
+              formula: 2 * @augments.unwilling
+              target: charges
           name: Unwilling
-          requiresFocus: false
+        3LSEPfwpiO0c2SDq:
+          _id: 3LSEPfwpiO0c2SDq
+          modifiers:
+            dRjHPOGFbNgNBrNS:
+              _id: dRjHPOGFbNgNBrNS
+              formula: 2 * @augments.skills
+              target: charges
+          name: Skills
+        5tMajrImRZBiYjOf:
+          _id: 5tMajrImRZBiYjOf
+          modifiers:
+            2Oe3Z1xWkSoztCbw:
+              _id: 2Oe3Z1xWkSoztCbw
+              formula: 2 * @augments.ranks
+              target: charges
+          name: Ranks
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            1uvDMIysq197NiEw:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Target may be unwilling
+              maxUses: 1
+              requiresFocus: false
+            3LSEPfwpiO0c2SDq:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.skills]] skills shared
+              maxUses: null
+              requiresFocus: false
+            5tMajrImRZBiYjOf:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/defensive/illusion-evasion-echo-purple.webp
       name: Use
       powerAttack:
@@ -68,6 +87,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: You plus one willing creature
   description:
@@ -88,7 +108,7 @@ system:
       Unwilling targets do not gain the benefit of increased skill ranks,
       although their skill ranks may be shared with willing targets.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
     - shared
   discipline: telepathy
@@ -98,12 +118,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
@@ -112,21 +126,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '22'
+    - pages: '22'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '180'
+    - pages: '180'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '246'
+    - pages: '246'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

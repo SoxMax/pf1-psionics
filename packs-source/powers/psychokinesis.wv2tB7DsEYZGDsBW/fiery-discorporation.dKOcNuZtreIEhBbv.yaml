@@ -1,7 +1,7 @@
 _id: dKOcNuZtreIEhBbv
 _key: '!items!dKOcNuZtreIEhBbv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Fiery_Discorporation
@@ -10,16 +10,36 @@ img: icons/magic/fire/flame-burning-skull-orange.webp
 name: Fiery Discorporation
 system:
   actions:
-    - _id: iSTRdrrcs5Xz95Zn
+    iSTRdrrcs5Xz95Zn:
+      _id: iSTRdrrcs5Xz95Zn
       actionType: other
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
+      conditionals:
+        Kz7lM3oP9tQ6uV1w:
+          _id: Kz7lM3oP9tQ6uV1w
+          modifiers:
+            eWhwFBjU6y2Af7QE:
+              _id: eWhwFBjU6y2Af7QE
+              formula: 3 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Kz7lM3oP9tQ6uV1w:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] bonus on Will save to discorporate
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -27,19 +47,9 @@ system:
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Kz7lM3oP9tQ6uV1w
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] bonus on Will save to discorporate'
-          img: icons/magic/fire/flame-burning-skull-orange.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -76,12 +86,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -90,21 +94,20 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '113'
+    - pages: '113'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 203–204
+    - pages: 203–204
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '42'
+    - pages: '42'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

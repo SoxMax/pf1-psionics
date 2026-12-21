@@ -1,31 +1,20 @@
 _id: kem3XA11XmfUphVp
 _key: '!items!kem3XA11XmfUphVp'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Lingering_Power_(PA:FaP)
 img: icons/magic/symbols/runes-carved-stone-purple.webp
-name: Lingering Power
+name: Lingering Power (PA:FaP)
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You can delay the effect of a power on the target.</em></p>
 
-      <p><strong>Prerequisites:</strong><a href="/wiki/Delay_Power" title="Delay
-      Power">Delay Power</a>, Manifester level 5th.
+      <p><strong>Prerequisites:</strong>@UUID[Compendium.pf1-psionics.feats.Item.XAZp7jdBbhSSlJd0]{Delay Power},
+      Manifester level 5th.
 
       </p>
 
@@ -41,14 +30,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '7'
+    - pages: '7'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

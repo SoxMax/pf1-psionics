@@ -1,7 +1,7 @@
 _id: HUkHA8YMdN75YzAa
 _key: '!items!HUkHA8YMdN75YzAa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Animus_Overload
@@ -10,7 +10,8 @@ img: icons/magic/symbols/runes-star-magenta.webp
 name: Animus Overload
 system:
   actions:
-    - _id: fB26RWRwaAkaIhrp
+    fB26RWRwaAkaIhrp:
+      _id: fB26RWRwaAkaIhrp
       ability:
         critMult: 2
         critRange: 20
@@ -19,25 +20,35 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: jKf08rMqZkKITh0B
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
+      conditionals:
+        jKf08rMqZkKITh0B:
+          _id: jKf08rMqZkKITh0B
+          modifiers:
+            xK9bzXUpNwbg3tJd:
+              _id: xK9bzXUpNwbg3tJd
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d4
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            jKf08rMqZkKITh0B:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
       held: 1h
       name: Touch
       naturalAttack:
@@ -54,7 +65,9 @@ system:
         description: Fortitude partial
         harmless: false
         type: fort
-    - _id: jHKxvCZsiPMWIKFP
+      sort: 0
+    jHKxvCZsiPMWIKFP:
+      _id: jHKxvCZsiPMWIKFP
       ability:
         critMult: 2
         critRange: 20
@@ -63,25 +76,35 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: wd7rQ4PDdUpcFxGw
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
+      conditionals:
+        wd7rQ4PDdUpcFxGw:
+          _id: wd7rQ4PDdUpcFxGw
+          modifiers:
+            MXibCBl0KJXlycg6:
+              _id: MXibCBl0KJXlycg6
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d4
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            wd7rQ4PDdUpcFxGw:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
       name: Ranged
       naturalAttack:
         primary: true
@@ -92,8 +115,13 @@ system:
         damageBonus: 2
       range:
         units: close
+      save:
+        description: Fortitude partial
+        harmless: false
+        type: fort
+      sort: 100000
       uses:
-        autoDeductChargesCost: max(0, @sl*2-1) + 2
+        cost: max(0, @sl*2-1) + 2
   description:
     value: >-
       <p>This power allows the manifester to cause the power of the
@@ -127,34 +155,27 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       tactician: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 10–11
+    - pages: 10–11
       publisher: Dreamscarred Press
+      release: '2017-03-01'
       title: 'Psionics Augmented: Psychic Warrior'
-    - date: '2010-01-01'
-      pages: '62'
+    - pages: '62'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

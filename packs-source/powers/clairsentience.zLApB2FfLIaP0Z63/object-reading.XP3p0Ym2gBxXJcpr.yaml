@@ -1,50 +1,62 @@
 _id: XP3p0Ym2gBxXJcpr
 _key: '!items!XP3p0Ym2gBxXJcpr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Object_Reading
+    sourceUrl: https://metzo.miraheze.org/wiki/Object_Reading_(power)
 folder: zLApB2FfLIaP0Z63
 img: icons/magic/symbols/runes-carved-stone-yellow.webp
 name: Object Reading
 system:
   actions:
-    - _id: 6yNYRic2O6JcYqsU
+    6yNYRic2O6JcYqsU:
+      _id: 6yNYRic2O6JcYqsU
       actionType: other
       activation:
         cost: 1
         type: minute
         unchained:
           cost: 1
-          type: nonaction
+          type: minute
+      conditionals:
+        Lh8pZkNmRcVtWx3j:
+          _id: Lh8pZkNmRcVtWx3j
+          modifiers:
+            NOb7XYBPrKG60gbj:
+              _id: NOb7XYBPrKG60gbj
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         concentration: true
         dismiss: true
-        units: conc
-        value: up to 10 min./level (D)
+        units: minute
+        value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Lh8pZkNmRcVtWx3j:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Maximum duration increases by +[[@augments.duration * 10]]
+                  minutes
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: touch
         value: Touch
-      augments:
-        - _id: Lh8pZkNmRcVtWx3j
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Maximum duration increases by +[[@augments.duration * 10]] minutes'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: Object touched
   description:
@@ -104,37 +116,30 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
       seer: 2
-      sighted seeker: 2
+      sightedSeeker: 2
       voyager: 2
   level: 2
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '132'
+    - pages: '132'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 227–228
+    - pages: 227–228
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '49'
+    - pages: '49'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

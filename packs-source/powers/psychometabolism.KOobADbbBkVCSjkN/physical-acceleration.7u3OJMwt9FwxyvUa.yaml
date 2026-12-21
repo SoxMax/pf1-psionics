@@ -1,7 +1,7 @@
 _id: 7u3OJMwt9FwxyvUa
 _key: '!items!7u3OJMwt9FwxyvUa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Physical_Acceleration
@@ -10,32 +10,41 @@ img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
 name: Physical Acceleration
 system:
   actions:
-    - _id: A3lgYAKUKjcgKEYn
+    A3lgYAKUKjcgKEYn:
+      _id: A3lgYAKUKjcgKEYn
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Sf8bBuH1pY6mMw3f
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Sf8bBuH1pY6mMw3f:
+          _id: Sf8bBuH1pY6mMw3f
+          modifiers:
+            aMh0E3EtheERIfZ5:
+              _id: aMh0E3EtheERIfZ5
+              formula: 6 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Sf8bBuH1pY6mMw3f:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Physical Acceleration;level=@cl]'
+          - '@Apply[Physical Acceleration;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -44,6 +53,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -88,20 +98,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 3
       empath: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
-      sighted seeker: 4
+      psychicWarrior: 3
+      sightedSeeker: 4
       thug: 3
       vitalist: 4
       voyager: 3
@@ -109,33 +113,32 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '21'
+    - pages: '21'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2010-01-01'
-      pages: 17–18
+    - pages: 17–18
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2010-01-01'
-      pages: 24–25
+    - pages: 24–25
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: 172–173
+    - pages: 172–173
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 228–229
+    - pages: 228–229
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 49–50
+    - pages: 49–50
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

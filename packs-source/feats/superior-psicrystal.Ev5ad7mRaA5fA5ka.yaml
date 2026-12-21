@@ -1,25 +1,14 @@
 _id: Ev5ad7mRaA5fA5ka
 _key: '!items!Ev5ad7mRaA5fA5ka'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Superior_Psicrystal
 img: icons/commodities/gems/gem-faceted-diamond-blue.webp
 name: Superior Psicrystal
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You have improved your psicrystal in one of many ways, manifesting
@@ -31,19 +20,18 @@ system:
       </p>
 
       <p><strong>Benefit: </strong>This feat grants you a choice of special <a
-      href="/wiki/Psicrystal#Alternate_Psicrystals" title="Psicrystal">Alternate
+      href="https://metzo.miraheze.org/wiki/Psicrystal#Alternate_Psicrystals">Alternate
       Psicrystals</a>.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2016-11-29'
       title: 'Psionics Augmented: Psicrystals'
   subType: feat
   summons: false

@@ -1,0 +1,42 @@
+_id: u62rLB3On1gspVlM
+_key: '!items!u62rLB3On1gspVlM'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Persistent_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Persistent Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can modify a power to become more tenacious when its targets resist its effect.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. Whenever a creature targeted by a persistent power or within its area succeeds on its saving throw against the power, it must make another saving throw against the effect. If a creature fails this second saving throw, it suffers the full effects of the power, as if it had failed its first saving throw.
+      </p>
+      <p>Using this feat increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level.
+      </p>
+      <p>Powers that do not require a saving throw to resist or lessen the power's effect cannot be used with this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '15'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '118'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '108'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

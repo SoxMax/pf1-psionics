@@ -1,7 +1,7 @@
 _id: 228Z5NkN6QC3bfV3
 _key: '!items!228Z5NkN6QC3bfV3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Disable
@@ -10,7 +10,8 @@ img: icons/magic/control/fear-fright-mask-orange.webp
 name: Disable
 system:
   actions:
-    - _id: ntFZ08XU5ojP8NF7
+    ntFZ08XU5ojP8NF7:
+      _id: ntFZ08XU5ojP8NF7
       ability:
         critMult: 2
         critRange: 20
@@ -19,25 +20,33 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: Cone-shaped emanation centered on you
-      augments:
-        - _id: n4irsBJT88eEHwth
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/fear-fright-mask-orange.webp
-          maxUses: null
+      conditionals:
+        n4irsBJT88eEHwth:
+          _id: n4irsBJT88eEHwth
+          modifiers:
+            GpgiUeXUXIE9ZqbS:
+              _id: GpgiUeXUXIE9ZqbS
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            n4irsBJT88eEHwth:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/control/fear-fright-mask-orange.webp
       name: Use
       powerAttack:
@@ -51,6 +60,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>You broadcast a mental compulsion that convinces one or more creatures
@@ -76,7 +86,7 @@ system:
       spend to increase the range and the save DC, this power can affect targets
       that have Hit Dice equal to 4 + the number of additional points.</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -84,12 +94,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -99,23 +103,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '96'
+    - pages: '96'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '184'
+    - pages: '184'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '36'
+    - pages: '36'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

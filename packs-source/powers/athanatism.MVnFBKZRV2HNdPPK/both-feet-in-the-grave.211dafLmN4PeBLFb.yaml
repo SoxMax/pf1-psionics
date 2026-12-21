@@ -1,7 +1,7 @@
 _id: 211dafLmN4PeBLFb
 _key: '!items!211dafLmN4PeBLFb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Both_Feet_in_the_Grave
@@ -10,24 +10,29 @@ img: icons/magic/death/undead-skeleton-lich-armor.webp
 name: Both Feet in the Grave
 system:
   actions:
-    - _id: 1Hm5YtFH09l88o5N
+    1Hm5YtFH09l88o5N:
+      _id: 1Hm5YtFH09l88o5N
       actionType: spellsave
       activation:
         cost: 1
         type: minute
         unchained:
           cost: 1
-          type: nonaction
+          type: minute
       duration:
         units: inst
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft. / 2 levels)
       save:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>As @UUID[Compendium.pf1-psionics.powers.Item.AELdoAZObvZ4xKUp]{Foot in
@@ -79,12 +84,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 9
@@ -92,13 +91,12 @@ system:
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 24–25
+    - pages: 24–25
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: 0wIjxJ0UocvbQ5Er
 _key: '!items!0wIjxJ0UocvbQ5Er'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shroudsight
@@ -10,37 +10,47 @@ img: icons/magic/death/undead-ghost-scream-teal.webp
 name: Shroudsight
 system:
   actions:
-    - _id: vXz8B9SZ3Ou0xo0F
+    vXz8B9SZ3Ou0xo0F:
+      _id: vXz8B9SZ3Ou0xo0F
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: Cone-shaped emanation
-      augments:
-        - _id: NlKZWWdoNGhgdHTW
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              +1 bonus on attacks, power save DCs, and skill checks against any
-              creatures that you detected. Duration: @ablMod rounds
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Alert
-          requiresFocus: false
-      duration:
-        units: spec
-        value: Concentration
-      img: icons/magic/death/undead-ghost-scream-teal.webp
-      measureTemplate:
+      areaTemplate:
         size: '60'
         type: cone
+      conditionals:
+        NlKZWWdoNGhgdHTW:
+          _id: NlKZWWdoNGhgdHTW
+          modifiers:
+            1C7F5vcsjkmsc6t4:
+              _id: 1C7F5vcsjkmsc6t4
+              formula: 3 * @augments.alert
+              target: charges
+          name: Alert
+      duration:
+        concentration: true
+        units: spec
+        value: Concentration
+      flags:
+        pf1-psionics:
+          augments:
+            NlKZWWdoNGhgdHTW:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 bonus on attacks, power save DCs, and skill checks against
+                  any creatures that you detected. Duration: [[@ablMod]] rounds
+              maxUses: 1
+              requiresFocus: false
+      img: icons/magic/death/undead-ghost-scream-teal.webp
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -50,6 +60,7 @@ system:
         value: '60'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You attune your eyes to the energies of the dead and the half-living,
@@ -95,12 +106,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -110,13 +115,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '41'
+    - pages: '41'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

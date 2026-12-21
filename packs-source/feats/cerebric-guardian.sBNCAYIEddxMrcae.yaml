@@ -1,25 +1,14 @@
 _id: sBNCAYIEddxMrcae
 _key: '!items!sBNCAYIEddxMrcae'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Cerebric_Guardian
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Cerebric Guardian
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You have bound a powerful spirit to your psicrystal, gaining a
@@ -82,14 +71,13 @@ system:
       except that it only functions if the cerebric guardian is within 100 feet
       of you.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   subType: feat
   summons: false

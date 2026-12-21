@@ -1,7 +1,7 @@
 _id: dCUlHkDyAO39NRm4
 _key: '!items!dCUlHkDyAO39NRm4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Lock
@@ -10,14 +10,15 @@ img: icons/magic/symbols/runes-carved-stone-red.webp
 name: Psionic Lock
 system:
   actions:
-    - _id: U19p677HzfulEDeB
+    U19p677HzfulEDeB:
+      _id: U19p677HzfulEDeB
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: perm
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Door, chest, or portal touched, up to 30 sq. ft./level in size
   description:
@@ -47,12 +49,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -63,21 +59,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '135'
+    - pages: '135'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '232'
+    - pages: '232'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

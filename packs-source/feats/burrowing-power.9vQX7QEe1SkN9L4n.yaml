@@ -1,0 +1,42 @@
+_id: 9vQX7QEe1SkN9L4n
+_key: '!items!9vQX7QEe1SkN9L4n'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Burrowing_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Burrowing Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>Your powers sometimes bypass barriers.</em></p>
+      <p><strong>Prerequisite:</strong> Spellcraft 8 ranks.
+      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can attempt to manifest your powers against targets that are sheltered behind a wall or force effect. Your power briefly skips through the Astral Plane to bypass the barrier.
+      </p>
+      <p>If a power requires line of sight (which includes most powers that affect a target or targets instead of an area), you cannot manifest it as a burrowing power unless you can somehow see the target, such as with clairvoyant sense. Using this feat increases the power point cost of the power by 4. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: 42–43
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '49'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '95'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

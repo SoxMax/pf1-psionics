@@ -1,7 +1,7 @@
 _id: v5CBh1KoJ60MiTiP
 _key: '!items!v5CBh1KoJ60MiTiP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Push
@@ -10,7 +10,8 @@ img: icons/magic/fire/explosion-flame-lightning-strike.webp
 name: Energy Push
 system:
   actions:
-    - _id: UtoO73t6azmN3FGy
+    ElecPush001:
+      _id: ElecPush001
       ability:
         critMult: 2
         critRange: 20
@@ -19,67 +20,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AugColdPush001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        dXUOG2iLOd3Vmggc:
+          _id: dXUOG2iLOd3Vmggc
+          modifiers:
+            4itvkvTXI2fBOlEq:
+              _id: 4itvkvTXI2fBOlEq
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (2+@augments.damage)d6+(2+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A blast of this energy type deals +1 point of damage per die (damage
-        from impact remains at 2d6 points). The saving throw to reduce damage
-        from a cold push is a Fortitude save instead of a Reflex save.</p>
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      save:
-        dc: '@augments.damage'
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: Ray
-    - _id: ElecPush001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecPush001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (2+@augments.damage)d6
@@ -91,6 +44,15 @@ system:
         overcoming power resistance.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            dXUOG2iLOd3Vmggc:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -99,15 +61,20 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: 2 + @augments.damage
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: Ray
-    - _id: FirePush001
+    FirePush001:
+      _id: FirePush001
       ability:
         critMult: 2
         critRange: 20
@@ -116,20 +83,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AugFirePush001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        pP8LPI9qh4bVXPif:
+          _id: pP8LPI9qh4bVXPif
+          modifiers:
+            yg6xGJ8G82bpZkug:
+              _id: yg6xGJ8G82bpZkug
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (2+@augments.damage)d6+(2+@augments.damage)
@@ -140,20 +106,34 @@ system:
         from impact remains at 2d6 points).</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            pP8LPI9qh4bVXPif:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: '@augments.damage'
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: Ray
-    - _id: SonicPush001
+    SonicPush001:
+      _id: SonicPush001
       ability:
         critMult: 2
         critRange: 20
@@ -162,20 +142,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AugSonicPush001
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        QuWFXvYphO6tDOI8:
+          _id: QuWFXvYphO6tDOI8
+          modifiers:
+            S0nqxW9xvLQVc1JS:
+              _id: S0nqxW9xvLQVc1JS
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (2+@augments.damage)d6-(2+@augments.damage)
@@ -186,6 +165,15 @@ system:
         from impact remains at 2d6 points) and ignores an object's hardness.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            QuWFXvYphO6tDOI8:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -194,12 +182,76 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: '@augments.damage'
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
+      target:
+        value: Ray
+    UtoO73t6azmN3FGy:
+      _id: UtoO73t6azmN3FGy
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      conditionals:
+        Q7cLSyRNKadZm0Ol:
+          _id: Q7cLSyRNKadZm0Ol
+          modifiers:
+            TdlFcmH8EEIVEZab:
+              _id: TdlFcmH8EEIVEZab
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (2+@augments.damage)d6+(2+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A blast of this energy type deals +1 point of damage per die (damage
+        from impact remains at 2d6 points). The saving throw to reduce damage
+        from a cold push is a Fortitude save instead of a Reflex save.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Q7cLSyRNKadZm0Ol:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
+      save:
+        dc: '@augments.damage'
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
       target:
         value: Ray
   description:
@@ -248,7 +300,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: true
@@ -256,12 +308,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -271,21 +317,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '106'
+    - pages: '106'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 195–196
+    - pages: 195–196
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

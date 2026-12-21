@@ -1,30 +1,41 @@
 _id: 7oxki3RxgOUrE5xm
 _key: '!items!7oxki3RxgOUrE5xm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/modfiy-luck-fortune-gray.webp
 name: Second Chance
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
-      text: 'May reroll one attack roll, saving throw, ability check, or skill check once during buff duration; +[[0 + @item.dFlags.augmentBonus]] insight bonus on the reroll (Second Chance)'
+    A9EJ397z:
+      target: attack
+      text: >-
+        Once: may reroll this roll and must take the new result, with a +[[0 +
+        @item.dFlags.augmentBonus]] insight bonus (Second Chance)
+    ScChChk1:
+      target: allChecks
+      text: >-
+        Once: may reroll this roll and must take the new result, with a +[[0 +
+        @item.dFlags.augmentBonus]] insight bonus (Second Chance)
+    ScChSav1:
+      target: allSavingThrows
+      text: >-
+        Once: may reroll this roll and must take the new result, with a +[[0 +
+        @item.dFlags.augmentBonus]] insight bonus (Second Chance)
+    ScChSkl1:
+      target: skills
+      text: >-
+        Once: may reroll this roll and must take the new result, with a +[[0 +
+        @item.dFlags.augmentBonus]] insight bonus (Second Chance)
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.QZaCPcrg1SVRpBh4]{Second Chance}</p>
-      <p>Once during the buff duration, you may reroll one attack roll, one saving throw, one ability check, or one skill check. You must take the result of the reroll, even if it is worse than the original roll. +[[0 + @item.dFlags.augmentBonus]] insight bonus on the reroll.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.QZaCPcrg1SVRpBh4]{Second
+      Chance}</p> <p>Once during the buff duration, you may reroll one attack
+      roll, one saving throw, one ability check, or one skill check. You must
+      take the result of the reroll, even if it is worse than the original roll.
+      +[[0 + @item.dFlags.augmentBonus]] insight bonus on the reroll.</p>
   duration:
     end: turnStart
     units: round

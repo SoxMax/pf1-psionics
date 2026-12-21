@@ -1,7 +1,7 @@
 _id: H3nTS3ADvNgmVAQo
 _key: '!items!H3nTS3ADvNgmVAQo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dead_Hand
@@ -10,7 +10,8 @@ img: icons/magic/death/hand-withered-gray.webp
 name: Dead Hand
 system:
   actions:
-    - _id: XlxrlVm6z7pV0Jnm
+    XlxrlVm6z7pV0Jnm:
+      _id: XlxrlVm6z7pV0Jnm
       ability:
         critMult: 2
         critRange: 20
@@ -19,23 +20,33 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Lf5TnKrQvW2xDm8C
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest on one additional hand (yours or willing target): if both hands ethereal, you can wield normally (ethereally)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Lf5TnKrQvW2xDm8C:
+          _id: Lf5TnKrQvW2xDm8C
+          modifiers:
+            GLgHO3lRLCHkisEh:
+              _id: GLgHO3lRLCHkisEh
+              formula: 3 * @augments.secondHand
+              target: charges
           name: Second Hand
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Lf5TnKrQvW2xDm8C:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest on one additional hand (yours or willing target): if
+                  both hands ethereal, you can wield normally (ethereally)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -49,6 +60,7 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: You
   description:
@@ -87,31 +99,24 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       marksman: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       wilder: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '27'
+    - pages: '27'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

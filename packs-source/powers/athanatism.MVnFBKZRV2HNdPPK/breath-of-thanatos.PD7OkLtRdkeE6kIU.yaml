@@ -1,7 +1,7 @@
 _id: PD7OkLtRdkeE6kIU
 _key: '!items!PD7OkLtRdkeE6kIU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Breath_of_Thanatos
@@ -10,7 +10,8 @@ img: icons/magic/death/skull-energy-light-purple.webp
 name: Breath of Thanatos
 system:
   actions:
-    - _id: ye03rv4yiTw0YYZF
+    ye03rv4yiTw0YYZF:
+      _id: ye03rv4yiTw0YYZF
       ability:
         critMult: 2
         critRange: 20
@@ -19,29 +20,30 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: ZQQYLLlLq1Mlg7Rd
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      areaTemplate:
+        size: '30'
+        type: cone
+      conditionals:
+        ZQQYLLlLq1Mlg7Rd:
+          _id: ZQQYLLlLq1Mlg7Rd
+          modifiers:
+            8EyydOTKjWYVuysF:
+              _id: 8EyydOTKjWYVuysF
+              formula: 2 * @augments.dc
+              target: charges
           name: DC
-          requiresFocus: false
-        - _id: ziLSDU32NGU9mfIB
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        ziLSDU32NGU9mfIB:
+          _id: ziLSDU32NGU9mfIB
+          modifiers:
+            bjVshJnlNDAhxOZn:
+              _id: bjVshJnlNDAhxOZn
+              formula: 4 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: if(@augments.damage, @cl)
@@ -50,9 +52,21 @@ system:
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '30'
-        type: cone
+      flags:
+        pf1-psionics:
+          augments:
+            ZQQYLLlLq1Mlg7Rd:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            ziLSDU32NGU9mfIB:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -65,6 +79,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: Cone-shaped burst
   description:
@@ -86,12 +101,6 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 1
@@ -102,13 +111,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '25'
+    - pages: '25'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

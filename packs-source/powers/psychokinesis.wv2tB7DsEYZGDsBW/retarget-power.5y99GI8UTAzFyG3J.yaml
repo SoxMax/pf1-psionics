@@ -1,7 +1,7 @@
 _id: 5y99GI8UTAzFyG3J
 _key: '!items!5y99GI8UTAzFyG3J'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Retarget_Power
@@ -10,7 +10,8 @@ img: icons/magic/light/beams-rays-orange-purple.webp
 name: Retarget Power
 system:
   actions:
-    - _id: Oj9Gq580D5siR2p2
+    Oj9Gq580D5siR2p2:
+      _id: Oj9Gq580D5siR2p2
       ability:
         critMult: 2
         critRange: 20
@@ -19,11 +20,29 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Ds6eF2jJ8mK5nO0p:
+          _id: Ds6eF2jJ8mK5nO0p
+          modifiers:
+            QT36JvvHUmooucCU:
+              _id: QT36JvvHUmooucCU
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       duration:
         units: spec
         value: Immediate
+      flags:
+        pf1-psionics:
+          augments:
+            Ds6eF2jJ8mK5nO0p:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,21 +50,12 @@ system:
       range:
         units: touch
         value: Close (25 ft. + 5 ft./level) and touch
-      augments:
-        - _id: Ds6eF2jJ8mK5nO0p
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: DC
-          requiresFocus: false
       save:
+        dc: 1 * @augments.dc
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature touched and one creature; see text
   description:
@@ -92,12 +102,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
@@ -108,17 +112,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

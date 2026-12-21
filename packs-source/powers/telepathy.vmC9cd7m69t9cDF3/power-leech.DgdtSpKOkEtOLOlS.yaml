@@ -1,7 +1,7 @@
 _id: DgdtSpKOkEtOLOlS
 _key: '!items!DgdtSpKOkEtOLOlS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Power_Leech
@@ -10,14 +10,19 @@ img: icons/magic/control/debuff-energy-snare-purple-pink.webp
 name: Power Leech
 system:
   actions:
-    - actionType: save
+    DRzDBGi5kyEawjmh:
+      _id: DRzDBGi5kyEawjmh
+      actionType: save
       activation:
         cost: 1
         type: standard
+        unchained:
+          cost: 2
+          type: action
       duration:
         concentration: true
-        units: conc
-        value: up to 1 round/level; see text
+        units: spec
+        value: concentration, up to 1 round/level; see text
       name: Use
       range:
         units: close
@@ -25,19 +30,32 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: Any living psionic creature
   description:
     instructions: ''
-    value: |-
-      <p>Your brow erupts with an arc of crackling dark energy that connects with your foe, draining it of 1d6 power points and adding 1 of those points to your reserve (unless that gain would cause you to exceed your maximum).
+    value: >-
+      <p>Your brow erupts with an arc of crackling dark energy that connects
+      with your foe, draining it of 1d6 power points and adding 1 of those
+      points to your reserve (unless that gain would cause you to exceed your
+      maximum).
+
       </p>
-      <p>The drain continues in each round you maintain concentration while the subject of the drain remains in range. If the subject is drained to 0 power points, this power ends.
+
+      <p>The drain continues in each round you maintain concentration while the
+      subject of the drain remains in range. If the subject is drained to 0
+      power points, this power ends.
+
       </p>
-      <p>Concentrating to maintain power leech is a full-round action (you can take no other actions aside from a 5-foot step) instead of a standard action.
+
+      <p>Concentrating to maintain power leech is a full-round action (you can
+      take no other actions aside from a 5-foot step) instead of a standard
+      action.
+
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -45,7 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -57,25 +74,23 @@ system:
   manifestTime:
     units: standard
     value: 1
-  manifester: ''
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-12-16'
-      pages: '133'
+    - pages: '133'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '229'
+    - pages: '229'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2015-04-30'
-      pages: '50'
+    - pages: '50'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   tags: []
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

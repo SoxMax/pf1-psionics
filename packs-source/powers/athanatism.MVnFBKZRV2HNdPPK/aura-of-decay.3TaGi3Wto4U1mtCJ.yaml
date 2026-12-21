@@ -1,7 +1,7 @@
 _id: 3TaGi3Wto4U1mtCJ
 _key: '!items!3TaGi3Wto4U1mtCJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Aura_of_Decay
@@ -10,54 +10,79 @@ img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Aura of Decay
 system:
   actions:
-    - _id: ZDAB02Ji5fu81bid
+    ZDAB02Ji5fu81bid:
+      _id: ZDAB02Ji5fu81bid
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: 40-ft. radius emanating from the touched object
-      augments:
-        - _id: Kp3mRwTnV8aJ2cXe
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: you and carried objects are immune to this manifestation'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Focus Immunity
-          requiresFocus: true
-        - _id: Yq7LdBsZkN5mWo19
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Rapid aging: failed save creatures take 1 Str/Dex/Con ability damage per hour in area'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Rapid Aging
-          requiresFocus: false
-        - _id: Hx4VcPmQjU6rAk83
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Non-magical object hardness reduced by 2 in area, and by 2 more per hour'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+      areaTemplate:
+        size: '40'
+        type: circle
+      conditionals:
+        Hx4VcPmQjU6rAk83:
+          _id: Hx4VcPmQjU6rAk83
+          modifiers:
+            1hTG3FZL6OmpzHsv:
+              _id: 1hTG3FZL6OmpzHsv
+              formula: 4 * @augments.corrode
+              target: charges
           name: Corrode
-          requiresFocus: false
+        Kp3mRwTnV8aJ2cXe:
+          _id: Kp3mRwTnV8aJ2cXe
+          modifiers:
+            eBWyd3rvTI9nQDte:
+              _id: eBWyd3rvTI9nQDte
+              formula: 0 * @augments.focusImmunity
+              target: charges
+          name: Focus Immunity
+        Yq7LdBsZkN5mWo19:
+          _id: Yq7LdBsZkN5mWo19
+          modifiers:
+            pRg1LgGMYuBecHe7:
+              _id: pRg1LgGMYuBecHe7
+              formula: 2 * @augments.rapidAging
+              target: charges
+          name: Rapid Aging
       duration:
         units: hour
         value: 2 * @cl
-      measureTemplate:
-        size: '40'
-        type: circle
+      flags:
+        pf1-psionics:
+          augments:
+            Hx4VcPmQjU6rAk83:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Non-magical object hardness reduced by 2 in area, and by 2
+                  more per hour
+              maxUses: 1
+              requiresFocus: false
+            Kp3mRwTnV8aJ2cXe:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: you and carried objects are immune to
+                  this manifestation
+              maxUses: 1
+              requiresFocus: true
+            Yq7LdBsZkN5mWo19:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Rapid aging: failed save creatures take 1 Str/Dex/Con ability
+                  damage per hour in area
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -71,6 +96,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: Object touched
   description:
@@ -108,12 +134,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -123,13 +143,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 22–23
+    - pages: 22–23
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

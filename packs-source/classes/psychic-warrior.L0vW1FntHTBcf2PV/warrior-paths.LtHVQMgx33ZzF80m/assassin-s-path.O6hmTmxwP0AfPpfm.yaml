@@ -1,0 +1,56 @@
+_id: O6hmTmxwP0AfPpfm
+_key: '!items!O6hmTmxwP0AfPpfm'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Assassin's Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>While others prefer to stand boldly in the face of danger, your
+      preferred weapon is stealth and silence. When you attack, your enemy is
+      bound to fall.</em></p>
+
+      <p><strong>Powers</strong>:
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.lk5k4I9hxCUckf8s]{distract}</em>,
+      choice of
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.Ujmjif24y8yGLX1g]{prevenom}</em>
+      or
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RyAOsFmIWgp16Byj]{prevenom
+      weapon}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Perception, Stealth</p>
+
+      <p><strong>Bonus class skill: </strong>Stealth</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +2 competence bonus on damage rolls. This bonus
+      increases by 1 every four psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, any time you strike
+      an enemy with a melee attack and there are no other enemies adjacent to
+      you, you can expend your psionic focus to deal an additional +2d6 damage.
+      For every five psychic warrior levels you gain thereafter, this damage
+      increases by +1d6. This damage is precision-based damage.</p>
+  sources:
+    - pages: '27'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '32'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: 55–56
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: assassinsPath
+  tags:
+    - Warrior Path
+type: feat

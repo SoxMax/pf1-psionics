@@ -1,25 +1,14 @@
 _id: CiyAO3Cchg9UjPot
 _key: '!items!CiyAO3Cchg9UjPot'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dancing_Shadow_Waltz
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Dancing Shadow Waltz
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your evasive combat style allows you to move through danger without
@@ -37,27 +26,23 @@ system:
 
       </p>
 
-      <p><br /></p>
-
-      <p><br /></p><ul><li>This feat is erroneously categorized as a style feat
-      in <em><a href="/wiki/Psionics_Augmented:_Soulknives_II" title="Psionics
-      Augmented: Soulknives II">Psionics Augmented: Soulknives II</a></em>,
-      which was fixed in <em><a href="/wiki/Psionics_Augmented:_Compilation_II"
-      title="Psionics Augmented: Compilation II">Psionics Augmented: Compilation
-      II</a></em>.</li></ul>
+      <ul><li>This feat is erroneously categorized as a style feat in <em><a
+      href="https://metzo.miraheze.org/wiki/Psionics_Augmented:_Soulknives_II">Psionics
+      Augmented: Soulknives II</a></em>, which was fixed in <em><a
+      href="https://metzo.miraheze.org/wiki/Psionics_Augmented:_Compilation_II">Psionics
+      Augmented: Compilation II</a></em>.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '4'
+    - pages: '4'
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: '39'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

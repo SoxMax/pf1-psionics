@@ -1,7 +1,7 @@
 _id: pNOR3KgUDcjERGLO
 _key: '!items!pNOR3KgUDcjERGLO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Genesis_(power)
@@ -10,79 +10,119 @@ img: icons/magic/symbols/star-rising-purple.webp
 name: Genesis
 system:
   actions:
-    - _id: 5eb5sSXFzLF0EWZg
+    5eb5sSXFzLF0EWZg:
+      _id: 5eb5sSXFzLF0EWZg
       actionType: other
       activation:
         cost: 2
         type: hour
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: hour
+      conditionals:
+        Bz3wPkG6nDxFm8hR:
+          _id: Bz3wPkG6nDxFm8hR
+          modifiers:
+            YDI2t8p80j74rICg:
+              _id: YDI2t8p80j74rICg
+              formula: 2 * @augments.expandedSize
+              target: charges
+          name: Expanded Size
+        Ep5vBjN8qKxTd6wS:
+          _id: Ep5vBjN8qKxTd6wS
+          modifiers:
+            dUcJJYxRxUue5VIC:
+              _id: dUcJJYxRxUue5VIC
+              formula: 2 * @augments.permanent
+              target: charges
+          name: Permanent
+        Fx4mNwT7pLkBs2vC:
+          _id: Fx4mNwT7pLkBs2vC
+          modifiers:
+            sU9dWgv5NLLGjd3k:
+              _id: sU9dWgv5NLLGjd3k
+              formula: 4 * @augments.planarTrait
+              target: charges
+          name: Planar Trait
+        Qh8rJcK5vXwMn3tD:
+          _id: Qh8rJcK5vXwMn3tD
+          modifiers:
+            zaJNYYhLbCPhqtSl:
+              _id: zaJNYYhLbCPhqtSl
+              formula: 6 * @augments.greaterPlanarTrait
+              target: charges
+          name: Greater Planar Trait
+        Tn9sLfH4wCzVk1mQ:
+          _id: Tn9sLfH4wCzVk1mQ
+          modifiers:
+            ds1gs7nA8fqmiXNB:
+              _id: ds1gs7nA8fqmiXNB
+              formula: 4 * @augments.grandSize
+              target: charges
+          name: Grand Size
       duration:
         units: day
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Bz3wPkG6nDxFm8hR:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Max size increases to 10 10-ft. cubes/level (double
+                  manifestation time required)
+              maxUses: 1
+              requiresFocus: false
+            Ep5vBjN8qKxTd6wS:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration becomes Permanent (requires 20,000 gp in
+                  specially-treated crystals)
+              maxUses: 1
+              requiresFocus: false
+            Fx4mNwT7pLkBs2vC:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Add or remove any planar trait (create demiplane); duration
+                  becomes Instantaneous
+              maxUses: 1
+              requiresFocus: false
+            Qh8rJcK5vXwMn3tD:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Add or remove any trait (create demiplane, greater); duration
+                  becomes Instantaneous
+              maxUses: 1
+              requiresFocus: false
+            Tn9sLfH4wCzVk1mQ:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Max size increases to 20 10-ft. cubes/level (quadruple
+                  manifestation time required)
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
-        value: 0; see text
-      augments:
-        - _id: Fx4mNwT7pLkBs2vC
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Add or remove any planar trait (create demiplane); duration becomes Instantaneous'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Planar Trait
-          requiresFocus: false
-        - _id: Qh8rJcK5vXwMn3tD
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Add or remove any trait (create demiplane, greater); duration becomes Instantaneous'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Greater Planar Trait
-          requiresFocus: false
-        - _id: Bz3wPkG6nDxFm8hR
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Max size increases to 10 10-ft. cubes/level (double manifestation time required)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Expanded Size
-          requiresFocus: false
-        - _id: Tn9sLfH4wCzVk1mQ
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Max size increases to 20 10-ft. cubes/level (quadruple manifestation time required)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Grand Size
-          requiresFocus: false
-        - _id: Ep5vBjN8qKxTd6wS
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration becomes Permanent (requires 20,000 gp in specially-treated crystals)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Permanent
-          requiresFocus: false
-      notes:
-        footer: []
+        units: spec
+        value: 0 ft.; see text
       save:
         description: None
+      sort: 0
       target:
         value: Extradimensional demiplane, up to three 10-ft. cubes/level (S)
   description:
@@ -172,12 +212,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 6
@@ -185,23 +219,22 @@ system:
   manifestTime:
     units: hour
     value: 2
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 116–117
+    - pages: 116–117
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 207–208
+    - pages: 207–208
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '43'
+    - pages: '43'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

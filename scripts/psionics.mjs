@@ -1,36 +1,64 @@
-/**
- * PF1 Psionics Module Entry Point
- *
- * This file serves as the entry point for the module, loaded by module.json.
- * Each imported module registers its own hooks when loaded.
- *
- * @module psionics
- */
+import { MODULE_ID } from "./const.mjs";
+import { registerConfig } from "./config.mjs";
+import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessageConfigure, onChatMessageContextOptions } from "./models/power-model.mjs";
+import { defineManifesterModel } from "./models/manifester-model.mjs";
+import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
+import { registerPowerSheet } from "./sheets/power-sheet.mjs";
+import { registerActorPsionicsTab } from "./sheets/actor-psionics-tab.mjs";
+import { registerActorPsionics } from "./actor/psionics-actor.mjs";
+import { registerActionUseHooks } from "./action/action-use.mjs";
+import { registerActionDialogHooks, preloadActionDialogTemplates } from "./action/action-dialog.mjs";
+import { registerActionSheetHooks, preloadActionSheetTemplates } from "./action/action-sheet.mjs";
+import { registerPsionicBrowser } from "./browser/psionic-browser.mjs";
+import { registerEnrichers } from "./enrichers.mjs";
+import { registerSkillsPack } from "./skills.mjs";
+import * as api from "./api.mjs";
 
-// Core lifecycle hooks
-import "./hooks/setup.mjs";
-import "./hooks/init.mjs";
-import "./hooks/i18n.mjs";
-import "./hooks/ready.mjs";
-import "./hooks/rolls.mjs";
-import "./hooks/compendium-directory.mjs";
+// Registered at top level: PF1 fires `pf1.register.scriptCalls` during its own
+// init (before this module's init hook), but all scripts are loaded by then.
+// Hook id uses the registry class name (`this.name`), i.e. "ScriptCalls".
+Hooks.on(/** @type {any} */ ("pf1.register.ScriptCalls"), (/** @type {any} */ registry) => {
+  for (const category of ["use", "postUse"]) {
+    registry.get(category)?.itemTypes.add(`${MODULE_ID}.power`);
+  }
+});
 
-// Document hooks & libWrapper injections
-import "./documents/actor/actor-pf.mjs";
-import "./documents/item/item.mjs";
-import "./documents/action/action.mjs";
-import "./documents/action/action-use.mjs";
-import "./documents/action/attack-dialog.mjs";
+Hooks.once("init", () => {
+  console.log(`${MODULE_ID} | 1.0 loaded`);
 
-// Application render hooks & libWrapper injections
-import "./applications/actor/actor-sheet.mjs";
-import "./applications/item/item-sheet.mjs";
-import "./applications/item/action-sheet.mjs";
+  registerConfig();
+  registerActorPsionics();
 
-// Quench test registration (if available)
-// Quench test registration (optional)
-if (game?.modules?.get("fvtt-quench")?.active) {
-  import("../test/quench/index.mjs").catch((err) => {
-    console.warn("pf1-psionics | Quench tests not loaded:", err);
-  });
-}
+  const PowerModel = definePowerModel();
+  registerPowerDC();
+  Hooks.on(/** @type {any} */ ("pf1.action.message.configure"), onActionMessageConfigure);
+  Hooks.on(/** @type {any} */ ("getChatMessageContextOptions"), onChatMessageContextOptions);
+  registerActionUseHooks();
+  registerActionDialogHooks();
+  registerActionSheetHooks();
+  registerEnrichers();
+  // PF1's synchronous `renderCachedTemplate` (power header, augment counter) reads these from
+  // Handlebars' cache; they load in the background during init, long before any use or chat card.
+  Promise.all([preloadPowerTemplates(), preloadActionDialogTemplates(), preloadActionSheetTemplates()])
+    .catch((err) => console.error(`${MODULE_ID} | Failed to preload templates`, err));
+  /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
+
+  const ManifesterModel = defineManifesterModel();
+  /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.manifester`] = ManifesterModel;
+
+  registerManifesterSheet();
+  registerPowerSheet();
+  registerActorPsionicsTab();
+  registerPsionicBrowser();
+  registerSkillsPack();
+
+  const module = /** @type {any} */ (game.modules.get(MODULE_ID));
+  module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };
+
+  // Quench test registration (only when Quench is installed and active)
+  if (game.modules.get("quench")?.active) {
+    import("../test/quench/index.mjs").catch((err) => {
+      console.warn(`${MODULE_ID} | Quench tests not loaded:`, err);
+    });
+  }
+});

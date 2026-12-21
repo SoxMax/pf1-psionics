@@ -1,33 +1,23 @@
 _id: Dip0HNpM5mBJaP56
 _key: '!items!Dip0HNpM5mBJaP56'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Words_of_Salvation
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Words of Salvation
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your false judgments bring real hope and the promise of a better
       future.</em></p>
 
       <p><strong>Prerequisites:</strong>@UUID[Compendium.pf1-psionics.feats.Item.vhV4Axp2vdQsMbcz]{Divine
-      Judgment}, <a href="/wiki/Athanatism_(Psion_Discipline)" title="Athanatism
-      (Psion Discipline)">conduit</a> level 5th.
+      Judgment}, <a
+      href="https://metzo.miraheze.org/wiki/Athanatism_(Psion_Discipline)">conduit</a>
+      level 5th.
 
       </p>
 
@@ -44,21 +34,19 @@ system:
 
       </p>
 
-      <p><strong>Special:</strong> You may not use both <a
-      href="/wiki/Condemning_Glare" title="Condemning Glare">Condemning
-      Glare</a> and Words of Salvation on the same target within a 24-hour
-      period.
+      <p><strong>Special:</strong> You may not use both
+      @UUID[Compendium.pf1-psionics.feats.Item.wVr8USfYjNMSFKTS]{Condemning
+      Glare} and Words of Salvation on the same target within a 24-hour period.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   subType: feat
   summons: false

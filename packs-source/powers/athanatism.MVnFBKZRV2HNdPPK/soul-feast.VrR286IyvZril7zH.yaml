@@ -1,7 +1,7 @@
 _id: VrR286IyvZril7zH
 _key: '!items!VrR286IyvZril7zH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Soul_Feast_(power)
@@ -10,41 +10,59 @@ img: icons/magic/death/mouth-bite-fangs-vampire.webp
 name: Soul Feast
 system:
   actions:
-    - _id: ollbQjMbFQ7dX22p
+    ollbQjMbFQ7dX22p:
+      _id: ollbQjMbFQ7dX22p
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Qt2YyPaAbF5hKu9O
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Share feast with one adjacent ally: they gain temp HP = target''s HD (vanish at end of day)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Qt2YyPaAbF5hKu9O:
+          _id: Qt2YyPaAbF5hKu9O
+          modifiers:
+            Kji2EQ5mOe0Do2Zt:
+              _id: Kji2EQ5mOe0Do2Zt
+              formula: 2 * @augments.shareFeast
+              target: charges
           name: Share Feast
-          requiresFocus: false
-        - _id: Ru3ZzQbBcG6iLv1P
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'While you have soul points, gain bonus on saves vs. negative energy/death effects/energy drain = target''s Cha modifier'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Ru3ZzQbBcG6iLv1P:
+          _id: Ru3ZzQbBcG6iLv1P
+          modifiers:
+            5buR6qHP52fWw20I:
+              _id: 5buR6qHP52fWw20I
+              formula: 2 * @augments.saveBonus
+              target: charges
           name: Save Bonus
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Qt2YyPaAbF5hKu9O:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Share feast with one adjacent ally: they gain temp HP =
+                  target's HD (vanish at end of day)
+              maxUses: 1
+              requiresFocus: false
+            Ru3ZzQbBcG6iLv1P:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  While you have soul points, gain bonus on saves vs. negative
+                  energy/death effects/energy drain = target's Cha modifier
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Soul Feast;level=@cl]'
+          - '@Apply[Soul Feast;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -53,6 +71,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One corpse
   description:
@@ -97,12 +116,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 5
@@ -112,13 +125,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '42'
+    - pages: '42'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

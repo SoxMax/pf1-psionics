@@ -1,0 +1,58 @@
+_id: 2wZkOueAdpPmFUbV
+_key: '!items!2wZkOueAdpPmFUbV'
+_stats:
+  coreVersion: '14.371'
+folder: DkwZG3TsSznPpQ4C
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Sovereign (Tenets of Dominance)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p><i>A highlord who follows the tenets of dominance is known as a
+      sovereign. A sovereign focuses on subjugating their foes in direct combat.
+      Sovereigns exploit the mental connection they establish with their enemies
+      to crush them utterly, and draw on the power of their collective to
+      empower themselves.</i></p><p><b>Tenet Power: </b>At 1st level, a
+      sovereign gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.iRREZDthgeJGD05k]{omnipresence}
+      </i>as a bonus power known.</p><p><b>Lifeblood Scourge (Su): </b>A
+      sovereign's lifeblood resonance empowers his own attacks against those
+      under his rule. The first time in each round the sovereign hits a creature
+      in his collective with a weapon attack from within 30 feet of his target,
+      that creature takes his lifeblood resonance damage in addition to the
+      attack. At 8th level, the sovereign can apply this extra damage to up to
+      two attacks each round. At 15th level, the sovereign can apply this damage
+      to up to three attacks each round.</p><p><b>Conscripting Strike (Su):
+      </b>By engaging his enemies in direct combat, the sovereign can overwhelm
+      the minds of his foes with the force of his personality and force them
+      into his collective. When the sovereign makes a weapon attack from within
+      30 feet of his target, he can choose to add his Charisma modifier (minimum
+      1) to his attack roll. If he does so, he strikes the target's mind,
+      dealing damage equal to his lifeblood resonance damage with no additional
+      bonuses (instead of his weapon's damage), and attempts to force them into
+      his collective.</p><p><b>First Command (Su): </b>A sovereign gains damage
+      distribution as his decree at 1st level.</p><p><b>Talents (Su): </b>A
+      sovereign gains
+      @UUID[Compendium.pf1-psionics.powers.Item.Niw6EwlvCoczvwEC]{vim} as a
+      psionic talent at 1st level.</p><p><b>Affinity for Dominance (Su):
+      </b>Starting at 2nd level, a sovereign gains a bonus on Intimidate checks
+      equal to 1/2 his class level. When the sovereign successfully uses
+      Intimidate to influence the attitude of a creature in his collective, that
+      creature will remain friendly towards the highlord for as long as they
+      remain in the collective, and can be influenced to take actions that may
+      endanger them.</p><p><b>Siphon Strength (Su): </b>A sovereign that
+      successfully siphons a member of the collective gains a bonus on attack
+      and damage rolls equal to 1 + 1/4 of the power points he used on the
+      power, until the end of his next turn.</p>
+  sources:
+    - pages: 9–10
+      publisher: Dreamscarred Press
+      release: '2017-08-28'
+      title: 'Psionics Augmented: Highlord'
+  subType: classFeat
+  tag: sovereignTenetsOfDominance
+type: feat

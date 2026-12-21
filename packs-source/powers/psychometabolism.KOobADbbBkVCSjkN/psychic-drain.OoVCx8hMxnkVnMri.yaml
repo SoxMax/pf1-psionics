@@ -1,7 +1,7 @@
 _id: OoVCx8hMxnkVnMri
 _key: '!items!OoVCx8hMxnkVnMri'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychic_Drain
@@ -10,7 +10,8 @@ img: icons/skills/wounds/anatomy-organ-brain-pink-red.webp
 name: Psychic Drain
 system:
   actions:
-    - _id: 2ltlETo5p2yguMFT
+    2ltlETo5p2yguMFT:
+      _id: 2ltlETo5p2yguMFT
       ability:
         critMult: 2
         critRange: 20
@@ -19,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: inst
       name: Use
@@ -34,6 +35,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: Creature touched
   description:
@@ -69,36 +71,29 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       vitalist: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '137'
+    - pages: '137'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '234'
+    - pages: '234'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '52'
+    - pages: '52'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

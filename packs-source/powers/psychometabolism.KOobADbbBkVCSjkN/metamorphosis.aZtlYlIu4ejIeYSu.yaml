@@ -1,7 +1,7 @@
 _id: aZtlYlIu4ejIeYSu
 _key: '!items!aZtlYlIu4ejIeYSu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Metamorphosis
@@ -10,7 +10,8 @@ img: icons/magic/nature/elemental-plant-humanoid.webp
 name: Metamorphosis
 system:
   actions:
-    - _id: JZbacynfWF3V68fG
+    JZbacynfWF3V68fG:
+      _id: JZbacynfWF3V68fG
       ability:
         critMult: 2
         critRange: 20
@@ -19,45 +20,64 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Ly1uUnA4hQ9eEo6x:
+          _id: Ly1uUnA4hQ9eEo6x
+          modifiers:
+            t0c4kw4PNhqXwIcx:
+              _id: t0c4kw4PNhqXwIcx
+              formula: 4 * @augments.menuB
+              target: charges
+          name: Menu B
+        Mz2vVoB5iR0fFp7y:
+          _id: Mz2vVoB5iR0fFp7y
+          modifiers:
+            FFXcZ6EfNajfpmvb:
+              _id: FFXcZ6EfNajfpmvb
+              formula: 2 * @augments.menuA
+              target: charges
+          name: Menu A
       damage:
         parts: []
-      augments:
-        - _id: Ly1uUnA4hQ9eEo6x
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 choice from Enhancement Menu B and +1 choice from Abilities Menu B per augment (no duplicates)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
-          name: Menu B
-          requiresFocus: false
-        - _id: Mz2vVoB5iR0fFp7y
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 choice from Enhancement Menu A and +1 choice from Abilities Menu A (minor metamorphosis) per augment (no duplicates)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
-          name: Menu A
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ly1uUnA4hQ9eEo6x:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 choice from Enhancement Menu B and +1 choice from Abilities
+                  Menu B per augment (no duplicates)
+              maxUses: null
+              requiresFocus: false
+            Mz2vVoB5iR0fFp7y:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 choice from Enhancement Menu A and +1 choice from Abilities
+                  Menu A (minor metamorphosis) per augment (no duplicates)
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Metamorphosis;level=@cl;dFlags.menuB=@augments.menuB;dFlags.menuA=@augments.menuA]'
+          - >-
+            @Apply[Metamorphosis;level=@cl;dFlags.menuB=@augments.menuB;dFlags.menuA=@augments.menuA]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
+      sort: 0
       target:
         value: You
   description:
@@ -119,12 +139,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 3
@@ -134,21 +148,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '124'
+    - pages: '124'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 219–220
+    - pages: 219–220
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '47'
+    - pages: '47'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: Qxr1mGKwss4TFMn1
 _key: '!items!Qxr1mGKwss4TFMn1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Adaptation,_Specified
@@ -10,32 +10,48 @@ img: icons/magic/control/silhouette-aura-energy.webp
 name: Energy Adaptation, Specified
 system:
   actions:
-    - _id: RnZK4e3qzcSO0f4u
+    RnZK4e3qzcSO0f4u:
+      _id: RnZK4e3qzcSO0f4u
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Kx4tTmY2gP7dDn3w
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Kx4tTmY2gP7dDn3w:
+          _id: Kx4tTmY2gP7dDn3w
+          modifiers:
+            HXcQ3fU0zawjTOzQ:
+              _id: HXcQ3fU0zawjTOzQ
+              formula: 4 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
+      duration:
+        units: minute
+        value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Kx4tTmY2gP7dDn3w:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Energy Adaptation, Specified;level=@cl]'
+          - '@Apply[Energy Adaptation, Specified;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: personal
+        value: Personal
+      sort: 0
   description:
     value: >-
       <p>As @UUID[Compendium.pf1-psionics.powers.Item.B1T1tEAotwMAmZOw]{Energy
@@ -60,7 +76,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychometabolism
   display:
     auditory: false
@@ -68,20 +84,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 3
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       vitalist: 2
       wilder: 2
@@ -89,21 +99,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '103'
+    - pages: '103'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '193'
+    - pages: '193'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 38–39
+    - pages: 38–39
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

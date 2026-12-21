@@ -1,7 +1,7 @@
 _id: HVNoLekG6bnW2gD5
 _key: '!items!HVNoLekG6bnW2gD5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Grapnel,_Syonique's
@@ -10,7 +10,8 @@ img: icons/magic/nature/root-vine-coiled-crook.webp
 name: Ectoplasmic Grapnel, Syonique's
 system:
   actions:
-    - _id: he8rQDtlB7i6vDCI
+    he8rQDtlB7i6vDCI:
+      _id: he8rQDtlB7i6vDCI
       ability:
         critMult: 2
         critRange: 20
@@ -19,84 +20,125 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Aw9sJkH3vQzDm6tP:
+          _id: Aw9sJkH3vQzDm6tP
+          modifiers:
+            VBHYcqMtH8Vhkper:
+              _id: VBHYcqMtH8Vhkper
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
+        Hg7vKrM2nWtBp5xQ:
+          _id: Hg7vKrM2nWtBp5xQ
+          modifiers:
+            sDhTV1036ICI4244:
+              _id: sDhTV1036ICI4244
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
+        Kf2rNxT5mLpBv8wC:
+          _id: Kf2rNxT5mLpBv8wC
+          modifiers:
+            86q13MmorJJ6qj6S:
+              _id: 86q13MmorJJ6qj6S
+              formula: 2 * @augments.duration
+              target: charges
+          name: Duration
+        Rp3tJwK8dBzNs5vE:
+          _id: Rp3tJwK8dBzNs5vE
+          modifiers:
+            br8nbmv0Me1gPqfs:
+              _id: br8nbmv0Me1gPqfs
+              formula: 4 * @augments.move
+              target: charges
+          name: Move
+        Ub6nFqL2kCyTx9mW:
+          _id: Ub6nFqL2kCyTx9mW
+          modifiers:
+            CdMUlWpWqIwtPJk3:
+              _id: CdMUlWpWqIwtPJk3
+              formula: 4 * @augments.drag
+              target: charges
+          name: Drag
+        Vd4pMcG7nXwRf1hS:
+          _id: Vd4pMcG7nXwRf1hS
+          modifiers:
+            pOWi81PC45T6kDkm:
+              _id: pOWi81PC45T6kDkm
+              formula: 4 * @augments.retract
+              target: charges
+          name: Retract
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Aw9sJkH3vQzDm6tP:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Range increases to Medium (100 ft. + 10 ft./level)
+              maxUses: 1
+              requiresFocus: false
+            Hg7vKrM2nWtBp5xQ:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.amplify]] bonus on CMB and Climb checks made for
+                  this power
+              maxUses: null
+              requiresFocus: false
+            Kf2rNxT5mLpBv8wC:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration extends to 1 round/level; cord persists (hardness 10,
+                  5 hp, Str DC 26 to burst)
+              maxUses: 1
+              requiresFocus: false
+            Rp3tJwK8dBzNs5vE:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Manifest as a move action
+              maxUses: 1
+              requiresFocus: false
+            Ub6nFqL2kCyTx9mW:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can drag creatures [[@augments.drag]] size category larger;
+                  cord hardness [[10+2*@augments.drag]], hp
+                  [[5+10*@augments.drag]], break DC [[26+2*@augments.drag]]
+              maxUses: null
+              requiresFocus: false
+            Vd4pMcG7nXwRf1hS:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Cord retracts full length instantly; successful CMB pulls
+                  target adjacent
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
-      augments:
-        - _id: Kf2rNxT5mLpBv8wC
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration extends to 1 round/level; cord persists (hardness 10, 5 hp, Str DC 26
-              to burst)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Duration
-          requiresFocus: false
-        - _id: Aw9sJkH3vQzDm6tP
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range increases to Medium (100 ft. + 10 ft./level)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Range
-          requiresFocus: false
-        - _id: Vd4pMcG7nXwRf1hS
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Cord retracts full length instantly; successful CMB pulls target adjacent'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Retract
-          requiresFocus: false
-        - _id: Ub6nFqL2kCyTx9mW
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can drag creatures [[@augments.drag]] size category larger; cord hardness
-              [[10+2*@augments.drag]], hp [[5+10*@augments.drag]], break DC [[26+2*@augments.drag]]'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Drag
-          requiresFocus: false
-        - _id: Rp3tJwK8dBzNs5vE
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest as a move action'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Move
-          requiresFocus: false
-        - _id: Hg7vKrM2nWtBp5xQ
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] bonus on CMB and Climb checks made for this power'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: One creature, object, or structure
   description:
@@ -223,46 +265,39 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
       empath: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       tactician: 3
       thug: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 34–36
+    - pages: 34–36
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2010-01-01'
-      pages: 27–28
+    - pages: 27–28
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 158–159
+    - pages: 158–159
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 189–190
+    - pages: 189–190
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

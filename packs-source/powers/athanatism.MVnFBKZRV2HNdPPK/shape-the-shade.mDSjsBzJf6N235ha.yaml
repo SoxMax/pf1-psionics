@@ -1,7 +1,7 @@
 _id: mDSjsBzJf6N235ha
 _key: '!items!mDSjsBzJf6N235ha'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shape_the_Shade
@@ -10,49 +10,72 @@ img: icons/magic/unholy/silhouette-robe-evil-power.webp
 name: Shape the Shade
 system:
   actions:
-    - _id: 10yICHZtGR5IF2VN
+    10yICHZtGR5IF2VN:
+      _id: 10yICHZtGR5IF2VN
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Mp7UuLwWyB1dGr5K
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Apply 2 points worth of eidolon evolutions to the target while this power is active'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Evolutions
-          requiresFocus: false
-        - _id: Nq8VvMxXzC2eHs6L
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target a living creature (disguise must make them appear dead or as undead)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Mp7UuLwWyB1dGr5K:
+          _id: Mp7UuLwWyB1dGr5K
+          modifiers:
+            PpJaSWnM989xwfpf:
+              _id: PpJaSWnM989xwfpf
+              formula: 5 * @augments.evolutions
+              target: charges
+          name: Evolutions
+        Nq8VvMxXzC2eHs6L:
+          _id: Nq8VvMxXzC2eHs6L
+          modifiers:
+            iWtwFKNGhmWDceIw:
+              _id: iWtwFKNGhmWDceIw
+              formula: 2 * @augments.livingTarget
+              target: charges
           name: Living Target
-          requiresFocus: false
-        - _id: Or9WwNyYaD3fIt7M
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Make the target appear as a different creature type'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Or9WwNyYaD3fIt7M:
+          _id: Or9WwNyYaD3fIt7M
+          modifiers:
+            BAUcn6M9HooOn6uQ:
+              _id: BAUcn6M9HooOn6uQ
+              formula: 4 * @augments.differentType
+              target: charges
           name: Different Type
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Mp7UuLwWyB1dGr5K:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Apply 2 points worth of eidolon evolutions to the target while
+                  this power is active
+              maxUses: 1
+              requiresFocus: false
+            Nq8VvMxXzC2eHs6L:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target a living creature (disguise must make them appear dead
+                  or as undead)
+              maxUses: 1
+              requiresFocus: false
+            Or9WwNyYaD3fIt7M:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Make the target appear as a different creature type
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -64,6 +87,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One willing incorporeal creature touched
   description:
@@ -102,12 +126,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -118,13 +136,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 40–41
+    - pages: 40–41
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -12,7 +12,7 @@ Thank you for your interest in contributing to the pf1-psionics module! This doc
 
 ### Prerequisites
 
-- Node.js v18 or higher
+- Node.js v20 or higher
 - FoundryVTT with the Pathfinder 1e system installed
 - Basic understanding of JavaScript and YAML
 

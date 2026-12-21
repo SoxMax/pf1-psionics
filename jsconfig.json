@@ -1,17 +1,34 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["DOM", "ES2022"],
+    "module": "ES2022",
+    "lib": [
+      "DOM",
+      "ES2022"
+    ],
     "allowJs": true,
     "checkJs": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "strict": false,
     "skipLibCheck": true,
     "baseUrl": ".",
-    "types": ["fvtt-types", "@ethaks/fvtt-quench"],
-    "noEmit": true
+    "types": [
+      "fvtt-types",
+      "@ethaks/fvtt-quench"
+    ],
+    "noEmit": true,
+    "maxNodeModuleJsDepth": 0
   },
-  "include": ["scripts/**/*.mjs", "types/**/*.d.ts"],
-  "exclude": ["node_modules", "packs", "packs-source", "tools"]
+  "include": [
+    "scripts/**/*.mjs",
+    "test/quench/**/*.mjs",
+    "tools/convert/**/*.mjs",
+    "types/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "packs",
+    "packs-source"
+  ]
 }

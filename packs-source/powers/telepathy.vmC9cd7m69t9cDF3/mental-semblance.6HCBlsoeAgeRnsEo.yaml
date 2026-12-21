@@ -1,7 +1,7 @@
 _id: 6HCBlsoeAgeRnsEo
 _key: '!items!6HCBlsoeAgeRnsEo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Semblance
@@ -10,45 +10,57 @@ img: icons/magic/symbols/mask-metal-silver-white.webp
 name: Mental Semblance
 system:
   actions:
-    - _id: 6ZBzZjK8GD1pFrKE
+    6ZBzZjK8GD1pFrKE:
+      _id: 6ZBzZjK8GD1pFrKE
       ability:
         critMult: 2
         critRange: 20
       actionType: msak
       activation:
         cost: 1
-        type: fullRound
+        type: full
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
+      conditionals:
+        B9c0D1e2F3g4H5i6:
+          _id: B9c0D1e2F3g4H5i6
+          modifiers:
+            1i5lJTd2nArK2z7f:
+              _id: 1i5lJTd2nArK2z7f
+              formula: 2 * @augments.improvedDisguise
+              target: charges
+          name: Improved Disguise
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            B9c0D1e2F3g4H5i6:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +2 Bluff/Disguise bonus and +1 DC to disbelieve per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Mental
+            Semblance;level=@cl;dFlags.augmentBonus=@augments.improvedDisguise]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      notes:
-        footer:
-          - '@PsionicApply[Mental Semblance;level=@cl;dFlags.augmentBonus=@augments.improvedDisguise]'
       save:
         description: Will negates
         harmless: false
         type: will
-      augments:
-        - _id: B9c0D1e2F3g4H5i6
-          name: Improved Disguise
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+2 Bluff/Disguise bonus and +1 DC to disbelieve per 2 PP spent'
+      sort: 0
   description:
     value: >-
       <p>When manifesting this power, you are capable of duplicating the psionic
@@ -76,7 +88,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -84,12 +96,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -98,19 +104,18 @@ system:
       wilder: 2
   level: 2
   manifestTime:
-    units: fullRound
+    units: full
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2017-03-01'
       title: 'Psionics Augmented: Psychic Warrior'
-    - date: '2010-01-01'
-      pages: 77–78
+    - pages: 77–78
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

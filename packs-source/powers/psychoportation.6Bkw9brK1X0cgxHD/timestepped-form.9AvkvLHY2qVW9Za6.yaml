@@ -1,7 +1,7 @@
 _id: 9AvkvLHY2qVW9Za6
 _key: '!items!9AvkvLHY2qVW9Za6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Timestepped_Form
@@ -10,28 +10,39 @@ img: icons/magic/time/day-night-sunset-sunrise.webp
 name: Timestepped Form
 system:
   actions:
-    - _id: U3ZnkmoLyxYr3g2r
+    U3ZnkmoLyxYr3g2r:
+      _id: U3ZnkmoLyxYr3g2r
       actionType: other
       activation:
         cost: 1
         type: hour
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Pp2qQr3rRs4sSt5u
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'When recalled: all powers and effects active when time-stepped are restored as still active'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+          type: hour
+      conditionals:
+        Pp2qQr3rRs4sSt5u:
+          _id: Pp2qQr3rRs4sSt5u
+          modifiers:
+            lWbuUfUOBfpb9F6k:
+              _id: lWbuUfUOBfpb9F6k
+              formula: 2 * @augments.restoreEffects
+              target: charges
           name: Restore Effects
-          requiresFocus: false
       duration:
         units: hour
         value: '24'
+      flags:
+        pf1-psionics:
+          augments:
+            Pp2qQr3rRs4sSt5u:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  When recalled: all powers and effects active when time-stepped
+                  are restored as still active
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -41,6 +52,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -90,12 +102,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 9
@@ -104,13 +110,12 @@ system:
   manifestTime:
     units: hour
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

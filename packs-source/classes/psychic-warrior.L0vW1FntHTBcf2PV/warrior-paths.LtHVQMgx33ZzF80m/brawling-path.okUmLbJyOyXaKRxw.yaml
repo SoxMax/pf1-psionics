@@ -1,0 +1,52 @@
+_id: okUmLbJyOyXaKRxw
+_key: '!items!okUmLbJyOyXaKRxw'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Brawling Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You bring the combat right into the face of your enemy. Your powers
+      allow you to overpower enemies and bring them to bear, either to bring
+      justice to them, or to finish them when they are worn down.</em></p>
+
+      <p><strong>Powers</strong>:
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.pVIeBu98MhMpCngt]{grip of
+      iron}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.DDIuVDIvxv6wB3nJ]{hammer}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Autohypnosis, Escape Artist</p>
+
+      <p><strong>Bonus class skill: </strong>Escape Artist</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, each time you make a successful grapple check, you can deal
+      damage to that enemy equal to your Wisdom modifier.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, as a swift action
+      you can expend your psionic focus to cause an enemy you are grappling to
+      take 2d6 non-lethal damage. For every two psychic warrior levels you gain
+      thereafter, the damage increases by 1d6.</p>
+  sources:
+    - pages: '27'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '32'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '56'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: brawlingPath
+  tags:
+    - Warrior Path
+type: feat

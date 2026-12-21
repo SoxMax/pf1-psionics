@@ -1,7 +1,7 @@
 _id: rv8TSOiKBE0bPAeb
 _key: '!items!rv8TSOiKBE0bPAeb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Compelling_Voice,_Naija's
@@ -10,17 +10,39 @@ img: icons/magic/control/control-influence-rally-purple.webp
 name: Compelling Voice, Naija's
 system:
   actions:
-    - _id: N1oRloiFPSVIpDUW
+    N1oRloiFPSVIpDUW:
+      _id: N1oRloiFPSVIpDUW
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Q7r8S9t0U1v2W3x4:
+          _id: Q7r8S9t0U1v2W3x4
+          modifiers:
+            zbzRPFzGWXgrXBA7:
+              _id: zbzRPFzGWXgrXBA7
+              formula: 2 * @augments.targets
+              target: charges
+          name: Targets
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Q7r8S9t0U1v2W3x4:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 target and +1 DC per 2 PP spent; additional targets must be
+                  within 15 ft. of another target
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -33,19 +55,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: Q7r8S9t0U1v2W3x4
-          name: Targets
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 target and +1 DC per 2 PP spent; additional targets must be within 15 ft. of another target'
   description:
     value: >-
       <p>You tune your voice to the empathic vibrations of your target, making
@@ -77,8 +89,8 @@ system:
 
       </p>
   descriptors:
-    - language-dependent
-    - mind-affecting
+    - languageDependent
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -86,12 +98,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       telepath: 2
@@ -99,23 +105,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 86–87
+    - pages: 86–87
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '173'
+    - pages: '173'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '33'
+    - pages: '33'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

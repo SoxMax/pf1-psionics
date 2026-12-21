@@ -1,29 +1,25 @@
 {
   "id": "pf1-psionics",
   "title": "Psionics for PF1e",
-  "version": "0.9.3",
+  "version": "1.0.0",
   "relationships": {
     "systems": [
       {
         "id": "pf1",
         "type": "system",
         "compatibility": {
-          "minimum": "11",
-          "verified": "11.8"
+          "minimum": "12.0",
+          "verified": "12.0"
         }
       }
     ],
     "requires": [
-      {
-        "id": "lib-wrapper",
-        "type": "module",
-        "compatibility": {}
-      }
+      { "id": "lib-wrapper", "type": "module" }
     ]
   },
   "compatibility": {
-    "minimum": "13",
-    "verified": "13"
+    "minimum": "14.370",
+    "verified": "14"
   },
   "languages": [
     {
@@ -62,7 +58,8 @@
         "feats",
         "powers",
         "races",
-        "rules"
+        "rules",
+        "skills"
       ]
     }
   ],
@@ -143,6 +140,17 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "skills",
+      "label": "Psionic Skills",
+      "path": "packs/skills",
+      "type": "Item",
+      "system": "pf1",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "documentTypes": {
@@ -156,7 +164,8 @@
             "IMAGE"
           ]
         }
-      }
+      },
+      "manifester": {}
     }
   },
   "authors": [

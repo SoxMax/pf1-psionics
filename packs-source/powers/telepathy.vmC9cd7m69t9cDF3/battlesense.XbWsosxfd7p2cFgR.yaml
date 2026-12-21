@@ -1,7 +1,7 @@
 _id: XbWsosxfd7p2cFgR
 _key: '!items!XbWsosxfd7p2cFgR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Battlesense
@@ -10,52 +10,73 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Battlesense
 system:
   actions:
-    - _id: Fy9YSbBROT9DauHb
+    Fy9YSbBROT9DauHb:
+      _id: Fy9YSbBROT9DauHb
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        I9j0K1l2M3n4O5p6:
+          _id: I9j0K1l2M3n4O5p6
+          modifiers:
+            97WAvwCweNacEuHm:
+              _id: 97WAvwCweNacEuHm
+              formula: 2 * @augments.secondCollectiveBonus
+              target: charges
+          name: Second Collective Bonus
+        J0k1L2m3N4o5P6q7:
+          _id: J0k1L2m3N4o5P6q7
+          modifiers:
+            eC0v8yiS82jQ2dUc:
+              _id: eC0v8yiS82jQ2dUc
+              formula: 2 * @augments.treatAsCollective
+              target: charges
+          name: Treat as Collective
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            I9j0K1l2M3n4O5p6:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Choose a second special ability from the collective bonus list
+                  (may choose same again; stacks up to +5 attack/AC, +10 damage,
+                  +25 speed)
+              maxUses: 1
+              requiresFocus: false
+            J0k1L2m3N4o5P6q7:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Use power as if you had collective class feature; creatures
+                  linked via mindlink count as members if they consider you an
+                  ally
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - '@Apply[Battlesense;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
-        value: 30 feet (see text)
-      notes:
-        footer:
-          - '@PsionicApply[Battlesense;level=@cl]'
+        value: '30'
       save:
         description: None
+      sort: 0
       target:
         value: 1 willing creature/level
-      augments:
-        - _id: I9j0K1l2M3n4O5p6
-          name: Second Collective Bonus
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Choose a second special ability from the collective bonus list (may choose same again; stacks up to +5 attack/AC, +10 damage, +25 speed)'
-        - _id: J0k1L2m3N4o5P6q7
-          name: Treat as Collective
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Use power as if you had collective class feature; creatures linked via mindlink count as members if they consider you an ally'
   description:
     value: >-
       <p>You link the minds of your allies, dramatically improving their
@@ -88,7 +109,7 @@ system:
       Creatures that would not consider you an ally if not for the link do not
       count as willing members.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -96,12 +117,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
@@ -112,21 +127,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: 150–151
+    - pages: 150–151
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

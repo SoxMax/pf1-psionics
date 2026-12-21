@@ -1,0 +1,56 @@
+_id: K8sDVWeTuL3spu6Z
+_key: '!items!K8sDVWeTuL3spu6Z'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Insight
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.sjAquihypYf3dURG]{Clairsentience}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the recovered information and alter the waves abilities
+      of the clairsentience discipline.</p>
+
+      <p><strong>Insightful Steps (Su):</strong> Starting at 2nd level, as long
+      as you maintain focus, your insight allows you to know just where to step
+      to keep your footing, allowing you to ignore difficult terrain. You may
+      expend your psionic focus as an immediate action to grant this ability to
+      an ally within 30 ft. for a number of rounds equal to your Intelligence
+      modifier. Only one person, including you, can benefit from this ability at
+      a time. At 6th level and every four psion levels thereafter, one
+      additional creature may be affected by this ability at a time (2 at 6th, 3
+      at 10th, and so on).</p>
+
+      <p><strong>Alter Probability (Su):</strong> At 8th level, once per day as
+      an immediate action, you may expend your psionic focus to give an enemy
+      false insight, forcing one enemy within Medium range (100 ft. + 10
+      ft./level) to reroll a single dice roll. The target must take the worse of
+      the two rolls. Every two psion levels thereafter, this ability may be used
+      one additional time per day. A successful Will save negates this effect
+      (DC 10 + 1/2 class level + Int modifier).</p>
+  sources:
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2011-12-27'
+      title: 'Psionics Expanded: Pawns and Powers'
+    - pages: '75'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '272'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: insight
+  tags:
+    - Advanced Discipline
+    - Clairsentience
+type: feat

@@ -1,7 +1,7 @@
 _id: ZmpONTYcxofUjt3R
 _key: '!items!ZmpONTYcxofUjt3R'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Wall
@@ -10,7 +10,8 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Energy Wall
 system:
   actions:
-    - _id: Fpqj5dsa5eHDvmGB
+    ElecWall001:
+      _id: ElecWall001
       ability:
         critMult: 2
         critRange: 20
@@ -19,49 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      area: >-
-        An opaque sheet of energy up to 20 ft. long/level or a ring of energy
-        with a radius of up to 5 ft./2 levels; either form 20 ft. high
-      damage:
-        parts:
-          - formula: 2d6+2
-            types:
-              - cold
-      description: >-
-        <p>A sheet of this energy type deals +1 point of damage per die. The
-        saving throw to reduce damage from a cold wall is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        concentration: true
-        units: spec
-        value: Concentration + 1 round/ level
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: medium
-      save:
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-    - _id: ElecWall001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: >-
@@ -96,8 +56,10 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
-    - _id: FireWall001
+    FireWall001:
+      _id: FireWall001
       ability:
         critMult: 2
         critRange: 20
@@ -106,8 +68,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: >-
@@ -134,8 +96,10 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
-    - _id: SonicWall001
+    Fpqj5dsa5eHDvmGB:
+      _id: Fpqj5dsa5eHDvmGB
       ability:
         critMult: 2
         critRange: 20
@@ -144,8 +108,51 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      area: >-
+        An opaque sheet of energy up to 20 ft. long/level or a ring of energy
+        with a radius of up to 5 ft./2 levels; either form 20 ft. high
+      damage:
+        parts:
+          - formula: 2d6+2
+            types:
+              - cold
+      description: >-
+        <p>A sheet of this energy type deals +1 point of damage per die. The
+        saving throw to reduce damage from a cold wall is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        concentration: true
+        units: spec
+        value: Concentration + 1 round/ level
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: medium
+      save:
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
+    SonicWall001:
+      _id: SonicWall001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
       ammo:
         type: none
       area: >-
@@ -177,6 +184,7 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
   description:
     value: >-
@@ -222,7 +230,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: metacreativity
   display:
     auditory: true
@@ -230,12 +238,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -245,23 +247,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '108'
+    - pages: '108'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 197–198
+    - pages: 197–198
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '41'
+    - pages: '41'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

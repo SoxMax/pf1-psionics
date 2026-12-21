@@ -1,25 +1,20 @@
 _id: V1CagkWoRvEsPXhr
 _key: '!items!V1CagkWoRvEsPXhr'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psicrystal_Containment
 img: icons/commodities/gems/gem-faceted-diamond-blue.webp
 name: Psicrystal Containment
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+  changes:
+    foV1Cagk:
+      _id: foV1Cagk
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p>Your psicrystal has advanced enough that it can hold a
@@ -48,7 +43,7 @@ system:
 
       when you need to maintain psionic focus for an effect,
 
-      you can use your psicrysta’s psionic focus instead, as long
+      you can use your psicrystal’s psionic focus instead, as long
 
       as the crystal is within 5 feet of you. Psionically focusing
 
@@ -59,48 +54,16 @@ system:
       the time to focus the crystal.
 
       </p>
-
-      <p><br /></p>
-
-      <p>Your psicrystal’s presence grants you focus.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Psicrystal Containment.
-
-      </p>
-
-      <p><strong>Benefit:</strong> So long as your psicrystal is within 5 feet
-      of you, you are always treated as if you are maintaining psionic focus for
-      abilities powered by maintaining psionic focus. You may still only expend
-      your psionic focus if you are actually maintaining psionic focus. In
-      addition, you can expend a use of mythic power as a swift action to regain
-      both your own and your psicrystal’s psionic focus. 
-
-      </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

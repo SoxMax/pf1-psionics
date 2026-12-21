@@ -1,7 +1,7 @@
 _id: rqVbH1K6gjWvrVIX
 _key: '!items!rqVbH1K6gjWvrVIX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mindwipe
@@ -10,16 +10,51 @@ img: icons/magic/unholy/orb-stone-pink.webp
 name: Mindwipe
 system:
   actions:
-    - _id: K1hOY3DCxKIzlhtd
+    K1hOY3DCxKIzlhtd:
+      _id: K1hOY3DCxKIzlhtd
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        N1o2P3q4R5s6T7u8:
+          _id: N1o2P3q4R5s6T7u8
+          modifiers:
+            TIRf15WoMbcGHA7l:
+              _id: TIRf15WoMbcGHA7l
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
+        O2p3Q4r5S6t7U8v9:
+          _id: O2p3Q4r5S6t7U8v9
+          modifiers:
+            hsBFARg2EDDJ9bKf:
+              _id: hsBFARg2EDDJ9bKf
+              formula: 3 * @augments.additionalNegativeLevel
+              target: charges
+          name: Additional Negative Level
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            N1o2P3q4R5s6T7u8:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+            O2p3Q4r5S6t7U8v9:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - +1 negative level per 3 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,29 +67,9 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: N1o2P3q4R5s6T7u8
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 DC per 2 PP spent'
-        - _id: O2p3Q4r5S6t7U8v9
-          name: Additional Negative Level
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 negative level per 3 PP spent'
   description:
     value: >-
       <p>You partially wipe your victim's mind of past experiences, bestowing
@@ -78,7 +93,7 @@ system:
       spend, this power bestows an additional negative level on the
       subject.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -86,12 +101,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -104,21 +113,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 129–130
+    - pages: 129–130
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '225'
+    - pages: '225'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '49'
+    - pages: '49'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

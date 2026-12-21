@@ -1,39 +1,30 @@
-# Test Suite
+# Tests
 
-This directory contains tests for the pf1-psionics module using Vitest for unit/migration tests and Quench for in-Foundry integration tests.
+Two layers:
 
-**Status:** ✅ 45 Vitest tests passing  
-**Frameworks:** Vitest (unit/migrations) + Quench (integration)
+- **Vitest** (`test/unit/**`): pure logic that needs no Foundry globals, e.g. power point tables. `npm test`.
+- **Quench** (`test/quench/**`): integration tests run inside a live Foundry. Batches are registered from `test/quench/index.mjs` on `quenchReady` (keys `pf1-psionics.<area>`); `scripts/psionics.mjs` loads that file when the `quench` module is active.
 
-## Running Tests
+## Running Quench headless
 
 ```bash
-npm test              # Run all Vitest suites
-npm run test:watch    # Watch mode
-npm run test:ui       # Vitest UI
-npm run test:coverage # Coverage report
+npm run test:quench                    # all pf1-psionics.** batches
+npm run test:quench -- "pf1-psionics.smoke"
 ```
 
-Quench integration tests run inside Foundry; they are excluded from Vitest and load via `scripts/psionics.mjs` when Quench is enabled.
+`tools/run-quench.mjs` launches `/usr/bin/google-chrome` (via `playwright-core`), opens `http://localhost:30000/join`, joins as Gamemaster, runs `quench.runBatches(pattern)`, prints pass/fail counts, failure titles and messages, plus any browser console errors mentioning `pf1-psionics`. Exit code is non-zero on any failure, zero matched tests, or load error. Every run is a fresh page load, so module edits need no Foundry restart.
 
-## Test Structure
+Environment: `FOUNDRY_GM_PASSWORD` (default empty), `FOUNDRY_URL` (default `http://localhost:30000`), `CHROME_PATH`. Joining as Gamemaster may disconnect another Gamemaster session.
 
+Requirements: Foundry running with world `patfhinderdev` active, and the `quench` and `pf1-psionics` modules enabled.
+
+## Helpers
+
+`test/quench/helpers.mjs`: `createTestActor(data)`, `createOwnedItem(actor, data)`, `cleanupTestDocuments()`.
+
+## Other checks
+
+```bash
+npm run lint
+npm run typecheck   # tsc over JSDoc-annotated .mjs
 ```
-test/
-├── unit/                     # Vitest unit tests
-│   └── power-model.test.mjs
-├── migrations/               # Vitest migration-focused tests
-│   ├── power-model.test.mjs
-│   ├── v0.7.0.test.mjs
-│   ├── data-integrity.test.mjs
-│   └── error-recovery.test.mjs
-├── quench/                   # Foundry/Quench integration tests (run in Foundry only)
-│   ├── index.mjs
-│   └── power-model.test.mjs
-├── setup.mjs                 # Vitest global mocks
-└── vitest.config.js          # Vitest config
-```
-
-## Notes
-- Legacy custom runners and helpers (`test/runner.mjs`, `test/migrations/test-runner.mjs`, `test/migrations/test-helpers.mjs`) have been removed in favor of Vitest + `test/setup.mjs`.
-- Quench tests remain available for in-Foundry execution and are excluded from Vitest runs.

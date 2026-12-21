@@ -1,25 +1,14 @@
 _id: 7hhgkAuO8SaLEX30
 _key: '!items!7hhgkAuO8SaLEX30'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Divert_Perception
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Divert Perception
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your movement itself obscures your presence, allowing you to hide
@@ -50,14 +39,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: feat
   summons: false

@@ -1,7 +1,7 @@
 _id: h1tFs2yxLBglyDls
 _key: '!items!h1tFs2yxLBglyDls'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Trace_Psychoport
@@ -10,38 +10,48 @@ img: icons/magic/symbols/ring-circle-smoke-blue.webp
 name: Trace Psychoport
 system:
   actions:
-    - _id: lAq5PJXItpV6fesK
+    lAq5PJXItpV6fesK:
+      _id: lAq5PJXItpV6fesK
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Sr7mDpJxNwQvAk2b:
+          _id: Sr7mDpJxNwQvAk2b
+          modifiers:
+            t40rHb4QTqfVh4rl:
+              _id: t40rHb4QTqfVh4rl
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Sr7mDpJxNwQvAk2b:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Medium (100 ft. + 10 ft./level)'
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
-      augments:
-        - _id: Sr7mDpJxNwQvAk2b
-          name: Range
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Medium (100 ft. + 10 ft./level)'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: Spread with a radius of 25 ft. + 5 ft./2 levels, centered on you
   description:
@@ -72,38 +82,31 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 4
       psion: 4
-      sighted seeker: 4
+      sightedSeeker: 4
       voyager: 4
       wilder: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '152'
+    - pages: '152'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '253'
+    - pages: '253'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '58'
+    - pages: '58'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

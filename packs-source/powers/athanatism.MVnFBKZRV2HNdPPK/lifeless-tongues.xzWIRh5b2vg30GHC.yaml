@@ -1,7 +1,7 @@
 _id: xzWIRh5b2vg30GHC
 _key: '!items!xzWIRh5b2vg30GHC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Lifeless_Tongues
@@ -10,45 +10,59 @@ img: icons/magic/death/skull-humanoid-white-blue.webp
 name: Lifeless Tongues
 system:
   actions:
-    - _id: u28SLyBPdtzzNq3B
+    u28SLyBPdtzzNq3B:
+      _id: u28SLyBPdtzzNq3B
       actionType: spellsave
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Il4OpHrSvW7zDm1F
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Ask [[@augments.questions]] additional question(s)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+          cost: 10
+          type: minute
+      conditionals:
+        Il4OpHrSvW7zDm1F:
+          _id: Il4OpHrSvW7zDm1F
+          modifiers:
+            YDTVSuTx2DQ8gLdC:
+              _id: YDTVSuTx2DQ8gLdC
+              formula: 2 * @augments.questions
+              target: charges
           name: Questions
-          requiresFocus: false
-        - _id: Jm5PqIsUwX8aEn2G
-          cost: 4
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Target an incorporeal creature (must answer questions honestly if it fails save); DC +[[@augments.dcBonus]] per 2 pp spent total'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Jm5PqIsUwX8aEn2G:
+          _id: Jm5PqIsUwX8aEn2G
+          modifiers:
+            KG1mYX3fjdhqhgih:
+              _id: KG1mYX3fjdhqhgih
+              formula: 4 * @augments.incorporealTarget
+              target: charges
           name: Incorporeal Target
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Il4OpHrSvW7zDm1F:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Ask [[@augments.questions]] additional question(s)
+              maxUses: null
+              requiresFocus: false
+            Jm5PqIsUwX8aEn2G:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target an incorporeal creature (must answer questions honestly
+                  if it fails save); DC +[[floor(@augment.totalCost / 2)]] total
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - 'For every 2 pp spent augmenting, save DC +1'
+          - For every 2 pp spent augmenting, save DC +1
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -56,9 +70,11 @@ system:
         units: ft
         value: 10
       save:
+        dc: 1 * @augments.questions + 2 * @augments.incorporealTarget
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One dead creature
   description:
@@ -104,7 +120,7 @@ system:
 
       </p>
   descriptors:
-    - language-dependent
+    - languageDependent
   discipline: athanatism
   display:
     auditory: true
@@ -112,12 +128,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -126,13 +136,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

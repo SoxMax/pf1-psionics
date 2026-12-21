@@ -1,25 +1,14 @@
 _id: UV7OpTc7H3NCJ921
 _key: '!items!UV7OpTc7H3NCJ921'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Faster_and_Faster
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Faster and Faster
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You are truly dedicated to the concept of speed.</em></p>
@@ -30,19 +19,18 @@ system:
 
       <p><strong>Benefit:</strong> Each time you gain a 10 feet insight bonus to
       speed from the accelerate class feature (including the initial 10 feet
-      from the <a href="/wiki/Speed_of_Thought" title="Speed of Thought">Speed
-      of Thought</a> feat), you instead gain 15 feet of additional speed.
+      from the @UUID[Compendium.pf1-psionics.feats.Item.Dr98xNmCPlKoAJkI]{Speed
+      of Thought} feat), you instead gain 15 feet of additional speed.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: feat
   summons: false

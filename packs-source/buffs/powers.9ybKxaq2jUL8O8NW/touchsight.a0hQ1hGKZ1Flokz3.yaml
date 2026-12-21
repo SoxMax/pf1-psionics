@@ -1,35 +1,22 @@
 _id: a0hQ1hGKZ1Flokz3
 _key: '!items!a0hQ1hGKZ1Flokz3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/nature/stealth-hide-eyes-pink.webp
 name: Touchsight
 system:
   active: false
   changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: true
-    seeInvisibility: true
-  contextNotes:
-    - target: misc
-      text: >-
-        Telekinetic touchsight field emanates [[60 + 10 *
-        @item.dFlags.augmentBonus]] ft. Ignore invisibility, darkness, and
-        concealment within the field (line of effect required). Pinpoint all
-        creatures within range without Perception checks.
+    - seeInDarkness
+    - seeInvisibility
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.a0hQ1hGKZ1Flokz3]{Touchsight}</p><p>Touchsight
       field radius [[60 + 10 * @item.dFlags.augmentBonus]] ft. Ignore
       invisibility, darkness, and concealment within the field (line of effect
-      required).</p>
+      required). Pinpoint all creatures within the field without Perception
+      checks.</p>
   duration:
     end: turnStart
     units: minute

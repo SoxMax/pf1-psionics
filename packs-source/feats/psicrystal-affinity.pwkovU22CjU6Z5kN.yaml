@@ -1,51 +1,46 @@
 _id: pwkovU22CjU6Z5kN
 _key: '!items!pwkovU22CjU6Z5kN'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Psicrystal_Affinity_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Psicrystal_Affinity
 img: icons/commodities/gems/gem-faceted-diamond-blue.webp
 name: Psicrystal Affinity
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>Your psicrystal is infused with your mythic power.</em></p>
+      <p><em>You have created a psicrystal.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Psicrystal_Affinity"
-      title="Psicrystal Affinity">Psicrystal Affinity</a>.
+      <p><strong>Prerequisite:</strong> Manifester level 1st.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> This feat allows you to gain a psicrystal.
+      Should your psicrystal be destroyed, you gain a new one after 24 hours. A
+      new psicrystal must have the same personality as the original.</p>
 
-      <p><strong>Benefit:</strong> Your psicrystal can use the surge ability a
-      number of times per day equal to your tier. Its surge ability uses the
-      same bonus die type as you do when you use your surge ability.
-
-      </p>
+      <p><strong>Special:</strong> For the purposes of this feat, all feats that
+      depend on it and all abilities that stem from it, all psionic class levels
+      count as manifester levels.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '20'
+    - pages: '109'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '55'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2018-01-01'
+      title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

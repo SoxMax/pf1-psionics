@@ -1,36 +1,36 @@
 _id: Pq7rSt8uVwXy9zA0
 _key: '!items!Pq7rSt8uVwXy9zA0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/energy-stream-link-blue.webp
 name: Coordinate as One
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: Bc1dEf2G
-      formula: '1 + @item.dFlags.augmentBonus'
+    Bc1dEf2G:
+      _id: Bc1dEf2G
+      formula: 1 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: attack
       type: insight
-  contextNotes:
-    - target: misc
-      text: 'Coordinate as One (offensive): +[[1 + @item.dFlags.augmentBonus]] insight bonus to attack rolls and damage rolls; or (defensive): +[[1 + @item.dFlags.augmentBonus]] insight bonus to AC and saving throws.'
+    Cd2eFg3H:
+      _id: Cd2eFg3H
+      formula: 1 + @item.dFlags.augmentBonus
+      operator: add
+      priority: 0
+      target: damage
+      type: insight
   description:
     value: >-
-      <p>@UUID[Compendium.pf1-psionics.powers.Item.3hinRZ16d0TLHa4b]{Coordinate as One}</p>
-      <p>You may be directed either offensively or defensively (free action to switch once per round). Offensively: +[[1 + @item.dFlags.augmentBonus]] insight bonus on attack rolls and damage rolls. Defensively: +[[1 + @item.dFlags.augmentBonus]] insight bonus on armor class and saving throws. This buff tracks the offensive attack bonus; adjust manually for defensive mode.</p>
+      <p>@UUID[Compendium.pf1-psionics.powers.Item.3hinRZ16d0TLHa4b]{Coordinate
+      as One}</p> <p>You may be directed either offensively or defensively (free
+      action to switch once per round). Offensively: +[[1 +
+      @item.dFlags.augmentBonus]] insight bonus on attack rolls and damage
+      rolls. Defensively: +[[1 + @item.dFlags.augmentBonus]] insight bonus on
+      armor class and saving throws. This buff tracks the offensive attack
+      bonus; adjust manually for defensive mode.</p>
   duration:
     end: turnStart
     units: round

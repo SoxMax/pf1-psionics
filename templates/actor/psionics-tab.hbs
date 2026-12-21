@@ -1,0 +1,82 @@
+<section class="tab psionics {{@root.tabs.primary.psionics.cssClass}}" data-group="primary" data-tab="psionics">
+  <header class="psionics-header">
+    {{! Power point pool }}
+    <div class="info-box-header power-points">
+      <h3>{{localize "PF1-Psionics.PowerPoints.Plural"}}</h3>
+      <div class="info-box-joined">
+        <div class="info-box current">
+          <h5>{{localize "PF1-Psionics.PowerPoints.Current"}}</h5>
+          <span class="value text-box direct allow-relative" name="flags.pf1-psionics.powerPoints.current" data-dtype="Number">{{psionics.powerPoints.current}}</span>
+        </div>
+        <div class="info-box temporary">
+          <h5>{{localize "PF1-Psionics.PowerPoints.Temporary"}}</h5>
+          <span class="value text-box direct allow-relative" name="flags.pf1-psionics.powerPoints.temporary" data-dtype="Number">{{psionics.powerPoints.temporary}}</span>
+        </div>
+        <div class="info-box maximum">
+          <h5>{{localize "PF1-Psionics.PowerPoints.Maximum"}}</h5>
+          <span class="value" data-psionics="powerPoints.maximum">{{psionics.powerPoints.maximum}}</span>
+        </div>
+      </div>
+    </div>
+
+    {{! Psionic focus }}
+    <div class="info-box-header psionic-focus">
+      <h3>{{localize "PF1-Psionics.Focus.Singular"}}</h3>
+      <div class="info-box-joined">
+        <div class="info-box current">
+          <h5>{{localize "PF1-Psionics.Focus.Current"}}</h5>
+          <span class="value text-box direct" name="flags.pf1-psionics.focus.current" data-dtype="Number">{{psionics.focus.current}}</span>
+        </div>
+        <div class="info-box maximum">
+          <h5>{{localize "PF1-Psionics.Focus.Maximum"}}</h5>
+          <span class="value" data-psionics="focus.maximum">{{psionics.focus.maximum}}</span>
+        </div>
+        <div class="info-box active-energy">
+          <h5>{{localize "PF1-Psionics.ActiveEnergy.Label"}}</h5>
+          <select name="flags.pf1-psionics.activeEnergy" {{disabled (not @root.editable)}}>
+            {{selectOptions psionics.activeEnergyChoices selected=psionics.activeEnergy blank=""}}
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{#if psionics.manifesters.length}}
+  <nav class="sheet-navigation tabs manifesters" data-group="manifesters">
+    {{#each psionics.manifesters}}
+    <a class="item {{tab.cssClass}}" data-tab="{{id}}" data-group="manifesters" data-action="tab">
+      <span class="label">{{name}}</span>
+      <span class="caster-level">{{cl.total}}</span>
+    </a>
+    {{/each}}
+  </nav>
+
+  {{#each psionics.manifesters}}
+  <section class="tab manifester flexcol {{tab.cssClass}}" data-group="manifesters" data-tab="{{id}}" data-manifester-id="{{id}}">
+    {{~> "modules/pf1-psionics/templates/actor/manifester-body.hbs"}}
+  </section>
+  {{/each}}
+  {{/if}}
+
+  {{! Powers linked to no manifester of this actor (deleted/renamed manifester, or none at all) }}
+  {{#if psionics.unlinked.length}}
+  <section class="unlinked-powers">
+    <ol class="item-list" data-list="power-unlinked" data-type="pf1-psionics.power">
+      <li class="flexrow item-list-header">
+        <div class="item-name">
+          <h3>{{localize "PF1-Psionics.Powers.Unlinked.Label"}}</h3>
+          <i class="fa-solid fa-link-slash" data-tooltip="PF1-Psionics.Powers.Unlinked.Hint"></i>
+        </div>
+        <div class="item-detail power-cost"><i class="pf-icon pf-battery-pack" data-tooltip="PF1-Psionics.PowerPoints.Cost"></i></div>
+        <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
+        <div class="item-detail power-activation"><i class="pf-icon pf-hourglass" data-tooltip="PF1-Psionics.Powers.ManifestTime"></i></div>
+        <div class="item-detail power-discipline"><i class="pf-icon pf-spell-book" data-tooltip="PF1-Psionics.Discipline.Singular"></i></div>
+        {{#if @root.edit}}<div class="item-controls"></div>{{/if}}
+      </li>
+      {{#each psionics.unlinked}}
+      {{> "modules/pf1-psionics/templates/actor/power-row.hbs" valid=true}}
+      {{/each}}
+    </ol>
+  </section>
+  {{/if}}
+</section>

@@ -1,0 +1,30 @@
+_id: tBMFEA8sSRVZE8ec
+_key: '!items!tBMFEA8sSRVZE8ec'
+_stats:
+  coreVersion: '14.371'
+folder: jwYL6uSk51dJwCFG
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Paradox Shift
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's parallel selves reach out and disrupt the flow of time,
+      causing the actions and actions made against a another creature within 5
+      feet of her to become inconsistent.</p><p>Until the end of their next
+      turn, the affected creature gains a 50% miss chance against attacks made
+      against them, and their attacks suffer a 50% miss chance. The miss chances
+      from this ability do not stack with itself or with concealment; if both
+      the miss chance from paradox shift and a miss chance from concealment
+      would be applied to an attack, the higher one is used.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: paradoxShift
+type: feat

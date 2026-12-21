@@ -1,7 +1,7 @@
 _id: fGI4oErksVQ18CXf
 _key: '!items!fGI4oErksVQ18CXf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Inurement
@@ -10,14 +10,15 @@ img: icons/magic/unholy/hand-fire-skeleton-pink.webp
 name: Inurement
 system:
   actions:
-    - _id: dWicnwHQv0diGfvG
+    dWicnwHQv0diGfvG:
+      _id: dWicnwHQv0diGfvG
       actionType: other
       activation:
         cost: 5
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 5
+          type: minute
       duration:
         units: day
         value: '@cl'
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -53,12 +55,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 8
@@ -66,13 +62,12 @@ system:
   manifestTime:
     units: minute
     value: 5
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

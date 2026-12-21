@@ -1,7 +1,7 @@
 _id: zLDI7v0QU4LGXfLq
 _key: '!items!zLDI7v0QU4LGXfLq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bend_Reality
@@ -10,14 +10,15 @@ img: icons/magic/symbols/runes-star-pentagon-orange-purple.webp
 name: Bend Reality
 system:
   actions:
-    - _id: uEwqHk2RqFZS3wX0
+    uEwqHk2RqFZS3wX0:
+      _id: uEwqHk2RqFZS3wX0
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: spec
         value: See text
@@ -26,10 +27,11 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: seeText
         value: See text
       save:
         description: None; see text
+      sort: 0
       target:
         value: See text
   description:
@@ -57,10 +59,10 @@ system:
 
       <p>Manifesting bend reality requires channeling psionic power through
       specially-treated crystals similar to <em><a
-      href="/wiki/Cognizance_Crystals" title="Cognizance Crystals">cognizance
-      crystals</a></em> that cost 1,500 gp. The psionic energy in the crystal is
-      consumed in the manifestation and the crystal becomes inert and has no
-      value.
+      href="https://metzo.miraheze.org/wiki/Cognizance_Crystals"
+      title="Cognizance Crystals">cognizance crystals</a></em> that cost 1,500
+      gp. The psionic energy in the crystal is consumed in the manifestation and
+      the crystal becomes inert and has no value.
 
       </p>
   discipline: clairsentience
@@ -70,12 +72,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
@@ -86,21 +82,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 80–81
+    - pages: 80–81
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 165–166
+    - pages: 165–166
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

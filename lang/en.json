@@ -2,56 +2,26 @@
   "TYPES": {
     "Item": {
       "pf1-psionics": {
-        "power": "Power"
+        "power": "Power",
+        "manifester": "Manifester"
       }
     }
   },
   "PF1-Psionics": {
-    "AutoLevelPowerPoints": "Auto Calculate Power Points",
-    "AutoAttributePowerPoints": "Ability Score Bonus Points",
-    "RequiresAutoLevelPowerPoints": "Requires auto power points to be enabled.",
-    "AutoMaxPowerLevel": "Auto Calculate Maximum Power Level",
-    "HasCantrips": "Has Talents",
-    "Browse": "Browse Powers",
-    "ManifesterName": "Manifester Name",
     "ManifestingClass": "Manifesting Class",
-    "ManifestingAbility": "Manifesting Ability",
     "ManifesterLevel": "Manifester Level",
+    "ManifesterLevelAbbr": "ML",
+    "ManifesterLevelCheck": "Manifester Level Check",
+    "ManifesterLevelOffset": "Manifester Level Offset",
+    "PowerLevelOffset": "Power Level Offset",
     "PsionicDC": "Psionic DC",
     "PsionicResistance": "Psionic Resistance",
-    "Skills": {
-      "kps": "Knowledge (Psionics)",
-      "ahp": "Autohypnosis"
-    },
-    "CreatureSubTypes": {
-      "Psionic": "Psionic"
-    },
-    "Trait": {
-      "Psionic": "Psionic"
-    },
-    "EnergyEffects": {
-      "Title": "Active Energy Type Effects",
-      "UseEnergyEffects": "Use Active Energy Type",
-      "EnergyType": "Energy Type",
-      "DamageBonus": "Damage Modifier",
-      "DamagePerDie": "Damage per die",
-      "DamagePerDieHint": "Bonus or penalty added per damage die (e.g., +1 for fire, -1 for sonic)",
-      "PerDie": "per die",
-      "Notes": "Special Effects",
-      "NotesHint": "Special effects that apply when this energy type is active (e.g., attack bonuses, special properties)",
-      "EditNotes": "Edit Notes",
-      "AddNote": "Add Note",
-      "NotePlaceholder": "Special effect or note",
-      "Cold": "Cold",
-      "Electricity": "Electricity",
-      "Fire": "Fire",
-      "Sonic": "Sonic"
-    },
     "TabName": "Psionics",
     "Powers": {
-      "Singular": "Psionic Power",
       "Plural": "Psionic Powers",
-      "NewPower": "New Power",
+      "SheetTitle": "Psionic Power Sheet",
+      "Manifesting": "Manifesting",
+      "ManifestTime": "Manifesting Time",
       "Display": {
         "Plural": "Displays",
         "Auditory": "Auditory",
@@ -73,11 +43,18 @@
         "8": "8th Level",
         "9": "9th Level",
         "Mismatch": "Powers over maximum level known"
+      },
+      "Use": "Manifest Power",
+      "Unlinked": {
+        "Label": "Unlinked Powers",
+        "Hint": "Not linked to any of this actor's manifesters (the manifester was deleted or renamed, or the actor has none). Edit a power and choose a manifester to link it."
       }
+    },
+    "Subdiscipline": {
+      "Singular": "Psionic Subdiscipline"
     },
     "Discipline": {
       "Singular": "Psionic Discipline",
-      "Plural": "Psionic Disciplines",
       "Athanatism": "Athanatism",
       "Clairsentience": "Clairsentience",
       "Metacreativity": "Metacreativity",
@@ -91,7 +68,6 @@
         "Metacreativity": "Metacreativity DC",
         "Psychokinesis": "Psychokinesis DC",
         "Psychometabolism": "Psychometabolism DC",
-        "Psychoportation": "Psychoportation DC",
         "Telepathy": "Telepathy DC"
       },
       "CL": {
@@ -100,33 +76,37 @@
         "Metacreativity": "Metacreativity CL",
         "Psychokinesis": "Psychokinesis CL",
         "Psychometabolism": "Psychometabolism CL",
-        "Psychoportation": "Psychoportation CL",
         "Telepathy": "Telepathy CL"
       }
     },
-    "Subdiscipline": {
-      "Singular": "Psionic Subdiscipline",
-      "Plural": "Psionic Subdisciplines"
-    },
-    "Manifesters": {
-      "BrowsePowers": "Browse Powers",
-      "CreatePower": "Create Power",
-      "Spelllike": "Psi-like"
-    },
-    "Charges": {
-      "Plural": "Uses",
-      "Current": "Uses left"
+    "Manifester": {
+      "ClassOffset": "Class Level Offset",
+      "CLFormula": "Manifester Level Bonus",
+      "ConcentrationFormula": "Concentration Bonus",
+      "DCFormula": "Base Power DC",
+      "PowerPointsFormula": "Power Points Bonus",
+      "Identifier": "Identifier",
+      "IdentifierHint": "Used in formulas and change targets, e.g. @psionics.manifesters.psion.cl.total",
+      "Class": "Manifesting Class",
+      "ClassCustom": "Class tag",
+      "Ability": "Manifesting Ability",
+      "Progression": "Power Point Progression",
+      "Progressions": {
+        "high": "High",
+        "med": "Medium",
+        "low": "Low"
+      },
+      "AutoPowerPoints": "Calculate Power Points from table",
+      "Talents": "Has Talents",
+      "Derived": "Derived Values",
+      "PowerPointsMax": "Maximum Power Points",
+      "SheetTitle": "Manifester"
     },
     "ActiveEnergy": {
       "Label": "Active Energy"
     },
-    "Class": {
-      "Manifester": "Manifester",
-      "ManifestingHeader": "Psionic Manifesting"
-    },
     "Focus": {
       "Singular": "Psionic Focus",
-      "Plural": "Psionic Focuses",
       "Current": "Current",
       "Maximum": "Maximum"
     },
@@ -138,66 +118,44 @@
       "Temporary": "Temporary",
       "Cost": "Power Point Cost",
       "Offset": "Power Point Offset",
-      "FormulaLabel": {
-        "Maximum": "Power Point Maximum",
-        "Bonus": "Power Point Bonus"
-      }
+      "Total": "Total: {cost} PP ({available} available)"
     },
     "Augments": {
-      "Plural": "Augments",
-      "NoAvailable": "No augments available at your manifester level",
-      "Add": "Add Augment",
-      "Edit": "Edit Augment",
-      "Delete": "Delete Augment",
-      "Duplicate": "Duplicate Augment",
-      "Increase": "Apply augment",
-      "Decrease": "Remove augment",
       "New": "New Augment",
-      "NoneDefined": "No augments defined for this power. Click 'Add Augment' to create one.",
-      "HelpText": "Augments allow manifesters to spend additional power points to enhance the power's effects.",
-      "Name": "Augment Name",
-      "NamePlaceholder": "Enter augment name",
-      "DescriptionPlaceholder": "Describe what this augment does",
+      "Delete": "Delete Augment",
+      "CostEach": "{cost} PP each",
+      "CostOnce": "{cost} PP",
       "Cost": "Power Point Cost",
-      "CostHint": "Additional PP cost per use",
+      "FocusShort": "focus",
       "MaxUses": "Maximum Uses",
       "Unlimited": "Unlimited",
-      "RequiresFocus": "Requires Psionic Focus",
-      "BasicInformation": "Basic Information",
-      "Configuration": "Configuration",
-      "Icon": "Augment Icon",
-      "Effects": {
-        "Label": "Effects",
-        "DamageBonus": "Damage/Healing Bonus",
-        "DamageMult": "Damage Multiplier",
-        "DurationMult": "Duration Multiplier",
-        "RangeMult": "Range Multiplier",
-        "RangeBonus": "Range Bonus",
-        "TargetBonus": "Target Bonus",
-        "CLBonus": "Manifester Level Bonus",
-        "DCBonus": "DC Bonus"
-      },
+      "RequiresFocus": "Expends Psionic Focus",
       "EffectNotes": "Effect Notes",
-      "EffectNotePlaceholder": "Effect note (shown in power description)",
-      "AddEffectNote": "Add Effect Note",
       "FooterNotes": "Footer Notes",
-      "FooterNotePlaceholder": "Footer note (shown at bottom of power)",
-      "AddFooterNote": "Add Footer Note",
-      "Conditions": {
-        "Label": "Conditions",
-        "LevelRequirements": "Level Requirements",
-        "SpecialRequirements": "Special Requirements",
-        "MinLevel": "Minimum Manifester Level",
-        "MaxLevel": "Maximum Manifester Level",
-        "NoLimit": "No Limit",
-        "RequiresCondition": "Special Requirement",
-        "RequiresConditionPlaceholder": "e.g., 'Only against undead' or 'Only outdoors'"
+      "Section": {
+        "Title": "Augments",
+        "Conditionals": "Conditionals"
+      },
+      "Warning": {
+        "NoKey": "An augment name needs at least one letter: the name becomes its @augments key.",
+        "FormulaMismatch": "Customized power point formula \"{formula}\" (expected \"{cost} * @augments.{key}\"); the dialog total may not match it. Changing the Power Point Cost replaces it.",
+        "DuplicateKey": "Another augment also uses @augments.{key}; they share one count. Give each augment its own name."
       }
     },
     "Error": {
-      "CompendiumNotFound": "Psionic Powers compendium not found. Please ensure the module is properly installed.",
       "NotEnoughFocus": "Not enough Psionic Focus to manifest to complete this action.",
+      "NotEnoughPowerPoints": "Not enough power points: {name} costs {cost}, you have {available}.",
       "PowerCostTooHigh": "Power point cost exceeds current manifester level."
+    },
+    "PowerResistance": {
+      "Label": "Power Resistance"
+    },
+    "Skills": {
+      "Presets": {
+        "Core": "Core Skills + Psionics",
+        "Background": "Background Skills + Psionics"
+      },
+      "Notice": "Psionics adds the skills Knowledge (Psionics) and Autohypnosis. To use them, open Configure Settings, System, Skill Preset Configuration (Configure Skills), choose \"Core Skills + Psionics\" or \"Background Skills + Psionics\", save and reload. Before disabling or uninstalling this module, switch back to a preset without Psionics there, otherwise PF1's skill loading breaks while the module is gone."
     }
   }
 }

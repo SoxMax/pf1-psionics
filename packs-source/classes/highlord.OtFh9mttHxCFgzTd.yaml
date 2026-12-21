@@ -1,56 +1,35 @@
 _id: OtFh9mttHxCFgzTd
 _key: '!items!OtFh9mttHxCFgzTd'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Highlord
 system:
   armorProf:
+    - lgt
+    - med
     - hvy
-  bab: low
+    - shl
+  bab: med
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: true
-    kpl: false
-    kps: true
-    kre: true
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - autohypnosis
+    - bluff
+    - craft
+    - diplomacy
+    - heal
+    - intimidate
+    - knowledge.nobility
+    - knowledge.psionics
+    - knowledge.religion
+    - perception
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - useMagicDevice
   description:
     value: >-
-      </p><p>There are those who are meant to serve, and those who are meant to
+      <p>There are those who are meant to serve, and those who are meant to
       rule. A highlord stands proudly as one of the latter, joining minds
       together in a powerful network driven by his will and goals above all
       else. His true power shows itself when fighting alongside his allies, but
@@ -90,25 +69,35 @@ system:
       Knowledge (Religion) (Int), Perception (Wis), Profession (Wis), Ride
       (Dex), Sense Motive (Wis), Spellcraft (Int), and Use Magic Device (Cha).
       </p><p><b>Skill Ranks per level:</b> 4 + Int modifier </p>
-  hd: 6
-  hp: 6
+  hd: 8
+  hp: 8
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.ouxrJn0nd56zzt4S
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.Sel6goaCFTxfounU
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.RI6v9wkndQDI3RI9
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.b5WbUeVt7C5G1VWD
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.INtdT2F2mj9p5qX7
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.wOTMimDo81wTNoZ3
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.H4sgCd69QGO1zbEB
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.CyIHd1QMVYijcAPZ
       - level: 2
         uuid: Compendium.pf1-psionics.classes.Item.qCEglnWnqcPbV1N8
+      - level: 2
+        uuid: Compendium.pf1-psionics.classes.Item.Ckk9PJaqwjYZg8In
       - level: 3
         uuid: Compendium.pf1-psionics.classes.Item.M8XGtQHDs24dyNjK
       - level: 3
         uuid: Compendium.pf1-psionics.classes.Item.jutf8lAk4HRRg3SQ
-      - level: 4
-        uuid: Compendium.pf1-psionics.classes.Item.b5WbUeVt7C5G1VWD
       - level: 5
         uuid: Compendium.pf1-psionics.classes.Item.WoxLcauUvrZbJTk9
       - level: 5
@@ -119,10 +108,6 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.SK61mFpMBDbIMOfz
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.aXK08eTE3JfiuYbs
-  manifesting:
-    ability: cha
-    cantrips: true
-    progression: med
   savingThrows:
     fort:
       value: high
@@ -130,15 +115,16 @@ system:
       value: low
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
-    - date: '2010-01-01'
-      pages: 2–6
+    - pages: 2–6
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   subType: base
   tag: highlord
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

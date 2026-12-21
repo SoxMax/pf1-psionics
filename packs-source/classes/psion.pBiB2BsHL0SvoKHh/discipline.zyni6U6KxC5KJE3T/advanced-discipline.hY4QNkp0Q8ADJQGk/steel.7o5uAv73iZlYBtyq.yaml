@@ -1,0 +1,49 @@
+_id: 7o5uAv73iZlYBtyq
+_key: '!items!7o5uAv73iZlYBtyq'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Steel
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.luVIhY3IdL2oPEJ5]{Metacreativity}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the summoner's call and maestro of ectoplasm abilities
+      of the metacreativity discipline.</p>
+
+      <p><strong>Iron Ego (Su):</strong> Starting at 2nd level, once per day
+      when you would be hit with an attack that doesn't target your touch or
+      flat-footed AC, you may expend your psionic focus as an immediate action.
+      This gives you a +2 untyped bonus to AC against that attack. If this would
+      cause you to have a high enough AC to have not been hit, you are not hit.
+      This bonus increases by +1 at 7th level, and again at 12th level and 17th
+      level. You may use this ability twice per day at 9th level, and three
+      times per day at 16th level.</p>
+
+      <p><strong>Shielded Spirit (Su):</strong> Starting at 14th level, so long
+      as you maintain psionic focus, you gain a +5 shield bonus to AC. When you
+      use your iron ego ability, this shield bonus stays in effect until the
+      attack is resolved, instead of immediately after you expend your psionic
+      focus. This shield bonus increases to +6 at 19th level.</p>
+  sources:
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '5'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: steel
+  tags:
+    - Advanced Discipline
+    - Metacreativity
+type: feat

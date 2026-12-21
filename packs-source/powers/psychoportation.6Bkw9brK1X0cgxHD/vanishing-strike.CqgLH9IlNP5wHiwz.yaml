@@ -1,7 +1,7 @@
 _id: CqgLH9IlNP5wHiwz
 _key: '!items!CqgLH9IlNP5wHiwz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Vanishing_Strike
@@ -10,14 +10,15 @@ img: icons/magic/light/explosion-star-glow-silhouette.webp
 name: Vanishing Strike
 system:
   actions:
-    - _id: Sb67WdC5mUyWNGHb
+    Sb67WdC5mUyWNGHb:
+      _id: Sb67WdC5mUyWNGHb
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: full
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Personal; see text
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -50,37 +52,30 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       thug: 4
       voyager: 4
   level: 4
   manifestTime:
-    units: standard
+    units: full
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 34–35
+    - pages: 34–35
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 184–185
+    - pages: 184–185
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '256'
+    - pages: '256'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

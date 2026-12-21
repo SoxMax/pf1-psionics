@@ -1,57 +1,34 @@
 _id: PlnWluZG2XcSIR5W
 _key: '!items!PlnWluZG2XcSIR5W'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Dread
 system:
-  bab: low
+  armorProf:
+    - lgt
+  bab: med
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - acrobatics
+    - autohypnosis
+    - bluff
+    - climb
+    - craft
+    - escapeArtist
+    - intimidate
+    - knowledge.psionics
+    - perception
+    - stealth
+    - profession
+    - senseMotive
+    - spellcraft
+    - swim
   description:
     value: >-
-      </p><p>Most creatures must learn to deal with fear in some fashion. For
-      some, it is confronting and overcoming their fears. For others, it is
-      always running away. For the dread, it is using her fear as a weapon, it
-      is understanding how fear works and manipulating the fears of others in
+      <p>Most creatures must learn to deal with fear in some fashion. For some,
+      it is confronting and overcoming their fears. For others, it is always
+      running away. For the dread, it is using her fear as a weapon, it is
+      understanding how fear works and manipulating the fears of others in
       unusual and devastating ways. The dread is the master of fear and terror.
       </p><p><b>Role:</b> A dread is an opponent on the battlefield who can turn
       the bravest of enemies into a sniveling coward with but a touch. Combining
@@ -67,11 +44,11 @@ system:
       (Wis), Stealth (Dex), Profession (Wis), Sense Motive (Wis), Spellcraft
       (Int), and Swim (Str). </p><p><b>Skill Points Per Level:</b> 6 + Int
       modifier. </p>
-  hd: 6
-  hp: 6
+  hd: 8
+  hp: 8
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.hLltom1ZTAl8hfHW
       - level: 1
@@ -94,10 +71,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.c1550Omo9i1udB7T
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.iSfEsGtYh60C2R0n
-  manifesting:
-    ability: cha
-    cantrips: true
-    progression: med
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.rng9M2SnFhLT9CGS
   savingThrows:
     fort:
       value: low
@@ -105,19 +80,20 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 6
   sources:
-    - date: '2012-07-23'
-      pages: 43–47
+    - pages: 43–47
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 40–44
+    - pages: 40–44
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
   tag: dread
   wealth: 3d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

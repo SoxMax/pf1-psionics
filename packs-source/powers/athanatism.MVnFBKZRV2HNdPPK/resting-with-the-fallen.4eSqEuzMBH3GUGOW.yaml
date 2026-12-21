@@ -1,7 +1,7 @@
 _id: 4eSqEuzMBH3GUGOW
 _key: '!items!4eSqEuzMBH3GUGOW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Resting_with_the_Fallen
@@ -10,48 +10,73 @@ img: icons/magic/death/grave-tombstone-glow-teal.webp
 name: Resting with the Fallen
 system:
   actions:
-    - _id: IddztwCo1ENbB7oF
+    IddztwCo1ENbB7oF:
+      _id: IddztwCo1ENbB7oF
       actionType: other
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Dg7JkClMoR1uYh4Z
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Gain access to 1 hour of memories per round spent (instead of 2 rounds per round)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 3
+          type: action
+      conditionals:
+        Dg7JkClMoR1uYh4Z:
+          _id: Dg7JkClMoR1uYh4Z
+          modifiers:
+            cDltDgec854kLfbx:
+              _id: cDltDgec854kLfbx
+              formula: 6 * @augments.extendedMemories
+              target: charges
           name: Extended Memories
-          requiresFocus: false
-        - _id: Eh8KlDmNpS2vZi5A
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Corrupt any memories you access; affects future manifestations on target and their memories if raised/animated'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Eh8KlDmNpS2vZi5A:
+          _id: Eh8KlDmNpS2vZi5A
+          modifiers:
+            VvQJsfXKPAFbe9X8:
+              _id: VvQJsfXKPAFbe9X8
+              formula: 6 * @augments.corruptMemories
+              target: charges
           name: Corrupt Memories
-          requiresFocus: false
-        - _id: Fi9LmEnOqT3wAj6B
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Animate the dead body: treated as a wight under your control while this power is active'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Fi9LmEnOqT3wAj6B:
+          _id: Fi9LmEnOqT3wAj6B
+          modifiers:
+            MVyYMhmQe0pbHVgY:
+              _id: MVyYMhmQe0pbHVgY
+              formula: 4 * @augments.animateBody
+              target: charges
           name: Animate Body
-          requiresFocus: false
       duration:
         units: spec
         value: See text
+      flags:
+        pf1-psionics:
+          augments:
+            Dg7JkClMoR1uYh4Z:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Gain access to 1 hour of memories per round spent (instead of
+                  2 rounds per round)
+              maxUses: 1
+              requiresFocus: false
+            Eh8KlDmNpS2vZi5A:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Corrupt any memories you access; affects future manifestations
+                  on target and their memories if raised/animated
+              maxUses: 1
+              requiresFocus: false
+            Fi9LmEnOqT3wAj6B:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Animate the dead body: treated as a wight under your control
+                  while this power is active
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -63,6 +88,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One dead body
   description:
@@ -107,12 +133,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 3
@@ -123,13 +143,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '39'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

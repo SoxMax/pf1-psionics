@@ -36,7 +36,8 @@ import {
   extractCategoryLinks,
   parseSourcebooks,
   sluggify,
-  generateFoundryId
+  generateFoundryId,
+  toV12,
 } from './common.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -78,6 +79,109 @@ function parseClassAvailability(html) {
   }
 
   return learnedAt;
+}
+
+/** Spelled-out numbers the wiki uses in ranges and durations ("One day/level") */
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+/**
+ * Formula for "N <unit>" or "N <unit>/level" ("/2 levels", "per level").
+ * @param {string} count - Digits or a number word
+ * @param {string | undefined} perLevel - Matched "/level" text, if any
+ * @param {string | undefined} divisor - "2" in "/2 levels"
+ * @returns {string}
+ */
+function levelFormula(count, perLevel, divisor) {
+  const number = Number(NUMBER_WORDS[count.toLowerCase()] ?? count);
+  if (!perLevel) return String(number);
+  const levels = divisor ? `floor(@cl / ${divisor})` : '@cl';
+  return number === 1 ? levels : `${number} * ${levels}`;
+}
+
+const COUNT = '(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)';
+const PER_LEVEL = '(\\s*(?:\\/|per)\\s*(?:(\\d+)\\s*)?levels?)?';
+
+/**
+ * Power infobox range -> PF1 action range (`pf1.config.distanceUnits`). Close, medium and long
+ * ranges need no value (PF1 computes them). Feet and miles get a number or `@cl` formula; text
+ * that is not a plain distance becomes `spec` with the wiki text as its label.
+ * @param {string} text - e.g. "Close (25 ft. + 5 ft./2 levels)", "60 ft.", "1 mile/level"
+ * @returns {{units: string, value?: string}}
+ */
+export function parseRange(text) {
+  const lower = text.toLowerCase().trim();
+  if (lower.startsWith('personal')) return { units: 'personal' };
+  if (lower.startsWith('touch')) return { units: 'touch' };
+  if (lower.startsWith('close')) return { units: 'close' };
+  if (lower.startsWith('medium')) return { units: 'medium' };
+  if (lower.startsWith('long')) return { units: 'long' };
+  if (lower.startsWith('unlimited')) return { units: 'unlimited' };
+
+  const plain = lower.replace(/\b(?:feet|foot)\b/g, 'ft').replace(/\s+/g, ' ');
+  const feet = new RegExp(`^${COUNT}\\s*ft\\.?${PER_LEVEL}$`).exec(plain);
+  if (feet) return { units: 'ft', value: levelFormula(feet[1], feet[2], feet[3]) };
+  const feetPlus = new RegExp(`^(\\d+)\\s*ft\\.?\\s*(?:\\+|plus)\\s*${COUNT}\\s*ft\\.?${PER_LEVEL}$`).exec(plain);
+  if (feetPlus && feetPlus[3]) return { units: 'ft', value: `${feetPlus[1]} + ${levelFormula(feetPlus[2], feetPlus[3], feetPlus[4])}` };
+  const miles = new RegExp(`^${COUNT}\\s*(?:miles?|mi\\.?)${PER_LEVEL}$`).exec(plain);
+  if (miles) return { units: 'mi', value: levelFormula(miles[1], miles[2], miles[3]) };
+
+  return { units: 'spec', value: text.trim() };
+}
+
+/** Wiki duration unit words -> PF1 `pf1.config.timePeriods` keys */
+const DURATION_UNITS = [
+  [/^(?:rounds?|rds?\.?)$/, 'round'],
+  [/^(?:minutes?|mins?\.?)$/, 'minute'],
+  [/^(?:hours?|hrs?\.?)$/, 'hour'],
+  [/^days?$/, 'day'],
+];
+
+/**
+ * Power infobox duration -> PF1 action duration (`pf1.config.timePeriods`).
+ * - "Concentration, up to 1 min./level" is the timed duration plus `concentration: true`
+ *   (PF1 builds the "Concentration, up to ..." label); other concentration text ("Concentration",
+ *   "...; see text") is `spec` with `concentration: true` and the text as its label
+ * - round/minute/hour/day only for a plain "N unit" or "N unit/level" (an optional "(D)" aside);
+ *   anything more ("One day/level or until discharged", "1 hour/level; see text") is `spec`
+ * - "(D)" sets `dismiss`
+ * @param {string} text
+ * @returns {{units: string, value?: string, concentration?: boolean, dismiss?: boolean}}
+ */
+export function parseDuration(text) {
+  const trimmed = text.trim();
+  const lower = trimmed.toLowerCase();
+  const dismiss = /\(d\)/.test(lower);
+  const withDismiss = (duration) => (dismiss ? { ...duration, dismiss: true } : duration);
+
+  if (lower.startsWith('instantaneous')) return { units: 'inst' };
+  if (lower.startsWith('permanent') && !lower.includes(';')) return withDismiss({ units: 'perm' });
+  if (lower.startsWith('concentration')) {
+    // "Concentration, up to 1 min./level": PF1 renders "Concentration, up to ..." itself from
+    // a timed duration with `concentration: true` (but not for `spec`), so parse the limit.
+    const limit = lower.replace(/^concentration,?\s*(?:up to\s*)?/, '');
+    const timed = parseTimed(limit);
+    if (timed) return withDismiss({ ...timed, concentration: true });
+    const label = trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
+    return withDismiss({ units: 'spec', value: label, concentration: true });
+  }
+
+  const timed = parseTimed(lower);
+  if (timed) return withDismiss(timed);
+
+  return withDismiss({ units: 'spec', value: trimmed });
+}
+
+/**
+ * "N unit" or "N unit/level" (optional trailing "(D)") -> `{units, value}`, else null.
+ * @param {string} lower lowercased duration text
+ * @returns {{units: string, value: string} | null}
+ */
+function parseTimed(lower) {
+  const plain = lower.replace(/\s*\(d\)\s*$/, '').replace(/\s+/g, ' ');
+  const match = new RegExp(`^${COUNT}\\s*([a-z]+\\.?)${PER_LEVEL}$`).exec(plain);
+  const units = match && DURATION_UNITS.find(([pattern]) => pattern.test(match[2]))?.[1];
+  if (!units) return null;
+  return { units, value: levelFormula(match[1], match[3], match[4]) };
 }
 
 /**
@@ -137,7 +241,7 @@ function inferActionData(power, action) {
     }
 
     // Add damage part
-    action.damage.parts.push([damageDice, damageType]);
+    action.damage.parts.push({ formula: damageDice, types: [damageType] });
 
     // Check for modifiers (e.g., "+1 per die")
     if (description.includes('+1 point') && description.includes('per die')) {
@@ -167,7 +271,7 @@ function inferActionData(power, action) {
     const healMatch = description.match(/(\d+d\d+)\s*(?:points? of)?\s*(?:damage|hit points)/i);
     if (healMatch && (description.includes('heal') || description.includes('restore'))) {
       action.damage = action.damage || { parts: [] };
-      action.damage.parts.push([healMatch[1], 'heal']);
+      action.damage.parts.push({ formula: healMatch[1], types: ['untyped'] }); // healing is untyped, actionType 'heal' makes it heal
       action.actionType = 'heal';
     }
   }
@@ -235,7 +339,7 @@ function selectPowerIcon(power) {
 /**
  * Parse power data from HTML
  */
-function parsePowerData(html, url) {
+function parseLegacyPowerData(html, url) {
   const power = {
     name: '',
     type: 'pf1-psionics.power',
@@ -345,7 +449,7 @@ function parsePowerData(html, url) {
       if (unit.includes('standard')) power.system.manifestTime.units = 'standard';
       else if (unit.includes('swift')) power.system.manifestTime.units = 'swift';
       else if (unit.includes('immediate')) power.system.manifestTime.units = 'immediate';
-      else if (unit.includes('full')) power.system.manifestTime.units = 'fullRound';
+      else if (unit.includes('full')) power.system.manifestTime.units = 'full';
       else if (unit.includes('round')) power.system.manifestTime.units = 'round';
       else if (unit.includes('minute')) power.system.manifestTime.units = 'minute';
       else if (unit.includes('hour')) power.system.manifestTime.units = 'hour';
@@ -375,17 +479,7 @@ function parsePowerData(html, url) {
 
   // Extract and populate range
   const rangeText = extractInfoboxData(html, 'range');
-  if (rangeText) {
-    action.range.value = rangeText;
-    const rangeLower = rangeText.toLowerCase();
-    if (rangeLower.includes('personal')) action.range.units = 'personal';
-    else if (rangeLower.includes('touch')) action.range.units = 'touch';
-    else if (rangeLower.includes('close')) action.range.units = 'close';
-    else if (rangeLower.includes('medium')) action.range.units = 'med';
-    else if (rangeLower.includes('long')) action.range.units = 'long';
-    else if (rangeLower.includes('unlimited')) action.range.units = 'unlimited';
-    else action.range.units = 'ft';
-  }
+  if (rangeText) action.range = parseRange(rangeText);
 
   // Extract target, effect, or area
   const targetText = extractInfoboxData(html, 'target');
@@ -402,115 +496,7 @@ function parsePowerData(html, url) {
 
   // Extract duration
   const durationText = extractInfoboxData(html, 'duration');
-  if (durationText) {
-    const durationLower = durationText.toLowerCase();
-
-    // Determine units first
-    if (durationLower.includes('instantaneous')) {
-      action.duration.units = 'inst';
-      action.duration.value = '';
-    }
-    else if (durationLower.includes('concentration')) {
-      action.duration.units = 'conc';
-      action.duration.concentration = true;
-      // Extract any additional duration after concentration
-      const concMatch = durationText.match(/concentration[^,]*(?:,\s*)?(.+)?/i);
-      if (concMatch && concMatch[1]) {
-        action.duration.value = concMatch[1].trim();
-      } else {
-        action.duration.value = '';
-      }
-    }
-    else if (durationLower.includes('permanent')) {
-      action.duration.units = 'perm';
-      action.duration.value = '';
-    }
-    else if (durationLower.includes('see text') || durationLower.includes('special')) {
-      action.duration.units = 'spec';
-      action.duration.value = durationText;
-    }
-    else if (durationLower.includes('round') || durationLower.includes('rd')) {
-      action.duration.units = 'round';  // PF1 uses singular form
-      // Parse formula: "1 round/level" -> "@cl"
-      // Handles: "round", "rounds", "rd.", "rds."
-      const match = durationText.match(/(\d+)\s*(?:round[s]?|rds?\.?)(?:\/|\s+per\s+)level/i);
-      if (match) {
-        const multiplier = parseInt(match[1]);
-        action.duration.value = multiplier === 1 ? '@cl' : `${multiplier} * @cl`;
-      } else {
-        // Just a number of rounds
-        const numMatch = durationText.match(/(\d+)\s*(?:round[s]?|rds?\.?)/i);
-        if (numMatch) {
-          action.duration.value = numMatch[1];
-        } else {
-          action.duration.value = durationText;
-        }
-      }
-    }
-    else if (durationLower.includes('minute') || durationLower.includes('min')) {
-      action.duration.units = 'minute';  // PF1 uses singular form
-      // Parse formula: "1 minute/level" or "10 min./level" -> "@cl" or "10 * @cl"
-      // Handles: "minute", "minutes", "min.", "mins."
-      const match = durationText.match(/(\d+)\s*(?:minute[s]?|mins?\.?)(?:\/|\s+per\s+)level/i);
-      if (match) {
-        const multiplier = parseInt(match[1]);
-        action.duration.value = multiplier === 1 ? '@cl' : `${multiplier} * @cl`;
-      } else {
-        // Just a number of minutes
-        const numMatch = durationText.match(/(\d+)\s*(?:minute[s]?|mins?\.?)/i);
-        if (numMatch) {
-          action.duration.value = numMatch[1];
-        } else {
-          action.duration.value = durationText;
-        }
-      }
-    }
-    else if (durationLower.includes('hour') || durationLower.includes('hr')) {
-      action.duration.units = 'hour';  // PF1 uses singular form
-      // Parse formula: "1 hour/level" or "2 hr./level" -> "@cl" or "2 * @cl"
-      // Handles: "hour", "hours", "hr.", "hrs."
-      const match = durationText.match(/(\d+)\s*(?:hour[s]?|hrs?\.?)(?:\/|\s+per\s+)level/i);
-      if (match) {
-        const multiplier = parseInt(match[1]);
-        action.duration.value = multiplier === 1 ? '@cl' : `${multiplier} * @cl`;
-      } else {
-        // Just a number of hours
-        const numMatch = durationText.match(/(\d+)\s*(?:hour[s]?|hrs?\.?)/i);
-        if (numMatch) {
-          action.duration.value = numMatch[1];
-        } else {
-          action.duration.value = durationText;
-        }
-      }
-    }
-    else if (durationLower.includes('day')) {
-      action.duration.units = 'day';  // PF1 uses singular form
-      // Parse formula: "1 day/level" -> "@cl"
-      const match = durationText.match(/(\d+)\s*day[s]?(?:\/|\s+per\s+)level/i);
-      if (match) {
-        const multiplier = parseInt(match[1]);
-        action.duration.value = multiplier === 1 ? '@cl' : `${multiplier} * @cl`;
-      } else {
-        // Just a number of days
-        const numMatch = durationText.match(/(\d+)\s*day/i);
-        if (numMatch) {
-          action.duration.value = numMatch[1];
-        } else {
-          action.duration.value = durationText;
-        }
-      }
-    }
-    else {
-      // Unknown duration type - use special
-      action.duration.units = 'spec';
-      action.duration.value = durationText;
-    }
-
-    // Check for dismissible
-    if (durationLower.includes('(d)')) {
-      action.duration.dismiss = true;
-    }
-  }
+  if (durationText) action.duration = parseDuration(durationText);
 
   // Extract saving throw
   const saveText = extractInfoboxData(html, 'savingthrow');
@@ -588,6 +574,17 @@ function parsePowerData(html, url) {
   power.img = selectPowerIcon(power);
 
   return power;
+}
+
+/**
+ * Parse a power page into a PF1 v12 power document.
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object} - v12 power item
+ */
+function parsePowerData(html, url) {
+  return toV12(parseLegacyPowerData(html, url));
 }
 
 /**

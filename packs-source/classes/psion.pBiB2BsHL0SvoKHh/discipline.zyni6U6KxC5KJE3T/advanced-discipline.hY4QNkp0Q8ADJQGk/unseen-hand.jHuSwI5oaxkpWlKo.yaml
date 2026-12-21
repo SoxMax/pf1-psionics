@@ -1,0 +1,53 @@
+_id: jHuSwI5oaxkpWlKo
+_key: '!items!jHuSwI5oaxkpWlKo'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Unseen Hand
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.4mnAAlcg9xhZWsQx]{Psychokinesis}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the energetic recharge and energy immunity abilities of
+      the psychokinesis discipline.</p>
+
+      <p><strong>Telekinetic Burst (Su):</strong> At 14th level, once per day,
+      you can expend your psionic focus as a standard action to hurl all
+      creatures within 30 feet of you back to the edge of the burst effect,
+      knocking them to the ground, prone. A successful Reflex save (DC 10 + half
+      psion level + your Intelligence modifier) negates the knock back effect,
+      but creatures within the effect are still knocked prone.</p>
+
+      <p><strong>Permanent Telekinesis (Su):</strong> At 20th level, as long as
+      you maintain psionic focus, you can use
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.veTLsh8gIkrysP5e]{telekinetic
+      force}</em> or
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.ZeTWOIUGORKEs70E]{telekinetic
+      maneuver}</em> at will, but you must still pay any power point cost to
+      augment the manifestation.</p>
+  sources:
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2011-06-27'
+      title: 'Psionics Expanded: Find the Mark'
+    - pages: '76'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '273'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: unseenHand
+  tags:
+    - Advanced Discipline
+    - Psychokinesis
+type: feat

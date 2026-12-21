@@ -1,7 +1,7 @@
 _id: AAKu8kZXRTgLDKi5
 _key: '!items!AAKu8kZXRTgLDKi5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Heartbinding
@@ -10,7 +10,8 @@ img: icons/magic/unholy/hand-marked-pink.webp
 name: Heartbinding
 system:
   actions:
-    - _id: 5L0o0ORTuhVMdF32
+    5L0o0ORTuhVMdF32:
+      _id: 5L0o0ORTuhVMdF32
       ability:
         critMult: 2
         critRange: 20
@@ -20,30 +21,44 @@ system:
         type: minute
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Pv4JcKnMwB7rHt2F
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'End as standard action (touch): heal target 3d8+min(@cl,25) HP; can return recently dead to life; you take damage equal to amount healed'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          type: minute
+      conditionals:
+        Pv4JcKnMwB7rHt2F:
+          _id: Pv4JcKnMwB7rHt2F
+          modifiers:
+            3enUtWukRBUhhB4a:
+              _id: 3enUtWukRBUhhB4a
+              formula: 6 * @augments.heartburstHeal
+              target: charges
           name: Heartburst Heal
-          requiresFocus: false
       damage:
         parts:
-          - formula: 3d8
-          - formula: 3d8
+          - formula: >-
+              (3 * @augments.heartburstHeal)d8 + min(@cl, 25) *
+              @augments.heartburstHeal
+            types:
+              - untyped
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Pv4JcKnMwB7rHt2F:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  End as standard action (touch): heal target
+                  [[3d8+min(@cl,25)]] HP; can return recently dead to life; you
+                  take damage equal to amount healed
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Heartbinding;level=@cl]'
+          - '@Apply[Heartbinding;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -54,6 +69,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: One living creature
   description:
@@ -87,12 +103,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -103,13 +113,12 @@ system:
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 32–33
+    - pages: 32–33
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

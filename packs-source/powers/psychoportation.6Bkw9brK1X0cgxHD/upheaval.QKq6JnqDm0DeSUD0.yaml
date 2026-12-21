@@ -1,7 +1,7 @@
 _id: QKq6JnqDm0DeSUD0
 _key: '!items!QKq6JnqDm0DeSUD0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Upheaval
@@ -10,28 +10,37 @@ img: icons/magic/air/wind-tornado-funnel-gray.webp
 name: Upheaval
 system:
   actions:
-    - _id: EloS6tdrUgHga6fw
+    EloS6tdrUgHga6fw:
+      _id: EloS6tdrUgHga6fw
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '20 ft. radius burst'
-      augments:
-        - _id: Qq3rRs4sSt5tTu6v
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Area radius: [[20 + @augments.amplify * 5]] ft.'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+          type: action
+      area: 20 ft. radius burst
+      conditionals:
+        Qq3rRs4sSt5tTu6v:
+          _id: Qq3rRs4sSt5tTu6v
+          modifiers:
+            XjlmTz4cegdFfAgK:
+              _id: XjlmTz4cegdFfAgK
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Qq3rRs4sSt5tTu6v:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Area radius: [[20 + @augments.amplify * 5]] ft.'
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -44,6 +53,7 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 0
       target:
         value: 20 ft. radius burst
   description:
@@ -73,42 +83,35 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
       psion: 5
-      psychic warrior: 6
+      psychicWarrior: 6
       tactician: 5
       wilder: 5
   level: 5
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '184'
+    - pages: '184'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '256'
+    - pages: '256'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '59'
+    - pages: '59'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

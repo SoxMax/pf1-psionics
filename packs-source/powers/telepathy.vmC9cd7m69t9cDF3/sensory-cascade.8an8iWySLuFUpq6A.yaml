@@ -1,7 +1,7 @@
 _id: 8an8iWySLuFUpq6A
 _key: '!items!8an8iWySLuFUpq6A'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sensory_Cascade
@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-rays-blue.webp
 name: Sensory Cascade
 system:
   actions:
-    - _id: GpuPU6TmDdLditds
+    GpuPU6TmDdLditds:
+      _id: GpuPU6TmDdLditds
       ability:
         critMult: 2
         critRange: 20
@@ -19,12 +20,46 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: 'All creatures in a 15-foot radius'
+          cost: 2
+          type: action
+      area: All creatures in a 15-foot radius
+      conditionals:
+        R1s2T3u4V5w6X7y8:
+          _id: R1s2T3u4V5w6X7y8
+          modifiers:
+            oX9atkRtI95jcWw2:
+              _id: oX9atkRtI95jcWw2
+              formula: 4 * @augments.extendedDurationI
+              target: charges
+          name: Extended Duration I
+        S2t3U4v5W6x7Y8z9:
+          _id: S2t3U4v5W6x7Y8z9
+          modifiers:
+            LraTYpJciXSbEDcH:
+              _id: LraTYpJciXSbEDcH
+              formula: 6 * @augments.extendedDurationIi
+              target: charges
+          name: Extended Duration II
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            R1s2T3u4V5w6X7y8:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Condition lasts 24 hours
+              maxUses: 1
+              requiresFocus: false
+            S2t3U4v5W6x7Y8z9:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Condition is permanent
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -36,29 +71,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: All creatures in a 15-foot radius
-      augments:
-        - _id: R1s2T3u4V5w6X7y8
-          name: Extended Duration I
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Condition lasts 24 hours'
-        - _id: S2t3U4v5W6x7Y8z9
-          name: Extended Duration II
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Condition is permanent'
   description:
     value: >-
       <p>You overload the target's sensory system. In effect, the cascade buries
@@ -88,7 +103,7 @@ system:
       24 hours.</li><li>If you spend an additional 6 power points, the condition
       is permanent.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -96,12 +111,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -113,21 +122,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 178–179
+    - pages: 178–179
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '243'
+    - pages: '243'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

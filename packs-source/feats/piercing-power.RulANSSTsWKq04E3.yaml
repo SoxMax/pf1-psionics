@@ -1,0 +1,38 @@
+_id: RulANSSTsWKq04E3
+_key: '!items!RulANSSTsWKq04E3'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Piercing_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Piercing Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>Your studies have helped you develop methods to overcome power resistance.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. When you manifest a piercing power against a target with power resistance, it treats the power resistance of the target as 5 lower than its actual PR. Using this feat does not increase the power point cost of the power.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '16'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '118'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 108–109
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

@@ -1,7 +1,7 @@
 _id: TyF6WM5hx8lAZP5q
 _key: '!items!TyF6WM5hx8lAZP5q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Correspond
@@ -10,39 +10,49 @@ img: icons/magic/control/energy-stream-link-spiral-blue.webp
 name: Correspond
 system:
   actions:
-    - _id: s70p5LCy5YzYAD9l
+    s70p5LCy5YzYAD9l:
+      _id: s70p5LCy5YzYAD9l
       actionType: other
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 10
+          type: minute
+      conditionals:
+        T0u1V2w3X4y5Z6a7:
+          _id: T0u1V2w3X4y5Z6a7
+          modifiers:
+            Z4QlLMTeqaJPVCVp:
+              _id: Z4QlLMTeqaJPVCVp
+              formula: 4 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            T0u1V2w3X4y5Z6a7:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[10 * @cl]] minutes (instead of [[@cl]] rounds)'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: seeText
         value: See text
       save:
         description: None
+      sort: 0
       target:
         value: One creature with an Intelligence score of 3 or higher
-      augments:
-        - _id: T0u1V2w3X4y5Z6a7
-          name: Duration
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[10 * @cl]] minutes (instead of @cl rounds)'
   description:
     value: >-
       <p>You forge a passive mental link with a creature with which you have
@@ -62,7 +72,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -70,12 +80,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -85,21 +89,20 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 90–91
+    - pages: 90–91
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '177'
+    - pages: '177'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

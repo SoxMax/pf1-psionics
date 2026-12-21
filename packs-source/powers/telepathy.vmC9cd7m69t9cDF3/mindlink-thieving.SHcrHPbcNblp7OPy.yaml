@@ -1,7 +1,7 @@
 _id: SHcrHPbcNblp7OPy
 _key: '!items!SHcrHPbcNblp7OPy'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mindlink,_Thieving
@@ -10,38 +10,51 @@ img: icons/magic/perception/hand-eye-pink.webp
 name: Mindlink, Thieving
 system:
   actions:
-    - _id: 8cz59oUovoE4t1ax
+    8cz59oUovoE4t1ax:
+      _id: 8cz59oUovoE4t1ax
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        L9m0N1o2P3q4R5s6:
+          _id: L9m0N1o2P3q4R5s6
+          modifiers:
+            2iQCp7emK2PYETOO:
+              _id: 2iQCp7emK2PYETOO
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            L9m0N1o2P3q4R5s6:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels); see text
       save:
         dc: '@augments.dc'
         description: Will negates
         harmless: false
         type: will
-      augments:
-        - _id: L9m0N1o2P3q4R5s6
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 DC per 2 PP spent'
+      sort: 0
   description:
     value: >-
       <p>As
@@ -72,7 +85,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -80,12 +93,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       telepath: 4
@@ -93,21 +100,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '129'
+    - pages: '129'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 224–225
+    - pages: 224–225
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '48'
+    - pages: '48'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

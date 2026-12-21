@@ -1,0 +1,150 @@
+_id: cYq8ZqglUwBUr1K2
+_key: '!items!cYq8ZqglUwBUr1K2'
+_stats:
+  coreVersion: '13.351'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Telepathic_Lash
+folder: vmC9cd7m69t9cDF3
+img: icons/magic/control/energy-stream-link-large-blue.webp
+name: Telepathic Lash
+system:
+  actions:
+    - _id: NNgpfhF2c8xRSAlh
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 1
+          type: nonaction
+      ammo:
+        type: none
+      augments:
+        - _id: jMBk7SBq5aW3QXH6
+          cost: 1
+          effectNotes: []
+          effects: {}
+          footerNotes: []
+          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+          maxUses: null
+          name: Hit Dice
+          requiresFocus: false
+        - _id: jH34MZHYPenOjNl9
+          cost: 1
+          effectNotes: []
+          effects: {}
+          footerNotes: []
+          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+          maxUses: null
+          name: Duration
+          requiresFocus: false
+        - _id: MB1g6ANvDIYLB6Dv
+          cost: 6
+          effectNotes: []
+          effects: {}
+          footerNotes:
+            - '@Condition[stunned;duration=1+@augments.duration]'
+          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+          maxUses: 1
+          name: Stunned
+          requiresFocus: false
+      duration:
+        units: round
+        value: 1+@augments.duration
+      img: icons/magic/control/energy-stream-link-large-blue.webp
+      name: Use
+      notes:
+        footer:
+          - '@Condition[dazed;duration=1+@augments.duration]'
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        dc: >-
+          floor((@augments.hitDice + @augments.duration)/2) + (3 *
+          @augment.stunned)
+        description: Will negates
+        harmless: false
+        type: will
+      target:
+        value: One humanoid creature that has [[4 + @augments.hitDice]] HD or less
+  description:
+    value: >-
+      <p>Your mind lashes out, overwhelming your target with raging emotions,
+      flooding their mind with memories and impulses they are hard pressed to
+      control, rendering them unable to take any actions. Humanoids of 5 or more
+      HD are not affected. The target is dazed; a dazed subject is not stunned,
+      so attackers get no special advantage against it. After a creature has
+      been dazed by this power, it is immune to the effects of this power for 1
+      minute.
+
+      </p>
+
+      <p><strong>Augment:</strong> This power can be augmented in one or more of
+      the following ways.
+
+      </p><ol><li>For every additional power point you spend, this power can
+      affect a target that has Hit Dice equal to 4 + the additional
+      points.</li><li>For every additional power point you spend, increase the
+      duration of the effect by 1 round. If you spend 6 additional power points
+      in this fashion, the target is instead stunned for 1 round.</li></ol>
+
+      <p>Additionally, for every two additional power points spent on either of
+      the above options, this power's save DC increases by 1.
+
+      </p>
+  descriptors:
+    - mind-affecting
+  discipline: telepathy
+  display:
+    auditory: false
+    material: true
+    mental: true
+    olfactory: false
+    visual: false
+  filePathFields:
+    img:
+      - IMAGE
+  htmlFields:
+    - description.value
+  known: false
+  learnedAt:
+    class:
+      dread: 0
+      gambler: 0
+      psion: 0
+      tactician: 0
+      thug: 0
+      voyager: 0
+      wilder: 0
+  level: 0
+  manifestTime:
+    units: standard
+    value: 1
+  prepared: false
+  sources:
+    - date: '2010-08-01'
+      pages: '149'
+      publisher: Dreamscarred Press
+      title: Psionics Unleashed
+    - date: '2012-07-23'
+      pages: '182'
+      publisher: Dreamscarred Press
+      title: Psionics Expanded
+    - date: '2013-12-24'
+      pages: '250'
+      publisher: Dreamscarred Press
+      title: Ultimate Psionics
+  sr: true
+  subdiscipline:
+    - compulsion
+  uses:
+    autoDeductChargesCost: max(0, @sl * 2 - 1)
+type: pf1-psionics.power

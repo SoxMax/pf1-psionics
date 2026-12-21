@@ -1,7 +1,7 @@
 _id: U6xyLld4IHenVLes
 _key: '!items!U6xyLld4IHenVLes'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Localized_Windstorm
@@ -10,18 +10,106 @@ img: icons/magic/air/wind-tornado-wall-blue.webp
 name: Localized Windstorm
 system:
   actions:
-    - _id: HvIwWGE90WFv39pW
+    HvIwWGE90WFv39pW:
+      _id: HvIwWGE90WFv39pW
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Qf3rS9vW5zA2bB7c:
+          _id: Qf3rS9vW5zA2bB7c
+          modifiers:
+            SSzbNrF5jj09JVzY:
+              _id: SSzbNrF5jj09JVzY
+              formula: 2 * @augments.duration
+              target: charges
+          name: Duration
+        Rg4sT0wX6aB3cC8d:
+          _id: Rg4sT0wX6aB3cC8d
+          modifiers:
+            UIt0COeReW5HAphS:
+              _id: UIt0COeReW5HAphS
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
+        Sh5tU1xY7bC4dD9e:
+          _id: Sh5tU1xY7bC4dD9e
+          modifiers:
+            L3bbP5G9NmaZXZOh:
+              _id: L3bbP5G9NmaZXZOh
+              formula: 2 * @augments.enhancedControl
+              target: charges
+          name: Enhanced Control
+        Ti6uV2yZ8cD5eE0f:
+          _id: Ti6uV2yZ8cD5eE0f
+          modifiers:
+            3jA7ZhFqMZS6eato:
+              _id: 3jA7ZhFqMZS6eato
+              formula: 2 * @augments.pacify
+              target: charges
+          name: Pacify
+        Uj7vW3zA9dE6fF1g:
+          _id: Uj7vW3zA9dE6fF1g
+          modifiers:
+            dJNq1XwOVeGUOLiL:
+              _id: dJNq1XwOVeGUOLiL
+              formula: 1 * @augments.weightLimit
+              target: charges
+          name: Weight Limit
       duration:
         concentration: true
-        units: conc
-        value: up to 1 round/level
+        units: round
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Qf3rS9vW5zA2bB7c:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration: 1 round/level, no concentration needed; reshape as
+                  standard action
+              maxUses: 1
+              requiresFocus: false
+            Rg4sT0wX6aB3cC8d:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Medium (100 ft. + 10 ft./level)'
+              maxUses: 1
+              requiresFocus: false
+            Sh5tU1xY7bC4dD9e:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Enhanced control: reshape as immediate action; mixed
+                  calm/intense zones allowed
+              maxUses: 1
+              requiresFocus: false
+            Ti6uV2yZ8cD5eE0f:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  -[[@augments.pacify]] additional wind categories when
+                  pacifying; +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+            Uj7vW3zA9dE6fF1g:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.weightLimit]] lb. weight limit for projectile
+                  deflection
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -29,60 +117,10 @@ system:
       range:
         units: close
         value: Close (25 ft. +5 ft/level)
-      augments:
-        - _id: Qf3rS9vW5zA2bB7c
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: 1 round/level, no concentration needed; reshape as standard action'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Duration
-          requiresFocus: false
-        - _id: Rg4sT0wX6aB3cC8d
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Medium (100 ft. + 10 ft./level)'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Range
-          requiresFocus: false
-        - _id: Sh5tU1xY7bC4dD9e
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Enhanced control: reshape as immediate action; mixed calm/intense zones allowed'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Enhanced Control
-          requiresFocus: false
-        - _id: Ti6uV2yZ8cD5eE0f
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - '-[[@augments.pacify]] additional wind categories when pacifying; +1 DC per 2 PP spent'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Pacify
-          requiresFocus: false
-        - _id: Uj7vW3zA9dE6fF1g
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.weight]] lb. weight limit for projectile deflection'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Weight Limit
-          requiresFocus: false
       save:
+        dc: 1 * @augments.pacify
         description: None, see text
+      sort: 0
       target:
         value: Wall up to 10 ft./level long and 5 ft./level high (S)
   description:
@@ -168,12 +206,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       kineticist: 3
@@ -182,25 +214,24 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 20–21
+    - pages: 20–21
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: 169–170
+    - pages: 169–170
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 215–216
+    - pages: 215–216
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '46'
+    - pages: '46'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

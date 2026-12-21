@@ -1,23 +1,24 @@
 _id: 0mTqcH57gFX7d1UA
 _key: '!items!0mTqcH57gFX7d1UA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Incarnate
+    sourceUrl: https://metzo.miraheze.org/wiki/Incarnate_(power)
 folder: q8m9uwepn8lSkXhe
 img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Incarnate
 system:
   actions:
-    - _id: qBWxq9xPBlyu16GR
+    qBWxq9xPBlyu16GR:
+      _id: qBWxq9xPBlyu16GR
       actionType: other
       activation:
         cost: 2
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 6
+          type: action
       duration:
         units: perm
       name: Use
@@ -25,10 +26,11 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: seeText
         value: See text
       save:
         description: None
+      sort: 0
       target:
         value: See text
   description:
@@ -154,12 +156,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -170,21 +166,20 @@ system:
   manifestTime:
     units: round
     value: 2
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '119'
+    - pages: '119'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '212'
+    - pages: '212'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 44–45
+    - pages: 44–45
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

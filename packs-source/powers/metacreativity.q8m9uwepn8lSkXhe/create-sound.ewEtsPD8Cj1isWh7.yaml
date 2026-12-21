@@ -1,7 +1,7 @@
 _id: ewEtsPD8Cj1isWh7
 _key: '!items!ewEtsPD8Cj1isWh7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Create_Sound
@@ -10,14 +10,15 @@ img: icons/magic/sonic/projectile-sound-rings-wave.webp
 name: Create Sound
 system:
   actions:
-    - _id: wJyVGI0B8UuSLtyp
+    wJyVGI0B8UuSLtyp:
+      _id: wJyVGI0B8UuSLtyp
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       duration:
@@ -37,6 +38,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You create a volume of sound that rises, recedes, approaches, or
@@ -67,12 +69,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -85,19 +81,18 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '91'
+    - pages: '91'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 177–178
+    - pages: 177–178
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

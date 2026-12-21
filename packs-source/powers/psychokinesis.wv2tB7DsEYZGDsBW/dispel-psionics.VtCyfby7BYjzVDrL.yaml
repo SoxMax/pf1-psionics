@@ -1,7 +1,7 @@
 _id: VtCyfby7BYjzVDrL
 _key: '!items!VtCyfby7BYjzVDrL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dispel_Psionics
@@ -10,17 +10,56 @@ img: icons/magic/light/explosion-glow-spiral-teal.webp
 name: Dispel Psionics
 system:
   actions:
-    - _id: uK9kbs7OIpF8PK4k
+    uK9kbs7OIpF8PK4k:
+      _id: uK9kbs7OIpF8PK4k
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: 'One manifester, creature, or object; or 20-ft.-radius burst'
+          cost: 2
+          type: action
+      area: One manifester, creature, or object; or 20-ft.-radius burst
+      conditionals:
+        Bq8cD4fG0kH7lM2n:
+          _id: Bq8cD4fG0kH7lM2n
+          modifiers:
+            xdKG694VW3wR2Ujw:
+              _id: xdKG694VW3wR2Ujw
+              formula: 6 * @augments.greaterDispel
+              target: charges
+          name: Greater Dispel
+        Cr9dE5gH1lI8mN3o:
+          _id: Cr9dE5gH1lI8mN3o
+          modifiers:
+            v3LVhh1XUzpn3vdr:
+              _id: v3LVhh1XUzpn3vdr
+              formula: 6 * @augments.areaDispel
+              target: charges
+          name: Area Dispel
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Bq8cD4fG0kH7lM2n:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Targeted dispel can affect 1 power per 4 manifester levels
+                  (highest first); also dispels curses (DC = curse DC)
+              maxUses: 1
+              requiresFocus: false
+            Cr9dE5gH1lI8mN3o:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Area dispel: 20-ft.-radius burst, one dispel check applied to
+                  all creatures/objects
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -28,29 +67,9 @@ system:
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Bq8cD4fG0kH7lM2n
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Targeted dispel can affect 1 power per 4 manifester levels (highest first); also dispels curses (DC = curse DC)'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Greater Dispel
-          requiresFocus: false
-        - _id: Cr9dE5gH1lI8mN3o
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Area dispel: 20-ft.-radius burst, one dispel check applied to all creatures/objects'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: 1
-          name: Area Dispel
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: One manifester, creature, or object; or 20-ft.-radius burst
   description:
@@ -160,12 +179,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -180,21 +193,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '97'
+    - pages: '97'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 185–186
+    - pages: 185–186
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '36'
+    - pages: '36'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

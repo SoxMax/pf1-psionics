@@ -1,7 +1,7 @@
 _id: epRPAEGCPoL2DiS1
 _key: '!items!epRPAEGCPoL2DiS1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Divert_Teleport
@@ -10,14 +10,15 @@ img: icons/magic/light/beam-impact-deflect-teal.webp
 name: Divert Teleport
 system:
   actions:
-    - _id: mppIJsLs6o85qF9K
+    mppIJsLs6o85qF9K:
+      _id: mppIJsLs6o85qF9K
       actionType: spellsave
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
       duration:
         dismiss: true
         units: minute
@@ -33,6 +34,7 @@ system:
         description: Will negates (foils diversion)
         harmless: false
         type: will
+      sort: 0
       target:
         value: >-
           Diverts the teleportation of any object or creature whose weight does
@@ -68,12 +70,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
@@ -83,23 +79,22 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 98–99
+    - pages: 98–99
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '187'
+    - pages: '187'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

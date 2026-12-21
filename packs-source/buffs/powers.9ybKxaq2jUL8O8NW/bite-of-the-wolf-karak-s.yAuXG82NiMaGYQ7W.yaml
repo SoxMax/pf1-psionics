@@ -1,13 +1,14 @@
 _id: yAuXG82NiMaGYQ7W
 _key: '!items!yAuXG82NiMaGYQ7W'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/creatures/mammals/wolf-shadow-black.webp
 name: Bite of the Wolf, Karak's
 system:
   actions:
-    - _id: IR8obdhFinMq0NcH
+    IR8obdhFinMq0NcH:
+      _id: IR8obdhFinMq0NcH
       ability:
         attack: _default
         critMult: 2
@@ -20,12 +21,12 @@ system:
         type: attack
         unchained:
           cost: 1
-          type: nonaction
+          type: attack
       ammo:
         type: none
       damage:
         parts:
-          - formula: sizeRoll(1+@augmentBonus, 8, @size)
+          - formula: sizeRoll(1+@item.dFlags.augmentBonus, 8, @size)
             types:
               - slashing
               - piercing
@@ -43,22 +44,13 @@ system:
         damageBonus: 2
       range:
         units: melee
+      sort: 0
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.M2ppfygjCg7k5gaP]{Bite of the
-      Wolf, Karak's}</p><p>[[sizeRoll(1+@augmentBonus, 8, @size)]] Bite
-      Attack</p>
+      Wolf, Karak's}</p><p>[[sizeRoll(1+@item.dFlags.augmentBonus, 8, @size)]]
+      Bite Attack</p>
   duration:
     end: turnStart
     units: minute

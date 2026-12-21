@@ -1,12 +1,12 @@
 _id: YRZaOL0Cc9nXODFL
 _key: '!items!YRZaOL0Cc9nXODFL'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 8GrwKZgR1JXaU7Be
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Psychic Strike
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Soulknife
@@ -45,14 +45,14 @@ system:
 
       </p>
   sources:
-    - date: '2010-08-01'
-      pages: 28–33
+    - pages: 28–33
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 57–64
+    - pages: 57–64
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: psychic-strike
+  tag: psychicStrike
 type: feat

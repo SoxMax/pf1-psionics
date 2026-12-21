@@ -1,12 +1,11 @@
 _id: q9sOZWqPLHNQZIh6
 _key: '!items!q9sOZWqPLHNQZIh6'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 8GrwKZgR1JXaU7Be
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Enhanced Mind Blade
 system:
-  abilityType: ex
   associations:
     classes:
       - Soulknife
@@ -23,28 +22,68 @@ system:
       soulknife can choose any combination of weapon special abilities and/or
       enhancement bonus that does not exceed the total allowed by the
       soulknife's level, but she must assign at least a +1 enhancement bonus
-      before assigning any special abilities.
+      before assigning any special abilities.</p>
 
-      </p><p>If the soulknife shapes her mind blade into two items, the
-      enhancement bonus of her mind blade (if any) is reduced by 1 (to a minimum
-      of 0). If this would reduce the enhancement bonus on the mind blades to 0
-      and weapon special abilities are applied, the soulknife must reshape her
-      mind blade to make the options valid. Both mind blades have the same
-      selection of enhancement bonus and weapon special abilities (if any). This
-      penalty does not apply when using the Mind Shield blade skill.
+      <p>If the soulknife shapes her mind blade into two items, the enhancement
+      bonus of her mind blade (if any) is reduced by 1 (to a minimum of 0). If
+      this would reduce the enhancement bonus on the mind blades to 0 and weapon
+      special abilities are applied, the soulknife must reshape her mind blade
+      to make the options valid. Both mind blades have the same selection of
+      enhancement bonus and weapon special abilities (if any). This penalty does
+      not apply when using the Mind Shield blade skill.</p>
 
-      </p>
+      <p><em><strong>See:</strong> <a
+      href="https://metzo.miraheze.org/wiki/Soulknife_Mind_Blade_Enhancement">Soulknife
+      Mind Blade Enhancement</a></em></p>
 
-      <dl><dd><div class="va-hatnote-text"><i></p>
+      <p><strong>Mind Blade Special Abilities</strong></p>
+
+      <p><strong>Augmented Enhancement List</strong></p>
+
+      <p>Soulknives are an adaptive lot, and below is a list of mind blade
+      enhancements that use an updated whitelist of magical and psionic
+      enhancements that can be chosen with the soulknife's mind blade
+      enhancement class feature.</p>
+
+      <p><strong>Limited-Use Enhancements: </strong>Whenever a soulknife uses
+      his Enhanced Mind Blade class feature (or equivalent ability) to enchant
+      his mind blade (or equivalent ability) with an enhancement with a limited
+      number of uses, such as is the case with the <em>lucky </em>enchantment,
+      any uses the soulknife uses counts towards the daily limit and is not
+      refreshed whenever the soulknife reform's the mind blade (or equivalent
+      ability). The same should apply to other enchantments acquired such as
+      from the Personalized Trick trait, that may have limited uses such as per
+      encounter, etc. A soulknife with the Fluid Form blade skill may still
+      expend its psychic strike as a swift action to refresh these limited use
+      enhancements on the mind blade (or equivalent ability) within the limits
+      of the blade skill.</p><table><tr><th>Weapon Special
+      Ability</th><th>Enhancement Bonus Value</th><th>Required
+      Level</th></tr><tr><td>Agile</td><td>1</td><td>5</td></tr><tr><td>Allying</td><td>1</td><td>5</td></tr><tr><td>Benevolent</td><td>1</td><td>5</td></tr><tr><td>Conductive</td><td>1</td><td>5</td></tr><tr><td>Corrosive</td><td>1</td><td>5</td></tr><tr><td>Countering</td><td>1</td><td>5</td></tr><tr><td>Courageous</td><td>1</td><td>5</td></tr><tr><td>Cruel</td><td>1</td><td>5</td></tr><tr><td>Cunning</td><td>1</td><td>5</td></tr><tr><td>Defending</td><td>1</td><td>5</td></tr><tr><td>Distance</td><td>1</td><td>5</td></tr><tr><td>Dueling</td><td>1</td><td>5</td></tr><tr><td>Flaming</td><td>1</td><td>5</td></tr><tr><td>Frost</td><td>1</td><td>5</td></tr><tr><td>Furious</td><td>1</td><td>5</td></tr><tr><td>Ghost
+      touch</td><td>1</td><td>5</td></tr><tr><td>Guardian</td><td>1</td><td>5</td></tr><tr><td>Huntsman</td><td>1</td><td>5</td></tr><tr><td>Keen<sup>1</sup></td><td>1</td><td>5</td></tr><tr><td>Lucky</td><td>1</td><td>5</td></tr><tr><td>Menacing</td><td>1</td><td>5</td></tr><tr><td>Merciful</td><td>1</td><td>5</td></tr><tr><td>Mighty
+      cleaving</td><td>1</td><td>5</td></tr><tr><td>Planar</td><td>1</td><td>5</td></tr><tr><td>Psychokinetic</td><td>1</td><td>5</td></tr><tr><td>Seaborne</td><td>1</td><td>5</td></tr><tr><td>Seeking²</td><td>1</td><td>5</td></tr><tr><td>Shock</td><td>1</td><td>5</td></tr><tr><td>Sundering</td><td>1</td><td>5</td></tr><tr><td>Thundering</td><td>1</td><td>5</td></tr><tr><td>Vicious</td><td>1</td><td>5</td></tr><tr><td>Advancing</td><td>2</td><td>7</td></tr><tr><td>Anarchic</td><td>2</td><td>7</td></tr><tr><td>Axiomatic</td><td>2</td><td>7</td></tr><tr><td>Collision</td><td>2</td><td>7</td></tr><tr><td>Corrosive
+      burst</td><td>2</td><td>7</td></tr><tr><td>Cyclonic²</td><td>2</td><td>7</td></tr><tr><td>Defiant</td><td>2</td><td>7</td></tr><tr><td>Flaming
+      burst</td><td>2</td><td>7</td></tr><tr><td>Glorious</td><td>2</td><td>7</td></tr><tr><td>Holy</td><td>2</td><td>7</td></tr><tr><td>Icy
+      burst</td><td>2</td><td>7</td></tr><tr><td>Invigorating</td><td>2</td><td>7</td></tr><tr><td>Linked
+      striking</td><td>2</td><td>7</td></tr><tr><td>Mindcrusher</td><td>2</td><td>7</td></tr><tr><td>Phase
+      Locking</td><td>2</td><td>7</td></tr><tr><td>Psychokinetic
+      burst</td><td>2</td><td>7</td></tr><tr><td>Shocking
+      burst</td><td>2</td><td>7</td></tr><tr><td>Suppression</td><td>2</td><td>7</td></tr><tr><td>Unholy</td><td>2</td><td>7</td></tr><tr><td>Wounding</td><td>2</td><td>7</td></tr><tr><td>Wrenching²</td><td>2</td><td>7</td></tr><tr><td>Bodyfeeder</td><td>3</td><td>9</td></tr><tr><td>Dislocator</td><td>3</td><td>9</td></tr><tr><td>Mindfeeder</td><td>3</td><td>9</td></tr><tr><td>Nullifying</td><td>3</td><td>9</td></tr><tr><td>Repositioning</td><td>3</td><td>9</td></tr><tr><td>Soulbreaker</td><td>3</td><td>9</td></tr><tr><td>Speed</td><td>3</td><td>9</td></tr><tr><td>Brilliant
+      energy</td><td>4</td><td>12</td></tr><tr><td>Great
+      dislocator</td><td>4</td><td>12</td></tr><tr><td>Greater
+      energy²</td><td>4</td><td>12</td></tr><tr><td>Coup de
+      grace</td><td>5</td><td>15</td></tr><tr><td>Vorpal</td><td>5</td><td>15</td></tr></table>
+
+      <ol><li>A keen mind blade gains its benefits no matter the assigned damage
+      type</li><li>Ranged mind blades only</li></ol>
   sources:
-    - date: '2010-08-01'
-      pages: 28–33
+    - pages: 28–33
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 57–64
+    - pages: 57–64
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: enhanced-mind-blade
+  tag: enhancedMindBlade
 type: feat

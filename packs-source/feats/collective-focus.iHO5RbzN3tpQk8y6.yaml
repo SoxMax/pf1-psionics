@@ -1,25 +1,20 @@
 _id: iHO5RbzN3tpQk8y6
 _key: '!items!iHO5RbzN3tpQk8y6'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Collective_Focus
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Collective Focus
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+  changes:
+    foiHO5Rb:
+      _id: foiHO5Rb
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p><em>You can store a psionic focus within your collective's minds for
@@ -45,25 +40,26 @@ system:
       </p>
 
       <p><strong>Special: </strong>You cannot benefit from this feat at the same
-      time as <a href="/wiki/Psicrystal_Containment" title="Psicrystal
-      Containment">Psicrystal Containment</a> or <a href="/wiki/Deep_Focus"
-      title="Deep Focus">Deep Focus</a>. If you have more than one of these, you
-      may only have a single additional psionic focus at any given time.
+      time as
+      @UUID[Compendium.pf1-psionics.feats.Item.V1CagkWoRvEsPXhr]{Psicrystal
+      Containment} or
+      @UUID[Compendium.pf1-psionics.feats.Item.kGpvGuisNh7zVh0g]{Deep Focus}. If
+      you have more than one of these, you may only have a single additional
+      psionic focus at any given time.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
-    - date: '2010-01-01'
-      pages: '38'
+    - pages: '38'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

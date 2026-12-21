@@ -1,25 +1,16 @@
 _id: Ib1uTyW3dX8yRb5Z
 _key: '!items!Ib1uTyW3dX8yRb5Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Telekinetic Barrier
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes: []
+  changes: {}
   contextNotes:
-    - target: misc
+    IUytG4Ek:
+      target: ac
       text: >-
         DR 20/magic against ranged and thrown attacks. Damage pool: [[50 + 50 *
         @item.dFlags.augmentBonus]] points before power ends (Telekinetic
@@ -27,10 +18,9 @@ system:
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.Zqd8wBttx3ifCHb8]{Telekinetic
-      Barrier}</p>
-      <p>DR 20/magic against all ranged projectile or thrown attacks. Pool:
-      [[50 + 50 * @item.dFlags.augmentBonus]] points of damage before
-      ending.</p>
+      Barrier}</p> <p>DR 20/magic against all ranged projectile or thrown
+      attacks. Pool: [[50 + 50 * @item.dFlags.augmentBonus]] points of damage
+      before ending.</p>
   duration:
     end: turnStart
     units: hour

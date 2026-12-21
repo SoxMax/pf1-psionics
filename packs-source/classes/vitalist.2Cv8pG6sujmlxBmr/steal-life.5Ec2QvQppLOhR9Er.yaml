@@ -1,15 +1,16 @@
 _id: 5Ec2QvQppLOhR9Er
 _key: '!items!5Ec2QvQppLOhR9Er'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 2Cv8pG6sujmlxBmr
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Steal Life
 system:
-  abilityType: ex
+  abilityType: su
   acquired: false
   actions:
-    - _id: 7o9fP9cx02fauOOn
+    7o9fP9cx02fauOOn:
+      _id: 7o9fP9cx02fauOOn
       ability:
         critMult: 2
         critRange: 20
@@ -18,8 +19,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       duration:
@@ -36,66 +37,17 @@ system:
       range:
         units: touch
       save:
-        dc: 10 + (@class.level / 2) + @abilities.wis.mod
+        dc: 10 + floor(@class.level / 2) + @abilities.wis.mod
         description: A successful save negates this effect
         harmless: false
         type: fort
+      sort: 0
       target:
         value: one creature with a Constitution score and 140 or less hit points
       touch: true
   associations:
     classes:
       - Vitalist
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>Beginning at 14th level, a vitalist can not only steal the health of a
@@ -128,19 +80,15 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-07-23'
-      pages: 57–61
+    - pages: 57–61
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 69–72
+    - pages: 69–72
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
   tag: steallife
-  uses:
-    maxFormula: '1'
-    per: minute
-    value: 1
 type: feat

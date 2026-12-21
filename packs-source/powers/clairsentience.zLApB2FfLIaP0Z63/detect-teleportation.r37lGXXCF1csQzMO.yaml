@@ -1,7 +1,7 @@
 _id: r37lGXXCF1csQzMO
 _key: '!items!r37lGXXCF1csQzMO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Detect_Teleportation
@@ -10,33 +10,42 @@ img: icons/magic/symbols/ring-circle-smoke-blue.webp
 name: Detect Teleportation
 system:
   actions:
-    - _id: o0WFKbZ9pr8PTCvm
+    o0WFKbZ9pr8PTCvm:
+      _id: o0WFKbZ9pr8PTCvm
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: radius emanation centered on you
-      augments:
-        - _id: 4rv1fKoAtozY61aV
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Medium [[100+10*@cl]]'
-          img: icons/magic/symbols/ring-circle-smoke-blue.webp
-          maxUses: 1
+      conditionals:
+        4rv1fKoAtozY61aV:
+          _id: 4rv1fKoAtozY61aV
+          modifiers:
+            2FvMH2YR2BqkELJy:
+              _id: 2FvMH2YR2BqkELJy
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
       duration:
         concentration: true
         dismiss: true
         units: minute
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            4rv1fKoAtozY61aV:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Medium [[100+10*@cl]]'
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/symbols/ring-circle-smoke-blue.webp
       name: Use
       powerAttack:
@@ -47,6 +56,7 @@ system:
         value: '40'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You sense the use of any effects of the teleportation subdiscipline
@@ -72,32 +82,25 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       nomad: 1
-      sighted seeker: 1
+      sightedSeeker: 1
       voyager: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '95'
+    - pages: '95'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '183'
+    - pages: '183'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

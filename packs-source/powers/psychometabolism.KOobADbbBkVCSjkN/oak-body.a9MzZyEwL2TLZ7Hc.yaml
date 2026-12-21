@@ -1,7 +1,7 @@
 _id: a9MzZyEwL2TLZ7Hc
 _key: '!items!a9MzZyEwL2TLZ7Hc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Oak_Body
@@ -10,33 +10,42 @@ img: icons/magic/nature/tree-spirit-green.webp
 name: Oak Body
 system:
   actions:
-    - _id: Vh7ItxVKFnekvTiH
+    Vh7ItxVKFnekvTiH:
+      _id: Vh7ItxVKFnekvTiH
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Qd6zZsF9nW4kKu1d
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.duration]] minute(s) duration per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+          cost: 2
+          type: action
+      conditionals:
+        Qd6zZsF9nW4kKu1d:
+          _id: Qd6zZsF9nW4kKu1d
+          modifiers:
+            rNNBCtcUfzXb4bSz:
+              _id: rNNBCtcUfzXb4bSz
+              formula: 1 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Qd6zZsF9nW4kKu1d:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.duration]] minute(s) duration per augment
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Oak Body;level=@cl;dFlags.augmentDuration=@augments.duration]'
+          - '@Apply[Oak Body;level=@cl;dFlags.augmentDuration=@augments.duration]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -45,6 +54,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -95,37 +105,30 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 7
-      psychic warrior: 5
+      psychicWarrior: 5
       vitalist: 7
       wilder: 7
   level: 5
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '131'
+    - pages: '131'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '227'
+    - pages: '227'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '49'
+    - pages: '49'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

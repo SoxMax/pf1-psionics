@@ -1,7 +1,7 @@
 _id: uO111Yq1A6Lg4yMX
 _key: '!items!uO111Yq1A6Lg4yMX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shatter_Mind_Blank
@@ -10,17 +10,39 @@ img: icons/magic/unholy/strike-body-life-soul-green.webp
 name: Shatter Mind Blank
 system:
   actions:
-    - _id: V4NMKeBz9tZfsEbJ
+    V4NMKeBz9tZfsEbJ:
+      _id: V4NMKeBz9tZfsEbJ
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '30-ft.-radius burst centered on you'
+          cost: 2
+          type: action
+      area: 30-ft.-radius burst centered on you
+      conditionals:
+        T3u4V5w6X7y8Z9a0:
+          _id: T3u4V5w6X7y8Z9a0
+          modifiers:
+            27rMlPBgvhgteDIF:
+              _id: 27rMlPBgvhgteDIF
+              formula: 4 * @augments.selectiveTargeting
+              target: charges
+          name: Selective Targeting
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            T3u4V5w6X7y8Z9a0:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Designate creatures within the affected area that are not
+                  affected by this power
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,19 +54,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: 30-ft.-radius burst centered on you
-      augments:
-        - _id: T3u4V5w6X7y8Z9a0
-          name: Selective Targeting
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Designate creatures within the affected area that are not affected by this power'
   description:
     value: >-
       <p>This power can negate a barred mind, mind blank, or a personal barred
@@ -70,12 +82,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
@@ -86,21 +92,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '145'
+    - pages: '145'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '244'
+    - pages: '244'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 55–56
+    - pages: 55–56
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

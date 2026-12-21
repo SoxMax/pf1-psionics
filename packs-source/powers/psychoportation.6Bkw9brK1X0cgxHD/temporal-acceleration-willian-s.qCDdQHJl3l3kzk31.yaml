@@ -1,7 +1,7 @@
 _id: qCDdQHJl3l3kzk31
 _key: '!items!qCDdQHJl3l3kzk31'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Temporal_Acceleration,_Willian's
@@ -10,28 +10,39 @@ img: icons/magic/time/hourglass-yellow-green.webp
 name: Temporal Acceleration, Willian's
 system:
   actions:
-    - _id: iZZOUzQPceqsgDNx
+    iZZOUzQPceqsgDNx:
+      _id: iZZOUzQPceqsgDNx
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Ll8mMn9nNo0oOp1q
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.duration]] additional round(s) of apparent time duration'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Ll8mMn9nNo0oOp1q:
+          _id: Ll8mMn9nNo0oOp1q
+          modifiers:
+            uDWudyCzhgCigcEc:
+              _id: uDWudyCzhgCigcEc
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: spec
         value: 1 round (in apparent time); see text
+      flags:
+        pf1-psionics:
+          augments:
+            Ll8mMn9nNo0oOp1q:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.duration]] additional round(s) of apparent time
+                  duration
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -41,6 +52,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -100,12 +112,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 6
@@ -117,21 +123,20 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '149'
+    - pages: '149'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 250–251
+    - pages: 250–251
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '57'
+    - pages: '57'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

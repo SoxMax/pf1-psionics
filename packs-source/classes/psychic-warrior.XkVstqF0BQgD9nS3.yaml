@@ -1,81 +1,59 @@
 _id: XkVstqF0BQgD9nS3
 _key: '!items!XkVstqF0BQgD9nS3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Psychic Warrior
 system:
-  bab: low
+  armorProf:
+    - lgt
+    - med
+    - hvy
+    - shl
+  bab: med
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
+    - knowledge.psionics
+    - perception
+    - profession
+    - ride
+    - spellcraft
+    - swim
   description:
     value: >-
-      </p><p><span class="va-quotation-text"><i>Where the psion spends his days
-      studying the intricacies of psionic power and unlocking the mysteries of
-      the mind, others choose to use their internal power to augment their
-      physical form. These psychic warriors use their psionic potential as a way
-      to improve their natural abilities, becoming fierce and deadly in their
-      chosen path.</i></span> </p><p><b>Role:</b> The psychic warrior's path
-      determines his strengths and weaknesses within a party. Whether he is the
-      epitome of unleashing the beast within, or a stealthy combatant who
-      strikes from the shadows, the psychic warrior's primary focus is typically
-      battlefield control and dealing or blocking damage. </p><p><b>Alignment:
-      </b>Any. </p><p><b>Hit Die: </b>d8. </p><p><b>Starting Wealth:</b> 5d6 x
-      10 (average 175 gp.) In addition, each character begins play with an
-      outfit worth 10 gp or less. </p><p><b>Class Skills: </b>The psychic
-      warrior's class skills are Acrobatics (Dex), Autohypnosis (Wis), Climb
-      (Str), Craft (Int), Knowledge (psionics) (Int), Perception (Wis),
-      Profession (Wis), Ride (Dex), Spellcraft (Int), and Swim (Str).
-      </p><p><b>Skill Ranks at each Level: </b>4 + Int modifier. </p>
-  hd: 6
-  hp: 6
+      <p><i>Where the psion spends his days studying the intricacies of psionic
+      power and unlocking the mysteries of the mind, others choose to use their
+      internal power to augment their physical form. These psychic warriors use
+      their psionic potential as a way to improve their natural abilities,
+      becoming fierce and deadly in their chosen path.</i> </p><p><b>Role:</b>
+      The psychic warrior's path determines his strengths and weaknesses within
+      a party. Whether he is the epitome of unleashing the beast within, or a
+      stealthy combatant who strikes from the shadows, the psychic warrior's
+      primary focus is typically battlefield control and dealing or blocking
+      damage. </p><p><b>Alignment: </b>Any. </p><p><b>Hit Die: </b>d8.
+      </p><p><b>Starting Wealth:</b> 5d6 x 10 (average 175 gp.) In addition,
+      each character begins play with an outfit worth 10 gp or less.
+      </p><p><b>Class Skills: </b>The psychic warrior's class skills are
+      Acrobatics (Dex), Autohypnosis (Wis), Climb (Str), Craft (Int), Knowledge
+      (psionics) (Int), Perception (Wis), Profession (Wis), Ride (Dex),
+      Spellcraft (Int), and Swim (Str). </p><p><b>Skill Ranks at each Level:
+      </b>4 + Int modifier. </p>
+  hd: 8
+  hp: 8
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.jhsdb6p2Zn5cywXu
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.aWfOQhRzCAt5w3Vk
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.5bAKwNoKNQhRjEzS
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.pOxJAZ8iGXCEgus1
       - level: 3
         uuid: Compendium.pf1-psionics.classes.Item.92BrkWRomKMIKrpg
       - level: 4
@@ -90,10 +68,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.1o2mdgD8nAdv3xpY
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.ICslAPTZkfRm0gtI
-  manifesting:
-    ability: wis
-    cantrips: true
-    progression: med
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.ei2jV7KwJVgJgeVe
   savingThrows:
     fort:
       value: high
@@ -101,23 +77,24 @@ system:
       value: low
     will:
       value: low
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
-    - date: '2010-08-01'
-      pages: 25–27
+    - pages: 25–27
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2010-01-01'
-      pages: 29–31
+    - pages: 29–31
       publisher: Dreamscarred Press
+      release: '2015-06-01'
       title: 'Psionics Unleashed: Revised'
-    - date: '2013-12-24'
-      pages: 53–55
+    - pages: 53–55
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
-  tag: psychic-warrior
+  tag: psychicWarrior
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

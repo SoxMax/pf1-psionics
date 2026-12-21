@@ -1,7 +1,7 @@
 _id: 2pCq0RwHHbH8Vdnj
 _key: '!items!2pCq0RwHHbH8Vdnj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/True_Metabolism
@@ -10,14 +10,15 @@ img: icons/magic/life/heart-cross-strong-flame-green.webp
 name: True Metabolism
 system:
   actions:
-    - _id: hihrDrNHK0sTpILX
+    hihrDrNHK0sTpILX:
+      _id: hihrDrNHK0sTpILX
       actionType: other
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       duration:
         units: minute
         value: '@cl'
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -57,12 +59,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 8
@@ -72,23 +68,22 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '152'
+    - pages: '152'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '254'
+    - pages: '254'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '59'
+    - pages: '59'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

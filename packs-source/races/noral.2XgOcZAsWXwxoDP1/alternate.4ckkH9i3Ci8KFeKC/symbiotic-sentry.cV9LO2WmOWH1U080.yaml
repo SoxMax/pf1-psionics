@@ -1,7 +1,7 @@
 _id: cV9LO2WmOWH1U080
 _key: '!items!cV9LO2WmOWH1U080'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Noral
@@ -11,56 +11,6 @@ name: Symbiotic Sentry
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>Some erliss take a more passive role in protecting the noral, warning
@@ -72,8 +22,7 @@ system:
       defensive precautions, such as manifesting dispel psionics on himself or
       casting protection from evil, if possible). Once per day, if the second
       save is successful the noral may choose to use that result in place of the
-      first roll. This replaces symbiotic resistance and symbiotic
-      surge.</li></p>
+      first roll. This replaces symbiotic resistance and symbiotic surge.</p>
   disabled: false
   inherited: false
   showInQuickbar: false

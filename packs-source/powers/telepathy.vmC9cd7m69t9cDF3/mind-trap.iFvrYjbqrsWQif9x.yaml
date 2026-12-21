@@ -1,7 +1,7 @@
 _id: iFvrYjbqrsWQif9x
 _key: '!items!iFvrYjbqrsWQif9x'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Trap
@@ -10,17 +10,37 @@ img: icons/magic/unholy/orb-contained-pink.webp
 name: Mind Trap
 system:
   actions:
-    - _id: pDOi1HVERnGszqmh
+    pDOi1HVERnGszqmh:
+      _id: pDOi1HVERnGszqmh
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        K8l9M0n1O2p3Q4r5:
+          _id: K8l9M0n1O2p3Q4r5
+          modifiers:
+            ek2xXi9mwYKEh9nH:
+              _id: ek2xXi9mwYKEh9nH
+              formula: 4 * @augments.additionalTriggerUses
+              target: charges
+          name: Additional Trigger Uses
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            K8l9M0n1O2p3Q4r5:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Trigger stored power one additional time per 4 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,19 +50,9 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
-      augments:
-        - _id: K8l9M0n1O2p3Q4r5
-          name: Additional Trigger Uses
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Trigger stored power one additional time per 4 PP spent'
   description:
     value: >-
       <p>You store a single power in your mind as a trap to any who would
@@ -68,7 +78,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -76,12 +86,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
@@ -93,17 +97,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-05-05'
       title: Lords of the Night
-    - date: '2010-01-01'
-      pages: '78'
+    - pages: '78'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

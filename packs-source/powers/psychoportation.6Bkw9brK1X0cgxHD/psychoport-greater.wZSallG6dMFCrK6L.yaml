@@ -1,7 +1,7 @@
 _id: wZSallG6dMFCrK6L
 _key: '!items!wZSallG6dMFCrK6L'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychoport,_Greater
@@ -10,18 +10,25 @@ img: icons/magic/air/wind-tornado-cyclone-purple-pink.webp
 name: Psychoport, Greater
 system:
   actions:
-    - _id: neM2r7KIyKbYhNSJ
+    neM2r7KIyKbYhNSJ:
+      _id: neM2r7KIyKbYhNSJ
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      duration:
+        units: inst
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: personal
+        value: Personal and touch
+      sort: 0
   description:
     value: >-
       <p>As
@@ -41,12 +48,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 8
@@ -55,23 +56,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '139'
+    - pages: '139'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '237'
+    - pages: '237'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '52'
+    - pages: '52'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

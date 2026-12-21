@@ -1,7 +1,7 @@
 _id: lDpB8mwSdIdFuvCA
 _key: '!items!lDpB8mwSdIdFuvCA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Float
@@ -10,31 +10,40 @@ img: icons/skills/movement/ball-spinning-blue.webp
 name: Float
 system:
   actions:
-    - _id: DgBRMrTiyMxdVNKM
+    DgBRMrTiyMxdVNKM:
+      _id: DgBRMrTiyMxdVNKM
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: EqtkGIcr1K6s7t7W
-          cost: 1
-          effectNotes:
-            - +[[5 * @augments.faster]] ft. swim speed
-          effects: {}
-          footerNotes: []
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+      conditionals:
+        EqtkGIcr1K6s7t7W:
+          _id: EqtkGIcr1K6s7t7W
+          modifiers:
+            1tCX3PDLeArhdRIg:
+              _id: 1tCX3PDLeArhdRIg
+              formula: 1 * @augments.faster
+              target: charges
           name: Faster
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            EqtkGIcr1K6s7t7W:
+              cost: 1
+              effectNotes:
+                - +[[5 * @augments.faster]] ft. swim speed
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/skills/movement/ball-spinning-blue.webp
       name: Use
       powerAttack:
@@ -45,6 +54,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,46 +76,39 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
       empath: 0
       gambler: 0
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       thug: 0
       wilder: 0
   level: 0
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '114'
+    - pages: '114'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2010-01-01'
-      pages: '24'
+    - pages: '24'
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '163'
+    - pages: '163'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '205'
+    - pages: '205'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

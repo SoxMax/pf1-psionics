@@ -1,7 +1,7 @@
 _id: YrxMiuZZtahLQw7T
 _key: '!items!YrxMiuZZtahLQw7T'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Allergy
@@ -10,33 +10,44 @@ img: icons/magic/control/debuff-energy-snare-purple-pink.webp
 name: Energy Allergy
 system:
   actions:
-    - _id: ayKF5LSuV9uSj7BT
+    ayKF5LSuV9uSj7BT:
+      _id: ayKF5LSuV9uSj7BT
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Ly5uUnZ3hQ8eEo4x
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Specify a second energy type or a different energy type than focus'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Ly5uUnZ3hQ8eEo4x:
+          _id: Ly5uUnZ3hQ8eEo4x
+          modifiers:
+            l4p6qDRmwKlyS27c:
+              _id: l4p6qDRmwKlyS27c
+              formula: 4 * @augments.secondEnergy
+              target: charges
           name: Second Energy
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ly5uUnZ3hQ8eEo4x:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Specify a second energy type or a different energy type than
+                  focus
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Energy Allergy;level=@cl]'
+          - '@Apply[Energy Allergy;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -47,6 +58,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -77,12 +89,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -94,17 +100,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '10'
+    - pages: '10'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '71'
+    - pages: '71'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

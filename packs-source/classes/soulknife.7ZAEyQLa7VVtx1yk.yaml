@@ -1,61 +1,37 @@
 _id: 7ZAEyQLa7VVtx1yk
 _key: '!items!7ZAEyQLa7VVtx1yk'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Soulknife
 system:
-  bab: low
+  armorProf:
+    - lgt
+    - med
+    - shl
+  bab: high
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
+    - intimidate
+    - knowledge.psionics
+    - perception
+    - profession
+    - stealth
+    - swim
   description:
     value: >-
-      </p> <table class="wikitable"> <tbody><tr> <td><b>Editor's Note:</b> It is
+      <table class="wikitable"> <tbody><tr> <td><b>Editor's Note:</b> It is
       recommended by the developers that in "games with higher levels of
       expertise, powerful classes and abilities, or just generally better toys
       available to people, it would be considered prudent" to use the <a
-      href="/wiki/Soulknife_(High_Psionics)" title="Soulknife (High
-      Psionics)">High Psionics version of Soulknife</a>. For more information,
-      see the <a href="/wiki/High_Psionics" title="High Psionics">High
-      Psionics</a> rules. </td></tr></tbody></table> <p><span
+      href="https://metzo.miraheze.org/wiki/Soulknife_(High_Psionics)"
+      title="Soulknife (High Psionics)">High Psionics version of Soulknife</a>.
+      For more information, see the <a
+      href="https://metzo.miraheze.org/wiki/High_Psionics" title="High
+      Psionics">High Psionics</a> rules. </td></tr></tbody></table> <p><span
       class="va-quotation-text"><i>Never caught unarmed, the soulknife is the
       literal interpretation of using the power of the mind as a weapon.
       Creating a mind blade is the core of the soulknife, and with it, she is a
@@ -75,11 +51,11 @@ system:
       Autohypnosis (Wis), Climb (Str), Craft (Int), Intimidate (Cha), Knowledge
       (psionics) (Int), Perception (Wis), Profession (Wis), Stealth (Dex), and
       Swim (Str). </p><p><b>Skill Ranks per Level: </b>4 + Int modifier </p>
-  hd: 6
-  hp: 6
+  hd: 10
+  hp: 10
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.Kra6Qlk9htBvTcnO
       - level: 1
@@ -100,8 +76,6 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.UDsylIusm8FMAPhi
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.24oruwQppUroMyYM
-  manifesting:
-    progression: none
   savingThrows:
     fort:
       value: low
@@ -109,19 +83,20 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
-    - date: '2010-08-01'
-      pages: 28–33
+    - pages: 28–33
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 57–64
+    - pages: 57–64, 348
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
   tag: soulknife
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - Mind Blade
 type: class

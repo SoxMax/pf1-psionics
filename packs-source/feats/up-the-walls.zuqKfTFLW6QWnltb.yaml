@@ -1,51 +1,60 @@
 _id: zuqKfTFLW6QWnltb
 _key: '!items!zuqKfTFLW6QWnltb'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Up_the_Walls_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Up_the_Walls
 img: icons/sundries/books/book-embossed-blue.webp
 name: Up the Walls
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>Your ability to traverse walls defies all laws of physics.</em></p>
+      <p><em>You can run on walls for brief distances.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Up_the_Walls" title="Up
-      the Walls">Up the Walls</a>.
+      <p><strong>Prerequisite:</strong> Wis 13.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> While you are psionically focused, you can
+      take part of one of your move actions to traverse a wall or other
+      relatively smooth vertical surface if you begin and end your move on a
+      horizontal surface. The height you can achieve on the wall is limited only
+      by this movement restriction. If you do not end your move on a horizontal
+      surface, you fall prone, taking falling damage as appropriate for your
+      distance above the ground. Treat the wall as a normal floor for the
+      purpose of measuring your movement. Passing from floor to wall or wall to
+      floor costs no movement; you can change surfaces freely. Opponents on the
+      ground can make attacks of opportunity as you move up the wall.</p>
 
-      <p><strong>Benefit:</strong> You can expend a use of mythic power when
-      using the Up the Walls feat to remain on a surface other than the floor
-      for a number of rounds equal to your tier.
+      <p>You may expend your psionic focus while using Up the Walls and gain its
+      benefits until the end of your turn.</p>
 
-      </p>
+      <p><strong>Special:</strong> You can take other move actions in
+      conjunction with moving along a wall. For instance, the
+      @UUID[Compendium.pf1.feats.Item.ugQyUpqPBDsqLyra]{Spring Attack} feat
+      allows you to make an attack from the wall against a foe standing on the
+      ground who is within the area you threaten; however, if you are somehow
+      prevented from completing your move, you fall. Likewise, you could tumble
+      along the wall to avoid attacks of opportunity.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '53'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '120'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '60'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

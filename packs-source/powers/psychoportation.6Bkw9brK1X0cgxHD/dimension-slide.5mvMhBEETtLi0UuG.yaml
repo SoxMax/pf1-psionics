@@ -1,7 +1,7 @@
 _id: 5mvMhBEETtLi0UuG
 _key: '!items!5mvMhBEETtLi0UuG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dimension_Slide
@@ -10,27 +10,36 @@ img: icons/magic/movement/portal-vortex-orange.webp
 name: Dimension Slide
 system:
   actions:
-    - _id: UxKYBPpNoLyZ9fSS
+    UxKYBPpNoLyZ9fSS:
+      _id: UxKYBPpNoLyZ9fSS
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Jj0kKl1mMn2oOp3p
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Move Action'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Jj0kKl1mMn2oOp3p:
+          _id: Jj0kKl1mMn2oOp3p
+          modifiers:
+            TL0s9rhAa0zDr2NA:
+              _id: TL0s9rhAa0zDr2NA
+              formula: 4 * @augments.moveAction
+              target: charges
           name: Move Action
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Jj0kKl1mMn2oOp3p:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Move Action'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -40,6 +49,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: You; see text
   description:
@@ -68,42 +78,35 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
       gambler: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 3
       voyager: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '95'
+    - pages: '95'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '183'
+    - pages: '183'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '36'
+    - pages: '36'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: AOcIQA0CUyQKiiug
 _key: '!items!AOcIQA0CUyQKiiug'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: LRaHlLQ0sInnf9yt
 img: systems/pf1/icons/skills/weapon_25.jpg
 name: Psionic Grapnel
@@ -11,56 +11,6 @@ system:
   associations:
     classes:
       - Soulknife
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>The soulknife's Psychic Net gains new versatility, gaining the ability
@@ -81,13 +31,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-03-01'
-      pages: 3–7
+    - pages: 3–7
       publisher: Dreamscarred Press
+      release: '2016-02-09'
       title: 'Psionics Augmented: Soulknives'
-    - date: '2018-05-01'
-      pages: 17–21
+    - pages: 17–21
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: classFeat
   summons: false

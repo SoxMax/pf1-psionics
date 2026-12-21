@@ -1,26 +1,27 @@
 _id: 439nvuEe1dMZbxTo
 _key: '!items!439nvuEe1dMZbxTo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Trigger_Power
+    sourceUrl: https://metzo.miraheze.org/wiki/Trigger_Power_(power)
 folder: zLApB2FfLIaP0Z63
 img: icons/magic/symbols/rune-sigil-horned-blue.webp
 name: Trigger Power
 system:
   actions:
-    - _id: v8uTZ30enNEC8BBs
+    v8uTZ30enNEC8BBs:
+      _id: v8uTZ30enNEC8BBs
       actionType: other
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 10
+          type: minute
       duration:
         dismiss: true
-        units: day
+        units: spec
         value: One day/level (D) or until discharged
       name: Use
       powerAttack:
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -68,12 +70,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
@@ -86,21 +82,20 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '152'
+    - pages: '152'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '254'
+    - pages: '254'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '58'
+    - pages: '58'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

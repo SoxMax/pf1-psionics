@@ -1,7 +1,7 @@
 _id: iZ0BlHpTHgPa9OgS
 _key: '!items!iZ0BlHpTHgPa9OgS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Half-giant
@@ -11,66 +11,18 @@ name: Liberty or Death
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   contextNotes:
-    - target: allSavingThrows
+    xCRY0igV:
+      target: allSavingThrows
       text: +2 racial bonus on saving throws against mind-affecting effects.
   description:
     value: >-
       <p>The history of the half-giants speaks of them once being an enslaved
       race. Some half-giants have a built-in defense against being subjugated
       against their will. Half-giants with this bonus gain a +2 racial bonus on
-      saving throws against mind-affecting effects. This trait replaces
-      the@UUID[Item.SapplsNxdaU0uX1e]{ fire acclimated} trait.</p>
+      saving throws against mind-affecting effects. This trait replaces the
+      @UUID[Compendium.pf1-psionics.races.Item.NJ1mRosicT8NMQSX]{fire
+      acclimated} trait.</p>
   disabled: false
   inherited: false
   showInQuickbar: false

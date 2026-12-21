@@ -1,7 +1,7 @@
 _id: aUGSkHIQioiFEaFk
 _key: '!items!aUGSkHIQioiFEaFk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Gravitational_Well
@@ -10,7 +10,8 @@ img: icons/magic/air/wind-vortex-swirl-purple.webp
 name: Gravitational Well
 system:
   actions:
-    - _id: 96FYQayYuoVWebQc
+    96FYQayYuoVWebQc:
+      _id: 96FYQayYuoVWebQc
       ability:
         critMult: 2
         critRange: 20
@@ -19,37 +20,56 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Rr8sSt9tTu0uUv1w
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Ranged attacks (not ranged touch) within 10 ft. that miss have 25% chance to strike affected creature (second attack roll at -4)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Rr8sSt9tTu0uUv1w:
+          _id: Rr8sSt9tTu0uUv1w
+          modifiers:
+            GdS1Am9Gi5jdgwlO:
+              _id: GdS1Am9Gi5jdgwlO
+              formula: 2 * @augments.rangedDeflection
+              target: charges
           name: Ranged Deflection
-          requiresFocus: false
-        - _id: Ss9tTu0uUv1vVw2x
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.area * 5]] ft. to the distance from target for deflecting missed ranged attacks'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+        Ss9tTu0uUv1vVw2x:
+          _id: Ss9tTu0uUv1vVw2x
+          modifiers:
+            oBcUOq7kvq3jpUmw:
+              _id: oBcUOq7kvq3jpUmw
+              formula: 4 * @augments.area
+              target: charges
           name: Area
-          requiresFocus: false
       duration:
         units: round
-        value: '1'
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Rr8sSt9tTu0uUv1w:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Ranged attacks (not ranged touch) within 10 ft. that miss have
+                  25% chance to strike affected creature (second attack roll at
+                  -4)
+              maxUses: 1
+              requiresFocus: false
+            Ss9tTu0uUv1vVw2x:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.area * 5]] ft. to the distance from target for
+                  deflecting missed ranged attacks
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Gravitational Well;level=@cl;dFlags.augmentBonus=@augments.rangedDeflection]
+            @Apply[Gravitational
+            Well;level=@cl;dFlags.augmentBonus=@augments.rangedDeflection]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -60,6 +80,7 @@ system:
         description: Reflex negates
         harmless: false
         type: ref
+      sort: 0
       target:
         value: One creature
   description:
@@ -108,12 +129,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
@@ -126,21 +141,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 19–20
+    - pages: 19–20
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '209'
+    - pages: '209'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: L7Q21esBCV4JAiN8
 _key: '!items!L7Q21esBCV4JAiN8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Feast_of_the_Dead
@@ -10,42 +10,61 @@ img: icons/magic/death/mouth-teeth-fangs-vampire.webp
 name: Feast of the Dead
 system:
   actions:
-    - _id: d49RvWCVwj58tAVF
+    d49RvWCVwj58tAVF:
+      _id: d49RvWCVwj58tAVF
       actionType: other
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Jk4LpNwRmT9vCb2Q
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 morale bonus on attack rolls; +4 bonus on saves vs. curses and sickening/nauseating effects'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 10
+          type: minute
+      conditionals:
+        Jk4LpNwRmT9vCb2Q:
+          _id: Jk4LpNwRmT9vCb2Q
+          modifiers:
+            nZzUzhec3guJ9HUj:
+              _id: nZzUzhec3guJ9HUj
+              formula: 6 * @augments.enhancedFeast
+              target: charges
           name: Enhanced Feast
-          requiresFocus: false
-        - _id: Zd8XsJoAhK3rFm5B
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: feast also dispels ability score penalties, cures 1d4 ability damage, eliminates fatigue/exhaustion, removes curses (ML check vs. curse DC)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Zd8XsJoAhK3rFm5B:
+          _id: Zd8XsJoAhK3rFm5B
+          modifiers:
+            TIYiTtdA6Ztk7YvZ:
+              _id: TIYiTtdA6Ztk7YvZ
+              formula: 0 * @augments.purifyingFeast
+              target: charges
           name: Purifying Feast
-          requiresFocus: true
       duration:
         units: spec
         value: 1 hour plus 12 hours; see text
+      flags:
+        pf1-psionics:
+          augments:
+            Jk4LpNwRmT9vCb2Q:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1 morale bonus on attack rolls; +4 bonus on saves vs. curses
+                  and sickening/nauseating effects
+              maxUses: 1
+              requiresFocus: false
+            Zd8XsJoAhK3rFm5B:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: feast also dispels ability score
+                  penalties, cures 1d4 ability damage, eliminates
+                  fatigue/exhaustion, removes curses (ML check vs. curse DC)
+              maxUses: 1
+              requiresFocus: true
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Feast of the Dead;level=@cl]'
+          - '@Apply[Feast of the Dead;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -54,6 +73,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: Personal plus one creature/level
   description:
@@ -91,12 +111,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 3
@@ -105,13 +119,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

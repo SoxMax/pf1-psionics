@@ -1,7 +1,7 @@
 _id: HONKgVp98rUSyOlh
 _key: '!items!HONKgVp98rUSyOlh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Charged_Armor
@@ -10,63 +10,86 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Ectoplasmic Charged Armor
 system:
   actions:
-    - _id: dZnnGJ97Tufdl7qb
+    dZnnGJ97Tufdl7qb:
+      _id: dZnnGJ97Tufdl7qb
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Jc7sWpH2vNyDm6tK:
+          _id: Jc7sWpH2vNyDm6tK
+          modifiers:
+            BZUBgatiigebqMtk:
+              _id: BZUBgatiigebqMtk
+              formula: 2 * @augments.slowDischarge
+              target: charges
+          name: Slow Discharge
+        Rv4kMnP8xLqTs3wB:
+          _id: Rv4kMnP8xLqTs3wB
+          modifiers:
+            9QBgl3dOvUrS49za:
+              _id: 9QBgl3dOvUrS49za
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
+        Xb9fAkG5rCzVn1hQ:
+          _id: Xb9fAkG5rCzVn1hQ
+          modifiers:
+            QTefdcqOXgip0kH6:
+              _id: QTefdcqOXgip0kH6
+              formula: 2 * @augments.tempHp
+              target: charges
+          name: Temp HP
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Jc7sWpH2vNyDm6tK:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Each discharge reduces damage by 1d6 instead of halving
+              maxUses: 1
+              requiresFocus: false
+            Rv4kMnP8xLqTs3wB:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Base damage increases to [[2 + 2*@augments.damage]]d6
+                  (discharge minimum 1d6)
+              maxUses: null
+              requiresFocus: false
+            Xb9fAkG5rCzVn1hQ:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Gain 3 temporary HP per die of base damage ([[3 * (2 +
+                  2*@augments.damage)]] temp HP)
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Ectoplasmic Charged
+            Armor;level=@cl;dFlags.augmentBonus=@augments.damage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Rv4kMnP8xLqTs3wB
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Base damage increases to [[2 + 2*@augments.damage]]d6 (discharge minimum 1d6)'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: Jc7sWpH2vNyDm6tK
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Each discharge reduces damage by 1d6 instead of halving'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
-          name: Slow Discharge
-          requiresFocus: false
-        - _id: Xb9fAkG5rCzVn1hQ
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Gain 3 temporary HP per die of base damage ([[3 * (2 + 2*@augments.damage)]] temp
-              HP)'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
-          name: Temp HP
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Ectoplasmic Charged
-            Armor;level=@cl;dFlags.augmentBonus=@augments.damage]
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -94,30 +117,23 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       wilder: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '70'
+    - pages: '70'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

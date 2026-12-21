@@ -1,0 +1,42 @@
+_id: JxvZE1ESASNE3hcP
+_key: '!items!JxvZE1ESASNE3hcP'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Shared_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Shared Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You have learned to extend the range of your personal powers, granting their benefits to your nearby allies.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can manifest a power with a range of personal as if the range was instead touch. Using this feat in this manner does not increase the power point cost of the power.
+      </p>
+      <p>Alternatively, you can expend your psionic focus to treat the power as if it has a range of Close (25 ft. + 5 ft./2 levels) and has the network descriptor.
+      </p>
+      <p>Using this feat in this manner increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '17'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: 120–121
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '116'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

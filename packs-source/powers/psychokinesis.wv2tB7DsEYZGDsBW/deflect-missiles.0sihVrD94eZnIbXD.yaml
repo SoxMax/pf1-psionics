@@ -1,7 +1,7 @@
 _id: 0sihVrD94eZnIbXD
 _key: '!items!0sihVrD94eZnIbXD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Deflect_Missiles
@@ -10,46 +10,61 @@ img: icons/magic/defensive/shield-barrier-deflect-teal.webp
 name: Deflect Missiles
 system:
   actions:
-    - _id: 8nfa9JeB1bEMfqVG
+    8nfa9JeB1bEMfqVG:
+      _id: 8nfa9JeB1bEMfqVG
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 54NSAVhXbNk0ATZd
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-deflect-teal.webp
-          maxUses: null
+      conditionals:
+        54NSAVhXbNk0ATZd:
+          _id: 54NSAVhXbNk0ATZd
+          modifiers:
+            YAb5B8ZbApSi8x7N:
+              _id: YAb5B8ZbApSi8x7N
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: wH5ud2BF3Zhb4x5n
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/defensive/shield-barrier-deflect-teal.webp
-          maxUses: 1
+        wH5ud2BF3Zhb4x5n:
+          _id: wH5ud2BF3Zhb4x5n
+          modifiers:
+            BhKIfqhII2aUZwPR:
+              _id: BhKIfqhII2aUZwPR
+              formula: 6 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            54NSAVhXbNk0ATZd:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            wH5ud2BF3Zhb4x5n:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/defensive/shield-barrier-deflect-teal.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Deflect Missiles;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Deflect
+            Missiles;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -58,6 +73,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -86,12 +102,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 1
@@ -100,21 +110,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: 155–156
+    - pages: 155–156
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '181'
+    - pages: '181'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: QeWfHtINq28BM3RS
 _key: '!items!QeWfHtINq28BM3RS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Brain_Lock
@@ -10,17 +10,57 @@ img: icons/magic/control/debuff-energy-hold-blue-yellow.webp
 name: Brain Lock
 system:
   actions:
-    - _id: iIrYGEpHKCAEqmlz
+    iIrYGEpHKCAEqmlz:
+      _id: iIrYGEpHKCAEqmlz
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        K1l2M3n4O5p6Q7r8:
+          _id: K1l2M3n4O5p6Q7r8
+          modifiers:
+            PhDEeLkOL6YgZbqk:
+              _id: PhDEeLkOL6YgZbqk
+              formula: 2 * @augments.broaderCreatureTypesI
+              target: charges
+          name: Broader Creature Types I
+        L2m3N4o5P6q7R8s9:
+          _id: L2m3N4o5P6q7R8s9
+          modifiers:
+            ahqsNaL7BQG79xIA:
+              _id: ahqsNaL7BQG79xIA
+              formula: 4 * @augments.broaderCreatureTypesIi
+              target: charges
+          name: Broader Creature Types II
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
+      flags:
+        pf1-psionics:
+          augments:
+            K1l2M3n4O5p6Q7r8:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Also affects animals, fey, magical beasts, and monstrous
+                  humanoids; +1 DC per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
+            L2m3N4o5P6q7R8s9:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Also affects aberrations, dragons, elementals, and outsiders
+                  (in addition to types from 2 PP option); +1 DC per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,29 +72,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One humanoid
-      augments:
-        - _id: K1l2M3n4O5p6Q7r8
-          name: Broader Creature Types I
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Also affects animals, fey, magical beasts, and monstrous humanoids; +1 DC per 2 PP spent'
-        - _id: L2m3N4o5P6q7R8s9
-          name: Broader Creature Types II
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Also affects aberrations, dragons, elementals, and outsiders (in addition to types from 2 PP option); +1 DC per 2 PP spent'
   description:
     value: >-
       <p>The subject's higher mind is locked away. He stands dazed, unable to
@@ -92,7 +112,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -100,12 +120,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       telepath: 2
@@ -113,23 +127,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '82'
+    - pages: '82'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '168'
+    - pages: '168'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

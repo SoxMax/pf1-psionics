@@ -1,0 +1,30 @@
+_id: pGynY0lm8lhVXPO3
+_key: '!items!pGynY0lm8lhVXPO3'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Unlock Psionics
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The astral suit is able to emit energy that resonates with psionic
+      items, helping the aegis use them. The aegis gains a +2 bonus to Use Magic
+      Device checks while wearing his astral suit. If the aegis has 10 ranks in
+      Use Magic Device, this bonus increases to +4.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: unlockPsionics
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

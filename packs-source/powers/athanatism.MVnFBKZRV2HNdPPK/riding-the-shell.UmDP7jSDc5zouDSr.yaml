@@ -1,7 +1,7 @@
 _id: UmDP7jSDc5zouDSr
 _key: '!items!UmDP7jSDc5zouDSr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Riding_the_Shell
@@ -10,29 +10,40 @@ img: icons/magic/unholy/hand-light-pink.webp
 name: Riding the Shell
 system:
   actions:
-    - _id: TCfsbQLVFEoxGQkO
+    TCfsbQLVFEoxGQkO:
+      _id: TCfsbQLVFEoxGQkO
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Gj1MnFpRsU4xCl8E
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus as standard action: manifest one power or use one psi-like ability (no metapsionic feats)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Gj1MnFpRsU4xCl8E:
+          _id: Gj1MnFpRsU4xCl8E
+          modifiers:
+            uiDoqp9nJ5wD896A:
+              _id: uiDoqp9nJ5wD896A
+              formula: 2 * @augments.manifestPower
+              target: charges
           name: Manifest Power
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Gj1MnFpRsU4xCl8E:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus as standard action: manifest one power or
+                  use one psi-like ability (no metapsionic feats)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -46,6 +57,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One living creature
   description:
@@ -77,12 +89,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
@@ -92,13 +98,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '39'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

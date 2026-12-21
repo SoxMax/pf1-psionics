@@ -1,7 +1,7 @@
 _id: SMunfYFAISh2p1BA
 _key: '!items!SMunfYFAISh2p1BA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Death_Pact_(power)
@@ -10,7 +10,8 @@ img: icons/magic/unholy/hands-circle-light-green.webp
 name: Death Pact
 system:
   actions:
-    - _id: UVFP3m09PBWRQ12Q
+    UVFP3m09PBWRQ12Q:
+      _id: UVFP3m09PBWRQ12Q
       ability:
         critMult: 2
         critRange: 20
@@ -19,51 +20,82 @@ system:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Qr7VwMnBkX5pLa2J
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: target becomes a free-willed wraith on death (requires 7+ HD)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Wraith
-          requiresFocus: true
-        - _id: Hs4YbPcDmR8tNe6K
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: target becomes a free-willed spectre on death (requires 9+ HD)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Spectre
-          requiresFocus: true
-        - _id: Fw6ZoTsGqA3rCj9U
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: target becomes a free-willed banshee on death (requires 15+ HD)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Banshee
-          requiresFocus: true
-        - _id: Ek2XuNpHvL7wBf4M
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Suffer 1 permanent negative level; target gains one additional ghost special attack of your choice'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 10
+          type: minute
+      conditionals:
+        Ek2XuNpHvL7wBf4M:
+          _id: Ek2XuNpHvL7wBf4M
+          modifiers:
+            07mq3DXgbJfO9ucd:
+              _id: 07mq3DXgbJfO9ucd
+              formula: 2 * @augments.extraAttack
+              target: charges
           name: Extra Attack
-          requiresFocus: false
+        Fw6ZoTsGqA3rCj9U:
+          _id: Fw6ZoTsGqA3rCj9U
+          modifiers:
+            i8Cyaorsw932hfTX:
+              _id: i8Cyaorsw932hfTX
+              formula: 6 * @augments.banshee
+              target: charges
+          name: Banshee
+        Hs4YbPcDmR8tNe6K:
+          _id: Hs4YbPcDmR8tNe6K
+          modifiers:
+            uvsNwBMqSCbpW3Xi:
+              _id: uvsNwBMqSCbpW3Xi
+              formula: 2 * @augments.spectre
+              target: charges
+          name: Spectre
+        Qr7VwMnBkX5pLa2J:
+          _id: Qr7VwMnBkX5pLa2J
+          modifiers:
+            HnpRVA2MCgk6mPbk:
+              _id: HnpRVA2MCgk6mPbk
+              formula: 0 * @augments.wraith
+              target: charges
+          name: Wraith
       duration:
         units: perm
+      flags:
+        pf1-psionics:
+          augments:
+            Ek2XuNpHvL7wBf4M:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Suffer 1 permanent negative level; target gains one additional
+                  ghost special attack of your choice
+              maxUses: 1
+              requiresFocus: false
+            Fw6ZoTsGqA3rCj9U:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: target becomes a free-willed banshee on
+                  death (requires 15+ HD)
+              maxUses: 1
+              requiresFocus: true
+            Hs4YbPcDmR8tNe6K:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: target becomes a free-willed spectre on
+                  death (requires 9+ HD)
+              maxUses: 1
+              requiresFocus: true
+            Qr7VwMnBkX5pLa2J:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: target becomes a free-willed wraith on
+                  death (requires 7+ HD)
+              maxUses: 1
+              requiresFocus: true
       name: Use
       notes:
         footer: []
@@ -75,6 +107,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One willing, living creature
   description:
@@ -113,12 +146,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 6
@@ -126,13 +153,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 27–28
+    - pages: 27–28
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

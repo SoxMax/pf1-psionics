@@ -1,7 +1,7 @@
 _id: txZMPlZKLbWYyPiR
 _key: '!items!txZMPlZKLbWYyPiR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Precognition,_Offensive
@@ -10,45 +10,59 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Precognition, Offensive
 system:
   actions:
-    - _id: vgutLcHTyDyCjV5o
+    vgutLcHTyDyCjV5o:
+      _id: vgutLcHTyDyCjV5o
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: KwD9XzUjU1GvLD19
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/third-eye-blue-red.webp
-          maxUses: null
+      conditionals:
+        KwD9XzUjU1GvLD19:
+          _id: KwD9XzUjU1GvLD19
+          modifiers:
+            wUGlN6RlHMfqpmiE:
+              _id: wUGlN6RlHMfqpmiE
+              formula: 3 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: Wz0ymnkoCIkatV6X
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/perception/third-eye-blue-red.webp
-          maxUses: 1
+        Wz0ymnkoCIkatV6X:
+          _id: Wz0ymnkoCIkatV6X
+          modifiers:
+            bT0sBGyeYB9t5MeQ:
+              _id: bT0sBGyeYB9t5MeQ
+              formula: 6 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            KwD9XzUjU1GvLD19:
+              cost: 3
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            Wz0ymnkoCIkatV6X:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Precognition,
+            @Apply[Precognition,
             Offensive;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
@@ -58,6 +72,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -82,23 +97,17 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       dread: 1
       empath: 1
       gambler: 1
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 1
       psion: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
       thug: 1
       voyager: 1
       wilder: 1
@@ -106,21 +115,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '134'
+    - pages: '134'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '230'
+    - pages: '230'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '50'
+    - pages: '50'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: kkLefipWxrjAJQqp
 _key: '!items!kkLefipWxrjAJQqp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ego_Whip
@@ -10,16 +10,36 @@ img: icons/magic/unholy/strike-beam-blood-small-red-purple.webp
 name: Ego Whip
 system:
   actions:
-    - _id: kiBVVsdayEukqwQK
+    kiBVVsdayEukqwQK:
+      _id: kiBVVsdayEukqwQK
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        H9i0J1k2L3m4N5o6:
+          _id: H9i0J1k2L3m4N5o6
+          modifiers:
+            azN9be2at3RjE4R8:
+              _id: azN9be2at3RjE4R8
+              formula: 4 * @augments.damage
+              target: charges
+          name: Damage
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            H9i0J1k2L3m4N5o6:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +1d4 Cha damage and +2 DC per 4 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -28,23 +48,13 @@ system:
         units: medium
         value: Medium (100 ft. +10 ft./level)
       save:
-        dc: '2*@augments.damage'
+        dc: 2*@augments.damage
         description: Will half; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: H9i0J1k2L3m4N5o6
-          name: Damage
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1d4 Cha damage and +2 DC per 4 PP spent'
   description:
     value: >-
       <p>Your rapid mental lashings assault the ego of your enemy, debilitating
@@ -60,7 +70,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -68,12 +78,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -83,21 +87,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '101'
+    - pages: '101'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '191'
+    - pages: '191'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '38'
+    - pages: '38'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

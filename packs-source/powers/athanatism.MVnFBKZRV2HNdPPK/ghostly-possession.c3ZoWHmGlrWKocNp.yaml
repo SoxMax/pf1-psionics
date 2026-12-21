@@ -1,7 +1,7 @@
 _id: c3ZoWHmGlrWKocNp
 _key: '!items!c3ZoWHmGlrWKocNp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ghostly_Possession
@@ -10,14 +10,15 @@ img: icons/magic/unholy/hand-claw-fire-blue.webp
 name: Ghostly Possession
 system:
   actions:
-    - _id: yyquHHpmBUZ7PFoI
+    yyquHHpmBUZ7PFoI:
+      _id: yyquHHpmBUZ7PFoI
       actionType: spellsave
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       duration:
         dismiss: true
         units: minute
@@ -33,6 +34,7 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: You
   description:
@@ -65,12 +67,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 5
@@ -80,13 +76,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

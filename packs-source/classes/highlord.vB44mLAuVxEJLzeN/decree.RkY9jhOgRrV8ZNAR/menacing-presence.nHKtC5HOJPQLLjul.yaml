@@ -1,7 +1,7 @@
 _id: nHKtC5HOJPQLLjul
 _key: '!items!nHKtC5HOJPQLLjul'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: RkY9jhOgRrV8ZNAR
 img: icons/svg/book.svg
 name: Menacing Presence
@@ -11,56 +11,6 @@ system:
   associations:
     classes:
       - Highlord
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>Activating this decree is a swift action, and it lasts for a number of
@@ -79,9 +29,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2017-08-28'
-      pages: 10–14
+    - pages: 10–14
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   subType: classFeat
   summons: false

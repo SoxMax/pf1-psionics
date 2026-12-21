@@ -1,7 +1,7 @@
 _id: BYXS8tBPMBjKMV6J
 _key: '!items!BYXS8tBPMBjKMV6J'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Hidden_Pocket
@@ -10,7 +10,8 @@ img: icons/magic/movement/portal-vortex-orange.webp
 name: Hidden Pocket
 system:
   actions:
-    - _id: cnYnjPE6hynEEd2G
+    cnYnjPE6hynEEd2G:
+      _id: cnYnjPE6hynEEd2G
       ability:
         critMult: 2
         critRange: 20
@@ -19,45 +20,63 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: mQn8MIktKG4zltxm
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.weight * @cl]] lbs. in pocket
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
-          name: Weight
-          requiresFocus: false
-        - _id: woffLIVLBkpT8ScF
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.itemQuantity]] items in pocket
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
-          name: Item Quantity
-          requiresFocus: false
-        - _id: 7i3JpXYVAE18jB2o
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: 1 day'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+      conditionals:
+        7i3JpXYVAE18jB2o:
+          _id: 7i3JpXYVAE18jB2o
+          modifiers:
+            gmkBfsD5P7uiaL3Y:
+              _id: gmkBfsD5P7uiaL3Y
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+        mQn8MIktKG4zltxm:
+          _id: mQn8MIktKG4zltxm
+          modifiers:
+            3lHxiAqGJHuzrMyk:
+              _id: 3lHxiAqGJHuzrMyk
+              formula: 2 * @augments.weight
+              target: charges
+          name: Weight
+        woffLIVLBkpT8ScF:
+          _id: woffLIVLBkpT8ScF
+          modifiers:
+            fMXlWoeAZJo1kVku:
+              _id: fMXlWoeAZJo1kVku
+              formula: 2 * @augments.itemQuantity
+              target: charges
+          name: Item Quantity
       duration:
         dismiss: true
         units: hour
         value: floor(@cl/4)
+      flags:
+        pf1-psionics:
+          augments:
+            7i3JpXYVAE18jB2o:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: 1 day'
+              maxUses: 1
+              requiresFocus: false
+            mQn8MIktKG4zltxm:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.weight * @cl]] lbs. in pocket
+              maxUses: null
+              requiresFocus: false
+            woffLIVLBkpT8ScF:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.itemQuantity]] items in pocket
+              maxUses: null
+              requiresFocus: false
       held: 1h
       img: icons/magic/movement/portal-vortex-orange.webp
       name: Use
@@ -73,6 +92,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One unattended object, weighing up to 1 lb./level
   description:
@@ -102,12 +122,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -117,21 +131,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '166'
+    - pages: '166'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 210–211
+    - pages: 210–211
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

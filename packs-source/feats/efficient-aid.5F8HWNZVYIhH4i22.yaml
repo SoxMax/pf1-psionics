@@ -1,25 +1,14 @@
 _id: 5F8HWNZVYIhH4i22
 _key: '!items!5F8HWNZVYIhH4i22'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Efficient_Aid
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Efficient Aid
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>Your ability to heal others at their request is more
@@ -44,47 +33,15 @@ system:
       request aid is 3 hit points per power point spent.
 
       </p>
-
-      <p><br /></p>
-
-      <p>Your ability to heal others is significantly increased.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Efficient Aid.
-
-      </p>
-
-      <p><strong>Benefit:</strong> The damage healed through the use of request
-      aid is increased by 50%. In addition, if you expend one use of mythic
-      power, you can cure a number of points of ability damage equal to your
-      mythic tier to the target. The target creature specifies which ability
-      damage to heal. 
-
-      </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

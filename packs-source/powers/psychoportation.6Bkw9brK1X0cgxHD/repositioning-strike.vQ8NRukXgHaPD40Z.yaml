@@ -1,7 +1,7 @@
 _id: vQ8NRukXgHaPD40Z
 _key: '!items!vQ8NRukXgHaPD40Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Repositioning_Strike
@@ -10,37 +10,49 @@ img: icons/magic/movement/trail-streak-pink.webp
 name: Repositioning Strike
 system:
   actions:
-    - _id: qgGBfl3bNnHSACe7
+    qgGBfl3bNnHSACe7:
+      _id: qgGBfl3bNnHSACe7
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Hh4iIj5jJk6kKl7m
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest upon successful melee attack (retroactively applies to that attack, still uses swift action)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Hh4iIj5jJk6kKl7m:
+          _id: Hh4iIj5jJk6kKl7m
+          modifiers:
+            eaWaH2dw9BVt2h0v:
+              _id: eaWaH2dw9BVt2h0v
+              formula: 6 * @augments.reactiveManifest
+              target: charges
           name: Reactive Manifest
-          requiresFocus: false
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            Hh4iIj5jJk6kKl7m:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest upon successful melee attack (retroactively applies
+                  to that attack, still uses swift action)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: melee
         value: Melee
       save:
         description: None
+      sort: 0
       target:
         value: One creature of the Medium size or smaller
   description:
@@ -72,37 +84,30 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
       voyager: 2
   level: 2
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '177'
+    - pages: '177'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '240'
+    - pages: '240'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

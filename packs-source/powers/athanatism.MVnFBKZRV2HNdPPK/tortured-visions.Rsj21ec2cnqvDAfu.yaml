@@ -1,7 +1,7 @@
 _id: Rsj21ec2cnqvDAfu
 _key: '!items!Rsj21ec2cnqvDAfu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Tortured_Visions
@@ -10,30 +10,44 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Tortured Visions
 system:
   actions:
-    - _id: R8P0wOvV0Q4ygTbd
+    R8P0wOvV0Q4ygTbd:
+      _id: R8P0wOvV0Q4ygTbd
       actionType: spellsave
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Fi8NnPqRsT3wZj6D
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Failed save: haunted 24 hours by imaginary creatures; -2 penalty to all d20 rolls; shaken; can see Ethereal Plane within 20 feet'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+          cost: 10
+          type: minute
+      conditionals:
+        Fi8NnPqRsT3wZj6D:
+          _id: Fi8NnPqRsT3wZj6D
+          modifiers:
+            9la7E0QUthlXr6Rs:
+              _id: 9la7E0QUthlXr6Rs
+              formula: 4 * @augments.haunted
+              target: charges
           name: Haunted
-          requiresFocus: false
       damage:
         parts:
           - formula: 1d10
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Fi8NnPqRsT3wZj6D:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Failed save: haunted 24 hours by imaginary creatures; -2
+                  penalty to all d20 rolls; shaken; can see Ethereal Plane
+                  within 20 feet
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -47,6 +61,7 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One living creature
   description:
@@ -134,7 +149,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - evil
   discipline: athanatism
   display:
@@ -143,12 +158,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -158,13 +167,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '44'
+    - pages: '44'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

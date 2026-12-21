@@ -1,7 +1,7 @@
 _id: e935biPtfiJWW94j
 _key: '!items!e935biPtfiJWW94j'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Epidermal_Fissure
@@ -10,52 +10,75 @@ img: icons/skills/wounds/injury-stitched-flesh-red.webp
 name: Epidermal Fissure
 system:
   actions:
-    - _id: dVXyvzQlZhNHoCPb
+    dVXyvzQlZhNHoCPb:
+      _id: dVXyvzQlZhNHoCPb
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Mz6vVoA4iR9fFp5y
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Strength and Intimidate bonuses increase by 2'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Mz6vVoA4iR9fFp5y:
+          _id: Mz6vVoA4iR9fFp5y
+          modifiers:
+            6gwutfcXd9zhggmb:
+              _id: 6gwutfcXd9zhggmb
+              formula: 3 * @augments.greaterBonus
+              target: charges
           name: Greater Bonus
-          requiresFocus: false
-        - _id: Na7wWpB5jS0gGq6z
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.bleed]] additional bleed damage per round'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Na7wWpB5jS0gGq6z:
+          _id: Na7wWpB5jS0gGq6z
+          modifiers:
+            bPfMX38w8afLKrSd:
+              _id: bPfMX38w8afLKrSd
+              formula: 2 * @augments.bleed
+              target: charges
           name: Bleed
-          requiresFocus: false
-        - _id: Ob8xXqC6kT1hHr7a
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '-[[@augments.naturalArmor]] penalty to natural armor per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Ob8xXqC6kT1hHr7a:
+          _id: Ob8xXqC6kT1hHr7a
+          modifiers:
+            zdCiJgLyQkWxzqId:
+              _id: zdCiJgLyQkWxzqId
+              formula: 2 * @augments.naturalArmor
+              target: charges
           name: Natural Armor
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Mz6vVoA4iR9fFp5y:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Strength and Intimidate bonuses increase by 2
+              maxUses: 1
+              requiresFocus: false
+            Na7wWpB5jS0gGq6z:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.bleed]] additional bleed damage per round
+              maxUses: null
+              requiresFocus: false
+            Ob8xXqC6kT1hHr7a:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  -[[@augments.naturalArmor]] penalty to natural armor per
+                  augment
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Epidermal Fissure;level=@cl;dFlags.augmentBonus=@augments.greaterBonus;dFlags.bleed=@augments.bleed;dFlags.naturalArmor=@augments.naturalArmor]'
+          - >-
+            @Apply[Epidermal
+            Fissure;level=@cl;dFlags.augmentBonus=@augments.greaterBonus;dFlags.bleed=@augments.bleed;dFlags.naturalArmor=@augments.naturalArmor]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -66,6 +89,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature
   description:
@@ -98,17 +122,11 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       tactician: 2
       thug: 2
       vitalist: 2
@@ -117,17 +135,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-05-05'
       title: Lords of the Night
-    - date: '2010-01-01'
-      pages: '70'
+    - pages: '70'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

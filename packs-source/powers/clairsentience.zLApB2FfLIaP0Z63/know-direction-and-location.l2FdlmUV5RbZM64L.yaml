@@ -1,7 +1,7 @@
 _id: l2FdlmUV5RbZM64L
 _key: '!items!l2FdlmUV5RbZM64L'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Know_Direction_and_Location
@@ -10,28 +10,37 @@ img: icons/magic/perception/orb-crystal-ball-scrying.webp
 name: Know Direction and Location
 system:
   actions:
-    - _id: nJFavWbazaLzWm7e
+    nJFavWbazaLzWm7e:
+      _id: nJFavWbazaLzWm7e
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: joRd91EMOcXkYzrR
-          cost: -1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/orb-crystal-ball-scrying.webp
-          maxUses: null
+      conditionals:
+        joRd91EMOcXkYzrR:
+          _id: joRd91EMOcXkYzrR
+          modifiers:
+            TUfB0DyV3wGbSTy9:
+              _id: TUfB0DyV3wGbSTy9
+              formula: '-1 * @augments.cantrip'
+              target: charges
           name: Cantrip
-          requiresFocus: true
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            joRd91EMOcXkYzrR:
+              cost: -1
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: true
       img: icons/magic/perception/orb-crystal-ball-scrying.webp
       name: Use
       powerAttack:
@@ -42,6 +51,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -73,17 +83,11 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       psion: 1
-      sighted seeker: 2
+      sightedSeeker: 2
       tactician: 1
       thug: 1
       voyager: 1
@@ -92,21 +96,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '120'
+    - pages: '120'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 214–215
+    - pages: 214–215
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '45'
+    - pages: '45'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

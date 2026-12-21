@@ -1,7 +1,7 @@
 _id: O5HQP9rqcoxEMLgg
 _key: '!items!O5HQP9rqcoxEMLgg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Susceptible_Mind
@@ -10,17 +10,52 @@ img: icons/magic/perception/eye-tendrils-web-purple.webp
 name: Susceptible Mind
 system:
   actions:
-    - _id: N0XiqgujidDIWQBI
+    N0XiqgujidDIWQBI:
+      _id: N0XiqgujidDIWQBI
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        E4f5G6h7I8j9K0l1:
+          _id: E4f5G6h7I8j9K0l1
+          modifiers:
+            Jxb7hac4VosKyifx:
+              _id: Jxb7hac4VosKyifx
+              formula: 2 * @augments.doubledDuration
+              target: charges
+          name: Doubled Duration
+        F5g6H7i8J9k0L1m2:
+          _id: F5g6H7i8J9k0L1m2
+          modifiers:
+            zkaxW79idaAEsdnt:
+              _id: zkaxW79idaAEsdnt
+              formula: 2 * @augments.additionalTarget
+              target: charges
+          name: Additional Target
       duration:
         units: hour
-        value: One hour/level
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            E4f5G6h7I8j9K0l1:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Duration of any failed charm or compulsion effect is doubled
+              maxUses: 1
+              requiresFocus: false
+            F5g6H7i8J9k0L1m2:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Affect one additional creature in range per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,29 +65,9 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: E4f5G6h7I8j9K0l1
-          name: Doubled Duration
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration of any failed charm or compulsion effect is doubled'
-        - _id: F5g6H7i8J9k0L1m2
-          name: Additional Target
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affect one additional creature in range per 2 PP spent'
   description:
     value: >-
       <p>You bend the mind of a creature so that it becomes less resistant to
@@ -70,7 +85,7 @@ system:
       additional power points, you can affect another creature in
       range.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -78,12 +93,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -94,13 +103,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

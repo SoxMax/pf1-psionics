@@ -1,7 +1,7 @@
 _id: elqzMULOdFExiSl5
 _key: '!items!elqzMULOdFExiSl5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Detect_Compulsion
@@ -10,14 +10,15 @@ img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
 name: Detect Compulsion
 system:
   actions:
-    - _id: j0enROQmve7SjV2Q
+    j0enROQmve7SjV2Q:
+      _id: j0enROQmve7SjV2Q
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
       duration:
@@ -29,9 +30,10 @@ system:
         damageBonus: 2
       range:
         units: ft
-        value: 60 feet
+        value: '60'
       save:
         description: None
+      sort: 0
       target:
         value: One creature
   description:
@@ -48,12 +50,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -61,23 +57,22 @@ system:
       wilder: 1
   level: 1
   manifestTime:
-    units: standard
+    units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: '156'
+    - pages: '156'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '182'
+    - pages: '182'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

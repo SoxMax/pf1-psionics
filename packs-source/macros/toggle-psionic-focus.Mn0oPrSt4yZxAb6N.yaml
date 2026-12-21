@@ -1,61 +1,49 @@
 _id: Mn0oPrSt4yZxAb6N
 _key: '!macros!Mn0oPrSt4yZxAb6N'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 author: N8Qq94zyfscJUwL4
 command: |-
   // Toggle Psionic Focus Macro
   // Quick toggle for gaining/expending psionic focus
   //
-  // EXAMPLE MACRO: Demonstrates a simple toggle pattern
-  // This is a standalone macro - run it from the hotbar with a token selected
+  // EXAMPLE MACRO: Demonstrates a simple toggle pattern with DialogV2.confirm
+  // Standalone macro: run it from the hotbar with a token selected (or with a default character).
+  // `actor` is provided by Foundry (the speaker's actor).
   //
   // Behavior:
-  // - If focused: Expends focus
-  // - If not focused: Gains focus (with optional concentration check)
+  // - If focused: asks whether to expend focus
+  // - If not focused: asks whether to gain focus
 
-  // Get the selected actor
-  const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character;
   if (!actor) {
     ui.notifications.warn("Please select a token or set a default character.");
     return;
   }
 
-  // Get focus helper
-  const focus = actor.psionics?.focus;
-  if (!focus?.inUse) {
+  const focus = actor.psionics.focus;
+  if (!focus.inUse) {
     ui.notifications.warn(`${actor.name} cannot use psionic focus.`);
     return;
   }
 
+  const DialogV2 = foundry.applications.api.DialogV2;
+
   if (focus.isFocused) {
-    // Currently focused - ask if they want to expend it
-    new Dialog({
-      title: "Expend Psionic Focus?",
+    const expend = await DialogV2.confirm({
+      window: { title: "Expend Psionic Focus?" },
       content: `<p>${actor.name} is currently <strong>focused</strong>.</p><p>Do you want to expend your psionic focus?</p>`,
-      buttons: {
-        expend: {
-          icon: '<i class="fas fa-bolt"></i>',
-          label: "Expend Focus",
-          callback: async () => {
-            await focus.expend();
-            ui.notifications.info(`${actor.name} expended psionic focus.`);
-          }
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: "Keep Focus"
-        }
-      },
-      default: "cancel"
-    }).render(true);
+      yes: { label: "Expend Focus", icon: "fa-solid fa-bolt" },
+      no: { label: "Keep Focus", icon: "fa-solid fa-xmark", default: true },
+      rejectClose: false,
+    });
+    if (!expend) return;
+    await focus.expend();
+    ui.notifications.info(`${actor.name} expended psionic focus.`);
   } else {
-    // Not focused - gain focus
-    // In a real game, this would require a full-round action and DC 20 concentration check
-    // This macro simplifies it for convenience, but you could add a roll here
-    
-    new Dialog({
-      title: "Gain Psionic Focus",
+    // In a real game, gaining focus takes a full-round action and a DC 20 concentration check.
+    // This macro skips the roll for convenience.
+    const gain = await DialogV2.confirm({
+      window: { title: "Gain Psionic Focus" },
       content: `
         <p>${actor.name} is <strong>not focused</strong>.</p>
         <p>Gaining psionic focus normally requires:</p>
@@ -65,22 +53,13 @@ command: |-
         </ul>
         <p>Gain focus now?</p>
       `,
-      buttons: {
-        gain: {
-          icon: '<i class="fas fa-brain"></i>',
-          label: "Gain Focus",
-          callback: async () => {
-            await focus.gain();
-            ui.notifications.info(`${actor.name} became psionically focused.`);
-          }
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: "Cancel"
-        }
-      },
-      default: "gain"
-    }).render(true);
+      yes: { label: "Gain Focus", icon: "fa-solid fa-brain", default: true },
+      no: { label: "Cancel", icon: "fa-solid fa-xmark" },
+      rejectClose: false,
+    });
+    if (!gain) return;
+    await focus.gain();
+    ui.notifications.info(`${actor.name} became psionically focused.`);
   }
 img: systems/pf1/icons/feats/still-spell.jpg
 name: Toggle Psionic Focus

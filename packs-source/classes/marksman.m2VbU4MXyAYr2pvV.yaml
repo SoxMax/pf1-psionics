@@ -1,56 +1,32 @@
 _id: m2VbU4MXyAYr2pvV
 _key: '!items!m2VbU4MXyAYr2pvV'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Marksman
 system:
   armorProf:
     - lgt
-  bab: low
+    - Buckler
+  bab: high
   classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: true
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    - acrobatics
+    - autohypnosis
+    - climb
+    - craft
+    - escapeArtist
+    - intimidate
+    - knowledge.psionics
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - stealth
+    - survival
+    - useMagicDevice
   description:
     value: >-
-      </p><p>Masters of ranged weapons, marksmen are the elite wielders of any
+      <p>Masters of ranged weapons, marksmen are the elite wielders of any
       weapon that can be shot, fired, or thrown. Unlike rangers, who are more
       focused on tracking down their chosen enemies, marksmen focus their
       attention on harnessing their ranged combat abilities, learning to use
@@ -68,15 +44,17 @@ system:
       (psionics) (Int), Perception (Wis), Perform (Cha), Profession (Wis), Sense
       Motive (Wis), Stealth (Dex), Survival (Wis), and Use Magic Device (Cha)
       </p><p><b>Skill Ranks Per Level:</b> 4 + Int modifier </p>
-  hd: 6
-  hp: 6
+  hd: 10
+  hp: 10
   level: 1
   links:
-    classAssociations:
+    supplements:
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.HaFnsm9gyJ0ieVDK
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.7TUrWpjD22vDWDYB
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.sw3bzsNAtYrADkuX
       - level: 2
         uuid: Compendium.pf1-psionics.classes.Item.EnBfBC6SwBssyEIH
       - level: 2
@@ -99,10 +77,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.7gz4W01En9UwEPzV
       - level: 19
         uuid: Compendium.pf1-psionics.classes.Item.UVWw0Na1sBX1TLcO
-  manifesting:
-    ability: wis
-    cantrips: true
-    progression: low
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.2WsPABqtfywDPB1W
   savingThrows:
     fort:
       value: low
@@ -110,19 +86,20 @@ system:
       value: high
     will:
       value: high
-  skillsPerLevel: 2
+  skillsPerLevel: 4
   sources:
-    - date: '2012-07-23'
-      pages: 47–50
+    - pages: 47–50
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 44–46
+    - pages: 44–46
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
   tag: marksman
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - Light, Projectile and Thrown Martial Weapons
 type: class

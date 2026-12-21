@@ -1,7 +1,7 @@
 _id: 3x2uwp9e7Qumvqta
 _key: '!items!3x2uwp9e7Qumvqta'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Barrier
@@ -10,50 +10,67 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Mental Barrier
 system:
   actions:
-    - _id: R66fVmWjrEk3Z3WS
+    R66fVmWjrEk3Z3WS:
+      _id: R66fVmWjrEk3Z3WS
       actionType: other
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
+      conditionals:
+        Dg2xAeZmPyObCn5w:
+          _id: Dg2xAeZmPyObCn5w
+          modifiers:
+            Im1Heb1MD1tAiAMo:
+              _id: Im1Heb1MD1tAiAMo
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
+        Mv6bHtJrKfNsWp9q:
+          _id: Mv6bHtJrKfNsWp9q
+          modifiers:
+            OFN7IaZFPGU3IKoI:
+              _id: OFN7IaZFPGU3IKoI
+              formula: 4 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Dg2xAeZmPyObCn5w:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[1+@augments.duration]] round(s)'
+              maxUses: null
+              requiresFocus: false
+            Mv6bHtJrKfNsWp9q:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Deflection bonus to AC: +[[4+@augments.amplify]]'
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Mental
+            Barrier;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Mv6bHtJrKfNsWp9q
-          name: Amplify
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/earth/strike-body-stone-crumble.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Deflection bonus to AC: +[[4+@augments.amplify]]'
-        - _id: Dg2xAeZmPyObCn5w
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/earth/strike-body-stone-crumble.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[1+@augments.duration]] round(s)'
-      notes:
-        footer:
-          - '@PsionicApply[Mental Barrier;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=@augments.duration]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -82,41 +99,34 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
       gambler: 3
-      gifted blade: 3
+      giftedBlade: 3
       psion: 3
-      psychic warrior: 3
-      sighted seeker: 3
+      psychicWarrior: 3
+      sightedSeeker: 3
       thug: 3
       wilder: 3
   level: 3
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '121'
+    - pages: '121'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '217'
+    - pages: '217'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '46'
+    - pages: '46'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

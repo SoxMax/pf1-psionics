@@ -1,7 +1,7 @@
 _id: pxdTgPEQQfRoJNVm
 _key: '!items!pxdTgPEQQfRoJNVm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sympathetic_Drain
@@ -10,28 +10,38 @@ img: icons/magic/control/energy-stream-link-orange.webp
 name: Sympathetic Drain
 system:
   actions:
-    - _id: bZMogrmWIVzve7Ch
+    bZMogrmWIVzve7Ch:
+      _id: bZMogrmWIVzve7Ch
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Re8aAtG1oX6lLv3e
           cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Duration of sickened effect increases by 1 round per augment; +1 DC per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Re8aAtG1oX6lLv3e:
+          _id: Re8aAtG1oX6lLv3e
+          modifiers:
+            KT2uUFmW930Iowix:
+              _id: KT2uUFmW930Iowix
+              formula: 2 * @augments.sickenedDuration
+              target: charges
           name: Sickened Duration
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Re8aAtG1oX6lLv3e:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration of sickened effect increases by 1 round per augment;
+                  +1 DC per augment
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -40,9 +50,11 @@ system:
         units: close
         value: Close (25 ft. plus 5 ft. per 2 levels)
       save:
+        dc: 1 * @augments.sickenedDuration
         description: Will partial
         harmless: false
         type: will
+      sort: 0
       target:
         value: You and 1 other creature
   description:
@@ -73,12 +85,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -88,17 +94,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2015-02-07'
       title: 'Psionics Augmented: Wilders'
-    - date: '2010-01-01'
-      pages: 80–81
+    - pages: 80–81
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

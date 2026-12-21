@@ -1,7 +1,7 @@
 _id: 6PG9iO5rz45iIXB4
 _key: '!items!6PG9iO5rz45iIXB4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Detect_Remote_Viewing
@@ -10,15 +10,16 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Remote Viewing
 system:
   actions:
-    - _id: 2BgPOaXtgKtX8huJ
+    2BgPOaXtgKtX8huJ:
+      _id: 2BgPOaXtgKtX8huJ
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '40-ft.-radius emanation centered on you'
+          cost: 2
+          type: action
+      area: 40-ft.-radius emanation centered on you
       duration:
         units: hour
         value: '24'
@@ -31,6 +32,7 @@ system:
         value: 40
       save:
         description: None
+      sort: 0
       target:
         value: 40-ft.-radius emanation centered on you
   description:
@@ -57,38 +59,31 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 4
       psion: 4
-      sighted seeker: 4
+      sightedSeeker: 4
       voyager: 4
       wilder: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '95'
+    - pages: '95'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '183'
+    - pages: '183'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '36'
+    - pages: '36'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

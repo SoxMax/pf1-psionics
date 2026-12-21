@@ -1,7 +1,7 @@
 _id: ryKPNMfk0UlEDEuE
 _key: '!items!ryKPNMfk0UlEDEuE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychic_Tracking
@@ -10,33 +10,42 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Psychic Tracking
 system:
   actions:
-    - _id: 1cLelnGXecwuOevV
+    1cLelnGXecwuOevV:
+      _id: 1cLelnGXecwuOevV
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: coRntVHAjVv1DAYu
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              +[[2*@augments.amplify]] bonus to Spellcraft when following
-              psychic tracks
-          img: icons/magic/perception/orb-eye-scrying.webp
-          maxUses: null
+      conditionals:
+        coRntVHAjVv1DAYu:
+          _id: coRntVHAjVv1DAYu
+          modifiers:
+            FMmYvBrU1yDZm13H:
+              _id: FMmYvBrU1yDZm13H
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            coRntVHAjVv1DAYu:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[2*@augments.amplify]] bonus to Spellcraft when following
+                  psychic tracks
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/perception/orb-eye-scrying.webp
       name: Use
       powerAttack:
@@ -47,6 +56,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -85,37 +95,30 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 1
-      sighted seeker: 1
+      sightedSeeker: 1
       thug: 1
       voyager: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '175'
+    - pages: '175'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '235'
+    - pages: '235'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

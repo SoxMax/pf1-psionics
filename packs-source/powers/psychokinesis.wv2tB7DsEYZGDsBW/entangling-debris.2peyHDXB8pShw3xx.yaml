@@ -1,7 +1,7 @@
 _id: 2peyHDXB8pShw3xx
 _key: '!items!2peyHDXB8pShw3xx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Entangling_Debris
@@ -10,7 +10,8 @@ img: icons/magic/nature/root-vine-entangle-foot-green.webp
 name: Entangling Debris
 system:
   actions:
-    - _id: 81jRpl4TtULYa7gO
+    81jRpl4TtULYa7gO:
+      _id: 81jRpl4TtULYa7gO
       ability:
         critMult: 2
         critRange: 20
@@ -19,42 +20,58 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: Matter in a 40-ft.-radius spread
-      augments:
-        - _id: tMKVNB4mO6F4RDjX
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[5*@augments.area]] ft. radius
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Area
-          requiresFocus: false
-        - _id: 8HZKrbyYT39fwOn6
-          cost: 4
-          effectNotes:
-            - '@Damage'
-          effects:
-            damageBonus: 2d6
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: 1
+      areaTemplate:
+        size: 40 + 5*@augments.area
+        type: circle
+      conditionals:
+        8HZKrbyYT39fwOn6:
+          _id: 8HZKrbyYT39fwOn6
+          modifiers:
+            G5gWDkJVIYpdmtC4:
+              _id: G5gWDkJVIYpdmtC4
+              formula: 4 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
+        tMKVNB4mO6F4RDjX:
+          _id: tMKVNB4mO6F4RDjX
+          modifiers:
+            ogXp8bZWfprSL8yu:
+              _id: ogXp8bZWfprSL8yu
+              formula: 2 * @augments.area
+              target: charges
+          name: Area
+      damage:
+        parts:
+          - formula: (2 * @augments.damage)d6
+            types:
+              - untyped
       duration:
         concentration: true
         dismiss: true
         units: minute
-        value: '1'
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            8HZKrbyYT39fwOn6:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+            tMKVNB4mO6F4RDjX:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[5*@augments.area]] ft. radius
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/nature/root-vine-entangle-foot-green.webp
-      measureTemplate:
-        size: 40 + 5*@augments.area
-        type: circle
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -67,6 +84,7 @@ system:
         description: Reflex partial; see text
         harmless: false
         type: ref
+      sort: 0
   description:
     value: >-
       <p>You use telekinetic force to manipulate matter in the affected area,
@@ -105,12 +123,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -121,21 +133,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 17–18
+    - pages: 17–18
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 198–199
+    - pages: 198–199
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

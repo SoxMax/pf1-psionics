@@ -1,7 +1,7 @@
 _id: q1CsuhIyA7WkZq2o
 _key: '!items!q1CsuhIyA7WkZq2o'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Duergar_(Psionic)
@@ -9,74 +9,32 @@ img: systems/pf1/icons/races/dwarf.png
 name: Duergar
 system:
   changeFlags:
-    heavyArmorFullSpeed: true
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: true
-    noHeavyEncumbrance: true
-    noMediumEncumbrance: true
-    seeInDarkness: false
-    seeInvisibility: false
+    - heavyArmorFullSpeed
+    - mediumArmorFullSpeed
+    - noHeavyEncumbrance
+    - noMediumEncumbrance
   changes:
-    - _id: MewzNNkV
+    MewzNNkV:
+      _id: MewzNNkV
       formula: '2'
       operator: add
       priority: 0
       target: con
       type: racial
-    - _id: ZoZSqrlF
+    ZoZSqrlF:
+      _id: ZoZSqrlF
       formula: '2'
       operator: add
       priority: 0
       target: wis
       type: racial
-    - _id: z5nKaOYZ
+    z5nKaOYZ:
+      _id: z5nKaOYZ
       formula: '-2'
       operator: add
       priority: 0
       target: cha
       type: racial
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   creatureSubtypes:
     - dwarf
     - psionic
@@ -154,6 +112,10 @@ system:
       and describes their perceived role in the
       world.</p><p><strong>Names:</strong> Hammer, Smith, War, Hunter, Tailor,
       Shieldbearer, Slayer, Hatemonger</p>
+  languages:
+    - common
+    - dwarven
+    - undercommon
   links:
     supplements:
       - name: Duergar Psionics
@@ -166,14 +128,8 @@ system:
         uuid: Compendium.pf1-psionics.races.Item.3E5uH8GgEumyvihX
       - name: Naturally Psionic
         uuid: Compendium.pf1-psionics.races.Item.0UVComC60DGjThey
-      - name: Power Resistance
-        uuid: Compendium.pf1-psionics.races.Item.cJAS3gbve6qP8j4M
-      - name: Psi-like Abilities
-        uuid: Compendium.pf1-psionics.races.Item.RizLheN5mk6F4ZtX
       - name: Psionic Aptitude
         uuid: Compendium.pf1-psionics.races.Item.P348tpVQOAjSmDMK
-      - name: Psionic Mastery
-        uuid: Compendium.pf1-psionics.races.Item.ZHlH3r7wsE8vRcyO
       - name: Stability
         uuid: Compendium.pf1-psionics.races.Item.gRNhmn9akb2tgZW8
       - name: Vision

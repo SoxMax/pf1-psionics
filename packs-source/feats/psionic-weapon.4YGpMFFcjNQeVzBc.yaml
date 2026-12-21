@@ -1,54 +1,43 @@
 _id: 4YGpMFFcjNQeVzBc
 _key: '!items!4YGpMFFcjNQeVzBc'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Weapon_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Weapon
 img: icons/weapons/swords/greatsword-crossguard-blue.webp
 name: Psionic Weapon
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>Your mythic power enhances the psionic power of your melee
-      attacks.</em></p>
+      <p><em>You can charge your melee weapon with additional damage
+      potential.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Psionic_Weapon"
-      title="Psionic Weapon">Psionic Weapon</a>.
+      <p><strong>Prerequisite:</strong> Str 13.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> While you maintain psionic focus, your
+      attacks with a melee weapon deal an extra 1 point of damage.</p>
 
-      <p><strong>Benefit:</strong> Double the damage added to your attacks when
-      using Psionic Weapon or Greater Psionic Weapon. In addition, you can
-      expend a use of mythic power as a swift action to reroll any extra damage
-      dice from Psionic Weapon or Greater Psionic Weapon and take the better
-      result.
-
-      </p>
+      <p>Additionally, if you expend your psionic focus as part of an attack
+      with a melee weapon, that attack instead deals an extra 2d6 points of
+      damage. You must decide whether or not to use this feat prior to making an
+      attack. If your attack misses, you still expend your psionic focus.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '21'
+    - pages: '113'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '57'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

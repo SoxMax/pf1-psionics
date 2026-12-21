@@ -1,7 +1,7 @@
 _id: SBieNrBeiDh6n4w8
 _key: '!items!SBieNrBeiDh6n4w8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Living_Haunter
@@ -10,64 +10,96 @@ img: icons/magic/death/undead-ghost-scream-teal.webp
 name: Living Haunter
 system:
   actions:
-    - _id: bfJnP23ACpFsg8wW
+    bfJnP23ACpFsg8wW:
+      _id: bfJnP23ACpFsg8wW
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Kn6QrJtUxY9bFo3H
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target +[[@augments.creatures]] additional creature(s) with movement ability'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
-          name: Movement Targets
-          requiresFocus: false
-        - _id: Lo7RsKuVyZ1cGp4I
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Hallucinations include full sound, smell, and thermal elements'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Full Hallucinations
-          requiresFocus: false
-        - _id: Mp8StLvWzA2dHq5J
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Animate +[[@augments.objects]] additional Small object(s) (or fewer, larger objects per control object)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Kn6QrJtUxY9bFo3H:
+          _id: Kn6QrJtUxY9bFo3H
+          modifiers:
+            9Tb40iogVqvVCjru:
+              _id: 9Tb40iogVqvVCjru
+              formula: 1 * @augments.movementTargets
+              target: charges
+          name: Movement Targets
+        Lo7RsKuVyZ1cGp4I:
+          _id: Lo7RsKuVyZ1cGp4I
+          modifiers:
+            atit5J04BPSLEgfE:
+              _id: atit5J04BPSLEgfE
+              formula: 4 * @augments.fullHallucinations
+              target: charges
+          name: Full Hallucinations
+        Mp8StLvWzA2dHq5J:
+          _id: Mp8StLvWzA2dHq5J
+          modifiers:
+            FDCsXUAZ98i3wlgm:
+              _id: FDCsXUAZ98i3wlgm
+              formula: 2 * @augments.animateMore
+              target: charges
           name: Animate More
-          requiresFocus: false
-        - _id: Nq9TuMwXaB3eIr6K
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 min./level; if 6+ pp augmenting total, sustain effects as move action instead of standard'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Nq9TuMwXaB3eIr6K:
+          _id: Nq9TuMwXaB3eIr6K
+          modifiers:
+            KefleUqnObsAe0oE:
+              _id: KefleUqnObsAe0oE
+              formula: 6 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Kn6QrJtUxY9bFo3H:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target +[[@augments.movementTargets]] additional creature(s)
+                  with movement ability
+              maxUses: null
+              requiresFocus: false
+            Lo7RsKuVyZ1cGp4I:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Hallucinations include full sound, smell, and thermal elements
+              maxUses: 1
+              requiresFocus: false
+            Mp8StLvWzA2dHq5J:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Animate +[[@augments.animateMore]] additional Small object(s)
+                  (or fewer, larger objects per control object)
+              maxUses: null
+              requiresFocus: false
+            Nq9TuMwXaB3eIr6K:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration increased to 1 min./level; if 6+ pp augmenting total,
+                  sustain effects as move action instead of standard
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - 'If 6+ power points spent augmenting, sustain effects as move action instead of standard action'
-          - '@PsionicApply[Living Haunter;level=@cl]'
+          - >-
+            If 6+ power points spent augmenting, sustain effects as move action
+            instead of standard action
+          - '@Apply[Living Haunter;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -76,6 +108,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: 100 sq. ft./level (S)
   description:
@@ -139,12 +172,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
@@ -155,13 +182,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 35–36
+    - pages: 35–36
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

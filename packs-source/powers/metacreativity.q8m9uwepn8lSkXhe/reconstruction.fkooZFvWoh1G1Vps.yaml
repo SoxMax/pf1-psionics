@@ -1,7 +1,7 @@
 _id: fkooZFvWoh1G1Vps
 _key: '!items!fkooZFvWoh1G1Vps'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Reconstruction
@@ -10,43 +10,54 @@ img: icons/magic/earth/construct-stone.webp
 name: Reconstruction
 system:
   actions:
-    - _id: oJKLjr8i6eb7HCp6
+    oJKLjr8i6eb7HCp6:
+      _id: oJKLjr8i6eb7HCp6
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Jw8mNpK5vLqBt3xR:
+          _id: Jw8mNpK5vLqBt3xR
+          modifiers:
+            l36YB3xudI6E6ziR:
+              _id: l36YB3xudI6E6ziR
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
       damage:
         parts:
-          - formula: 3d8
+          - formula: 3d8 + (@augments.amplify)d8
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Jw8mNpK5vLqBt3xR:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: touch
         value: Touch
-      augments:
-        - _id: Jw8mNpK5vLqBt3xR
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d8
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Construct touched
   description:
@@ -70,12 +81,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 2
@@ -83,21 +88,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '141'
+    - pages: '141'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '239'
+    - pages: '239'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '54'
+    - pages: '54'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

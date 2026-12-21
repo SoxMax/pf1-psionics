@@ -1,7 +1,7 @@
 _id: 4YUCNODU6ZyNliJb
 _key: '!items!4YUCNODU6ZyNliJb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Solicit_Psicrystal
@@ -10,18 +10,37 @@ img: icons/magic/symbols/circled-gem-pink.webp
 name: Solicit Psicrystal
 system:
   actions:
-    - _id: zDkCLXVHehTrSAUd
+    zDkCLXVHehTrSAUd:
+      _id: zDkCLXVHehTrSAUd
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
+      conditionals:
+        U4v5W6x7Y8z9A0b1:
+          _id: U4v5W6x7Y8z9A0b1
+          modifiers:
+            uIbeRecDHQ4jPpef:
+              _id: uIbeRecDHQ4jPpef
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         dismiss: true
         units: round
         value: '@cl + @augments.duration'
+      flags:
+        pf1-psionics:
+          augments:
+            U4v5W6x7Y8z9A0b1:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,29 +50,21 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: Your psicrystal
-      augments:
-        - _id: U4v5W6x7Y8z9A0b1
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes: []
   description:
     value: >-
-      <p>Your <a href="/wiki/Psicrystal" title="Psicrystal">psicrystal</a> takes
-      over the responsibility of maintaining concentration on any single power
-      you have manifested and are concentrating on. While maintaining this
-      concentration, the psicrystal is limited to move actions in each round, as
-      normal, unless the maintaining concentration on the power would not allow
-      a move action. When the duration of solicit psicrystal expires, the power
-      you transferred to the psicrystal ends (even if this would mean that the
-      power ends earlier than normal). If necessary, the psicrystal makes
-      concentration checks using your modifier.
+      <p>Your <a href="https://metzo.miraheze.org/wiki/Psicrystal"
+      title="Psicrystal">psicrystal</a> takes over the responsibility of
+      maintaining concentration on any single power you have manifested and are
+      concentrating on. While maintaining this concentration, the psicrystal is
+      limited to move actions in each round, as normal, unless the maintaining
+      concentration on the power would not allow a move action. When the
+      duration of solicit psicrystal expires, the power you transferred to the
+      psicrystal ends (even if this would mean that the power ends earlier than
+      normal). If necessary, the psicrystal makes concentration checks using
+      your modifier.
 
       </p>
 
@@ -74,12 +85,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 3
@@ -91,21 +96,20 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '146'
+    - pages: '146'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '246'
+    - pages: '246'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '56'
+    - pages: '56'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

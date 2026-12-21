@@ -1,7 +1,7 @@
 _id: QZaCPcrg1SVRpBh4
 _key: '!items!QZaCPcrg1SVRpBh4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Second_Chance_(power)
@@ -10,40 +10,52 @@ img: icons/magic/control/modfiy-luck-fortune-gray.webp
 name: Second Chance
 system:
   actions:
-    - _id: kKIfSIG6VulZM2Fm
+    kKIfSIG6VulZM2Fm:
+      _id: kKIfSIG6VulZM2Fm
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Wc4nRjGkBqMpTx8a:
+          _id: Wc4nRjGkBqMpTx8a
+          modifiers:
+            7sGdITps7ha7GIPH:
+              _id: 7sGdITps7ha7GIPH
+              formula: 3 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Wc4nRjGkBqMpTx8a:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] insight bonus on the reroll
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Second
+            Chance;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Wc4nRjGkBqMpTx8a
-          name: Amplify
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] insight bonus on the reroll'
-      notes:
-        footer:
-          - '@PsionicApply[Second Chance;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -69,12 +81,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       seer: 5
@@ -83,21 +89,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '143'
+    - pages: '143'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '242'
+    - pages: '242'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '55'
+    - pages: '55'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

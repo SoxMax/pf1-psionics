@@ -1,0 +1,396 @@
+/**
+ * Scraper document builders against saved metzo.miraheze.org pages (test/fixtures/scrapers).
+ * No network: the builders take HTML. Output must already be PF1 v12 shaped, the same shape
+ * `convertPower` / `convertNativeItem` produce.
+ */
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { parsePowerData, parseRange, parseDuration } from "../../tools/scrapers/powers-scraper.mjs";
+import { parseFeatData } from "../../tools/scrapers/feats-scraper.mjs";
+import { parseRaceData } from "../../tools/scrapers/races-scraper.mjs";
+import {
+  buildClassFromHtml,
+  parseClassStats,
+  extractClassSkills,
+  mapSkillsToCodes,
+  extractProficiencies,
+  parseManifesting,
+} from "../../tools/scrapers/classes-scraper.mjs";
+import { parseSourceInfo, rewriteWikiLinks } from "../../tools/scrapers/common.mjs";
+import { getSkillId } from "../../tools/convert/skill-ids.mjs";
+
+const FIXTURES = path.join(import.meta.dirname, "../fixtures/scrapers");
+const html = (name) => fs.readFileSync(path.join(FIXTURES, name), "utf8");
+const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+/** Shape checks shared by every item type */
+function expectV12Item(doc) {
+  const system = doc.system;
+  expect(system.classAssociations).toBeUndefined();
+  expect(system.links?.classAssociations).toBeUndefined();
+  for (const key of ["changes", "contextNotes", "scriptCalls", "actions"]) {
+    if (system[key] !== undefined) expect(isRecord(system[key]), `${doc.name} system.${key} is a record`).toBe(true);
+  }
+  if (system.classSkills !== undefined) {
+    expect(Array.isArray(system.classSkills)).toBe(true);
+    for (const id of system.classSkills) expect(id).not.toMatch(/^(kps|kar|crf|prf|pro)$/);
+  }
+  if (system.changeFlags !== undefined) expect(Array.isArray(system.changeFlags)).toBe(true);
+  expect(doc._stats?.coreVersion ?? "14.371").toBe("14.371");
+}
+
+describe("powers scraper", () => {
+  const power = parsePowerData(html("power-Energy_ray.html"), "https://example.test/Energy_ray");
+
+  it("emits a v12 power", () => {
+    expect(power.type).toBe("pf1-psionics.power");
+    expectV12Item(power);
+  });
+  it("actions are a record with sort order", () => {
+    const actions = Object.values(power.system.actions);
+    expect(actions.length).toBeGreaterThan(0);
+    expect(actions[0].name).toBe("Use");
+    expect(typeof actions[0].sort).toBe("number");
+    expect(actions[0].damage.parts[0].formula).toBe("1d6");
+  });
+  it("uses pr, array subdiscipline and descriptors, no 0.x junk", () => {
+    expect(Array.isArray(power.system.subdiscipline)).toBe(true);
+    expect(Array.isArray(power.system.descriptors)).toBe(true);
+    expect(power.system.sr).toBeUndefined();
+    expect(power.system.augments).toBeUndefined();
+  });
+  it("learnedAt class keys are class tags", () => {
+    const keys = Object.keys(power.system.learnedAt?.class ?? {});
+    expect(keys.length).toBeGreaterThan(0);
+    for (const key of keys) expect(key).toMatch(/^[a-z][A-Za-z0-9_]*$/);
+  });
+  it("skips pages that are not powers", () => {
+    expect(parsePowerData("<html><body>nothing</body></html>", "u")?.name ?? "").toBe("");
+  });
+});
+
+describe("feats scraper", () => {
+  const feat = parseFeatData(html("feat-absolute-focus.html"), "https://example.test/Absolute_Focus");
+  it("emits a v12 feat", () => {
+    expect(feat.name).toBe("Absolute Focus");
+    expect(feat.type).toBe("feat");
+    expectV12Item(feat);
+    expect(feat.system.featType).toBeUndefined();
+  });
+});
+
+describe("races scraper", () => {
+  const race = parseRaceData(html("race-xeph.html"), "https://example.test/Xeph");
+  it("emits a v12 race and trait items", () => {
+    expect(race.type).toBe("race");
+    expectV12Item(race);
+    expect(race.system.changes === undefined || isRecord(race.system.changes)).toBe(true);
+    expect(race._parsedTraits.length).toBeGreaterThan(0);
+    for (const trait of race._parsedTraits) expectV12Item(trait);
+  });
+  it("race changes are keyed records with 8-char ids", () => {
+    for (const [key, change] of Object.entries(race.system.changes)) {
+      expect(key).toBe(change._id);
+      expect(key).toHaveLength(8);
+    }
+  });
+});
+
+describe("classes scraper", () => {
+  const built = buildClassFromHtml(html("class-psion.html"), "Psion");
+  it("emits a v12 class with createTag tag and no classAssociations", () => {
+    expect(built.classItem.type).toBe("class");
+    expect(built.classItem.system.tag).toBe("psion");
+    expect(built.classItem.system.manifesting).toBeUndefined();
+    expectV12Item(built.classItem);
+    expect(built.abilities.length).toBeGreaterThan(0);
+    for (const ability of built.abilities) expectV12Item(ability);
+  });
+  it("emits a manifester item linked from the class supplements", () => {
+    const { classItem, manifester } = built;
+    expect(manifester.type).toBe("pf1-psionics.manifester");
+    expect(manifester.system.class).toBe("psion");
+    const uuid = `Compendium.pf1-psionics.classes.Item.${manifester._id}`;
+    expect(classItem.system.links.supplements).toContainEqual({ level: 1, uuid });
+  });
+  it("links class abilities in the classes pack", () => {
+    const uuids = built.classItem.system.links.supplements.map((link) => link.uuid);
+    expect(uuids.some((uuid) => uuid.includes(built.abilities[0]._id))).toBe(true);
+    expect(uuids.every((uuid) => uuid.startsWith("Compendium.pf1-psionics.classes.Item."))).toBe(true);
+  });
+});
+
+describe("class stats and skills parsing", () => {
+  // Snippets copied from metzo.miraheze.org class pages
+  const infobox = (hd, ranks, bab, fort, ref, will) => `
+    <div class="pi-item pi-data" data-source="hitdie"><h3 class="pi-data-label">Hit Die</h3>
+    <div class="pi-data-value pi-font">${hd}</div></div>
+    <div class="pi-item pi-data" data-source="skilleachlevel"><h3 class="pi-data-label">Skill Points each Level</h3>
+    <div class="pi-data-value pi-font">${ranks}</div></div>
+    <table class="pi-horizontal-group"><thead><tr>
+    <th data-source="bab">BAB</th><th data-source="savefort">Fort<br />Save</th></tr></thead><tbody><tr>
+    <td class="pi-horizontal-group-item" data-source="bab">${bab}</td>
+    <td class="pi-horizontal-group-item" data-source="savefort"><span title="Base Good: 1/2 + 2">${fort}</span></td>
+    <td class="pi-horizontal-group-item" data-source="saveref"><span title="Base Poor: 1/3">${ref}</span></td>
+    <td class="pi-horizontal-group-item" data-source="savewill"><span title="Base Poor: 1/3">${will}</span></td>
+    </tr></tbody></table>`;
+
+  const psychicWarrior = `${infobox("d8", "4 + Int modifier", "3/4", "Good", "Poor", "Poor")}
+    <p><b>Hit Die: </b>d8.\n</p><dl><dt>Class Skills</dt></dl>
+    <p>The psychic warrior's class skills are <a href="/wiki/Acrobatics">Acrobatics</a> (<a href="/wiki/Dexterity">Dex</a>), <a href="/wiki/Autohypnosis">Autohypnosis</a> (<a href="/wiki/Wisdom">Wis</a>), <a href="/wiki/Knowledge">Knowledge</a> (<a href="/wiki/Knowledge_(psionics)">psionics</a>) (<a href="/wiki/Intelligence">Int</a>), and <a href="/wiki/Swim">Swim</a> (<a href="/wiki/Strength">Str</a>).
+    </p><p><b>Skill Ranks at each Level: </b>4 + Int modifier.\n</p>`;
+
+  it("reads hit die, BAB, saves and ranks from the page", () => {
+    expect(parseClassStats(psychicWarrior)).toEqual({
+      hd: "d8",
+      bab: "3/4",
+      saves: { fort: "Good", ref: "Poor", will: "Poor" },
+      skillsPerLevel: "4",
+    });
+  });
+
+  it("prefers the body text over the infobox (Marksman says d8 and 6 in the infobox, d10 and 4 in the text)", () => {
+    const marksman = `${infobox("d8", "6 + Int modifier", "1", "Poor", "Good", "Good")}
+      <p>Hit Die: d10\n</p><p>Skill Ranks Per Level: 4 + Int modifier\n</p>`;
+    const stats = parseClassStats(marksman);
+    expect(stats.hd).toBe("d10");
+    expect(stats.skillsPerLevel).toBe("4");
+    expect(stats.bab).toBe("1");
+  });
+
+  it("falls back to the infobox when the text has no hit die", () => {
+    const dread = infobox("d8", "6 + Int modifier", "3/4", "Poor", "Good", "Good");
+    const stats = parseClassStats(dread);
+    expect(stats.hd).toBe("d8");
+    expect(stats.skillsPerLevel).toBe("6");
+  });
+
+  it("maps class skills to v12 skill ids", () => {
+    const names = extractClassSkills(psychicWarrior);
+    expect(names).toEqual(["Acrobatics", "Autohypnosis", "Knowledge (psionics)", "Swim"]);
+    const codes = Object.keys(mapSkillsToCodes(names));
+    expect(codes.map((code) => getSkillId(code))).toEqual(["acrobatics", "autohypnosis", "knowledge.psionics", "swim"]);
+  });
+
+  it("parses the (and the key ability for each skill) wording and entries without abilities", () => {
+    const aegis = "<p>Class Skills: The aegis's class skills (and the key ability for each skill) are Fly (Dex), Knowledge (Engineering) (Int), and Use Magic Device (Cha).</p>";
+    expect(extractClassSkills(aegis)).toEqual(["Fly", "Knowledge (Engineering)", "Use Magic Device"]);
+    const vitalist = "<p>Class Skills: The vitalist's class skills are Autohypnosis, Bluff, Knowledge (history), and Survival.</p>";
+    expect(extractClassSkills(vitalist)).toEqual(["Autohypnosis", "Bluff", "Knowledge (history)", "Survival"]);
+  });
+
+  it("expands Knowledge (all) to every knowledge skill and stops at the end of the sentence", () => {
+    const psion = "<p>Class Skills: The psion's class skills are Craft (Int), Knowledge (all skills, taken individually)* (Int), and Spellcraft (Int). In addition, a psion gains access to additional class skills based on his discipline:</p>";
+    const names = extractClassSkills(psion);
+    expect(names).toEqual(["Craft", "Knowledge (all skills, taken individually)", "Spellcraft"]);
+    const ids = Object.keys(mapSkillsToCodes(names)).map((code) => getSkillId(code));
+    expect(ids).toContain("knowledge.arcana");
+    expect(ids).toContain("knowledge.psionics");
+    expect(ids.filter((id) => id.startsWith("knowledge."))).toHaveLength(11);
+    expect(ids).not.toContain("disguise");
+
+    const cryptic = "<p>The cryptic's class skills are Disable Device (Dex), Knowledge (all) (Int), and Use Magic Device(Cha).</p>";
+    const crypticNames = extractClassSkills(cryptic);
+    expect(crypticNames).toEqual(["Disable Device", "Knowledge (all)", "Use Magic Device"]);
+    expect(Object.keys(mapSkillsToCodes(crypticNames))).toHaveLength(13);
+  });
+
+  it("gives the built class item the parsed values", () => {
+    const { classItem } = buildClassFromHtml(psychicWarrior, "Psychic Warrior");
+    const system = classItem.system;
+    expect(system.hd).toBe(8);
+    expect(system.bab).toBe("med");
+    expect(system.skillsPerLevel).toBe(4);
+    expect(system.savingThrows.fort.value).toBe("high");
+    expect(system.savingThrows.ref.value).toBe("low");
+    expect(system.classSkills).toEqual(["acrobatics", "autohypnosis", "knowledge.psionics", "swim"]);
+  });
+});
+
+describe("power range and duration parsing", () => {
+  it("spell ranges need no value; medium is PF1's `medium`", () => {
+    expect(parseRange("Close (25 ft. + 5 ft./2 levels)")).toEqual({ units: "close" });
+    expect(parseRange("Medium (100 ft. + 10 ft./level)")).toEqual({ units: "medium" });
+    expect(parseRange("Personal")).toEqual({ units: "personal" });
+  });
+  it("feet and miles get a number or @cl formula", () => {
+    expect(parseRange("60 feet")).toEqual({ units: "ft", value: "60" });
+    expect(parseRange("10 ft./level")).toEqual({ units: "ft", value: "10 * @cl" });
+    expect(parseRange("5 ft. + 5 ft./2 levels")).toEqual({ units: "ft", value: "5 + 5 * floor(@cl / 2)" });
+    expect(parseRange("1 mile/level")).toEqual({ units: "mi", value: "@cl" });
+  });
+  it("prose ranges become spec with the text as label", () => {
+    expect(parseRange("One plane")).toEqual({ units: "spec", value: "One plane" });
+    expect(parseRange("0 ft.; see text")).toEqual({ units: "spec", value: "0 ft.; see text" });
+  });
+  it("concentration with a timed limit is the timed duration + concentration, not a `conc` unit", () => {
+    expect(parseDuration("Concentration, up to 1 min./level (D)")).toEqual({
+      units: "minute",
+      value: "@cl",
+      concentration: true,
+      dismiss: true,
+    });
+    expect(parseDuration("Concentration, up to 10 min./level")).toEqual({
+      units: "minute",
+      value: "10 * @cl",
+      concentration: true,
+    });
+  });
+  it("concentration without a timed limit is spec + concentration", () => {
+    expect(parseDuration("Concentration")).toEqual({ units: "spec", value: "concentration", concentration: true });
+    expect(parseDuration("Concentration, up to 1 round/level; see text")).toEqual({
+      units: "spec",
+      value: "concentration, up to 1 round/level; see text",
+      concentration: true,
+    });
+  });
+  it("timed durations get a number or @cl formula, spelled-out numbers included", () => {
+    expect(parseDuration("1 round/level")).toEqual({ units: "round", value: "@cl" });
+    expect(parseDuration("10 min./level")).toEqual({ units: "minute", value: "10 * @cl" });
+    expect(parseDuration("One day/level (D)")).toEqual({ units: "day", value: "@cl", dismiss: true });
+    expect(parseDuration("1 hour/2 levels")).toEqual({ units: "hour", value: "floor(@cl / 2)" });
+    expect(parseDuration("Instantaneous")).toEqual({ units: "inst" });
+  });
+  it("timed durations with extra prose become spec", () => {
+    expect(parseDuration("1 hour/level; see text")).toEqual({ units: "spec", value: "1 hour/level; see text" });
+    expect(parseDuration("One day/level (D) or until discharged").units).toBe("spec");
+  });
+  it("Energy Ray and Mindlink pages give valid units", () => {
+    const units = ["Energy_ray", "Mindlink"].map((name) => {
+      const power = parsePowerData(html(`power-${name}.html`), "u");
+      const action = Object.values(power.system.actions)[0];
+      return [action.range?.units, action.duration?.units, power.system.manifestTime.units];
+    });
+    for (const [range, duration, time] of units) {
+      expect(["close", "medium", "long", "personal", "touch", "ft", "mi", "spec", "unlimited"]).toContain(range);
+      expect(["inst", "round", "minute", "hour", "day", "perm", "spec"]).toContain(duration);
+      expect(time).not.toBe("fullRound");
+    }
+  });
+});
+
+describe("sources", () => {
+  it("canonical title, release date from dsp-publications.json, no blanks and no date key", () => {
+    expect(parseSourceInfo("Psionics Augmented: Soulknives 2, pg. 4")).toEqual({
+      title: "Psionics Augmented: Soulknives II",
+      pages: "4",
+      publisher: "Dreamscarred Press",
+      release: "2016-08-09",
+    });
+    expect(parseSourceInfo("Psionics Expanded: Advanced Psionics Guide").title).toBe("Psionics Expanded");
+    const unknown = parseSourceInfo("Some Other Book");
+    expect(unknown).toEqual({ title: "Some Other Book", publisher: "Dreamscarred Press" });
+  });
+  it("the feat page source has no blank fields", () => {
+    const feat = parseFeatData(html("feat-absolute-focus.html"), "u");
+    expect(feat.system.abilityType).toBeUndefined();
+    for (const source of feat.system.sources) {
+      expect(source.date).toBeUndefined();
+      for (const value of Object.values(source)) expect(value).not.toBe("");
+    }
+  });
+});
+
+describe("wiki links", () => {
+  const index = new Map([["wild talent", "Compendium.pf1-psionics.feats.Item.dtygVowbi3UPpTDb"]]);
+  it("known items become @UUID links, others absolute wiki links", () => {
+    expect(rewriteWikiLinks('<a href="/wiki/Wild_Talent" title="Wild Talent">Wild Talent</a>', index))
+      .toBe("@UUID[Compendium.pf1-psionics.feats.Item.dtygVowbi3UPpTDb]{Wild Talent}");
+    expect(rewriteWikiLinks('<a href="/wiki/Psionic_feat" title="x">psionic feat</a>', index))
+      .toBe('<a href="https://metzo.miraheze.org/wiki/Psionic_feat">psionic feat</a>');
+  });
+  it("the private mirror host is rewritten and red links become text", () => {
+    expect(rewriteWikiLinks('<a href="http://172.26.135.170:30000/wiki/Psicrystal">psicrystal</a>', index))
+      .toBe('<a href="https://metzo.miraheze.org/wiki/Psicrystal">psicrystal</a>');
+    expect(rewriteWikiLinks("<a>missing page</a>", index)).toBe("missing page");
+  });
+  it("scraped descriptions have no relative wiki links", () => {
+    const feat = parseFeatData(html("feat-absolute-focus.html"), "u");
+    const race = parseRaceData(html("race-xeph.html"), "u");
+    const texts = [feat, race, ...race._parsedTraits].map((doc) => doc.system.description.value);
+    for (const text of texts) expect(text).not.toMatch(/href="\/wiki|\[\[Category:/);
+  });
+});
+
+describe("class proficiencies and manifesting", () => {
+  // "Weapon and Armor Proficiency" paragraphs from the 12 class pages; expected values are the
+  // corrected ones in packs-source/classes
+  const proficiencies = {
+    Aegis: ["Aegii are proficient with all simple and martial weapons. Aegii are proficient with light armor and shields (but not tower shields).", ["simple", "martial"], ["lgt", "shl"]],
+    Cryptic: ["Cryptics are proficient with all simple, plus the rapier and shortbow. Cryptics are proficient with light armor but not with shields.", ["simple", "Rapier", "Shortbow"], ["lgt"]],
+    Dread: ["Dreads are proficient with all simple and martial weapons, with light armor but not with shields.", ["simple", "martial"], ["lgt"]],
+    Highlord: ["A highlord is proficient with all simple and martial weapons, light, medium, and heavy armor, and shields (except tower shields).", ["simple", "martial"], ["lgt", "med", "hvy", "shl"]],
+    Marksman: ["A Marksman is proficient with all simple weapons, all light, projectile, and thrown martial weapons, light armor, and with bucklers.", ["simple", "Light, Projectile and Thrown Martial Weapons"], ["lgt", "Buckler"]],
+    Psion: ["Psions are proficient with the club, dagger, heavy crossbow, light crossbow, quarterstaff, and shortspear. They are not proficient with any type of armor or shield.", ["Club", "Dagger", "Heavy Crossbow", "Light Crossbow", "Quarterstaff", "Shortspear"], []],
+    "Psychic Warrior": ["Psychic warriors are proficient with all simple and martial weapons, with all types of armor (heavy, medium, and light), and with shields (except tower shields).", ["simple", "martial"], ["lgt", "med", "hvy", "shl"]],
+    Soulknife: ["A soulknife is proficient with all simple weapons, with her own mind blade (regardless of form), with light and medium armor, and with shields (but not tower shields).", ["simple", "Mind Blade"], ["lgt", "med", "shl"]],
+    Tactician: ["Tacticians are proficient with all simple and martial weapons, with all types of light and medium armor, and with shields (except tower shields).", ["simple", "martial"], ["lgt", "med", "shl"]],
+    Vitalist: ["Vitalists are proficient with all simple weapons and light armor, but not with shields.", ["simple"], ["lgt"]],
+    Voyager: ["A voyager is proficient with all simple weapons and one martial weapon of her choice. She is proficient with light armor and shields (except tower shields).", ["simple", "1 martial weapon"], ["lgt", "shl"]],
+    Wilder: ["Wilders are proficient with all simple weapons, with light armor, and with shields (except tower shields).", ["simple"], ["lgt", "shl"]],
+  };
+  for (const [name, [text, weapons, armor]] of Object.entries(proficiencies)) {
+    it(`${name}`, () => {
+      expect(extractProficiencies(`<p><b>Weapon and Armor Proficiency:</b> ${text}</p>`)).toEqual({ weapons, armor });
+    });
+  }
+
+  const classTable = (pointsAt20) => `<div class="mw-heading mw-heading2"><h2 id="Class_Features">Class Features</h2></div>
+    <table><tr><th>Level</th><th>Special</th><th>Power Points<br />Per Day</th></tr>
+    <tr><td>1st</td><td>Bonus feat</td><td>2</td></tr><tr><td>20th</td><td>Bonus feat</td><td>${pointsAt20}</td></tr></table>`;
+
+  it("reads progression from power points at 20th level and the key ability from the text", () => {
+    const psion = `${classTable(343)}<p>To learn or manifest a power, a psion must have an Intelligence score of at least 10 + the power's level.</p>`;
+    expect(parseManifesting(psion, ["Talents"])).toEqual({ ability: "int", progression: "high", cantrips: true });
+    const aegis = `${classTable(70)}<p>he receives bonus power points per day if he has a high Intelligence score</p>`;
+    expect(parseManifesting(aegis, ["Astral Suit"])).toEqual({ ability: "int", progression: "low", cantrips: false });
+    const cryptic = `${classTable(128)}<p>a Wisdom score of at least 10 + the power's level. The cryptic gains 2 talents from the cryptic talent list</p>`;
+    expect(parseManifesting(cryptic, [])).toEqual({ ability: "wis", progression: "med", cantrips: true });
+  });
+  it("a class without power points (Soulknife) gets no manifester", () => {
+    const soulknife = `<div class="mw-heading mw-heading2"><h2 id="Class_Features">Class Features</h2></div>
+      <table><tr><th>Level</th><th>Special</th><th>Maximum Enhancement Bonus</th></tr><tr><td>20th</td><td>x</td><td>+5</td></tr></table>`;
+    expect(parseManifesting(soulknife, [])).toBeNull();
+    const { manifester } = buildClassFromHtml(soulknife, "Soulknife");
+    expect(manifester).toBeNull();
+  });
+  it("Psion page: int/high manifester, ability types from the feature headings, clean feature HTML", () => {
+    const built = buildClassFromHtml(html("class-psion.html"), "Psion");
+    expect(built.manifester.system).toMatchObject({ ability: "int", progression: "high", talents: true });
+    expect(built.classItem.system.weaponProf).toContain("Club");
+    for (const ability of built.abilities) {
+      expect(ability.system.tag).not.toContain("-");
+      expect(ability.name).not.toMatch(/\((Ex|Su|Sp)\)/);
+      expect(ability.system.description.value).not.toMatch(/^<\/p>|<p><\/p>|mw-heading|href="\/wiki/);
+    }
+    expect(built.classItem.system.description.value).not.toMatch(/^<\/p>|href="\/wiki/);
+  });
+});
+
+describe("race traits", () => {
+  const race = parseRaceData(html("race-xeph.html"), "u");
+  const traits = race._parsedTraits;
+  const categories = ["defense", "featSkills", "magical", "movement", "senses", "offense", "other", "weakness"];
+
+  it("reads the race sources from the infobox", () => {
+    expect(race.system.sources.map((source) => source.title)).toEqual(["Psionics Unleashed", "Ultimate Psionics"]);
+  });
+  it("trait categories are PF1 racialTraitCategories and no helper keys leak", () => {
+    for (const trait of traits) {
+      if (trait.system.traitCategory !== undefined) expect(categories).toContain(trait.system.traitCategory);
+      expect(trait._raceName).toBeUndefined();
+      expect(trait.system.description.value).not.toContain("</li>");
+    }
+  });
+  it("alternate traits are marked as alternates, standard ones are not", () => {
+    const isAlternate = (name) => traits.find((trait) => trait.name === name).flags["pf1-psionics"].alternate === true;
+    expect(isAlternate("Burst")).toBe(false);
+    expect(isAlternate("Bladeborn")).toBe(true);
+  });
+  it("ability type comes from the heading tag, not from words in the text", () => {
+    const byName = Object.fromEntries(traits.map((trait) => [trait.name, trait.system.abilityType]));
+    expect(byName.Burst).toBe("su");
+    expect(byName["Innate Resistance"]).toBe("na");
+  });
+});

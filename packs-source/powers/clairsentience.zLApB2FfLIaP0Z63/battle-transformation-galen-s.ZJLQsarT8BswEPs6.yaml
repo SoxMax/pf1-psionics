@@ -1,7 +1,7 @@
 _id: ZJLQsarT8BswEPs6
 _key: '!items!ZJLQsarT8BswEPs6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Battle_Transformation,_Galen's
@@ -10,60 +10,86 @@ img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Battle Transformation, Galen's
 system:
   actions:
-    - _id: aNYmChAWzTelRoP7
+    aNYmChAWzTelRoP7:
+      _id: aNYmChAWzTelRoP7
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Gq3mRxKpJtBvZn8w:
+          _id: Gq3mRxKpJtBvZn8w
+          modifiers:
+            iiXfB5emB4IOnkRC:
+              _id: iiXfB5emB4IOnkRC
+              formula: 3 * @augments.amplify
+              target: charges
+          name: Amplify
+        Pk2jFwAbCuTsOi4z:
+          _id: Pk2jFwAbCuTsOi4z
+          modifiers:
+            2M7NgMAhgdAh5RbT:
+              _id: 2M7NgMAhgdAh5RbT
+              formula: 2 * @augments.network
+              target: charges
+          name: Network
+        Vc5hLyNmSdWqXr7e:
+          _id: Vc5hLyNmSdWqXr7e
+          modifiers:
+            Jk3Coq7fqrohqPsg:
+              _id: Jk3Coq7fqrohqPsg
+              formula: 4 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Gq3mRxKpJtBvZn8w:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Luck bonus improves by +[[@augments.amplify]] (total
+                  +[[2+@augments.amplify]])
+              maxUses: null
+              requiresFocus: false
+            Pk2jFwAbCuTsOi4z:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Gains Network descriptor; save becomes Will negates
+                  (harmless); PR becomes Yes (harmless)
+              maxUses: 1
+              requiresFocus: false
+            Vc5hLyNmSdWqXr7e:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Duration: 10 minutes/level'
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Battle Transformation,
+            Galen's;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Gq3mRxKpJtBvZn8w
-          name: Amplify
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Luck bonus improves by +[[@augments.amplify]] (total +[[2+@augments.amplify]])'
-        - _id: Vc5hLyNmSdWqXr7e
-          name: Duration
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: 10 minutes/level'
-        - _id: Pk2jFwAbCuTsOi4z
-          name: Network
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Gains Network descriptor; save becomes Will negates (harmless); PR becomes Yes (harmless)'
-      notes:
-        footer:
-          - '@PsionicApply[Battle Transformation, Galen''s;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       save:
         description: None; see text
+      sort: 0
       target:
         value: You
   description:
@@ -89,7 +115,8 @@ system:
       </p><ol><li>For every 3 additional power points spent, the luck bonus
       improves by 1.</li><li>If you spend 4 additional power points, the power's
       duration becomes 10 minutes/level.</li><li>If you spend 2 additional power
-      points, this power gains the <a href="/wiki/Network_power" title="Network
+      points, this power gains the <a
+      href="https://metzo.miraheze.org/wiki/Network_power" title="Network
       power">Network</a> descriptor. If used in this fashion, the power's saving
       throw becomes Will negates (harmless) and power resistance becomes Yes
       (harmless).</li></ol>
@@ -100,40 +127,33 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       tactician: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '150'
+    - pages: '150'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

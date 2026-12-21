@@ -1,7 +1,7 @@
 _id: athwU0pDoQkjgxWr
 _key: '!items!athwU0pDoQkjgxWr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Flames,_Izam's
@@ -10,21 +10,60 @@ img: icons/magic/fire/flame-burning-hand-white.webp
 name: Control Flames, Izam's
 system:
   actions:
-    - _id: 0VYMYfoja3UfXyrb
+    0VYMYfoja3UfXyrb:
+      _id: 0VYMYfoja3UfXyrb
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: One nonmagical fire source; see text
+      conditionals:
+        Ap7bC3eF9jG6kL1m:
+          _id: Ap7bC3eF9jG6kL1m
+          modifiers:
+            hy608Jx5r7G788gA:
+              _id: hy608Jx5r7G788gA
+              formula: 2 * @augments.decreaseSize
+              target: charges
+          name: Decrease Size
+        Zo6aB2dE8iF5jK0l:
+          _id: Zo6aB2dE8iF5jK0l
+          modifiers:
+            Xlkh3yjWuO8V5CmV:
+              _id: Xlkh3yjWuO8V5CmV
+              formula: 2 * @augments.increaseSize
+              target: charges
+          name: Increase Size
       duration:
         concentration: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ap7bC3eF9jG6kL1m:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  -[[@augments.decreaseSize]] size steps smaller (can extinguish
+                  Tiny or smaller)
+              maxUses: null
+              requiresFocus: false
+            Zo6aB2dE8iF5jK0l:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.increaseSize]] size steps larger fire
+                  controllable
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/fire/flame-burning-hand-white.webp
       name: Use
       powerAttack:
@@ -32,29 +71,9 @@ system:
         damageBonus: 2
       range:
         units: medium
-      augments:
-        - _id: Zo6aB2dE8iF5jK0l
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.increaseSize]] size steps larger fire controllable'
-          img: icons/magic/fire/flame-burning-hand-white.webp
-          maxUses: null
-          name: Increase Size
-          requiresFocus: false
-        - _id: Ap7bC3eF9jG6kL1m
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '-[[@augments.decreaseSize]] size steps smaller (can extinguish Tiny or smaller)'
-          img: icons/magic/fire/flame-burning-hand-white.webp
-          maxUses: null
-          name: Decrease Size
-          requiresFocus: false
       save:
         description: See text
+      sort: 0
   description:
     value: >-
       <p>You pyrokinetically control the intensity or movements of one fire
@@ -228,12 +247,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -243,21 +256,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 88–89
+    - pages: 88–89
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 175–176
+    - pages: 175–176
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

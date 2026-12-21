@@ -1,7 +1,7 @@
 _id: qfHQhN2pJU9qJbxc
 _key: '!items!qfHQhN2pJU9qJbxc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Co-opt_Concentration
@@ -10,18 +10,19 @@ img: icons/magic/unholy/hand-marked-pink.webp
 name: Co-opt Concentration
 system:
   actions:
-    - _id: hj8RLiCoglPSZLGq
+    hj8RLiCoglPSZLGq:
+      _id: hj8RLiCoglPSZLGq
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         concentration: true
-        units: conc
-        value: up to 1 round/level
+        units: round
+        value: '@cl'
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -33,6 +34,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -53,7 +55,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -61,12 +63,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
@@ -77,23 +73,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '90'
+    - pages: '90'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 176–177
+    - pages: 176–177
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

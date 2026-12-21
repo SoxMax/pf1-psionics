@@ -1,7 +1,7 @@
 _id: zBcmncq2bZ9q0J0A
 _key: '!items!zBcmncq2bZ9q0J0A'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Binding_of_the_Flesh
@@ -10,28 +10,37 @@ img: icons/magic/death/undead-skeleton-rags-fire-green.webp
 name: Binding of the Flesh
 system:
   actions:
-    - _id: CpFWoNcbFjbgRI9l
+    CpFWoNcbFjbgRI9l:
+      _id: CpFWoNcbFjbgRI9l
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Tb2PnKdLxQ9vMj5W
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration extended to 1 day/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Tb2PnKdLxQ9vMj5W:
+          _id: Tb2PnKdLxQ9vMj5W
+          modifiers:
+            cO0EW2QTOQA4aCIN:
+              _id: cO0EW2QTOQA4aCIN
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Tb2PnKdLxQ9vMj5W:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration extended to 1 day/level
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -43,6 +52,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Dead creature touched
   description:
@@ -68,8 +78,6 @@ system:
       duration of this power becomes 1 day/level.
 
       </p>
-  descriptors:
-    - healing
   discipline: athanatism
   display:
     auditory: true
@@ -77,12 +85,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 4
@@ -90,13 +92,14 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '24'
+    - pages: '24'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
+  subdiscipline:
+    - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

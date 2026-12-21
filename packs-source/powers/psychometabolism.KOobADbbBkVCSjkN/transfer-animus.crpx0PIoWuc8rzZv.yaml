@@ -1,7 +1,7 @@
 _id: crpx0PIoWuc8rzZv
 _key: '!items!crpx0PIoWuc8rzZv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Transfer_Animus
@@ -10,40 +10,54 @@ img: icons/magic/light/hand-sparks-smoke-teal.webp
 name: Transfer Animus
 system:
   actions:
-    - _id: QbF5LtRfUgApp1II
+    QbF5LtRfUgApp1II:
+      _id: QbF5LtRfUgApp1II
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: rDk42FP0zIXCwgHa
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Close ([[25+5*floor(@cl/2)]])'
-          img: icons/magic/light/hand-sparks-smoke-teal.webp
-          maxUses: 1
-          name: Ranged
-          requiresFocus: false
-        - _id: pdZ60kVuJG8vxlev
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +2 animus transfered
-          img: icons/magic/light/hand-sparks-smoke-teal.webp
-          maxUses: 1
+      conditionals:
+        pdZ60kVuJG8vxlev:
+          _id: pdZ60kVuJG8vxlev
+          modifiers:
+            aymHl3waJy9a1mkx:
+              _id: aymHl3waJy9a1mkx
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
+        rDk42FP0zIXCwgHa:
+          _id: rDk42FP0zIXCwgHa
+          modifiers:
+            k6Shbx9tX2H7Nu2S:
+              _id: k6Shbx9tX2H7Nu2S
+              formula: 2 * @augments.ranged
+              target: charges
+          name: Ranged
       duration:
         units: minute
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            pdZ60kVuJG8vxlev:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +2 animus transfered
+              maxUses: 1
+              requiresFocus: false
+            rDk42FP0zIXCwgHa:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Close ([[25+5*floor(@cl/2)]])'
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/light/hand-sparks-smoke-teal.webp
       name: Use
       naturalAttack:
@@ -60,6 +74,7 @@ system:
         description: Will (harmless)
         harmless: true
         type: will
+      sort: 0
   description:
     value: >-
       <p>Upon manifesting this power, you are able to transfer your animus to an
@@ -75,7 +90,7 @@ system:
       target. If you spend an additional 1 power point, you may transfer an
       additional two points of animus to the target.</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: psychometabolism
   display:
     auditory: false
@@ -83,34 +98,27 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       tactician: 1
       wilder: 1
   level: 1
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2017-03-01'
       title: 'Psionics Augmented: Psychic Warrior'
-    - date: '2010-01-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

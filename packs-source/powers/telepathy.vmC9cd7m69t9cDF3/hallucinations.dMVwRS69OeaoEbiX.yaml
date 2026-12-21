@@ -1,7 +1,7 @@
 _id: dMVwRS69OeaoEbiX
 _key: '!items!dMVwRS69OeaoEbiX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Hallucinations
@@ -10,7 +10,8 @@ img: icons/magic/control/hypnosis-mesmerism-watch.webp
 name: Hallucinations
 system:
   actions:
-    - _id: hNl0v4OGMC4dfwYW
+    hNl0v4OGMC4dfwYW:
+      _id: hNl0v4OGMC4dfwYW
       ability:
         critMult: 2
         critRange: 20
@@ -19,70 +20,98 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: acXzPVVdhai7VqJf
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@augments.duration]] minutes'
-          img: icons/magic/control/hypnosis-mesmerism-watch.webp
-          maxUses: 1
-          name: Duration
-          requiresFocus: false
-        - _id: oVKqXvDXUfKiAUhH
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Can include the images
-            - 'Image AC: [[10 + floor(@cl/2)]]'
-          img: icons/magic/control/hypnosis-mesmerism-watch.webp
-          maxUses: 1
-          name: Images
-          requiresFocus: false
-        - _id: PtDfGbAkoxUHmU1n
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Can include an image, olfactory, thermal and tactile elements
-            - 'Image AC: [[10+floor(@cl/2)]]'
-          img: icons/magic/control/hypnosis-mesmerism-watch.webp
-          maxUses: 1
-          name: Full Hallucination
-          requiresFocus: false
-        - _id: Lw3h25qaIGjYc50w
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Triggered mindtrick
-            - 'Trigger Duration: [[@cl] weeks'
-            - 'Hallucination Duration: [[@cl]] minutes'
-          img: icons/magic/control/hypnosis-mesmerism-watch.webp
-          maxUses: 1
-          name: Triggered
-          requiresFocus: false
-        - _id: 6NYflFDlOuzzmjZf
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Max 1 target
-            - 'Duration: Permanent'
-          img: icons/magic/control/hypnosis-mesmerism-watch.webp
-          maxUses: 1
+      conditionals:
+        6NYflFDlOuzzmjZf:
+          _id: 6NYflFDlOuzzmjZf
+          modifiers:
+            MsWZwnLHg43xPzo3:
+              _id: MsWZwnLHg43xPzo3
+              formula: 8 * @augments.permanant
+              target: charges
           name: Permanant
-          requiresFocus: false
+        Lw3h25qaIGjYc50w:
+          _id: Lw3h25qaIGjYc50w
+          modifiers:
+            CifVt3FGmcsHkR5N:
+              _id: CifVt3FGmcsHkR5N
+              formula: 5 * @augments.triggered
+              target: charges
+          name: Triggered
+        PtDfGbAkoxUHmU1n:
+          _id: PtDfGbAkoxUHmU1n
+          modifiers:
+            6cNcvSxbSQgLFXKs:
+              _id: 6cNcvSxbSQgLFXKs
+              formula: 6 * @augments.fullHallucination
+              target: charges
+          name: Full Hallucination
+        acXzPVVdhai7VqJf:
+          _id: acXzPVVdhai7VqJf
+          modifiers:
+            Bt2RUYS2pw85b3XF:
+              _id: Bt2RUYS2pw85b3XF
+              formula: 2 * @augments.duration
+              target: charges
+          name: Duration
+        oVKqXvDXUfKiAUhH:
+          _id: oVKqXvDXUfKiAUhH
+          modifiers:
+            AlsQbLQ4gx9Hcp5I:
+              _id: AlsQbLQ4gx9Hcp5I
+              formula: 4 * @augments.images
+              target: charges
+          name: Images
       duration:
         concentration: true
         units: spec
         value: Concentration
+      flags:
+        pf1-psionics:
+          augments:
+            6NYflFDlOuzzmjZf:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - Max 1 target
+                - 'Duration: Permanent'
+              maxUses: 1
+              requiresFocus: false
+            Lw3h25qaIGjYc50w:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - Triggered mindtrick
+                - 'Trigger Duration: [[@cl]] weeks'
+                - 'Hallucination Duration: [[@cl]] minutes'
+              maxUses: 1
+              requiresFocus: false
+            PtDfGbAkoxUHmU1n:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Can include an image, olfactory, thermal and tactile elements
+                - 'Image AC: [[10+floor(@cl/2)]]'
+              maxUses: 1
+              requiresFocus: false
+            acXzPVVdhai7VqJf:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@augments.duration]] minutes'
+              maxUses: 1
+              requiresFocus: false
+            oVKqXvDXUfKiAUhH:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Can include the images
+                - 'Image AC: [[10 + floor(@cl/2)]]'
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/control/hypnosis-mesmerism-watch.webp
       name: Use
       powerAttack:
@@ -95,6 +124,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One target per manifester level
   description:
@@ -148,12 +178,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 1
@@ -163,13 +187,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 73–74
+    - pages: 73–74
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

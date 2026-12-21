@@ -1,82 +1,125 @@
-.psionics-resources {
-  display: flex;
-  flex-flow: row;
-  gap: 3px;
-  flex: 0;
-}
-
-/* Power points display in combat tab header */
-.power-points-display {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-text-dark-primary);
+/* Manifester sheet */
+.pf1.item.type-pf1-psionics\.manifester .manifester-sidebar .value[data-derived] {
   font-weight: bold;
 }
-
-/* Base PP cost display for powers in combat tab */
-.item-list[data-list="power"] .item .item-uses .base-cost {
-  font-weight: normal;
-  color: var(--color-text-dark-secondary);
+.pf1.item.type-pf1-psionics\.manifester .manifester-rolls .form-fields {
+  gap: 6px;
 }
 
-/* Energy Effects UI */
-.energy-effects {
-  margin-top: 20px;
+/* Power sheet */
+.pf1.item.type-pf1-psionics\.power .power-sidebar .displays .property {
+  text-transform: capitalize;
 }
 
-.energy-effects-header {
-  display: flex;
-  justify-content: space-between;
+/* Action dialog: augment counters. The label has PF1's `checkbox` class so it lays out like the
+   standard conditional modifiers; the stepper or checkbox takes the checkbox's place. */
+.pf1.action-dialog label.psionics-augment .psionics-stepper {
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--color-border-light-2);
+  gap: 2px;
 }
-
-.energy-effects-header h3 {
+.pf1.action-dialog label.psionics-augment .psionics-stepper input[type="number"] {
+  flex: 0 0 3em;
+  width: 3em;
+  text-align: center;
+}
+.pf1.action-dialog label.psionics-augment .psionics-stepper button {
+  flex: 0 0 auto;
+  width: 1.6em;
+  height: 1.6em;
   margin: 0;
-}
-
-/* Energy effect rows */
-.energy-effect-item {
   padding: 0;
+  line-height: 1;
+}
+.pf1.action-dialog label.psionics-augment .hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  margin-left: 4px;
 }
 
-/* Colored energy type icons */
-.energy-icon {
-  width: 20px;
-  height: 20px;
-  border-radius: 3px;
+/* Action dialog: power point total */
+.pf1.action-dialog .psionics-pp-total {
+  margin: 0;
+  text-align: right;
+  color: var(--color-text-secondary);
+}
+.pf1.action-dialog .psionics-pp-total.over {
+  color: var(--color-level-error, #b00);
 }
 
-.cold-icon {
-  background: linear-gradient(135deg, #b3e5fc 0%, #4fc3f7 100%);
+/* Actor sheet: Psionics tab. Layout mirrors PF1's spells tab (header row added). */
+.pf1.sheet.actor .tab.psionics {
+  overflow: hidden;
 }
-
-.electricity-icon {
-  background: linear-gradient(135deg, #fff59d 0%, #fdd835 100%);
+.pf1.sheet.actor .tab.psionics.active {
+  display: grid;
+  grid: "psionics-header" min-content "manifester-nav" min-content "manifester" 1fr "unlinked" auto / 1fr;
 }
-
-.fire-icon {
-  background: linear-gradient(135deg, #ffccbc 0%, #ff5722 100%);
+.pf1.sheet.actor .tab.psionics > .psionics-header {
+  grid-area: psionics-header;
+  display: flex;
+  gap: 4px;
 }
-
-.sonic-icon {
-  background: linear-gradient(135deg, #e1bee7 0%, #ab47bc 100%);
+.pf1.sheet.actor .tab.psionics > .psionics-header .info-box-header {
+  flex: 1;
 }
-
-/* Column sizing */
-.energy-damage {
-  flex: 0 0 100px;
+.pf1.sheet.actor .tab.psionics > .psionics-header select {
+  width: 100%;
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs {
+  grid-area: manifester-nav;
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs .caster-level {
+  font-size: var(--font-size-14);
+  vertical-align: top;
+  font-weight: normal;
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs .caster-level::before {
+  content: "(";
+}
+.pf1.sheet.actor .tab.psionics > nav.tabs .caster-level::after {
+  content: ")";
+}
+.pf1.sheet.actor .tab.psionics > .tab.manifester {
+  grid-area: manifester;
+  overflow: hidden;
+}
+.pf1.sheet.actor .tab.psionics .tab.manifester header.summary {
+  display: flex;
+  flex-flow: row;
+  gap: 4px;
+}
+.pf1.sheet.actor .tab.psionics .tab.manifester header.summary .ranges {
+  flex: 3;
+}
+.pf1.sheet.actor .tab.psionics .tab.manifester header.summary .controls {
+  flex: 0;
+  margin-left: 3px;
+}
+.pf1.sheet.actor .tab.psionics > .unlinked-powers {
+  grid-area: unlinked;
+  max-height: 14em;
+  overflow-y: auto;
+}
+.pf1.sheet.actor .tab.psionics .item-name .power-level {
+  font-size: var(--font-size-12);
+  font-weight: normal;
+}
+.pf1.sheet.actor .tab.psionics .item-list.invalid {
+  background: rgba(255, 200, 100, 0.15);
+}
+.pf1.sheet.actor .tab.psionics :is(.power-cost, .power-activation, .power-discipline) {
+  white-space: nowrap;
+  font-size: var(--font-size-12);
   text-align: center;
+  overflow: hidden;
 }
-
-.energy-damage input {
-  width: 60px;
-  text-align: center;
+.pf1.sheet.actor .tab.psionics .power-cost {
+  flex: 0 0 64px;
 }
-
-.energy-controls {
-  flex: 0 0 60px;
+.pf1.sheet.actor .tab.psionics .power-activation {
+  flex: 0 0 96px;
+}
+.pf1.sheet.actor .tab.psionics .power-discipline {
+  flex: 0 0 110px;
 }

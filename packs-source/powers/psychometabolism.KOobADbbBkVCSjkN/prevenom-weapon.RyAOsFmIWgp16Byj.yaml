@@ -1,7 +1,7 @@
 _id: RyAOsFmIWgp16Byj
 _key: '!items!RyAOsFmIWgp16Byj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Prevenom_Weapon
@@ -10,26 +10,38 @@ img: icons/weapons/daggers/dagger-poisoned.webp
 name: Prevenom Weapon
 system:
   actions:
-    - _id: qaZpZH1KlrVEV6Q9
+    qaZpZH1KlrVEV6Q9:
+      _id: qaZpZH1KlrVEV6Q9
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: sVavJz6U1YsEPzMO
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/weapons/daggers/dagger-poisoned.webp
-          maxUses: null
+      conditionals:
+        sVavJz6U1YsEPzMO:
+          _id: sVavJz6U1YsEPzMO
+          modifiers:
+            X54HaOaNf7ba1237:
+              _id: X54HaOaNf7ba1237
+              formula: 3 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+      duration:
+        units: minute
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            sVavJz6U1YsEPzMO:
+              cost: 3
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/weapons/daggers/dagger-poisoned.webp
       name: Use
       powerAttack:
@@ -40,6 +52,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Weapon touched
   description:
@@ -58,39 +71,32 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '134'
+    - pages: '134'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '231'
+    - pages: '231'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

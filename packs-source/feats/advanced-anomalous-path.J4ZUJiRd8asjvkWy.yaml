@@ -1,25 +1,14 @@
 _id: J4ZUJiRd8asjvkWy
 _key: '!items!J4ZUJiRd8asjvkWy'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Advanced_Anomalous_Path
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Advanced Anomalous Path
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You have developed finer control over of your psionic
@@ -28,9 +17,10 @@ system:
       <p><strong>Prerequisites:</strong> Wis 13;
       @UUID[Compendium.pf1-psionics.feats.Item.gJhuc0xO133qJ7qx]{Animus Potency}
       or @UUID[Compendium.pf1-psionics.feats.Item.wrx63rMgNKhhtUcu]{Extra
-      Animus}; any <a href="/wiki/Metapsionic_feat" title="Metapsionic
-      feat">metapsionic feat</a>, warrior's path class feature, manifester level
-      10th, base attack bonus +6.
+      Animus}; any <a
+      href="https://metzo.miraheze.org/wiki/Metapsionic_feat">metapsionic
+      feat</a>, warrior's path class feature, manifester level 10th, base attack
+      bonus +6.
 
       </p>
 
@@ -42,18 +32,17 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Psychic Warriors II'
-    - date: '2010-01-01'
-      pages: '34'
+      release: '2017-03-22'
+      title: 'Psionics Augmented: Psychic Warrior II'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

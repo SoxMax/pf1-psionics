@@ -1,12 +1,11 @@
 _id: 8SHlny117AKf3p4X
 _key: '!items!8SHlny117AKf3p4X'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 8GrwKZgR1JXaU7Be
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Blade Skills
 system:
-  abilityType: ex
   associations:
     classes:
       - Soulknife
@@ -17,20 +16,20 @@ system:
       repertoire. Some blade skills have prerequisites that must be met before
       they can be chosen. All blade skills may only be chosen once and require
       the soulknife to be using her mind blade unless otherwise stated in the
-      skill's description.
+      skill's description.</p>
 
-      </p>
-
-      <dl><dd><div class="va-hatnote-text"><i></p>
+      <p><em><strong>See:</strong> <a
+      href="https://metzo.miraheze.org/wiki/Soulknife_Blade_Skill">Soulknife
+      Blade Skill</a></em></p>
   sources:
-    - date: '2010-08-01'
-      pages: 28–33
+    - pages: 28–33
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 57–64
+    - pages: 57–64
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: blade-skills
+  tag: bladeSkills
 type: feat

@@ -1,7 +1,7 @@
 _id: 5g5ozwSXLRDNZUFi
 _key: '!items!5g5ozwSXLRDNZUFi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Crystal_Shard
@@ -10,7 +10,8 @@ img: icons/magic/water/projectile-ice-faceted-gray.webp
 name: Crystal Shard
 system:
   actions:
-    - _id: FXzxNmZKiVliAeEr
+    FXzxNmZKiVliAeEr:
+      _id: FXzxNmZKiVliAeEr
       ability:
         attack: _default
         critMult: 2
@@ -20,26 +21,36 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: IQJheMRw6ZR6TdHU
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/water/projectile-ice-faceted-gray.webp
-          maxUses: null
+      conditionals:
+        IQJheMRw6ZR6TdHU:
+          _id: IQJheMRw6ZR6TdHU
+          modifiers:
+            XeHCIw41ezGXtUyx:
+              _id: XeHCIw41ezGXtUyx
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d6
+            types:
+              - piercing
       duration:
         units: inst
       effect: Ray
+      flags:
+        pf1-psionics:
+          augments:
+            IQJheMRw6ZR6TdHU:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/water/projectile-ice-faceted-gray.webp
       name: Use
       naturalAttack:
@@ -54,8 +65,10 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       touch: true
-    - _id: XBrKxgS8YWFsPMRm
+    XBrKxgS8YWFsPMRm:
+      _id: XBrKxgS8YWFsPMRm
       ability:
         attack: _default
         critMult: 2
@@ -65,13 +78,15 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       damage:
         parts:
           - formula: 1d3
+            types:
+              - piercing
       duration:
         units: inst
       effect: Ray
@@ -85,9 +100,10 @@ system:
         damageBonus: 2
       range:
         units: close
+      sort: 100000
       touch: true
       uses:
-        autoDeductChargesCost: max(0, @sl * 2 - 2)
+        cost: max(0, @sl * 2 - 2)
   description:
     value: >-
       <p>Upon manifesting this power, you propel a razor-sharp crystal shard at
@@ -111,12 +127,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -126,23 +136,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '92'
+    - pages: '92'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '179'
+    - pages: '179'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: 5FP1ZzekXibPg0td
 _key: '!items!5FP1ZzekXibPg0td'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Follow_the_Strands
@@ -10,27 +10,38 @@ img: icons/magic/death/grave-tombstone-glow-tan.webp
 name: Follow the Strands
 system:
   actions:
-    - _id: MjSy41h1bOdXcJcp
+    MjSy41h1bOdXcJcp:
+      _id: MjSy41h1bOdXcJcp
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Ws6YpJrNbT4kMh3E
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target a living person instead of a ghost connected to the object'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Ws6YpJrNbT4kMh3E:
+          _id: Ws6YpJrNbT4kMh3E
+          modifiers:
+            nnHKcbe12bzPhUD0:
+              _id: nnHKcbe12bzPhUD0
+              formula: 4 * @augments.livingTarget
+              target: charges
           name: Living Target
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ws6YpJrNbT4kMh3E:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target a living person instead of a ghost connected to the
+                  object
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -44,6 +55,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: Object or ghost touched
   description:
@@ -75,12 +87,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -90,13 +96,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

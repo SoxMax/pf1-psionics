@@ -1,7 +1,7 @@
 _id: N1VzvX3i1ACKew75
 _key: '!items!N1VzvX3i1ACKew75'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Conceal_Thoughts
@@ -10,7 +10,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Conceal Thoughts
 system:
   actions:
-    - _id: kFlXAZDzmioy4Zi9
+    kFlXAZDzmioy4Zi9:
+      _id: kFlXAZDzmioy4Zi9
       ability:
         critMult: 2
         critRange: 20
@@ -19,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       duration:
@@ -38,6 +39,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: One willing creature
   description:
@@ -48,7 +50,7 @@ system:
       gains a +4 bonus on its saving throw against any power or spell used to
       read its mind (such as read thoughts or mind probe).</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -56,22 +58,16 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
       dread: 0
       empath: 0
       gambler: 0
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       tactician: 0
       thug: 0
       voyager: 0
@@ -80,21 +76,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 16–17
+    - pages: 16–17
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2012-07-23'
-      pages: 152–153
+    - pages: 152–153
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '174'
+    - pages: '174'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: nCGu9q61g36t4qSS
 _key: '!items!nCGu9q61g36t4qSS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_over_the_Immaterial
@@ -10,29 +10,38 @@ img: icons/magic/unholy/beam-impact-purple.webp
 name: Mind over the Immaterial
 system:
   actions:
-    - _id: bFUpBVRe7bGYujS4
+    bFUpBVRe7bGYujS4:
+      _id: bFUpBVRe7bGYujS4
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Or1UvNxYbC4fJs7L
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest this power as a swift action'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Or1UvNxYbC4fJs7L:
+          _id: Or1UvNxYbC4fJs7L
+          modifiers:
+            mfHwWZyy2SPtM1B1:
+              _id: mfHwWZyy2SPtM1B1
+              formula: 4 * @augments.swift
+              target: charges
           name: Swift
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Or1UvNxYbC4fJs7L:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Manifest this power as a swift action
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -46,6 +55,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One incorporeal creature
   description:
@@ -68,12 +78,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
@@ -84,13 +88,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '36'
+    - pages: '36'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

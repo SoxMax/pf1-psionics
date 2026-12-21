@@ -1,7 +1,7 @@
 _id: QYce6Vp5R32QxVb6
 _key: '!items!QYce6Vp5R32QxVb6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Slumber
@@ -10,7 +10,8 @@ img: icons/magic/control/sleep-bubble-purple.webp
 name: Slumber
 system:
   actions:
-    - _id: jfoLucBbECQ8St0b
+    jfoLucBbECQ8St0b:
+      _id: jfoLucBbECQ8St0b
       ability:
         critMult: 2
         critRange: 20
@@ -19,38 +20,51 @@ system:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       ammo:
         type: none
       area: One or more living creatures in a 10-foot-radius burst
-      augments:
-        - _id: N9JkeXeVsVJE4UPS
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/sleep-bubble-purple.webp
-          maxUses: null
+      areaTemplate:
+        size: '10'
+        type: circle
+      conditionals:
+        N9JkeXeVsVJE4UPS:
+          _id: N9JkeXeVsVJE4UPS
+          modifiers:
+            Aea3c5wgijADnBKz:
+              _id: Aea3c5wgijADnBKz
+              formula: 1 * @augments.hd
+              target: charges
           name: HD
-          requiresFocus: false
-        - _id: x2bUk1Y5zfAEl6RC
-          cost: 11
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Affect unlimited HD
-          img: icons/magic/control/sleep-bubble-purple.webp
-          maxUses: 1
+        x2bUk1Y5zfAEl6RC:
+          _id: x2bUk1Y5zfAEl6RC
+          modifiers:
+            EX6laMsN3oeLQhOB:
+              _id: EX6laMsN3oeLQhOB
+              formula: 11 * @augments.unlimitedhd
+              target: charges
           name: UnlimitedHD
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            N9JkeXeVsVJE4UPS:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            x2bUk1Y5zfAEl6RC:
+              cost: 11
+              effectNotes: []
+              footerNotes:
+                - Affect unlimited HD
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/control/sleep-bubble-purple.webp
-      measureTemplate:
-        size: '10'
-        type: circle
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -61,6 +75,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>You cause a psionic slumber to come upon [[4+@augments.hd]] HD of
@@ -76,7 +91,7 @@ system:
       you instead spend 11 additional power points, you affect every creature
       within the power's area, regardless of individual or total Hit Dice.</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -84,12 +99,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 1
@@ -101,27 +110,26 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '180'
+    - pages: '180'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '246'
+    - pages: '246'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '56'
+    - pages: '56'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

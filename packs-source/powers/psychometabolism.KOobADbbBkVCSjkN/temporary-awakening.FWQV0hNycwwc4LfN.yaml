@@ -1,7 +1,7 @@
 _id: FWQV0hNycwwc4LfN
 _key: '!items!FWQV0hNycwwc4LfN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Temporary_Awakening
@@ -10,39 +10,59 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Temporary Awakening
 system:
   actions:
-    - _id: LqeSjpxkGOAs4yXL
+    LqeSjpxkGOAs4yXL:
+      _id: LqeSjpxkGOAs4yXL
       actionType: other
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Sf9bBuH2pY7mMw4f
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target gains access to [[@augments.extra1stlevelpowers]] additional 1st-level power(s) you know per augment (you lose access to them for the duration)'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
+          cost: 10
+          type: minute
+      conditionals:
+        Sf9bBuH2pY7mMw4f:
+          _id: Sf9bBuH2pY7mMw4f
+          modifiers:
+            3Gy109ZTrHW1hBL1:
+              _id: 3Gy109ZTrHW1hBL1
+              formula: 2 * @augments.extra1stlevelPowers
+              target: charges
           name: Extra 1st-Level Powers
-          requiresFocus: false
-        - _id: Tg0cCvI3qZ8nNx5g
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target gains a 2nd-level power and effective ML 3 for manifesting these powers (you lose access to the 2nd-level power for the duration)'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: 2nd-Level Power
-          requiresFocus: false
+        Tg0cCvI3qZ8nNx5g:
+          _id: Tg0cCvI3qZ8nNx5g
+          modifiers:
+            WgkEgisOz2o8InPo:
+              _id: WgkEgisOz2o8InPo
+              formula: 4 * @augments.secondLevelPower
+              target: charges
+          name: Second Level Power
       duration:
         dismiss: true
         units: spec
         value: see text (D)
+      flags:
+        pf1-psionics:
+          augments:
+            Sf9bBuH2pY7mMw4f:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target gains access to [[@augments.extra1stlevelPowers]]
+                  additional 1st-level power(s) you know per augment (you lose
+                  access to them for the duration)
+              maxUses: null
+              requiresFocus: false
+            Tg0cCvI3qZ8nNx5g:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target gains a 2nd-level power and effective ML 3 for
+                  manifesting these powers (you lose access to the 2nd-level
+                  power for the duration)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -52,6 +72,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One sentient creature without the psionic subtype
   description:
@@ -86,7 +107,7 @@ system:
       purposes of manifesting these powers. You lose access to this 2nd level
       power for the duration.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: psychometabolism
   display:
     auditory: false
@@ -94,12 +115,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -109,13 +124,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

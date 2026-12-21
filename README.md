@@ -1,35 +1,83 @@
-
 pf1-psionics
 ============
 
-This module aims to incorporate Dreamscarred Press' Psionics system into the Pathfinder 1e system for FoundryVTT.
+Dreamscarred Press' Psionics for the Pathfinder 1e system on FoundryVTT.
 
-Features
-========
+## Requirements
 
-### Core Mechanics
+* Foundry VTT 14.370 or newer
+* Pathfinder 1e system (PF1) 12.0 or newer
+* [lib-wrapper](https://foundryvtt.com/packages/lib-wrapper)
 
-* **Psionic Manifesting Tab** - Multiple classes per character, auto-calculated manifester level/concentration/power points, focus tracking, browse compendium
-* **Power Points** - Auto-calculated from class and ability, temporary points/offsets/bonuses, auto-recharge on rest, custom buff targets
-* **Psionic Focus** - Track current/max, feat/power integration, automatic management, custom buff targets
+**1.0 is a fresh start.** It is a rewrite for PF1 v12 and does not migrate data from 0.x. In an
+existing world, re-add psionic classes and powers from the compendiums.
 
-### Powers & Augmentation
+## Features
 
-* **Psionic Powers** - 7 disciplines (Athanatism, Clairsentience, Metacreativity, Psychokinesis, Psychometabolism, Psychoportation, Telepathy), subdisciplines, power levels 0-9, displays/descriptors/SR
-* **Augmentation System** - Visual editor with multiple augments per power, damage/DC/CL bonuses, duration multipliers, focus requirements, in-dialog selection
+* **Manifester items**: each manifesting class gets a Manifester item (created automatically when you add a psionic class from the compendium) with manifester level, concentration, DC formula and power point progression.
+* **Shared power point pool and psionic focus**: one pool per character across all manifesters, recharged on rest. Buff targets for maximum power points, focus, manifester level, concentration, DCs and power resistance.
+* **Psionics tab** on character and NPC sheets, with one sub-tab per manifester. Powers not linked to any manifester (for example after deleting one) are listed under **Unlinked Powers**.
+* **Use dialog options** from PF1 spells work for powers: manifester level and power level offsets, and concentration / caster level check buttons on the chat card (rolled through the power's manifester).
+* **Powers** as their own item type, using PF1's action system (range, duration, saves, damage), costing power points.
+* **Augments** are PF1 action conditionals with a counter in the use dialog. Each augment adds its power point cost per use and can change damage, DC, duration, notes or require focus.
+* **Augments carry into buffs**: `@Apply` links on a power's chat card can use the augment counts, so e.g. Karak's Expansion lands with the right level, bonus and duration.
+* **Psionics-magic transparency**: PF1 caster level, concentration and DC bonuses apply to manifesters; Power Resistance is Spell Resistance.
+* **Psionic powers browser** with level, discipline, subdiscipline, descriptor and class filters.
+* **Skills pack**: Autohypnosis and Knowledge (Psionics).
+* **Compendiums**: powers, feats, classes, races, buffs, macros, rules and skills.
 
-### System Integration
+### Authoring augments
 
-* **New Skills** - Autohypnosis (Wis), Knowledge (Psionics) (Int)
-* **PF1 Compatibility** - Psionic trait/subtype, buff system, concentration/CL checks
+Augments live in their own **Augments** section at the top of the action's **Conditional Modifiers**
+tab, above PF1's ordinary conditionals.
 
-### Content Packs
+1. Open the power, open its action, go to the **Conditional Modifiers** tab and click
+   **New Augment**. The new augment's card shows its key, `@augments.<name>`: the key is always made
+   from the augment's name (`Extra Dice` → `@augments.extraDice`), so renaming changes it. Formulas
+   that still use the old key are not updated; fix them by hand.
+2. In the card, set the **Power Point Cost** (power points per use), **Maximum Uses**, **Expends Psionic Focus**,
+   and the **Effect Notes** and **Footer Notes** (one line per note, **+ Add Note**). The power
+   point cost is a hidden `charges` formula (`<cost> * @augments.<key>`) kept in step with the cost
+   and the name.
+3. Put the augment's effects in the action's own formulas with per-use terms: for example damage
+   `1d6 + (@augments.<key>)d6` on the Details tab, or the save DC offset `1 * @augments.<key>`.
+   Duration, range and notes can reference `@augments.<key>` too.
+4. In notes, an `@Apply` link can hand counts to a buff:
+   `@Apply[<buff name>;level=@cl;dFlags.augmentBonus=@augments.<key>]`, e.g.
+   `@Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify]`. PF1 finds the buff by
+   exact name: world items first, then world, module and system compendiums.
 
-* **597 Powers** with full mechanics
-* **309 Feats**
-* **12 Classes**: Aegis, Cryptic, Dread, Highlord, Marksman, Psion, Psychic Warrior, Soulknife, Tactician, Vitalist, Voyager, Wilder
-* **10 Races** with racial traits
-* **Rules** documentation
+When the power is used, the use dialog shows a counter for each augment, and the total cost is added
+to the power's power point cost.
+
+## Known limitations
+
+* The concentration and caster level check buttons on a power's chat card roll the manifester's
+  own values; a manifester level offset chosen in the use dialog is not carried over (PF1 spells
+  behave the same way).
+* The NPC "lite" sheet has no Psionics tab; use the full NPC sheet for psionic NPCs.
+* A psion's discipline class skills (e.g. Seer's Perception) are not added automatically; mark them
+  on the character's skills.
+* Powers that grant natural attacks (e.g. Zikopathik's Form of Doom tentacles) describe the attack
+  in text; add the attack to the character yourself.
+
+## Psionic skills
+
+Knowledge (Psionics) and Autohypnosis ship in the `pf1-psionics.skills` compendium. The module adds
+two presets to PF1's skill presets: **Core Skills + Psionics** and **Background Skills + Psionics**.
+Pick one in Configure Settings, System, Skill Preset Configuration (or in PF1's campaign setup
+wizard), save and reload. On the first login as GM the module shows a one-time reminder of this.
+The Custom preset also lists the pack, for worlds that mix other skill packs.
+
+New characters get the skills. For existing characters, add them from the character's skill
+settings. The Consolidated Skills preset has no psionic variant.
+
+## Uninstalling / disabling
+
+If you chose a psionic skill preset (see Psionic skills), **switch back to a preset without
+Psionics before disabling or uninstalling the module**: Configure Settings, System, Skill Preset
+Configuration. If `pf1-psionics.skills` stays in the list, PF1's skill loading breaks while the
+module is gone.
 
 Installing in FoundryVTT
 ===========
@@ -40,6 +88,8 @@ https://github.com/SoxMax/pf1-psionics/releases/latest/download/module.json
 ```
 
 This URL always points to the most recent release.
+
+Documentation: [API reference](docs/psionics-api-reference.md), [psionics-magic transparency](docs/Psionics-Magic-Transparency.md).
 
 Contributing to the Module
 ==========================
@@ -100,7 +150,7 @@ You can share your edited compendiums without cloning the repo or using Git. Jus
 
 ## For Developers: Local Development Setup
 
-**Prerequisites:** Git, Node.js 18+, Foundry VTT
+**Prerequisites:** Git, Node.js 20+, Foundry VTT
 
 ### Quick Start
 

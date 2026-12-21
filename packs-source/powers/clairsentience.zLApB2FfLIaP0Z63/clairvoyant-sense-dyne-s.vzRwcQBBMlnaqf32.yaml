@@ -1,7 +1,7 @@
 _id: vzRwcQBBMlnaqf32
 _key: '!items!vzRwcQBBMlnaqf32'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Clairvoyant_Sense,_Dyne's
@@ -10,14 +10,15 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Clairvoyant Sense, Dyne's
 system:
   actions:
-    - _id: EFAv1pqao2gF3Azf
+    EFAv1pqao2gF3Azf:
+      _id: EFAv1pqao2gF3Azf
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         dismiss: true
         units: minute
@@ -27,10 +28,11 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: seeText
         value: See text
       save:
         description: None
+      sort: 0
       target:
         value: Psionic sensor
   description:
@@ -59,37 +61,31 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
+      empath: 2
       seer: 2
-      sighted seeker: 2
+      sightedSeeker: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '84'
+    - pages: '84'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '170'
+    - pages: '170'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - scrying
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

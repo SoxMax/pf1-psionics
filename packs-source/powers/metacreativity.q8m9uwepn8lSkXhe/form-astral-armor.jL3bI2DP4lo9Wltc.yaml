@@ -1,7 +1,7 @@
 _id: jL3bI2DP4lo9Wltc
 _key: '!items!jL3bI2DP4lo9Wltc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Form_Astral_Armor
@@ -10,59 +10,72 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Form Astral Armor
 system:
   actions:
-    - _id: JlgmX8CmgZoZEQ37
+    JlgmX8CmgZoZEQ37:
+      _id: JlgmX8CmgZoZEQ37
       actionType: other
       activation:
         cost: 1
-        type: fullRound
+        type: full
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
+      conditionals:
+        Dm6pKrN9wVxBs4tL:
+          _id: Dm6pKrN9wVxBs4tL
+          modifiers:
+            cRDL4AOAjw2L0r5Q:
+              _id: cRDL4AOAjw2L0r5Q
+              formula: 2 * @augments.customization
+              target: charges
+          name: Customization
       duration:
         dismiss: true
         units: spec
         value: 1 min./level; see text (D)
+      flags:
+        pf1-psionics:
+          augments:
+            Dm6pKrN9wVxBs4tL:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.customization]] customization point(s) for astral
+                  suit
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Form Astral
+            Armor;level=@cl;dFlags.augmentBonus=@augments.customization]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Dm6pKrN9wVxBs4tL
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.customization]] customization point(s) for astral suit'
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
-          name: Customization
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Form Astral
-            Armor;level=@cl;dFlags.augmentBonus=@augments.customization]
       save:
         description: None
+      sort: 0
       target:
         value: Astral Suit; see text
   description:
     value: >-
-      <p>You form a suit of astral armor, similar to an <a href="/wiki/Aegis"
-      title="Aegis">aegis</a>, of the astral skin, astral armor or astral
-      juggernaut type over your body. The astral suit has the free
-      customizations of associated suit at the appropriate manifester levels
-      (see aegis base class for details) plus an additional 5 customization
-      points. Use your manifester level to determine your aegis level when
-      gaining free customizations from this power. If you already possess the
-      ability to manifest an astral suit you may add these customization points
-      to your astral suit when you manifest this power. If you possess the mind
-      armaments class feature (see armored blade soulknife archetype), you may
-      use these customization points (and any purchased through augmenting this
-      power) to add astral suit customizations to your mind armor.
+      <p>You form a suit of astral armor, similar to an <a
+      href="https://metzo.miraheze.org/wiki/Aegis" title="Aegis">aegis</a>, of
+      the astral skin, astral armor or astral juggernaut type over your body.
+      The astral suit has the free customizations of associated suit at the
+      appropriate manifester levels (see aegis base class for details) plus an
+      additional 5 customization points. Use your manifester level to determine
+      your aegis level when gaining free customizations from this power. If you
+      already possess the ability to manifest an astral suit you may add these
+      customization points to your astral suit when you manifest this power. If
+      you possess the mind armaments class feature (see armored blade soulknife
+      archetype), you may use these customization points (and any purchased
+      through augmenting this power) to add astral suit customizations to your
+      mind armor.
 
       </p>
 
@@ -77,31 +90,24 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 3
-      psychic warrior: 3
+      giftedBlade: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
-    units: fullRound
+    units: full
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 12–13
+    - pages: 12–13
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: 72–73
+    - pages: 72–73
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

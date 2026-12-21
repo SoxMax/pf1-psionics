@@ -1,7 +1,7 @@
 _id: ia05qXQusdoDWmG6
 _key: '!items!ia05qXQusdoDWmG6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bastion
@@ -10,7 +10,8 @@ img: icons/magic/defensive/shield-barrier-flaming-pentagon-blue-yellow.webp
 name: Bastion
 system:
   actions:
-    - _id: wIa3AGJsgh4MRUb4
+    wIa3AGJsgh4MRUb4:
+      _id: wIa3AGJsgh4MRUb4
       ability:
         critMult: 2
         critRange: 20
@@ -19,25 +20,32 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: CDK8jpcSK3fVpvSP
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.amplify]] customization points
-          img: >-
-            icons/magic/defensive/shield-barrier-flaming-pentagon-blue-yellow.webp
-          maxUses: null
+      conditionals:
+        CDK8jpcSK3fVpvSP:
+          _id: CDK8jpcSK3fVpvSP
+          modifiers:
+            OmCeE6qrLVnIEc0J:
+              _id: OmCeE6qrLVnIEc0J
+              formula: 4 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            CDK8jpcSK3fVpvSP:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] customization points
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/defensive/shield-barrier-flaming-pentagon-blue-yellow.webp
       name: Use
       powerAttack:
@@ -50,6 +58,7 @@ system:
         description: Fortitude negates (harmless)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: Creature touched; see text
   description:
@@ -74,12 +83,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -89,17 +92,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 5–6
+    - pages: 5–6
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '63'
+    - pages: '63'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

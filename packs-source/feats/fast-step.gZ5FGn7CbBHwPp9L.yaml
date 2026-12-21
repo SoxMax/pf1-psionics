@@ -1,81 +1,32 @@
 _id: gZ5FGn7CbBHwPp9L
 _key: '!items!gZ5FGn7CbBHwPp9L'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Fast_Step
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Fast Step
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
-    value: >-
+    value: |-
       <p>You are able to teleport more easily.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Nomad’s Step class feature.
-
       </p>
-
       <p><strong>Benefit: </strong>You may use Nomad’s Step as a move action,
-
       instead of as a standard action.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You can rapidly alter your location.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Fast Step.
-
-      </p>
-
-      <p><strong>Benefit:</strong> You can use the nomad’s step class feature as
-      a swift action. Alternatively, you can spend one use of mythic power to
-      use nomad’s step as an immediate action. In addition, you add your mythic
-      tier to your psion class level when determining the distance you can
-      travel while using nomad’s step. 
-
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

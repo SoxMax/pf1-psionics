@@ -1,7 +1,7 @@
 _id: nQrXRrV10cQ2s39s
 _key: '!items!nQrXRrV10cQ2s39s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Ray
@@ -10,7 +10,8 @@ img: icons/magic/light/beam-rays-magenta.webp
 name: Energy Ray
 system:
   actions:
-    - _id: cuz2rDTlH2QViFrl
+    47uk95QcfLYZjZDa:
+      _id: 47uk95QcfLYZjZDa
       ability:
         critMult: 2
         critRange: 20
@@ -19,175 +20,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: TNQHtin5kCvA3HXH
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6+(1+@augments.damage)
-            types:
-              - cold
-      description: <p>A ray of this energy type deals +1 point of damage per die.</p>
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-icecicle-glowing.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-        value: Close (25 ft. + 5 ft./2 levels)
-      save:
-        description: None
-      tag: cold
-      target:
-        value: Ray
-    - _id: AUqmpmwwu9rq4heT
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: rsak
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: TNQHtin5kCvA3HXH
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       conditionals:
-        - _id: EmGj02tumWqDtLpE
-          default: false
+        TNQHtin5kCvA3HXH:
+          _id: TNQHtin5kCvA3HXH
           modifiers:
-            - _id: 78oJJtrSBfvdr1zU
-              critical: normal
-              damageType: []
-              formula: '3'
-              subTarget: allAttack
-              target: attack
-              type: untyped
-          name: vs metal armor
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6
-            types:
-              - electric
-      description: >-
-        <p>Manifesting a ray of this energy type provides a +3 bonus on your
-        attack roll if the target is wearing metal armor and a +2 bonus on
-        manifester level checks for the purpose of overcoming power
-        resistance.</p>
-      duration:
-        units: inst
-      img: icons/magic/lightning/bolt-blue.webp
-      name: Electricity
-      notes:
-        effect:
-          - +2 vs power resistance
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-        value: Close (25 ft. + 5 ft./2 levels)
-      save:
-        description: None
-      tag: electricity
-      target:
-        value: Ray
-    - _id: 59Rh8zvoogcK3rau
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: rsak
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: TNQHtin5kCvA3HXH
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
-          maxUses: null
+            2gyrgA5QytM98jJf:
+              _id: 2gyrgA5QytM98jJf
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (1+@augments.damage)d6+(1+@augments.damage)
-            types:
-              - fire
-      description: <p>A ray of this energy type deals +1 point of damage per die.</p>
-      duration:
-        units: inst
-      img: icons/magic/fire/beam-jet-stream-trails-orange.webp
-      name: Fire
-      naturalAttack:
-        primary: true
-        secondary:
-          damageMult: 0.5
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-        value: Close (25 ft. + 5 ft./2 levels)
-      save:
-        description: None
-      tag: fire
-      target:
-        value: Ray
-    - _id: 47uk95QcfLYZjZDa
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: rsak
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: TNQHtin5kCvA3HXH
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d6-(1+@augments.damage)
@@ -198,6 +43,15 @@ system:
         ignores an object's hardness.</p>
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            TNQHtin5kCvA3HXH:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/air/air-wave-gust-blue.webp
       name: Sonic
       naturalAttack:
@@ -215,18 +69,196 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 300000
       tag: sonic
       target:
         value: Ray
-  augments:
-    - _id: TNQHtin5kCvA3HXH
-      cost: 1
-      effects:
-        damageBonus: 1d6
-      img: icons/magic/fire/projectile-fireball-smoke-large-orange.webp
-      maxUses: null
-      name: Damage
-      requiresFocus: false
+    59Rh8zvoogcK3rau:
+      _id: 59Rh8zvoogcK3rau
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: rsak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      conditionals:
+        TNQHtin5kCvA3HXH:
+          _id: TNQHtin5kCvA3HXH
+          modifiers:
+            xni5dpBcmh2puoEo:
+              _id: xni5dpBcmh2puoEo
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6+(1+@augments.damage)
+            types:
+              - fire
+      description: <p>A ray of this energy type deals +1 point of damage per die.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            TNQHtin5kCvA3HXH:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+      img: icons/magic/fire/beam-jet-stream-trails-orange.webp
+      name: Fire
+      naturalAttack:
+        primary: true
+        secondary:
+          damageMult: 0.5
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        description: None
+      sort: 200000
+      tag: fire
+      target:
+        value: Ray
+    AUqmpmwwu9rq4heT:
+      _id: AUqmpmwwu9rq4heT
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: rsak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      conditionals:
+        EmGj02tumWqDtLpE:
+          _id: EmGj02tumWqDtLpE
+          default: false
+          modifiers:
+            78oJJtrSBfvdr1zU:
+              _id: 78oJJtrSBfvdr1zU
+              critical: normal
+              damageType: []
+              formula: '3'
+              subTarget: allAttack
+              target: attack
+              type: untyped
+          name: vs metal armor
+        TNQHtin5kCvA3HXH:
+          _id: TNQHtin5kCvA3HXH
+          modifiers:
+            hecllI0DiiRMNFft:
+              _id: hecllI0DiiRMNFft
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6
+            types:
+              - electric
+      description: >-
+        <p>Manifesting a ray of this energy type provides a +3 bonus on your
+        attack roll if the target is wearing metal armor and a +2 bonus on
+        manifester level checks for the purpose of overcoming power
+        resistance.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            TNQHtin5kCvA3HXH:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+      img: icons/magic/lightning/bolt-blue.webp
+      name: Electricity
+      notes:
+        effect:
+          - +2 vs power resistance
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        description: None
+      sort: 100000
+      tag: electricity
+      target:
+        value: Ray
+    cuz2rDTlH2QViFrl:
+      _id: cuz2rDTlH2QViFrl
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: rsak
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      conditionals:
+        TNQHtin5kCvA3HXH:
+          _id: TNQHtin5kCvA3HXH
+          modifiers:
+            R4CO1uxoZEcFPfge:
+              _id: R4CO1uxoZEcFPfge
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: (1+@augments.damage)d6+(1+@augments.damage)
+            types:
+              - cold
+      description: <p>A ray of this energy type deals +1 point of damage per die.</p>
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            TNQHtin5kCvA3HXH:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+      img: icons/magic/water/projectile-icecicle-glowing.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
+      save:
+        description: None
+      sort: 0
+      tag: cold
+      target:
+        value: Ray
   description:
     value: >-
       <p>You create a ray of energy of your active energy type (cold,
@@ -263,7 +295,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: true
@@ -271,12 +303,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -286,21 +312,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 106–107
+    - pages: 106–107
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '196'
+    - pages: '196'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

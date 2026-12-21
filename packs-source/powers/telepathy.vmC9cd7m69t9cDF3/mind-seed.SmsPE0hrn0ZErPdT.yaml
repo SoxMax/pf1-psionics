@@ -1,7 +1,7 @@
 _id: SmsPE0hrn0ZErPdT
 _key: '!items!SmsPE0hrn0ZErPdT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Seed
@@ -10,14 +10,15 @@ img: icons/magic/unholy/orb-colllecting-energy-green.webp
 name: Mind Seed
 system:
   actions:
-    - _id: NyFDArPP3BNybpnL
+    NyFDArPP3BNybpnL:
+      _id: NyFDArPP3BNybpnL
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: inst
       name: Use
@@ -31,6 +32,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One touched humanoid your size or smaller
   description:
@@ -93,7 +95,7 @@ system:
       </p>
   descriptors:
     - evil
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -101,12 +103,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       telepath: 8
@@ -114,23 +110,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 127–128
+    - pages: 127–128
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 222–223
+    - pages: 222–223
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '48'
+    - pages: '48'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

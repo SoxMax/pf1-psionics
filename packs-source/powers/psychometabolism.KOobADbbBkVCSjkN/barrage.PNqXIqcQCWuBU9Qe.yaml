@@ -1,7 +1,7 @@
 _id: PNqXIqcQCWuBU9Qe
 _key: '!items!PNqXIqcQCWuBU9Qe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Barrage
@@ -10,14 +10,15 @@ img: icons/creatures/abilities/paw-print-pair-purple.webp
 name: Barrage
 system:
   actions:
-    - _id: DfTdBYR0kOrstuLx
+    DfTdBYR0kOrstuLx:
+      _id: DfTdBYR0kOrstuLx
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       duration:
         units: round
         value: '1'
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -72,36 +74,29 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 4
-      psychic warrior: 5
+      psychicWarrior: 5
       voyager: 5
   level: 4
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '150'
+    - pages: '150'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 164–165
+    - pages: 164–165
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

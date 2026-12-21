@@ -1,7 +1,7 @@
 _id: iJlUbOTmDl6t3S3r
 _key: '!items!iJlUbOTmDl6t3S3r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Trinket
@@ -10,24 +10,17 @@ img: icons/magic/symbols/runes-star-magenta.webp
 name: Ectoplasmic Trinket
 system:
   actions:
-    - _id: xERuX0QbzVmCcKcx
+    xERuX0QbzVmCcKcx:
+      _id: xERuX0QbzVmCcKcx
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 8jtlTjv0Q2lj5YDq
-          cost: 2
-          effects: {}
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
-          name: Identify
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
@@ -41,6 +34,7 @@ system:
         value: '0'
       save:
         description: None
+      sort: 0
       target:
         value: >-
           Unattended, nonpsionic, nonmagical object of nonliving matter, up to 1
@@ -66,12 +60,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -79,30 +67,29 @@ system:
       gambler: 0
       marksman: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       thug: 0
       wilder: 0
   level: 0
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '159'
+    - pages: '159'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 190–191
+    - pages: 190–191
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

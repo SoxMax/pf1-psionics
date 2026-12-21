@@ -1,7 +1,7 @@
 _id: qn6gMIhOGOsP5H9O
 _key: '!items!qn6gMIhOGOsP5H9O'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Evade_Burst
@@ -10,27 +10,36 @@ img: icons/creatures/abilities/cougar-roar-rush-orange.webp
 name: Evade Burst
 system:
   actions:
-    - _id: bVthqWx5Ke1JFZkj
+    bVthqWx5Ke1JFZkj:
+      _id: bVthqWx5Ke1JFZkj
       actionType: other
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Pc9yYrD7lU2iIs8b
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Take only half damage on a failed Reflex save'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          type: reaction
+      conditionals:
+        Pc9yYrD7lU2iIs8b:
+          _id: Pc9yYrD7lU2iIs8b
+          modifiers:
+            3X5QeCb7QE0PkGAU:
+              _id: 3X5QeCb7QE0PkGAU
+              formula: 4 * @augments.halfOnFail
+              target: charges
           name: Half On Fail
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Pc9yYrD7lU2iIs8b:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Take only half damage on a failed Reflex save
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -40,6 +49,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -62,19 +72,13 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 4
       psion: 7
-      psychic warrior: 3
+      psychicWarrior: 3
       tactician: 7
       thug: 3
       vitalist: 4
@@ -84,21 +88,20 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '110'
+    - pages: '110'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '201'
+    - pages: '201'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '42'
+    - pages: '42'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

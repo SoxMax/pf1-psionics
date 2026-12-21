@@ -1,7 +1,7 @@
 _id: tRg7bpMQfFm2PtiQ
 _key: '!items!tRg7bpMQfFm2PtiQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Accelerate_Body
@@ -10,7 +10,8 @@ img: icons/magic/time/hourglass-yellow-green.webp
 name: Accelerate Body
 system:
   actions:
-    - _id: Ae2brF4tPks1VEIu
+    Ae2brF4tPks1VEIu:
+      _id: Ae2brF4tPks1VEIu
       ability:
         critMult: 2
         critRange: 20
@@ -19,43 +20,61 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: Td5ceWVad2AueFGh
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: Close([[25+5*floor(@cl/2)]])'
-          img: icons/magic/time/hourglass-yellow-green.webp
-          maxUses: null
-          name: Range
-          requiresFocus: true
-        - _id: TBj2dcdAxyCBQQek
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.amplify]] effective days passed
-          img: icons/magic/time/hourglass-yellow-green.webp
-          maxUses: null
+      conditionals:
+        TBj2dcdAxyCBQQek:
+          _id: TBj2dcdAxyCBQQek
+          modifiers:
+            wXF8oisptVLcqb4n:
+              _id: wXF8oisptVLcqb4n
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: ZGUnRQdc7NpcdZuh
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Targets: +[[@augments.targets]]'
-          img: icons/magic/time/hourglass-yellow-green.webp
-          maxUses: null
+        Td5ceWVad2AueFGh:
+          _id: Td5ceWVad2AueFGh
+          modifiers:
+            pdRHcrFgaZLmwhCa:
+              _id: pdRHcrFgaZLmwhCa
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
+        ZGUnRQdc7NpcdZuh:
+          _id: ZGUnRQdc7NpcdZuh
+          modifiers:
+            pPVXzdwdvWbecFdC:
+              _id: pPVXzdwdvWbecFdC
+              formula: 2 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            TBj2dcdAxyCBQQek:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] effective days passed
+              maxUses: null
+              requiresFocus: false
+            Td5ceWVad2AueFGh:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Range: Close([[25+5*floor(@cl/2)]])'
+              maxUses: 1
+              requiresFocus: false
+            ZGUnRQdc7NpcdZuh:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Targets: +[[@augments.targets]]'
+              maxUses: null
+              requiresFocus: false
       held: 1h
       img: icons/magic/time/hourglass-yellow-green.webp
       name: Use
@@ -73,6 +92,7 @@ system:
         description: Fortitude (see text)
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
   description:
@@ -119,12 +139,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -136,13 +150,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '10'
+    - pages: '10'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: Aohq3ZpbWmPHZaLX
 _key: '!items!Aohq3ZpbWmPHZaLX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Kinetic_Legerdemain
@@ -10,7 +10,8 @@ img: icons/magic/light/hand-sparks-smoke-green.webp
 name: Kinetic Legerdemain
 system:
   actions:
-    - _id: xFXOHoCjSYh6VaWH
+    xFXOHoCjSYh6VaWH:
+      _id: xFXOHoCjSYh6VaWH
       ability:
         critMult: 2
         critRange: 20
@@ -19,47 +20,61 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 5fdAaxd6lZVsWugR
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '=[[@augments.amplify]] competence bons on Disable Device'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        5fdAaxd6lZVsWugR:
+          _id: 5fdAaxd6lZVsWugR
+          modifiers:
+            uHA13410l0OKrVVD:
+              _id: uHA13410l0OKrVVD
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: bYkQ6W24IlLGh1yL
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              Can make Disable Device checks at a range of Close ([[25 +
-              floor(5*@cl/2)]]
-          img: icons/magic/light/hand-sparks-smoke-green.webp
-          maxUses: 1
+        bYkQ6W24IlLGh1yL:
+          _id: bYkQ6W24IlLGh1yL
+          modifiers:
+            w5jjvgIPN2M1fsuc:
+              _id: w5jjvgIPN2M1fsuc
+              formula: 6 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            5fdAaxd6lZVsWugR:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - '=[[@augments.amplify]] competence bons on Disable Device'
+              maxUses: null
+              requiresFocus: false
+            bYkQ6W24IlLGh1yL:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can make Disable Device checks at a range of Close ([[25 +
+                  floor(5*@cl/2)]]
+              maxUses: 1
+              requiresFocus: false
       held: 1h
       img: icons/magic/light/hand-sparks-smoke-green.webp
       name: Use
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Kinetic Legerdemain;level=@cl;dFlags.augmentBonus=@augments.amplify]
       naturalAttack:
         primary: true
         secondary:
           damageMult: 0.5
+      notes:
+        footer:
+          - >-
+            @Apply[Kinetic
+            Legerdemain;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -68,6 +83,7 @@ system:
         value: Personal
       save:
         description: None (object)
+      sort: 0
       target:
         value: You
   description:
@@ -91,12 +107,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -106,21 +116,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '38'
+    - pages: '38'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '168'
+    - pages: '168'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '214'
+    - pages: '214'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

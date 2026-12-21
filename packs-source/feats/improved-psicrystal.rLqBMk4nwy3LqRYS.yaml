@@ -1,25 +1,14 @@
 _id: rLqBMk4nwy3LqRYS
 _key: '!items!rLqBMk4nwy3LqRYS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Improved_Psicrystal
 img: icons/commodities/gems/gem-faceted-diamond-blue.webp
 name: Improved Psicrystal
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>You can upgrade your psicrystal.
@@ -59,45 +48,16 @@ system:
       determining your psicrystal’s abilities.
 
       </p>
-
-      <p><br /></p>
-
-      <p>The personality fragments from your psicrystal greatly improve your
-      abilities.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Improved Psicrystal.
-
-      </p>
-
-      <p><strong>Benefit:</strong> The bonus gained from all of your psicrystal
-      personalities doubles. 
-
-      </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

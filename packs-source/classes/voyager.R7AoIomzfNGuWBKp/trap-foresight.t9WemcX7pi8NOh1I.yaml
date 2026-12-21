@@ -1,12 +1,12 @@
 _id: t9WemcX7pi8NOh1I
 _key: '!items!t9WemcX7pi8NOh1I'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: R7AoIomzfNGuWBKp
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Trap Foresight
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Voyager
@@ -20,10 +20,10 @@ system:
 
       </p>
   sources:
-    - date: '2010-01-01'
-      pages: 2–8
+    - pages: 2–8
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: classFeat
-  tag: trap-foresight
+  tag: trapForesight
 type: feat

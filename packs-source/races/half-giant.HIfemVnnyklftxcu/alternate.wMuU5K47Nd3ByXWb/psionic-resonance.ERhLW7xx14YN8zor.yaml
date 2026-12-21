@@ -1,7 +1,7 @@
 _id: ERhLW7xx14YN8zor
 _key: '!items!ERhLW7xx14YN8zor'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Half-giant
@@ -11,58 +11,9 @@ name: Psionic Resonance
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   contextNotes:
-    - target: skill.umd
+    ODzt0ldt:
+      target: skill.useMagicDevice
       text: >-
         +2 racial bonus to Use Magic Device checks to activate an item or to use
         a power stone
@@ -72,7 +23,7 @@ system:
       race, many half-giants have a natural affinity to handling psionic items.
       Half-giants with this trait gain a +2 racial bonus to Use Magic Device
       checks to activate an item or to use a power stone. This trait replaces
-      the @UUID[Compendium.world.racial-traits.Item.RwcCfLeKBB7rva0c]{survivor}
+      the @UUID[Compendium.pf1-psionics.races.Item.emLOdMcm0Gjnp9HU]{survivor}
       trait.</p>
   disabled: false
   inherited: false

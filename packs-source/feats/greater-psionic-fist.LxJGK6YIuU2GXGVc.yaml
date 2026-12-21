@@ -1,25 +1,14 @@
 _id: LxJGK6YIuU2GXGVc
 _key: '!items!LxJGK6YIuU2GXGVc'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Greater_Psionic_Fist
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Greater Psionic Fist
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You can charge your unarmed strike or natural weapon with
@@ -40,18 +29,17 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: 52–53
+    - pages: 52–53
       publisher: Dreamscarred Press
+      release: '2015-06-01'
       title: 'Psionics Unleashed: Revised'
-    - date: '2013-12-24'
-      pages: '102'
+    - pages: '102'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

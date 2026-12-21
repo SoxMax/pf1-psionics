@@ -1,87 +1,35 @@
 _id: fDXeYtkpPIX4g9R0
 _key: '!items!fDXeYtkpPIX4g9R0'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extra_Customization
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extra Customization
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
-    value: >-
+    value: |-
       <p>Your astral suit can have additional customizations.
-
       </p>
-
       <p><strong>Prerequisites: </strong>Astral suit class feature
-
       </p>
-
       <p><strong>Benefit: </strong>You gain one additional customization point.
-
       </p>
-
       <p><strong>Special: </strong>You can gain this feat multiple times, but
-
       only one additional time for every five aegis levels you
-
       possess.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You can meditate to gain additional customizations.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Extra Customization.
-
-      </p>
-
-      <p><strong>Benefit:</strong> Each day, you can take 1 hour of meditation
-      to decide how to focus your mythic energies. At the end of this time, you
-      gain one additional customization point to spend. You retain this
-      customization point until you next meditate on your mythic
-      customizations. 
-
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

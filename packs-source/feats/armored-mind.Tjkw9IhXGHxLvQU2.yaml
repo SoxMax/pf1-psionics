@@ -1,33 +1,22 @@
 _id: Tjkw9IhXGHxLvQU2
 _key: '!items!Tjkw9IhXGHxLvQU2'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Armored_Mind
 img: icons/equipment/shield/heater-crystal-blue.webp
 name: Armored Mind
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>Your mental resilience is psionically enhanced.
 
       </p>
 
-      <p><strong>Prerequisites: </strong><a href="/wiki/Enduring_Mind"
-      title="Enduring Mind">Enduring Mind</a>.
+      <p><strong>Prerequisites: </strong><a
+      href="https://metzo.miraheze.org/wiki/Enduring_Mind">Enduring Mind</a>.
 
       </p>
 
@@ -43,16 +32,12 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

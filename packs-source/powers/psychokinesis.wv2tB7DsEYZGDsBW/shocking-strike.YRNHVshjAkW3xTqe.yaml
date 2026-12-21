@@ -1,7 +1,7 @@
 _id: YRNHVshjAkW3xTqe
 _key: '!items!YRNHVshjAkW3xTqe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shocking_Strike
@@ -10,40 +10,54 @@ img: icons/magic/lightning/bolt-strike-blue-white.webp
 name: Shocking Strike
 system:
   actions:
-    - _id: MMX58J9NRAbN8vhU
+    MMX58J9NRAbN8vhU:
+      _id: MMX58J9NRAbN8vhU
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
+      conditionals:
+        Et7fG3kK9nL6oP1q:
+          _id: Et7fG3kK9nL6oP1q
+          modifiers:
+            AebzHxcteHq4vZ74:
+              _id: AebzHxcteHq4vZ74
+              formula: 6 * @augments.reactive
+              target: charges
+          name: Reactive
       damage:
         parts:
           - formula: 1d6
+            types:
+              - electric
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            Et7fG3kK9nL6oP1q:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Manifest on successful attack instead of before; effect
+                  applies to that attack
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: melee
         value: Melee
-      augments:
-        - _id: Et7fG3kK9nL6oP1q
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Manifest on successful attack instead of before; effect applies to that attack'
-          img: icons/magic/lightning/bolt-strike-blue-white.webp
-          maxUses: 1
-          name: Reactive
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: One creature
   description:
@@ -76,34 +90,27 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 31–32
+    - pages: 31–32
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '179'
+    - pages: '179'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '245'
+    - pages: '245'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

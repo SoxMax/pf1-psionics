@@ -1,7 +1,7 @@
 _id: 4dCeFmAboUyCFdCE
 _key: '!items!4dCeFmAboUyCFdCE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bond_of_Death
@@ -10,30 +10,39 @@ img: icons/magic/death/undead-zombie-grave-green.webp
 name: Bond of Death
 system:
   actions:
-    - _id: D9CwSe65BUhRvGk8
+    D9CwSe65BUhRvGk8:
+      _id: D9CwSe65BUhRvGk8
       actionType: other
       activation:
         cost: 5
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 5
+          type: minute
       ammo:
         type: none
-      augments:
-        - _id: nbAYcJMdnWB1aZxA
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.amplify]] HD
-          img: icons/magic/death/undead-zombie-grave-green.webp
-          maxUses: null
+      conditionals:
+        nbAYcJMdnWB1aZxA:
+          _id: nbAYcJMdnWB1aZxA
+          modifiers:
+            7CjtUKtwdJ3sH3jm:
+              _id: 7CjtUKtwdJ3sH3jm
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: day
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            nbAYcJMdnWB1aZxA:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] HD
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/death/undead-zombie-grave-green.webp
       name: Use
       powerAttack:
@@ -44,6 +53,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One willing animal companion or familiar touched with 3 HD or less
   description:
@@ -67,12 +77,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -80,13 +84,12 @@ system:
   manifestTime:
     units: minute
     value: 5
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '24'
+    - pages: '24'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

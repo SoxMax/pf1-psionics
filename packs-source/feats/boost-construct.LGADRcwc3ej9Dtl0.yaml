@@ -1,84 +1,35 @@
 _id: LGADRcwc3ej9Dtl0
 _key: '!items!LGADRcwc3ej9Dtl0'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Boost_Construct
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Boost Construct
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
-    value: >-
+    value: |-
       <p>Your astral constructs have more abilities.
-
       </p>
-
       <p><strong>Benefit: </strong>When you create an astral construct, you can
-
       give it one additional special ability from any menu that
-
       the construct currently has an ability from.
-
       </p>
-
       <p><strong>Special: </strong>This effect stacks with the Summoner’s Call
-
       ability of the shaper.
-
-      </p>
-
-      <p>Your astral constructs are creatures of legendary might and toughness.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Boost Construct.
-
-      </p>
-
-      <p><strong>Benefit:</strong> Any astral construct you create is considered
-      mythic for the purpose of interacting with other mythic creatures. It
-      doesn’t gain any mythic abilities or powers, but is affected by mythic
-      powers, spells, and abilities as if it were a 1st-tier mythic creature.
-      Additionally, if the astral construct has damage reduction, its damage
-      reduction becomes DR/epic.  
-
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

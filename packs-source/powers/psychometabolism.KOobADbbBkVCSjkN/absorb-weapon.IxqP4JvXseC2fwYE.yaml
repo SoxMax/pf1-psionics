@@ -1,7 +1,7 @@
 _id: IxqP4JvXseC2fwYE
 _key: '!items!IxqP4JvXseC2fwYE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Absorb_Weapon
@@ -10,49 +10,68 @@ img: icons/weapons/daggers/dagger-glowing-white.webp
 name: Absorb Weapon
 system:
   actions:
-    - _id: otMiv3eGwD0RmyXZ
+    otMiv3eGwD0RmyXZ:
+      _id: otMiv3eGwD0RmyXZ
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 2tJIB8Uq1MpWApym
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: null
-          name: Weight
-          requiresFocus: false
-        - _id: P1vHyO9LwhOsqHAU
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Absorb a shield or armor instead of a weapon
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Protection
-          requiresFocus: false
-        - _id: 1JlU6ySvSF5RnoAv
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +1 item asbsorbed
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
+      conditionals:
+        1JlU6ySvSF5RnoAv:
+          _id: 1JlU6ySvSF5RnoAv
+          modifiers:
+            bgXML4uWxiRXKJaU:
+              _id: bgXML4uWxiRXKJaU
+              formula: 2 * @augments.quantity
+              target: charges
           name: Quantity
-          requiresFocus: false
+        2tJIB8Uq1MpWApym:
+          _id: 2tJIB8Uq1MpWApym
+          modifiers:
+            xLbLrE9e2iS1cmge:
+              _id: xLbLrE9e2iS1cmge
+              formula: 1 * @augments.weight
+              target: charges
+          name: Weight
+        P1vHyO9LwhOsqHAU:
+          _id: P1vHyO9LwhOsqHAU
+          modifiers:
+            ePs9zC6kvxXGp8Cf:
+              _id: ePs9zC6kvxXGp8Cf
+              formula: 2 * @augments.protection
+              target: charges
+          name: Protection
       duration:
         units: spec
         value: Until discharged; up to 24 hours
+      flags:
+        pf1-psionics:
+          augments:
+            1JlU6ySvSF5RnoAv:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +1 item asbsorbed
+              maxUses: 1
+              requiresFocus: false
+            2tJIB8Uq1MpWApym:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            P1vHyO9LwhOsqHAU:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Absorb a shield or armor instead of a weapon
+              maxUses: 1
+              requiresFocus: false
       img: icons/weapons/daggers/dagger-glowing-white.webp
       name: Use
       powerAttack:
@@ -63,6 +82,7 @@ system:
         value: Touch
       save:
         description: None (object)
+      sort: 0
       target:
         value: One weapon weighing up to [[15 + (+5*@augments.weight)]] lbs.
   description:
@@ -102,36 +122,29 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '149'
+    - pages: '149'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 158–159
+    - pages: 158–159
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

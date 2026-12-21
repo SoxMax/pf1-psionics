@@ -1,7 +1,7 @@
 _id: 0o4svTkpRFfWx5XB
 _key: '!items!0o4svTkpRFfWx5XB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Baleful_Teleport,_Kolbjorn's
@@ -10,31 +10,43 @@ img: icons/magic/light/explosion-glow-spiral-yellow.webp
 name: Baleful Teleport, Kolbjorn's
 system:
   actions:
-    - _id: ivRhRM3PnhgA6E95
+    ivRhRM3PnhgA6E95:
+      _id: ivRhRM3PnhgA6E95
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Ee5fFg6hHi7jJk8l
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes:
-            - 'For each extra 2d6 damage, save DC and manifester level (vs. PR) increase by 1.'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+          cost: 2
+          type: action
+      conditionals:
+        Ee5fFg6hHi7jJk8l:
+          _id: Ee5fFg6hHi7jJk8l
+          modifiers:
+            Q6iUXj9wZIW8CzvI:
+              _id: Q6iUXj9wZIW8CzvI
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
-          - formula: 9d6
+          - formula: 9d6 + (@augments.damage)d6
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ee5fFg6hHi7jJk8l:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  For each extra 2d6 damage, save DC and manifester level (vs.
+                  PR) increase by 1.
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -47,6 +59,7 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One corporeal creature
   description:
@@ -70,12 +83,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -85,23 +92,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '80'
+    - pages: '80'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '164'
+    - pages: '164'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

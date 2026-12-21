@@ -1,7 +1,7 @@
 _id: NPcfZrWDbX9SLMan
 _key: '!items!NPcfZrWDbX9SLMan'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ethereal_Passage
@@ -10,14 +10,15 @@ img: icons/magic/air/fog-gas-smoke-swirling-white.webp
 name: Ethereal Passage
 system:
   actions:
-    - _id: 8f43qNj6NjZKeKIx
+    8f43qNj6NjZKeKIx:
+      _id: 8f43qNj6NjZKeKIx
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: spec
         value: One usage per two levels
@@ -30,6 +31,7 @@ system:
         value: 0
       save:
         description: None
+      sort: 0
       target:
         value: >-
           Ethereal 5-ft. by 8-ft. opening, 10 ft. deep + 5 ft. deep per three
@@ -71,12 +73,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 6
@@ -87,21 +83,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '110'
+    - pages: '110'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '200'
+    - pages: '200'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '41'
+    - pages: '41'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

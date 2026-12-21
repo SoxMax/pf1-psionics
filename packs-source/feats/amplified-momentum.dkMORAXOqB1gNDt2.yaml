@@ -1,25 +1,14 @@
 _id: dkMORAXOqB1gNDt2
 _key: '!items!dkMORAXOqB1gNDt2'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Amplified_Momentum
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Amplified Momentum
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You can amplify your augmented strikes with momentum, or recycle it
@@ -41,14 +30,13 @@ system:
       momentum normally, but their total cannot exceed a maximum of your
       Intelligence modifier + 2.</li></ul>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: feat
   summons: false

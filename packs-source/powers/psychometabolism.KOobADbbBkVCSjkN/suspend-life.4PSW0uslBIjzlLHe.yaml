@@ -1,7 +1,7 @@
 _id: 4PSW0uslBIjzlLHe
 _key: '!items!4PSW0uslBIjzlLHe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Suspend_Life
@@ -10,14 +10,15 @@ img: icons/magic/life/heart-broken-red.webp
 name: Suspend Life
 system:
   actions:
-    - _id: PX0YVYQyUha5OroC
+    PX0YVYQyUha5OroC:
+      _id: PX0YVYQyUha5OroC
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: perm
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -61,34 +63,27 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
       psion: 6
-      psychic warrior: 6
+      psychicWarrior: 6
       vitalist: 6
       wilder: 6
   level: 6
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '147'
+    - pages: '147'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '248'
+    - pages: '248'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

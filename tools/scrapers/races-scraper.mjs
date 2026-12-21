@@ -34,7 +34,12 @@ import {
   extractCategoryLinks,
   extractPageCategories,
   generateFoundryId,
-  sluggify
+  sluggify,
+  toV12,
+  cleanWikiHtml,
+  decodeHTMLEntities,
+  rewriteWikiLinks,
+  parseSourcebooks,
 } from './common.mjs';
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -100,14 +105,7 @@ function extractSourcesFromCategories(categories) {
       .replace(/^Source:\s*/, '')
       .trim();
 
-    sources.push({
-      title: sourceName,
-      pages: '',
-      id: '',
-      errata: '',
-      date: '',
-      publisher: 'Dreamscarred Press'
-    });
+    sources.push({ title: sourceName, publisher: 'Dreamscarred Press' });
   }
 
   return sources;
@@ -355,7 +353,8 @@ function parseStandardTraits(traitsHTML, raceName) {
     // The ability type is stored in abilityType field, not the name
     const cleanName = rawName.replace(/\s*\([^)]*\)\s*$/g, '').trim();
 
-    let bodyHtml = match[2].trim();
+    // The match runs up to the next <li>, so it ends with this item's </li>
+    let bodyHtml = match[2].replace(/<\/li>/gi, '').trim();
 
     // Separate "This trait replaces" text into its own paragraph for emphasis
     bodyHtml = bodyHtml.replace(
@@ -371,6 +370,7 @@ function parseStandardTraits(traitsHTML, raceName) {
 
     traits.push({
       name: cleanName,
+      abilityType: abilityTypeTag(rawName),
       description: cleanBody,
       isAlternate: false
     });
@@ -424,6 +424,7 @@ function parseAlternateTraits(traitsHTML) {
 
     alternates.push({
       name: cleanName,
+      abilityType: abilityTypeTag(nameSegment),
       description: cleanBody,
       isAlternate: true,
       replaces
@@ -452,71 +453,61 @@ function parseFavoredClassOptions(traitsHTML) {
 }
 
 /**
- * Infer ability type from trait name and description
- * Returns 'su', 'sp', 'ex', or 'na'
+ * "ex", "su" or "sp" from a trait heading such as "Light Sensitivity (Ex)", else null.
+ * @param {string} heading
+ * @returns {string | null}
  */
-function inferAbilityType(traitName, description) {
-  const combined = (traitName + ' ' + description).toLowerCase();
+function abilityTypeTag(heading) {
+  const tag = heading.match(/\((Ex|Su|Sp)\)/i)?.[1];
+  return tag ? tag.toLowerCase() : null;
+}
 
-  // Check for explicit ability type tags
-  if (/\(su\)/.test(combined) || combined.includes('supernatural')) {
-    return 'su';
-  }
-  if (/\(sp\)/.test(combined) || combined.includes('spell-like')) {
-    return 'sp';
-  }
-  if (/\(ex\)/.test(combined) || combined.includes('extraordinary')) {
-    return 'ex';
-  }
-
-  // Default to non-ability (most racial traits)
+/**
+ * Ability type of a racial trait: the (Ex)/(Su)/(Sp) of its heading; psi-like abilities are
+ * spell-like; anything else is not an ability ("na"). Words such as "spell-like" in the text are
+ * not enough ("+1 bonus on saves against spell-like effects" is not a spell-like ability).
+ * @param {object} trait - Parsed trait ({ name, abilityType })
+ * @returns {string}
+ */
+function inferAbilityType(trait) {
+  if (trait.abilityType) return trait.abilityType;
+  if (/psi-like/i.test(trait.name)) return 'sp';
   return 'na';
 }
 
 /**
- * Infer trait category from trait name and description
- * Returns appropriate category or undefined if none matches
+ * Racial trait category (PF1 v12 `pf1.config.racialTraitCategories`: defense, featSkills,
+ * magical, movement, senses, offense, other, weakness), or undefined when nothing fits.
+ * @param {string} traitName
+ * @param {string} description
+ * @returns {string | undefined}
  */
 function inferTraitCategory(traitName, description) {
   const nameLower = traitName.toLowerCase();
   const descLower = description.toLowerCase();
   const combined = nameLower + ' ' + descLower;
 
-  // Check for explicit ability type tags in description - these indicate magical categories
-  if (combined.includes('(su)') || combined.includes('supernatural') ||
-      combined.includes('(sp)') || combined.includes('spell-like')) {
-    return 'magical'; // Supernatural and spell-like abilities
-  }
-  if (combined.includes('(ex)') || combined.includes('extraordinary')) {
-    return 'extraordinary'; // Extraordinary abilities
+  if (combined.includes('(su)') || combined.includes('(sp)') || combined.includes('psi-like')) {
+    return 'magical';
   }
 
-  // Check for common trait categories by name patterns
-  if (nameLower.includes('darkvision') || nameLower.includes('low-light') ||
-      nameLower.includes('vision') || nameLower.includes('blindsense') ||
-      nameLower.includes('blindsight') || nameLower.includes('scent')) {
-    return 'senses';
-  }
+  if (/darkvision|low-light|vision|blindsense|blindsight|scent/.test(nameLower)) return 'senses';
+  if (/sensitivity|vulnerab/.test(nameLower)) return 'weakness';
 
   if (nameLower.includes('resistance') || nameLower.includes('natural armor') ||
       nameLower.includes('hardy') || nameLower.includes('defensive') ||
       descLower.includes('damage reduction') || descLower.includes('energy resistance')) {
-    return 'defensive';
+    return 'defense';
   }
 
-  if (nameLower.includes('weapon') || nameLower.includes('attack') ||
-      nameLower.includes('natural weapons')) {
-    return 'offense';
-  }
+  if (nameLower.includes('weapon') || nameLower.includes('attack')) return 'offense';
+  if (/\bspeed\b|climb|swim|fly/.test(nameLower)) return 'movement';
 
-  // For psionic abilities (psi-like, power points, etc.)
-  if (nameLower.includes('psionic') || nameLower.includes('psi-like') ||
-      descLower.includes('power point') || descLower.includes('manifester level') ||
-      descLower.includes('psi-like ability')) {
+  // Psionic traits (power points, manifester level, psionic feats)
+  if (nameLower.includes('psionic') || descLower.includes('power point') || descLower.includes('manifester level')) {
     return 'magical';
   }
 
-  // Return undefined for standard traits without special category
   return undefined;
 }
 
@@ -530,7 +521,7 @@ function buildTraitItem(race, trait) {
     img: race.img || 'icons/environment/people/group.webp',
     system: {
       description: { value: trait.description },
-      abilityType: inferAbilityType(trait.name, trait.description),
+      abilityType: inferAbilityType(trait),
       acquired: false,
       subType: 'racial',
       changes: [],
@@ -559,27 +550,98 @@ function buildTraitItem(race, trait) {
     flags: { 'pf1-psionics': { fromRace: race.name } }
   };
 
-  // Determine traitCategory
-  if (trait.isAlternate) {
-    item.system.traitCategory = 'alternate';
-  } else if (trait.isAggregate) {
-    item.system.traitCategory = 'favored-class';
-  } else {
-    // Infer category from trait content
-    const inferredCategory = inferTraitCategory(trait.name, trait.description);
-    if (inferredCategory) {
-      item.system.traitCategory = inferredCategory;
-    }
-    // If undefined, don't set the field at all (it will be omitted from YAML)
-  }
+  // Alternate traits are not a category: they live in the race's Alternate folder and are not
+  // linked from the race (see main)
+  const category = inferTraitCategory(trait.name, trait.description);
+  if (category) item.system.traitCategory = category;
+  if (trait.isAlternate) item.flags['pf1-psionics'].alternate = true;
 
   return item;
 }
 
 /**
+ * Racial trait sections of a race page, by its headings:
+ * - `standard`: the "<Race> Racial Traits" / "Standard Racial Traits" section
+ * - `alternate`: the "Alternate Racial Traits" section, including its sub-headings (sources)
+ * - `aggregates`: other headings between the alternate traits and "Favored Class Options", such
+ *   as "Duergar Tyrant": a variant that swaps several traits at once, kept as ONE alternate trait
+ * Fragments are cleaned HTML. Returns null when the page has no "Alternate Racial Traits" heading.
+ * @param {string} html - Race page HTML
+ * @returns {{ standard: string, alternate: string, aggregates: {name: string, html: string}[] } | null}
+ */
+function splitTraitSections(html) {
+  const headingRegex = /<div class="mw-heading mw-heading(\d)"><h\d[^>]*>([\s\S]*?)<\/h\d>[\s\S]*?<\/div>/g;
+  const headings = [...html.matchAll(headingRegex)].map(match => ({
+    level: Number(match[1]),
+    title: decodeHTMLEntities(match[2].replace(/<[^>]+>/g, '')).trim(),
+    start: match.index,
+    end: match.index + match[0].length,
+  }));
+  const alternateIndex = headings.findIndex(heading => /^Alternate Racial Traits$/i.test(heading.title));
+  if (alternateIndex === -1) return null;
+
+  const clean = (fragment) => rewriteWikiLinks(decodeHTMLEntities(cleanWikiHtml(fragment)));
+  const bodyOf = (index) => html.slice(headings[index].end, headings[index + 1]?.start ?? html.length);
+
+  const standardIndex = headings.findIndex(heading => /Racial Traits$/i.test(heading.title) && !/^Alternate/i.test(heading.title));
+  const standard = standardIndex === -1 ? '' : clean(bodyOf(standardIndex));
+
+  const alternateLevel = headings[alternateIndex].level;
+  let alternate = '';
+  const aggregates = [];
+  let current = null;
+  for (let index = alternateIndex; index < headings.length; index++) {
+    const heading = headings[index];
+    if (/Favored Class Options|Archetypes?/i.test(heading.title)) break;
+    const isSubheading = heading.level > alternateLevel || !heading.title;
+    if (index > alternateIndex && !isSubheading) {
+      current = { name: heading.title, html: '' };
+      aggregates.push(current);
+    }
+    if (current) current.html += bodyOf(index);
+    else alternate += bodyOf(index);
+  }
+  // The section may also hold the favored class list (no heading of its own)
+  const withoutFavored = (fragment) => fragment.split(/The following favored class options/i)[0];
+  const cleanedAggregates = aggregates.map(aggregate => ({ name: aggregate.name, html: clean(withoutFavored(aggregate.html)) }));
+  // A variant opens with a plain paragraph ("Duergar tyrants are defined by ..."); a heading
+  // without one (another source's alternate traits) just continues the alternate list
+  const isVariant = (aggregate) => /^<p>(?!\s*<strong>)\S/.test(aggregate.html);
+  const extraAlternates = cleanedAggregates.filter(aggregate => !isVariant(aggregate)).map(aggregate => aggregate.html);
+  return {
+    standard,
+    alternate: [clean(withoutFavored(alternate)), ...extraAlternates].join('\n'),
+    aggregates: cleanedAggregates.filter(isVariant),
+  };
+}
+
+/**
+ * Standard, alternate and aggregate traits of a race page.
+ * @param {string} html - Race page HTML
+ * @param {string} traitsHTML - Description from the standard traits on (fallback without headings)
+ * @param {string} raceName
+ * @returns {object[]} - Parsed traits
+ */
+function parseTraits(html, traitsHTML, raceName) {
+  const sections = splitTraitSections(html);
+  if (!sections) return [...parseStandardTraits(traitsHTML, raceName), ...parseAlternateTraits(traitsHTML)];
+
+  // Alternate traits are list items on some pages, paragraphs on others
+  const alternates = [...parseStandardTraits(sections.alternate, raceName), ...parseAlternateTraits(sections.alternate)]
+    .map(trait => ({ ...trait, isAlternate: true }));
+  const aggregates = sections.aggregates.map(aggregate => ({
+    name: aggregate.name,
+    abilityType: null,
+    description: aggregate.html,
+    isAlternate: true,
+  }));
+  return [...parseStandardTraits(sections.standard, raceName), ...alternates, ...aggregates];
+}
+
+/**
  * Parse race data from HTML page
  */
-function parseRaceData(html, url) {
+function parseLegacyRaceData(html, url) {
   const race = {
     name: '',
     type: 'race',
@@ -648,14 +710,31 @@ function parseRaceData(html, url) {
   const { fluffHTML, traitsHTML } = extractFluffAndTraits(html);
   race.system.description.value = fluffHTML;
 
-  // Parse traits if present (standard and alternate only)
-  const stdTraits = parseStandardTraits(traitsHTML, race.name);
-  const altTraits = parseAlternateTraits(traitsHTML);
-  const allTraits = [...stdTraits, ...altTraits];
-  race._parsedTraits = allTraits.map(t => buildTraitItem(race, t));
+  // Sources from the infobox ("Psionics Unleashed, pgs. 17–18<br />Ultimate Psionics, pg. 23")
+  // (the infobox header cell shares the data-source attribute, so only the <td> counts)
+  const sourcebookMatch = html.match(/<td[^>]*data-source="sourcebook"[^>]*>([\s\S]*?)<\/td>/i);
+  if (sourcebookMatch) race.system.sources = parseSourcebooks(sourcebookMatch[1]);
+
+  race._parsedTraits = parseTraits(html, traitsHTML, race.name).map(t => buildTraitItem(race, t));
 
   race.img = selectRaceIcon(race);
   return race;
+}
+
+/**
+ * Parse a race page into a PF1 v12 race document with `_parsedTraits` (v12 trait items).
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object | null} - v12 race item, or null when the page is not a psionic race
+ */
+function parseRaceData(html, url) {
+  const race = parseLegacyRaceData(html, url);
+  if (!race) return null;
+  const { _parsedTraits, ...raceItem } = race;
+  const converted = toV12(raceItem);
+  converted._parsedTraits = _parsedTraits.map(toV12);
+  return converted;
 }
 
 /**
@@ -782,11 +861,19 @@ async function main() {
 
     // Separate base races and trait items
     const baseRaceItems = races.filter(r => r);
+    // Trait folder per race; alternate traits in a nested "Alternate" folder (not linked from
+    // the race, so PF1 does not grant them). Kept in a map, not on the items, so no helper key
+    // ends up in the YAML.
     const traitItems = [];
+    const traitFolders = new Map();
     for (const r of baseRaceItems) {
-      if (Array.isArray(r._parsedTraits)) {
-        traitItems.push(...r._parsedTraits.map(t => ({ ...t, _raceName: r.name })));
+      for (const trait of r._parsedTraits ?? []) {
+        const isAlternate = trait.flags?.['pf1-psionics']?.alternate === true;
+        if (isAlternate) delete trait.flags['pf1-psionics'].alternate;
+        traitFolders.set(trait, isAlternate ? [r.name, 'Alternate'] : [r.name]);
+        traitItems.push(trait);
       }
+      delete r._parsedTraits;
     }
 
     console.log(`\n🧬 Races: ${baseRaceItems.length}, Trait items: ${traitItems.length}`);
@@ -799,7 +886,7 @@ async function main() {
     ];
 
     const stats = writeItemsWithDeduplication('races', combined, rootDir, {
-      getSubdirectoryName: (item) => item._raceName ? item._raceName : undefined
+      getSubdirectoryName: (item) => traitFolders.get(item)
     });
 
     // After writing, gather trait IDs per race and update base race links
@@ -850,5 +937,9 @@ async function main() {
   }
 }
 
-// Run the scraper
-main();
+// Run if called directly
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}
+
+export { parseRaceData };

@@ -1,7 +1,7 @@
 _id: emvLcxoiHHUBK2Dh
 _key: '!items!emvLcxoiHHUBK2Dh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sustenance
@@ -10,14 +10,15 @@ img: icons/magic/nature/cornucopia-orange.webp
 name: Sustenance
 system:
   actions:
-    - _id: CPyUqPBWNd6KiHxV
+    CPyUqPBWNd6KiHxV:
+      _id: CPyUqPBWNd6KiHxV
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -45,21 +47,15 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
       empath: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       tactician: 2
       thug: 2
       vitalist: 2
@@ -68,21 +64,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '147'
+    - pages: '147'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '248'
+    - pages: '248'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '56'
+    - pages: '56'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

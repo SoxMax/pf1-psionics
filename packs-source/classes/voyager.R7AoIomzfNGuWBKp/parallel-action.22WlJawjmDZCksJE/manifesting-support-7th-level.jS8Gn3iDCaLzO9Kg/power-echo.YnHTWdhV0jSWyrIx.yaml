@@ -1,0 +1,31 @@
+_id: YnHTWdhV0jSWyrIx
+_key: '!items!YnHTWdhV0jSWyrIx'
+_stats:
+  coreVersion: '14.371'
+folder: jS8Gn3iDCaLzO9Kg
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Power Echo
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's alternate selves gather and hold an echo of the next
+      power she manifests within 1 round. The echo itself, once created, lasts
+      until the end of her next turn. If she manifests the same power as an echo
+      before it expires, the voyager expends the echo and is refunded half power
+      points she spent on the second manifestation (rounded down).</p><p>This
+      ability cannot be combined with other effects that would refund power
+      points; only the highest refund applies. A power whose cost is
+      partially-refunded will still charge a new echo, if the voyager used this
+      parallel action again in preparation for it.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: powerEcho
+type: feat

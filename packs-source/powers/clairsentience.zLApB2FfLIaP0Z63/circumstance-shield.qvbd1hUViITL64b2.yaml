@@ -1,7 +1,7 @@
 _id: qvbd1hUViITL64b2
 _key: '!items!qvbd1hUViITL64b2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Circumstance_Shield
@@ -10,34 +10,43 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Circumstance Shield
 system:
   actions:
-    - _id: C1yIT1iZFmjMx292
+    C1yIT1iZFmjMx292:
+      _id: C1yIT1iZFmjMx292
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: 7WCifq64ORPGBsyh
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
-          maxUses: null
+      conditionals:
+        7WCifq64ORPGBsyh:
+          _id: 7WCifq64ORPGBsyh
+          modifiers:
+            lGvYkJ64mJxLpTTZ:
+              _id: lGvYkJ64mJxLpTTZ
+              formula: 5 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
-        units: hour
+        units: spec
         value: One hour/level or until discharged
+      flags:
+        pf1-psionics:
+          augments:
+            7WCifq64ORPGBsyh:
+              cost: 5
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Circumstance
+            @Apply[Circumstance
             Shield;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
@@ -47,6 +56,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,18 +76,12 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
       psion: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
       tactician: 1
       voyager: 1
       wilder: 1
@@ -85,25 +89,24 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '152'
+    - pages: '152'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '170'
+    - pages: '170'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,0 +1,38 @@
+_id: VzQNB97dWhkFEFnM
+_key: '!items!VzQNB97dWhkFEFnM'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Dazing_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Dazing Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can daze a creature with the powers you manifest.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can modify a mind-affecting power that targets only one creature to possibly daze the creature. When a creature makes a successful save against a dazing power, they must make an additional saving throw or become dazed for a number of rounds equal to the level of the power. If the power does not allow a save, the target can make a Will save to negate the daze effect. If the power effect causes the creature to become dazed, the duration of this metapsionic effect is added to the duration of the power if the creature fails its save. This is considered a mind-affecting effect; if the subject fails the save for the daze effect, he is unaware that he has been subjected to a mind-affecting power. Using this feat increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: 14–15
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '111'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 96–97
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

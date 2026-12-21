@@ -1,32 +1,21 @@
 _id: gJhuc0xO133qJ7qx
 _key: '!items!gJhuc0xO133qJ7qx'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Animus_Potency
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Animus Potency
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You are capable of channeling animus into your psionic powers when
       you manifest them.</em></p>
 
       <p><strong>Prerequisites:</strong> Spellcraft 5 ranks, must possess an <a
-      href="/wiki/Animus_(system)" title="Animus (system)">animus pool</a>.
+      href="https://metzo.miraheze.org/wiki/Animus_(system)">animus pool</a>.
 
       </p>
 
@@ -38,14 +27,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

@@ -1,7 +1,7 @@
 _id: 4mvmlvsWDDPDhMDA
 _key: '!items!4mvmlvsWDDPDhMDA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Unravel_Psionics
@@ -10,7 +10,8 @@ img: icons/magic/light/explosion-glow-spiral-yellow.webp
 name: Unravel Psionics
 system:
   actions:
-    - _id: 9GE9frXjB9zTd1CO
+    9GE9frXjB9zTd1CO:
+      _id: 9GE9frXjB9zTd1CO
       ability:
         critMult: 2
         critRange: 20
@@ -19,9 +20,11 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: 'All psionic effects and psionic items within a 40-ft.radius burst, or one psionic item (see text)'
+          cost: 2
+          type: action
+      area: >-
+        All psionic effects and psionic items within a 40-ft.radius burst, or
+        one psionic item (see text)
       duration:
         units: minute
         value: '@cl'
@@ -36,6 +39,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: >-
           All psionic effects and psionic items within a 40-ft.radius burst, or
@@ -79,12 +83,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 9
@@ -93,21 +91,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '153'
+    - pages: '153'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '255'
+    - pages: '255'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '59'
+    - pages: '59'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

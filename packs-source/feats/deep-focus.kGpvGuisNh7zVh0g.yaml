@@ -1,25 +1,20 @@
 _id: kGpvGuisNh7zVh0g
 _key: '!items!kGpvGuisNh7zVh0g'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Deep_Focus
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Deep Focus
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+  changes:
+    fokGpvGu:
+      _id: fokGpvGu
+      formula: '1'
+      target: pf1-psionics.focus
+      type: untyped
   description:
     value: >-
       <p>You have learned to focus your subconscious mind
@@ -65,49 +60,15 @@ system:
       given time.
 
       </p>
-
-      <p><br /></p>
-
-      <p>Your subconscious mind’s focus is improved.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Deep Focus.
-
-      </p>
-
-      <p><strong>Benefit:</strong> As long as you have at least one use of
-      mythic power remaining or one power point remaining in your power point
-      pool, you are always treated as if you are maintaining psionic focus for
-      abilities powered by maintaining psionic focus. You may still only expend
-      your psionic focus if you are actually maintaining psionic focus. In
-      addition, you can expend a use of mythic power as a swift action to regain
-      both your own and the psionic focus provided by Deep Focus. 
-
-      </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation I'
   subType: feat
   summons: false

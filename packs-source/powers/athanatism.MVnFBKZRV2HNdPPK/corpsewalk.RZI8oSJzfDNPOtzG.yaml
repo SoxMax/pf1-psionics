@@ -1,7 +1,7 @@
 _id: RZI8oSJzfDNPOtzG
 _key: '!items!RZI8oSJzfDNPOtzG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Corpsewalk
@@ -10,30 +10,40 @@ img: icons/magic/death/undead-zombie-grave-green.webp
 name: Corpsewalk
 system:
   actions:
-    - _id: jqoP66PRFwQc5dm2
+    jqoP66PRFwQc5dm2:
+      _id: jqoP66PRFwQc5dm2
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Bq3RmNvJkT8wCp4X
           cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'While controlling undead body, you may manifest [[@augments.amplify]] psionic power(s)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Bq3RmNvJkT8wCp4X:
+          _id: Bq3RmNvJkT8wCp4X
+          modifiers:
+            mnaiAG9mhtLSw16o:
+              _id: mnaiAG9mhtLSw16o
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Bq3RmNvJkT8wCp4X:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  While controlling undead body, you may manifest
+                  [[@augments.amplify]] psionic power(s)
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -44,9 +54,11 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./level)
       save:
+        dc: 1 * @augments.amplify
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One mindless undead
   description:
@@ -104,12 +116,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -117,17 +123,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '8'
+    - pages: '8'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '68'
+    - pages: '68'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

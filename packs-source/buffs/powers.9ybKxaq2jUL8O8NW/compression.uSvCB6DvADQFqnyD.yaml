@@ -1,50 +1,45 @@
 _id: uSvCB6DvADQFqnyD
 _key: '!items!uSvCB6DvADQFqnyD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/silhouette-grow-shrink-blue.webp
 name: Compression
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: aKRH9QqJ
-      formula: '-(2 + 2*@item.dFlags.augmentBonus)'
-      operator: add
-      priority: 0
-      target: str
-      type: size
-    - _id: OUzn8Ksy
+    OUzn8Ksy:
+      _id: OUzn8Ksy
       formula: 2 + 2*@item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: dex
       type: size
-    - _id: pV1p6FTZ
+    aKRH9QqJ:
+      _id: aKRH9QqJ
+      formula: '-(2 + 2*@item.dFlags.augmentBonus)'
+      operator: add
+      priority: 0
+      target: str
+      type: size
+    pV1p6FTZ:
+      _id: pV1p6FTZ
       formula: 1 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
       target: carryStr
       type: untyped
-    - _id: yOkQ9biM
-      formula: '0.5'
-      target: carryMult
-      type: untyped
-    - _id: wQ6lK0Ix
-      formula: '-1'
+    wQ6lK0Ix:
+      _id: wQ6lK0Ix
+      formula: '-(1 + @item.dFlags.augmentBonus)'
       operator: add
       priority: 0
       target: size
+      type: untyped
+    yOkQ9biM:
+      _id: yOkQ9biM
+      formula: '0.5'
+      target: carryMult
       type: untyped
   description:
     value: >-
@@ -65,17 +60,19 @@ system:
       augmentDuration: '1'
   hideFromToken: false
   level: 1
-  scriptCalls:
-    - _id: wCqjXZDC
-      category: toggle
-      hidden: false
-      img: null
-      name: ''
-      type: macro
-      value: Compendium.pf1-psionics.macros.Macro.EMcVphS3WmIn5MFX
   showInQuickbar: false
   sources:
-    - id: PZO1110
-      pages: 330, 331
+    - pages: '87'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '173'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '33'
+      publisher: Dreamscarred Press
+      release: '2015-04-30'
+      title: 'Psionics Augmented: Mythic Psionics'
   subType: spell
 type: buff

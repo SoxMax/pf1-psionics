@@ -1,7 +1,7 @@
 _id: I0amKKMmE8M00OkQ
 _key: '!items!I0amKKMmE8M00OkQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: LRaHlLQ0sInnf9yt
 img: systems/pf1/icons/skills/weapon_25.jpg
 name: Bladewind
@@ -11,74 +11,40 @@ system:
   associations:
     classes:
       - Soulknife
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>The soulknife gains the ability to momentarily fragment her mind blade
       into numerous identical blades, each of which strikes at a nearby
       opponent.</p>
+
+      <p>As a full attack, when wielding her mind blade, a soulknife can give up
+      her regular attacks and instead fragment her mind blade to make one melee
+      attack at her full base attack bonus against each opponent within reach.
+      Each fragment functions identically to the soulknife's regular mind
+      blade.</p>
+
+      <p>When using bladewind, the soulknife can choose to expend her psychic
+      strike if an attack miss to reroll that attack, but none of the bladewind
+      attacks deal any extra damage from psychic strike.</p>
+
+      <p>When using bladewind, a soulknife forfeits any bonus or extra attacks
+      granted by other feats or abilities (such as Cleave or <em>haste</em>).
+      The mind blade immediately reverts to its previous form after the
+      bladewind attack. A soulknife must be at least 8th level to choose this
+      blade skill.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-06-01'
-      pages: 35–37
+    - pages: 35–37
       publisher: Dreamscarred Press
+      release: '2015-06-01'
       title: 'Psionics Unleashed: Revised'
-    - date: '2013-12-24'
-      pages: 59–63
+    - pages: 59–63
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false

@@ -1,0 +1,47 @@
+_id: EFpHkOFclK1CBEXu
+_key: '!items!EFpHkOFclK1CBEXu'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Drive
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.IM85rowtkf1HOraF]{Psychoportation}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the nomad's step and inconstant position abilities of
+      the psychoportation discipline.</p>
+
+      <p><strong>Push Through (Su):</strong> At 2nd level, you may expend your
+      psionic focus as a full-round action to cause a willing ally within 15
+      feet to teleport to a location within 15 feet of them to which you have
+      line of sight. At every psion level thereafter, both of these distances
+      increase by 5 feet.</p>
+
+      <p><strong>Chauffeur's Voyage (Su):</strong> At 8th level, once per day as
+      a full-round action while psionically focused, you can teleport yourself
+      and all willing allies within 10 feet to anywhere within 50 feet to which
+      you have line of sight. Your allies remain in the exact same position with
+      relation to you, and vice-versa. At 10th level and every even psion level
+      thereafter, you can use this ability once more per day.</p>
+  sources:
+    - pages: '6'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: drive
+  tags:
+    - Advanced Discipline
+    - Psychoportation
+type: feat

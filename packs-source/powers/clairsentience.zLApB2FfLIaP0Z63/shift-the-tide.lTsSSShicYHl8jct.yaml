@@ -1,7 +1,7 @@
 _id: lTsSSShicYHl8jct
 _key: '!items!lTsSSShicYHl8jct'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shift_the_Tide
@@ -10,40 +10,50 @@ img: icons/magic/control/modfiy-luck-fortune-red.webp
 name: Shift the Tide
 system:
   actions:
-    - _id: XvPLeoLtgEF99ZUJ
+    XvPLeoLtgEF99ZUJ:
+      _id: XvPLeoLtgEF99ZUJ
       actionType: spellsave
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
+      conditionals:
+        Jp3vKwFnYbLrCm7o:
+          _id: Jp3vKwFnYbLrCm7o
+          modifiers:
+            srjSs7OacvCikr7N:
+              _id: srjSs7OacvCikr7N
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Jp3vKwFnYbLrCm7o:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Jp3vKwFnYbLrCm7o
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-      notes:
-        footer: []
       save:
         dc: '@augments.dc'
         description: Will negates (harmless) or Will partial (see text)
         harmless: true
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -74,12 +84,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       tactician: 4
@@ -88,21 +92,20 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 21–22
+    - pages: 21–22
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '179'
+    - pages: '179'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 244–245
+    - pages: 244–245
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: PjgkEJvwuIw2hQom
 _key: '!items!PjgkEJvwuIw2hQom'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ghostward
@@ -10,17 +10,19 @@ img: icons/magic/unholy/hand-claw-fog-green.webp
 name: Ghostward
 system:
   actions:
-    - _id: ogDnjJxgqc1U5Xcn
+    ogDnjJxgqc1U5Xcn:
+      _id: ogDnjJxgqc1U5Xcn
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,6 +32,7 @@ system:
         value: Close (25 ft. + 5 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: Ectoplasmic coating whose area is up to one 10-ft. square/level
   description:
@@ -54,12 +57,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -67,17 +64,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '73'
+    - pages: '73'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power
