@@ -1,14 +1,13 @@
 _id: 8uUU7nnTIsObM1oM
 _key: '!items!8uUU7nnTIsObM1oM'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Disarm
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Psionic Disarm
 system:
-  abilityType: none
   acquired: false
   description:
     value: |-
@@ -34,17 +33,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

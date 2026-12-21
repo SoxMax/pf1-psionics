@@ -1,22 +1,21 @@
 _id: zmcn7PfIVJ6CfLDo
 _key: '!items!zmcn7PfIVJ6CfLDo'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Arcing_Chains
 img: icons/sundries/books/book-embossed-blue.webp
 name: Arcing Chains
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>The primary target of a chained power takes extra damage for each
       subsequent target who takes damage.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Chain_Power" title="Chain
-      Power">Chain Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Chain_Power">Chain Power</a>.
 
       </p>
 
@@ -33,7 +32,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2018-01-01'
       pages: '2'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'

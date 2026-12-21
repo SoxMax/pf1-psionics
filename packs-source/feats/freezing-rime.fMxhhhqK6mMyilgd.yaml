@@ -1,21 +1,20 @@
 _id: fMxhhhqK6mMyilgd
 _key: '!items!fMxhhhqK6mMyilgd'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Freezing_Rime
 img: icons/sundries/books/book-embossed-blue.webp
 name: Freezing Rime
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your cold powers further impair the target.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Rime_Power" title="Rime
-      Power">Rime Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Rime_Power">Rime Power</a>.
 
       </p>
 
@@ -28,7 +27,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2018-01-01'
       pages: '4'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'

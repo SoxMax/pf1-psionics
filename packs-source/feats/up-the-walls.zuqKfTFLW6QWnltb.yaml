@@ -1,21 +1,20 @@
 _id: zuqKfTFLW6QWnltb
 _key: '!items!zuqKfTFLW6QWnltb'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Up_the_Walls_(Mythic)
 img: icons/sundries/books/book-embossed-blue.webp
 name: Up the Walls
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your ability to traverse walls defies all laws of physics.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Up_the_Walls" title="Up
-      the Walls">Up the Walls</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.zuqKfTFLW6QWnltb]{Up
+      the Walls}.
 
       </p>
 
@@ -29,7 +28,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2015-04-30'
       pages: '23'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'

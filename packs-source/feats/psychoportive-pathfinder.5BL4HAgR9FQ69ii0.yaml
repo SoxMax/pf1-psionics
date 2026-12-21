@@ -1,14 +1,13 @@
 _id: 5BL4HAgR9FQ69ii0
 _key: '!items!5BL4HAgR9FQ69ii0'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychoportive_Pathfinder
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Psychoportive Pathfinder
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -18,12 +17,12 @@ system:
 
       </p>
 
-      <p><strong>Prerequisites: </strong>Nomad, ability to manifest <em><a
-      href="/wiki/Trace_psychoport" class="mw-redirect" title="Trace
-      psychoport">trace psychoport</a></em>and either <em><a
-      href="/wiki/Psychoport" title="Psychoport">psychoport</a></em>or <em><a
-      href="/wiki/Greater_psychoport" class="mw-redirect" title="Greater
-      psychoport">greater psychoport</a></em>.
+      <p><strong>Prerequisites: </strong>Nomad, ability to manifest
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.h1tFs2yxLBglyDls]{trace
+      psychoport}</em>and either
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.d8NLTbCxWGkglLSM]{psychoport}</em>or
+      <em><a href="https://metzo.miraheze.org/wiki/Greater_psychoport">greater
+      psychoport</a></em>.
 
       </p>
 
@@ -52,17 +51,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation I'
   subType: feat
   summons: false

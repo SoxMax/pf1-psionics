@@ -1,22 +1,21 @@
 _id: t5w2IKu53muTYE0G
 _key: '!items!t5w2IKu53muTYE0G'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Unavoidable_Strike_(Mythic)
 img: icons/sundries/books/book-embossed-blue.webp
 name: Unavoidable Strike
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your mythic power guides your unarmed strikes and natural
       attacks.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Unavoidable_Strike"
-      title="Unavoidable Strike">Unavoidable Strike</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.t5w2IKu53muTYE0G]{Unavoidable
+      Strike}.
 
       </p>
 
@@ -31,7 +30,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2015-04-30'
       pages: '23'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'

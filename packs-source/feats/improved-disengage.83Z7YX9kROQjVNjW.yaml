@@ -1,14 +1,13 @@
 _id: 83Z7YX9kROQjVNjW
 _key: '!items!83Z7YX9kROQjVNjW'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Improved_Disengage
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Improved Disengage
 system:
-  abilityType: none
   acquired: false
   description:
     value: |-
@@ -28,17 +27,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation I'
   subType: feat
   summons: false

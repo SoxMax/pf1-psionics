@@ -1,14 +1,13 @@
 _id: zh2JXstd9o1fIFkl
 _key: '!items!zh2JXstd9o1fIFkl'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extended_Blast
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extended Blast
 system:
-  abilityType: none
   acquired: false
   description:
     value: |-
@@ -25,16 +24,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2010-12-16'
       publisher: Dreamscarred Press
       title: Psionics Unleashed
   subType: feat

@@ -1,14 +1,13 @@
 _id: d35DFtPhUZLuO8JI
 _key: '!items!d35DFtPhUZLuO8JI'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Improved_Disruption
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Improved Disruption
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -48,23 +47,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2015-04-30'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

@@ -1,30 +1,30 @@
 _id: 6qtDPTlrrggGYxj7
 _key: '!items!6qtDPTlrrggGYxj7'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Meditation_(Mythic)
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Psionic Meditation
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Gaining psionic focus comes second nature to you.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Psionic_Meditation"
-      title="Psionic Meditation">Psionic Meditation</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.6qtDPTlrrggGYxj7]{Psionic
+      Meditation}.
 
       </p>
 
       <p><strong>Benefit:</strong> You no longer provoke attacks of opportunity
       when meditating to gain psionic focus. Should you have multiple psionic
-      foci, such as from <a href="/wiki/Deep_Focus" title="Deep Focus">Deep
-      Focus</a>, you regain any psionic focus you are not currently maintaining
-      anytime you meditate to gain psionic focus. In addition, you can expend a
-      use of mythic power to regain your psionic focus as a free action.
+      foci, such as from
+      @UUID[Compendium.pf1-psionics.feats.Item.kGpvGuisNh7zVh0g]{Deep Focus},
+      you regain any psionic focus you are not currently maintaining anytime you
+      meditate to gain psionic focus. In addition, you can expend a use of
+      mythic power to regain your psionic focus as a free action.
 
       </p>
   disabled: false
@@ -32,7 +32,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2015-04-30'
       pages: 20–21
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'

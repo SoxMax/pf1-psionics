@@ -1,21 +1,20 @@
 _id: 9P2mkLOSAh28f3nC
 _key: '!items!9P2mkLOSAh28f3nC'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Over_Body_(Mythic)
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Mind Over Body
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your body recovers quickly from ability damage.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Mind_Over_Body"
-      title="Mind Over Body">Mind Over Body</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.9P2mkLOSAh28f3nC]{Mind
+      Over Body}.
 
       </p>
 
@@ -28,7 +27,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2015-04-30'
       pages: '19'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'

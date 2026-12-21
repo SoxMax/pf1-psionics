@@ -1,14 +1,13 @@
 _id: fpdTKK3CezKT3buS
 _key: '!items!fpdTKK3CezKT3buS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mass_Haunting
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Mass Haunting
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -33,12 +32,12 @@ system:
 
       </p>
 
-      <p>In addition, you add 1/2 your <a href="/wiki/Spiritualist"
-      title="Spiritualist">spiritualist</a> level to your levels in classes that
-      grant the collective class feature for determining the range of your
-      collective, and you add 1/2 your levels in such classes to your
-      spiritualist level for determining the effect of your shared consciousness
-      ability.
+      <p>In addition, you add 1/2 your <a
+      href="https://metzo.miraheze.org/wiki/Spiritualist">spiritualist</a> level
+      to your levels in classes that grant the collective class feature for
+      determining the range of your collective, and you add 1/2 your levels in
+      such classes to your spiritualist level for determining the effect of your
+      shared consciousness ability.
 
       </p>
   disabled: false
@@ -46,11 +45,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mind and Soul'
-    - date: '2010-01-01'
+    - date: '2017-07-18'
       pages: '80'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Occult Compilation'

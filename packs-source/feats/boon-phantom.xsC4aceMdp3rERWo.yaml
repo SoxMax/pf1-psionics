@@ -1,14 +1,13 @@
 _id: xsC4aceMdp3rERWo
 _key: '!items!xsC4aceMdp3rERWo'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Boon_Phantom
 img: icons/sundries/books/book-embossed-blue.webp
 name: Boon Phantom
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -21,7 +20,7 @@ system:
 
       <p><strong>Benefit:</strong> The abilities of your phantom are calculated
       as though your class were 4 levels higher, to a maximum effective <a
-      href="/wiki/Spiritualist" title="Spiritualist">spiritualist</a> level
+      href="https://metzo.miraheze.org/wiki/Spiritualist">spiritualist</a> level
       equal to your character level.
 
       </p>
@@ -30,11 +29,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mind and Soul'
-    - date: '2010-01-01'
+    - date: '2017-07-18'
       pages: '78'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Occult Compilation'

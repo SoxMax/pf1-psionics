@@ -1,14 +1,13 @@
 _id: wVr8USfYjNMSFKTS
 _key: '!items!wVr8USfYjNMSFKTS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Condemning_Glare
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Condemning Glare
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -16,8 +15,9 @@ system:
       condemnation.</em></p>
 
       <p><strong>Prerequisites:</strong>@UUID[Compendium.pf1-psionics.feats.Item.vhV4Axp2vdQsMbcz]{Divine
-      Judgment}, <a href="/wiki/Athanatism_(Psion_Discipline)" title="Athanatism
-      (Psion Discipline)">conduit</a> level 5th.
+      Judgment}, <a
+      href="https://metzo.miraheze.org/wiki/Athanatism_(Psion_Discipline)">conduit</a>
+      level 5th.
 
       </p>
 
@@ -35,9 +35,9 @@ system:
 
       </p>
 
-      <p><strong>Special:</strong> You may not use both Condemning Glare and <a
-      href="/wiki/Words_of_Salvation" title="Words of Salvation">Words of
-      Salvation</a> on the same target within a 24-hour period.
+      <p><strong>Special:</strong> You may not use both Condemning Glare and
+      @UUID[Compendium.pf1-psionics.feats.Item.Dip0HNpM5mBJaP56]{Words of
+      Salvation} on the same target within a 24-hour period.
 
       </p>
   disabled: false
@@ -45,7 +45,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2015-06-23'
       pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Seventh Path'

@@ -1,14 +1,13 @@
 _id: MxG5lSorwCygSfSh
 _key: '!items!MxG5lSorwCygSfSh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extended_Crystalline_Bond
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extended Crystalline Bond
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -33,11 +32,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mind and Soul'
-    - date: '2010-01-01'
+    - date: '2017-07-18'
       pages: '80'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Occult Compilation'

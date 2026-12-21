@@ -1,23 +1,24 @@
 _id: qjFL7ZpeIWHpySz6
 _key: '!items!qjFL7ZpeIWHpySz6'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Assassin’s_Venom
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Assassin’s Venom
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>The poisons you create are more effective.</em></p>
 
       <p><strong>Prerequisites:</strong> Base attack bonus +3, assassin warrior
-      path, <em><a href="/wiki/Prevenom" title="Prevenom">prevenom</a></em> or
-      <em><a href="/wiki/Prevenom_Weapon" title="Prevenom Weapon">prevenom
-      weapon</a></em> path power.
+      path,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.Ujmjif24y8yGLX1g]{prevenom}</em>
+      or
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RyAOsFmIWgp16Byj]{prevenom
+      weapon}</em> path power.
 
       </p>
 
@@ -31,7 +32,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-01-01'
+    - date: '2013-10-14'
       pages: '35'
       publisher: Dreamscarred Press
       title: Psionics Augmented

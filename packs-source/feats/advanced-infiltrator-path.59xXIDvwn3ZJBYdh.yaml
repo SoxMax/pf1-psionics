@@ -1,14 +1,13 @@
 _id: 59xXIDvwn3ZJBYdh
 _key: '!items!59xXIDvwn3ZJBYdh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Advanced_Infiltrator_Path
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Advanced Infiltrator Path
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -23,10 +22,10 @@ system:
       <p><strong>Benefit: </strong>When using the infiltrator trance, the
       competence bonus to Disguise checks also applies to Bluff and Sense Motive
       checks. In addition, when using the infiltrator maneuver, for the duration
-      of your <a href="/wiki/Metamorphosis"
-      title="Metamorphosis">metamorphosis</a> power, you gain the scent
-      extraordinary ability and the competence bonus to Intimidate checks also
-      applies to Survival checks.
+      of your
+      @UUID[Compendium.pf1-psionics.powers.Item.aZtlYlIu4ejIeYSu]{metamorphosis}
+      power, you gain the scent extraordinary ability and the competence bonus
+      to Intimidate checks also applies to Survival checks.
 
       </p>
   disabled: false
@@ -34,7 +33,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2012-03-20'
       pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Expanded: Master the Battle'

@@ -1,12 +1,17 @@
 _id: 1PPq6uhjBd72laNS
 _key: '!items!1PPq6uhjBd72laNS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Unlocked Talent
 system:
-  abilityType: na
   acquired: false
+  changes:
+    pp1PPq6u:
+      _id: pp1PPq6u
+      formula: '2'
+      target: pf1-psionics.powerPoints
+      type: untyped
   description:
     value: >-
       <p><em>You have discovered your psionic ability, granting you limited

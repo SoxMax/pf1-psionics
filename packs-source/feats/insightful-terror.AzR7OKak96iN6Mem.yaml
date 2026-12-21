@@ -1,14 +1,13 @@
 _id: AzR7OKak96iN6Mem
 _key: '!items!AzR7OKak96iN6Mem'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Insightful_Terror
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Insightful Terror
 system:
-  abilityType: none
   acquired: false
   description:
     value: |-
@@ -32,17 +31,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

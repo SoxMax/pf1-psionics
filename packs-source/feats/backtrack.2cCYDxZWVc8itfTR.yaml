@@ -1,22 +1,21 @@
 _id: 2cCYDxZWVc8itfTR
 _key: '!items!2cCYDxZWVc8itfTR'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Backtrack
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Backtrack
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your parallel selves learn an old trick, even after opportunity had
       passed them by.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Voyager"
-      title="Voyager">Voyager</a> level 3rd.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.classes.Item.TqTVKqtdlIqa9MqU]{Voyager}
+      level 3rd.
 
       </p>
 
@@ -34,7 +33,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2018-04-02'
       pages: '17'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Voyager'

@@ -1,21 +1,21 @@
 _id: mz2wWWHQQHBSRKr3
 _key: '!items!mz2wWWHQQHBSRKr3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Thunderclap_Percussion
 img: icons/sundries/books/book-embossed-blue.webp
 name: Thunderclap Percussion
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your concussive powers also affect those near the target.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Concussive_Power"
-      title="Concussive Power">Concussive Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Concussive_Power">Concussive
+      Power</a>.
 
       </p>
 
@@ -29,7 +29,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2018-01-01'
       pages: '7'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'

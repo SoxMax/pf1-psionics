@@ -1,21 +1,21 @@
 _id: YMe3J2dsWx6de49e
 _key: '!items!YMe3J2dsWx6de49e'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Unconscious_Unconditionally
 img: icons/sundries/books/book-embossed-blue.webp
 name: Unconscious Unconditionally
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>You can manifest powers even when you become unconscious.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Unconditional_Power"
-      title="Unconditional Power">Unconditional Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Unconditional_Power">Unconditional
+      Power</a>.
 
       </p>
 
@@ -29,7 +29,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
+    - date: '2018-01-01'
       pages: '7'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Feats and Powers'

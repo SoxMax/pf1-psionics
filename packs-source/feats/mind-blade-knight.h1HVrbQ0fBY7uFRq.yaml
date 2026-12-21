@@ -1,14 +1,13 @@
 _id: h1HVrbQ0fBY7uFRq
 _key: '!items!h1HVrbQ0fBY7uFRq'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Blade_Knight
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Mind Blade Knight
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -21,17 +20,17 @@ system:
       </p>
 
       <p><strong>Benefit: </strong>As long as you maintain focus, when you wield
-      a weapon created by <em><a href="/wiki/Call_Weaponry" title="Call
-      Weaponry">call weaponry</a></em>, you may choose to forgo some or all of
-      the mind knight trance bonus to attack and damage rolls, and instead add
-      an equal value of weapon special abilities to the weapon. These special
-      abilities must be selected from the soulknife’s list of weapon special
-      abilities, and your effective soulknife level for determining which
-      abilities you can select is equal to half your psychic warrior level
-      (rounded down). Once you have selected weapon special abilities to apply,
-      you must spend 8 hours in meditation to change the selected special
-      abilities, or to dismiss the special abilities and keep the normal trance
-      bonus.
+      a weapon created by
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RPc01WyC5oim4XEX]{call
+      weaponry}</em>, you may choose to forgo some or all of the mind knight
+      trance bonus to attack and damage rolls, and instead add an equal value of
+      weapon special abilities to the weapon. These special abilities must be
+      selected from the soulknife’s list of weapon special abilities, and your
+      effective soulknife level for determining which abilities you can select
+      is equal to half your psychic warrior level (rounded down). Once you have
+      selected weapon special abilities to apply, you must spend 8 hours in
+      meditation to change the selected special abilities, or to dismiss the
+      special abilities and keep the normal trance bonus.
 
       </p>
 
@@ -46,7 +45,7 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-01-01'
+    - date: '2013-10-14'
       pages: '39'
       publisher: Dreamscarred Press
       title: Psionics Augmented

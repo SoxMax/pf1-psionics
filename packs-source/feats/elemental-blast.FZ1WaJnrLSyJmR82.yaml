@@ -1,14 +1,13 @@
 _id: FZ1WaJnrLSyJmR82
 _key: '!items!FZ1WaJnrLSyJmR82'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Elemental_Blast
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Elemental Blast
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -42,17 +41,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

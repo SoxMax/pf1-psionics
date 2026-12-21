@@ -1,14 +1,13 @@
 _id: kGpvGuisNh7zVh0g
 _key: '!items!kGpvGuisNh7zVh0g'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Deep_Focus
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Deep Focus
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -80,23 +79,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2013-12-24'
       publisher: Dreamscarred Press
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
+    - date: '2015-04-30'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Augmented: Compilation I'
   subType: feat
   summons: false
