@@ -36,8 +36,7 @@
     margin: 0.5em 0;
 }
 
-.psionics-augments .psionics-augment-fields label,
-.psionics-augments .psionics-augment-notes {
+.psionics-augments .psionics-augment-fields label {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -48,19 +47,35 @@
     align-items: center;
 }
 
-.psionics-augments h4 {
-    margin: 0.25em 0;
-    border: none;
-}
-
-.psionics-augments ol.modifiers {
+/* Notes: like PF1's Usage tab notes, one line per note */
+.psionics-augments .psionics-augment-notes {
     list-style: none;
-    margin: 0 0 0.5em;
+    margin: 0.25em 0 0;
     padding: 0;
 }
 
-.psionics-augments .psionics-augment-notes {
-    margin-top: 0.25em;
+.psionics-augments .psionics-augment-notes-header {
+    align-items: center;
+}
+
+.psionics-augments .psionics-augment-notes-header h4 {
+    margin: 0;
+    border: none;
+    font-size: var(--font-size-14, 14px);
+}
+
+.psionics-augments .psionics-note-add {
+    flex: 0 0 auto;
+}
+
+.psionics-augments .psionics-note {
+    align-items: center;
+    gap: 0.25em;
+    margin-top: 2px;
+}
+
+.psionics-augments .psionics-note-delete {
+    flex: 0 0 auto;
 }
 
 .psionics-augments .psionics-augment-warning {

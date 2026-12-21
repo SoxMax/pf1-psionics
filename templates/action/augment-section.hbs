@@ -1,3 +1,19 @@
+{{#*inline "noteList"}}
+{{!-- Like PF1's Usage tab notes: one line per note --}}
+<ul class="psionics-augment-notes">
+  <li class="psionics-augment-notes-header flexrow">
+    <h4>{{localize title}}</h4>
+    <a class="psionics-note-add" data-note-add="{{field}}"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddNote"}}</a>
+  </li>
+  {{#each notes}}
+  <li class="psionics-note flexrow">
+    <input type="text" data-field="{{../field}}" data-index="{{@index}}" value="{{this}}">
+    <a class="psionics-note-delete" data-note-delete="{{../field}}" data-index="{{@index}}" data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-minus fa-fw" inert></i></a>
+  </li>
+  {{/each}}
+</ul>
+{{/inline}}
+
 <div class="psionics-augments">
   <h3 class="form-header">{{localize "PF1-Psionics.Augments.Section.Title"}}</h3>
 
@@ -22,64 +38,11 @@
       </label>
     </div>
 
-    <h4>{{localize "PF1-Psionics.Augments.Effects"}}</h4>
-    {{!-- Same markup and input names as PF1's action-conditionals.hbs modifier rows, so PF1's form and actions handle them --}}
-    <ol class="modifiers">
-      {{#each modifiers}}
-      <li class="conditional-modifier flexrow" data-conditional="{{../id}}" data-modifier="{{_id}}">
-        <input class="conditional-formula formula" type="text" name="{{_path}}.formula" value="{{formula}}"
-          placeholder="{{localize "PF1.Formula"}}" required>
-
-        <select class="conditional-target" name="{{_path}}.target" required>
-          {{selectOptions @root.conditionalTargets selected=target blank=""}}
-        </select>
-
-        {{#if targetEntry.simple}}
-          <input type="hidden" name="{{_path}}.subTarget" value="__delete">
-          <input type="hidden" name="{{_path}}.type" value="__delete">
-          <input type="hidden" name="{{_path}}.damageType" value="__delete">
-          <input type="hidden" name="{{_path}}.critical" value="__delete">
-        {{else}}
-          {{#if (and target subTargets)}}
-          <select class="conditional-sub-target" name="{{_path}}.subTarget" required>
-            {{selectOptions subTargets selected=subTarget}}
-          </select>
-          {{/if}}
-
-          {{#if (eq target "attack")}}
-          <select class="conditional-type" name="{{_path}}.type" required>
-            {{selectOptions choices.modifierTypes selected=type}}
-          </select>
-          {{/if}}
-
-          {{#if (eq target "damage")}}
-          <button type="button" class="damage-edit-button conditional-damage-type" data-name="{{_path}}.damageType" data-action="selectDamageType">
-            {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damage}}
-          </button>
-          {{/if}}
-
-          {{#if (or (eq target "attack") (eq target "damage"))}}
-          <select class="conditional-critical" name="{{_path}}.critical" required>
-            {{selectOptions choices.critical selected=critical localize=true}}
-          </select>
-          {{/if}}
-        {{/if}}
-
-        <a class="conditional-control delete-conditional-modifier" data-action="removeConditionalModifier"><i class="fa-solid fa-trash fa-fw" inert></i></a>
-      </li>
-      {{/each}}
-      <li class="flexrow"><a class="conditional-control add-conditional-modifier" data-action="addConditionalModifier"><i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.AddEffect"}}</a></li>
-    </ol>
-
-    <label class="psionics-augment-notes">{{localize "PF1-Psionics.Augments.EffectNotes"}}
-      <textarea data-field="effectNotes" rows="2" placeholder="{{localize "PF1-Psionics.Augments.NotesPlaceholder"}}">{{effectNotes}}</textarea>
-    </label>
-    <label class="psionics-augment-notes">{{localize "PF1-Psionics.Augments.FooterNotes"}}
-      <textarea data-field="footerNotes" rows="2" placeholder="{{localize "PF1-Psionics.Augments.NotesPlaceholder"}}">{{footerNotes}}</textarea>
-    </label>
+    {{> noteList field="effectNotes" title="PF1-Psionics.Augments.EffectNotes" notes=effectNotes}}
+    {{> noteList field="footerNotes" title="PF1-Psionics.Augments.FooterNotes" notes=footerNotes}}
 
     {{#if formulaWarning}}
-    <p class="psionics-augment-warning psionics-augment-formula-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Warning.FormulaMismatch" cost=cost key=key}}</p>
+    <p class="psionics-augment-warning psionics-augment-formula-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Warning.FormulaMismatch" formula=customCharges cost=cost key=key}}</p>
     {{/if}}
     {{#if duplicate}}
     <p class="psionics-augment-warning psionics-augment-duplicate"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "PF1-Psionics.Augments.Warning.DuplicateKey" key=key}}</p>

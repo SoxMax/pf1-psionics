@@ -36,12 +36,12 @@ tab, above PF1's ordinary conditionals.
    from the augment's name (`Extra Dice` → `@augments.extraDice`), so renaming changes it. Formulas
    that still use the old key are not updated; fix them by hand.
 2. In the card, set **PP each** (power points per use), **Maximum Uses**, **Expends Psionic Focus**,
-   and one-per-line **Effect Notes** and **Footer Notes**. The power point cost is a hidden
-   `charges` effect (`<PP each> * @augments.<key>`) kept in step with PP each and the name; if you
-   customize it, it shows as an ordinary effect with a warning and is left alone.
-3. Add the augment's effects in the card with per-use formulas: for example damage
-   `(@augments.<key>)d6`, or a DC effect `@augments.<key>`. Duration, range and notes can reference
-   `@augments.<key>` too.
+   and the **Effect Notes** and **Footer Notes** (one line per note, **+ Add Note**). The power
+   point cost is a hidden `charges` formula (`<PP each> * @augments.<key>`) kept in step with PP each
+   and the name.
+3. Put the augment's effects in the action's own formulas with per-use terms: for example damage
+   `1d6 + (@augments.<key>)d6` on the Details tab, or the save DC offset `1 * @augments.<key>`.
+   Duration, range and notes can reference `@augments.<key>` too.
 4. In notes, an `@Apply` link can hand counts to a buff:
    `@Apply[<buff name>;level=@cl;dFlags.augmentBonus=@augments.<key>]`, e.g.
    `@Apply[Expansion, Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify]`. PF1 finds the buff by

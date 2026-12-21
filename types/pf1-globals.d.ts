@@ -14,6 +14,7 @@ declare const pf1: {
       Action: any;
       Change: any;
       Conditional: any;
+      ConditionalModifier: any;
     };
     item: {
       ActionItemModel: any;

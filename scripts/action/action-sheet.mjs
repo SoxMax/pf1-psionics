@@ -8,13 +8,13 @@ const SECTION_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-section.
  * Augment editing in PF1's ActionSheet: an "Augments" section at the top of the Conditionals tab.
  *
  * The `renderActionSheet` hook removes PF1's rows for augment conditionals and inserts one card per
- * augment instead. A card's effect rows reuse PF1's input names and `data-action`s, so PF1's form
- * handler saves them and PF1's own actions add, delete and pick damage types. The card's own fields
- * (`data-field`, no `name`) are saved here and kept away from PF1's form.
+ * augment instead: name, key, PP each, max uses, focus, effect and footer notes. Card fields
+ * (`data-field`, no `name`) are saved here and kept away from PF1's form. Augments have no effect
+ * rows: their mechanics are `@augments.<tag>` in the action's own formulas.
  *
  * The roll data key (`@augments.<tag>`) comes from the conditional name (see augments.mjs).
- * Renaming re-points the generated `charges` formula; other formulas are left alone. The generated
- * `charges` modifier is hidden; a customized one shows as an ordinary effect with a warning.
+ * Renaming re-points the generated `charges` formula; other formulas are left alone. PP each always
+ * writes the generated formula; a customized one is only shown in a warning until then.
  *
  * Deleting a conditional goes through PF1's own handler, so orphaned metadata is removed on the
  * next sheet render (`pruneOrphans`) rather than by wrapping PF1 code. `getAugments()` ignores
@@ -100,7 +100,15 @@ function injectAugmentSection(app, element) {
     event.preventDefault();
     addAugment(action).catch((err) => console.error(`${MODULE_ID} | Failed to add augment`, err));
   });
-  // Card fields have no `name`; keep their changes away from PF1's form handler. Effect rows bubble.
+  section.addEventListener("click", (event) => {
+    const control = /** @type {HTMLElement} */ (event.target).closest?.("[data-note-add], [data-note-delete]");
+    const id = control?.closest(".psionics-augment")?.getAttribute("data-conditional");
+    if (!control || !id) return;
+    event.preventDefault();
+    onNoteControl(app, id, /** @type {HTMLElement} */ (control))
+      .catch((err) => console.error(`${MODULE_ID} | Failed to change notes of augment ${id}`, err));
+  });
+  // Card fields have no `name`; keep their changes away from PF1's form handler.
   section.addEventListener("change", (event) => {
     const input = /** @type {HTMLInputElement} */ (event.target);
     if (!input.dataset?.field) return;
@@ -121,7 +129,7 @@ function injectAugmentSection(app, element) {
  * Every save re-renders the sheet. Foundry restores scroll and focus before the render hook, when
  * the tab does not hold the section yet (scroll is clamped to the short PF1 list) and card fields
  * have no `name` to find them by. So the section keeps its own record and re-applies it.
- * @type {WeakMap<object, {scrollTop: number, focus: {id: string, field: string, at: number} | null}>}
+ * @type {WeakMap<object, {scrollTop: number, focus: {id: string, field: string, index?: string, at: number} | null}>}
  */
 const viewStates = new WeakMap();
 
@@ -133,15 +141,24 @@ const FOCUS_RESTORE_MS = 2000;
  * @param {HTMLElement} tab
  */
 function trackViewState(app, tab) {
-  const state = viewStates.get(app) ?? { scrollTop: 0, focus: null };
-  viewStates.set(app, state);
+  const state = viewStateOf(app);
   tab.addEventListener("scroll", () => (state.scrollTop = tab.scrollTop), { passive: true });
   tab.addEventListener("focusin", (event) => {
     const input = /** @type {HTMLElement} */ (event.target);
     const id = input.closest(".psionics-augment")?.getAttribute("data-conditional");
     const field = input.dataset?.field;
-    state.focus = id && field ? { id, field, at: Date.now() } : null;
+    state.focus = id && field ? { id, field, index: input.dataset.index, at: Date.now() } : null;
   });
+}
+
+/**
+ * @param {any} app
+ * @returns {{scrollTop: number, focus: {id: string, field: string, index?: string, at: number} | null}}
+ */
+function viewStateOf(app) {
+  let state = viewStates.get(app);
+  if (!state) viewStates.set(app, (state = { scrollTop: 0, focus: null }));
+  return state;
 }
 
 /**
@@ -156,27 +173,22 @@ function restoreViewState(app, tab) {
   const focus = state.focus;
   const focusLost = !document.activeElement || document.activeElement === document.body;
   if (!focus || !focusLost || Date.now() - focus.at > FOCUS_RESTORE_MS) return;
-  const selector = `.psionics-augment[data-conditional="${focus.id}"] [data-field="${focus.field}"]`;
+  let selector = `.psionics-augment[data-conditional="${focus.id}"] [data-field="${focus.field}"]`;
+  if (focus.index !== undefined) selector += `[data-index="${focus.index}"]`;
   /** @type {HTMLElement | null} */ (tab.querySelector(selector))?.focus();
 }
 
 /**
- * Template data for the section. Effect rows are prepared like PF1's `_prepareConditionalsTab`.
+ * Template data for the section.
  * @param {any} action
  * @param {import("./augments.mjs").Augment[]} augments
  * @returns {object}
  */
 function sectionContext(action, augments) {
-  const conditionalTargets = action.getConditionalTargets();
   return {
-    conditionalTargets,
     augments: augments.map((augment) => {
       const charges = findCharges(augment);
       const generated = isGeneratedCharges(charges?.formula, augment.cost, augment.tag);
-      const modifiers = [...augment.conditional.modifiers]
-        .filter((modifier) => !(generated && modifier === charges))
-        .map((modifier) => modifierContext(action, augment.id, modifier, conditionalTargets));
-
       return {
         id: augment.id,
         name: augment.conditional.name,
@@ -184,37 +196,13 @@ function sectionContext(action, augments) {
         cost: augment.cost,
         maxUses: augment.maxUses,
         requiresFocus: augment.requiresFocus,
-        effectNotes: augment.effectNotes.join("\n"),
-        footerNotes: augment.footerNotes.join("\n"),
-        modifiers,
+        effectNotes: augment.effectNotes,
+        footerNotes: augment.footerNotes,
+        customCharges: charges && !generated ? charges.formula : null,
         formulaWarning: !!charges && !generated,
         duplicate: augments.some((other) => other.id !== augment.id && other.tag === augment.tag),
       };
     }),
-  };
-}
-
-/**
- * One effect row, as PF1's `_prepareConditionalsTab` prepares it.
- * @param {any} action
- * @param {string} conditionalId
- * @param {any} modifier PF1 ConditionalModifier
- * @param {Record<string, any>} targets
- * @returns {object}
- */
-function modifierContext(action, conditionalId, modifier, targets) {
-  const targetEntry = targets[modifier.target];
-  return {
-    ...modifier,
-    _id: modifier.id,
-    _path: `conditionals.${conditionalId}.modifiers.${modifier.id}`,
-    targetEntry,
-    subTargets: targetEntry?.choices,
-    choices: {
-      modifierTypes: action.getConditionalModifierTypes(modifier.target),
-      critical: action.getConditionalCritical(modifier.target),
-    },
-    damage: new pf1.models.action.DamagePartModel({ types: modifier.damageType }),
   };
 }
 
@@ -276,14 +264,42 @@ async function onFieldChange(action, id, input) {
       meta.requiresFocus = /** @type {HTMLInputElement} */ (input).checked;
       break;
     case "effectNotes":
-    case "footerNotes":
-      meta[field] = splitLines(input.value);
+    case "footerNotes": {
+      // One note per input; a note emptied by hand is removed
+      const notes = [...augment[field]];
+      const value = input.value.trim();
+      const index = Number(input.dataset.index);
+      if (value) notes[index] = value;
+      else notes.splice(index, 1);
+      meta[field] = notes;
       break;
+    }
     default:
       return;
   }
 
   await action.update({ ...update, flags: { [MODULE_ID]: { augments: { [id]: meta } } } });
+}
+
+/**
+ * "+ Add Note" appends an empty note and focuses it after the re-render; "-" removes that note.
+ * @param {any} app
+ * @param {string} id Conditional id
+ * @param {HTMLElement} control
+ */
+async function onNoteControl(app, id, control) {
+  const action = app.action;
+  const augment = getAugments(action).find((entry) => entry.id === id);
+  const field = control.dataset.noteAdd ?? control.dataset.noteDelete;
+  if (!augment || (field !== "effectNotes" && field !== "footerNotes")) return;
+
+  const notes = [...augment[field]];
+  if (control.dataset.noteAdd) {
+    notes.push("");
+    viewStateOf(app).focus = { id, field, index: String(notes.length - 1), at: Date.now() };
+  }
+  else notes.splice(Number(control.dataset.index), 1);
+  await action.update({ flags: { [MODULE_ID]: { augments: { [id]: { [field]: notes } } } } });
 }
 
 /**
@@ -323,34 +339,22 @@ function findCharges(augment) {
 }
 
 /**
- * The conditional update for a new cost. Only the generated formula (`chargesFormula`) is rewritten;
- * a customized formula is left alone (the panel warns about it). A conditional without a `charges`
- * modifier gets one.
+ * The conditional update for a new cost: the generated `charges` formula, replacing a customized
+ * one (augment effects cannot be edited in the sheet, so a customized formula would be stuck). A
+ * conditional without a `charges` modifier gets one.
  * @param {any} action
  * @param {import("./augments.mjs").Augment} augment
  * @param {number} cost
  * @returns {object}
  */
 function chargesUpdate(action, augment, cost) {
+  const formula = chargesFormula(cost, augment.tag);
   const charges = findCharges(augment);
   if (!charges) {
     const modifierId = foundry.utils.randomID(16);
-    const modifier = { _id: modifierId, target: "charges", formula: chargesFormula(cost, augment.tag) };
+    const modifier = { _id: modifierId, target: "charges", formula };
     return { conditionals: { [augment.id]: { modifiers: { [modifierId]: modifier } } } };
   }
-
-  if (!isGeneratedCharges(charges.formula, augment.cost, augment.tag)) return {};
-  const formula = chargesFormula(cost, augment.tag);
+  if (charges.formula !== formula) console.log(`${MODULE_ID} | Augment ${augment.id}: charges "${charges.formula}" -> "${formula}"`);
   return { conditionals: { [augment.id]: { modifiers: { [charges.id]: { formula } } } } };
-}
-
-/**
- * @param {string} text
- * @returns {string[]}
- */
-function splitLines(text) {
-  return text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
 }

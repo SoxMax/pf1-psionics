@@ -130,17 +130,15 @@
       "MaxUses": "Maximum Uses",
       "Unlimited": "Unlimited",
       "RequiresFocus": "Expends Psionic Focus",
-      "Effects": "Effects",
       "EffectNotes": "Effect Notes",
       "FooterNotes": "Footer Notes",
-      "NotesPlaceholder": "One note per line",
       "Section": {
         "Title": "Augments",
         "Conditionals": "Conditionals"
       },
       "Warning": {
         "NoKey": "An augment name needs at least one letter: the name becomes its @augments key.",
-        "FormulaMismatch": "The power point charges formula is not \"{cost} * @augments.{key}\", so the dialog total may not match it. Editing PP each or the name leaves a customized formula alone.",
+        "FormulaMismatch": "Customized power point formula \"{formula}\" (expected \"{cost} * @augments.{key}\"); the dialog total may not match it. Changing PP each replaces it.",
         "DuplicateKey": "Another augment also uses @augments.{key}; they share one count. Give each augment its own name."
       }
     },
