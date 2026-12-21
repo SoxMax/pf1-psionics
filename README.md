@@ -35,9 +35,9 @@ tab, above PF1's ordinary conditionals.
    **New Augment**. The new augment's card shows its key, `@augments.<name>`: the key is always made
    from the augment's name (`Extra Dice` → `@augments.extraDice`), so renaming changes it. Formulas
    that still use the old key are not updated; fix them by hand.
-2. In the card, set **PP each** (power points per use), **Maximum Uses**, **Expends Psionic Focus**,
+2. In the card, set the **Power Point Cost** (power points per use), **Maximum Uses**, **Expends Psionic Focus**,
    and the **Effect Notes** and **Footer Notes** (one line per note, **+ Add Note**). The power
-   point cost is a hidden `charges` formula (`<PP each> * @augments.<key>`) kept in step with PP each
+   point cost is a hidden `charges` formula (`<cost> * @augments.<key>`) kept in step with the cost
    and the name.
 3. Put the augment's effects in the action's own formulas with per-use terms: for example damage
    `1d6 + (@augments.<key>)d6` on the Details tab, or the save DC offset `1 * @augments.<key>`.

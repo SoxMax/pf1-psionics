@@ -222,7 +222,7 @@ export function registerAugmentSheetTests(quench) {
           }
         });
 
-        it("PP each updates metadata and the generated charges formula", async () => {
+        it("Power Point Cost updates metadata and the generated charges formula", async () => {
           const item = await itemWithAction();
           const sheet = await openSheet(item);
           try {
@@ -238,7 +238,7 @@ export function registerAugmentSheetTests(quench) {
           }
         });
 
-        it("a customized charges formula is shown in a warning, kept by renames and replaced by PP each", async () => {
+        it("a customized charges formula is shown in a warning, kept by renames and replaced by the Power Point Cost", async () => {
           const item = await itemWithAction();
           const sheet = await openSheet(item);
           try {

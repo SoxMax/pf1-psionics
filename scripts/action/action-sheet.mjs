@@ -8,13 +8,14 @@ const SECTION_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-section.
  * Augment editing in PF1's ActionSheet: an "Augments" section at the top of the Conditionals tab.
  *
  * The `renderActionSheet` hook removes PF1's rows for augment conditionals and inserts one card per
- * augment instead: name, key, PP each, max uses, focus, effect and footer notes. Card fields
+ * augment instead: name, key, power point cost, max uses, focus, effect and footer notes. Card fields
  * (`data-field`, no `name`) are saved here and kept away from PF1's form. Augments have no effect
  * rows: their mechanics are `@augments.<tag>` in the action's own formulas.
  *
  * The roll data key (`@augments.<tag>`) comes from the conditional name (see augments.mjs).
- * Renaming re-points the generated `charges` formula; other formulas are left alone. PP each always
- * writes the generated formula; a customized one is only shown in a warning until then.
+ * Renaming re-points the generated `charges` formula; other formulas are left alone. Setting the
+ * power point cost always writes the generated formula; a customized one is only shown in a warning
+ * until then.
  *
  * Deleting a conditional goes through PF1's own handler, so orphaned metadata is removed on the
  * next sheet render (`pruneOrphans`) rather than by wrapping PF1 code. `getAugments()` ignores

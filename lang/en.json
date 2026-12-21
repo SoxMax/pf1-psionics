@@ -124,7 +124,7 @@
       "New": "New Augment",
       "Delete": "Delete Augment",
       "CostEach": "{cost} PP each",
-      "CostEachLabel": "PP each",
+      "Cost": "Power Point Cost",
       "MaxShort": "max {max}",
       "FocusShort": "focus",
       "MaxUses": "Maximum Uses",
@@ -138,7 +138,7 @@
       },
       "Warning": {
         "NoKey": "An augment name needs at least one letter: the name becomes its @augments key.",
-        "FormulaMismatch": "Customized power point formula \"{formula}\" (expected \"{cost} * @augments.{key}\"); the dialog total may not match it. Changing PP each replaces it.",
+        "FormulaMismatch": "Customized power point formula \"{formula}\" (expected \"{cost} * @augments.{key}\"); the dialog total may not match it. Changing the Power Point Cost replaces it.",
         "DuplicateKey": "Another augment also uses @augments.{key}; they share one count. Give each augment its own name."
       }
     },
