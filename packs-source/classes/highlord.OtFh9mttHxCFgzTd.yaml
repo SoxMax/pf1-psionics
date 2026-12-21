@@ -1,12 +1,15 @@
 _id: OtFh9mttHxCFgzTd
 _key: '!items!OtFh9mttHxCFgzTd'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Highlord
 system:
   armorProf:
+    - lgt
+    - med
     - hvy
+    - shl
   bab: med
   classSkills:
     - autohypnosis
@@ -26,7 +29,7 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>There are those who are meant to serve, and those who are meant to
+      <p>There are those who are meant to serve, and those who are meant to
       rule. A highlord stands proudly as one of the latter, joining minds
       together in a powerful network driven by his will and goals above all
       else. His true power shows itself when fighting alongside his allies, but
@@ -115,4 +118,5 @@ system:
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

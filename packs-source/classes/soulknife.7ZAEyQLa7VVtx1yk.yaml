@@ -1,10 +1,14 @@
 _id: 7ZAEyQLa7VVtx1yk
 _key: '!items!7ZAEyQLa7VVtx1yk'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Soulknife
 system:
+  armorProf:
+    - lgt
+    - med
+    - shl
   bab: high
   classSkills:
     - acrobatics
@@ -19,14 +23,15 @@ system:
     - swim
   description:
     value: >-
-      </p> <table class="wikitable"> <tbody><tr> <td><b>Editor's Note:</b> It is
+      <table class="wikitable"> <tbody><tr> <td><b>Editor's Note:</b> It is
       recommended by the developers that in "games with higher levels of
       expertise, powerful classes and abilities, or just generally better toys
       available to people, it would be considered prudent" to use the <a
-      href="/wiki/Soulknife_(High_Psionics)" title="Soulknife (High
-      Psionics)">High Psionics version of Soulknife</a>. For more information,
-      see the <a href="/wiki/High_Psionics" title="High Psionics">High
-      Psionics</a> rules. </td></tr></tbody></table> <p><span
+      href="https://metzo.miraheze.org/wiki/Soulknife_(High_Psionics)"
+      title="Soulknife (High Psionics)">High Psionics version of Soulknife</a>.
+      For more information, see the <a
+      href="https://metzo.miraheze.org/wiki/High_Psionics" title="High
+      Psionics">High Psionics</a> rules. </td></tr></tbody></table> <p><span
       class="va-quotation-text"><i>Never caught unarmed, the soulknife is the
       literal interpretation of using the power of the mind as a weapon.
       Creating a mind blade is the core of the soulknife, and with it, she is a
@@ -93,4 +98,5 @@ system:
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - Mind Blade
 type: class

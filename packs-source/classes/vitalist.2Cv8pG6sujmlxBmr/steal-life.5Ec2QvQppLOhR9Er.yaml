@@ -1,7 +1,7 @@
 _id: 5Ec2QvQppLOhR9Er
 _key: '!items!5Ec2QvQppLOhR9Er'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 2Cv8pG6sujmlxBmr
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Steal Life
@@ -37,7 +37,7 @@ system:
       range:
         units: touch
       save:
-        dc: 10 + (@class.level / 2) + @abilities.wis.mod
+        dc: 10 + floor(@class.level / 2) + @abilities.wis.mod
         description: A successful save negates this effect
         harmless: false
         type: fort

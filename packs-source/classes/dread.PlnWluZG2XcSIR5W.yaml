@@ -1,10 +1,12 @@
 _id: PlnWluZG2XcSIR5W
 _key: '!items!PlnWluZG2XcSIR5W'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Dread
 system:
+  armorProf:
+    - lgt
   bab: med
   classSkills:
     - acrobatics
@@ -23,10 +25,10 @@ system:
     - swim
   description:
     value: >-
-      </p><p>Most creatures must learn to deal with fear in some fashion. For
-      some, it is confronting and overcoming their fears. For others, it is
-      always running away. For the dread, it is using her fear as a weapon, it
-      is understanding how fear works and manipulating the fears of others in
+      <p>Most creatures must learn to deal with fear in some fashion. For some,
+      it is confronting and overcoming their fears. For others, it is always
+      running away. For the dread, it is using her fear as a weapon, it is
+      understanding how fear works and manipulating the fears of others in
       unusual and devastating ways. The dread is the master of fear and terror.
       </p><p><b>Role:</b> A dread is an opponent on the battlefield who can turn
       the bravest of enemies into a sniveling coward with but a touch. Combining
@@ -93,4 +95,5 @@ system:
   wealth: 3d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

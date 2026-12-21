@@ -1,12 +1,14 @@
 _id: baE6chcLhK4hlxy3
 _key: '!items!baE6chcLhK4hlxy3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Tactician
 system:
   armorProf:
+    - lgt
     - med
+    - shl
   bab: med
   classSkills:
     - autohypnosis
@@ -29,7 +31,7 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>Joining allies into a single cohesive unit, the tactician uses his
+      <p>Joining allies into a single cohesive unit, the tactician uses his
       psionic power to unlock the potential of others, as well as himself. This
       master of strategy tends to focus his abilities on the insight of
       clairsentience and the improved communication of telepathy to know where
@@ -100,4 +102,5 @@ system:
   wealth: 2d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

@@ -1,10 +1,15 @@
 _id: XkVstqF0BQgD9nS3
 _key: '!items!XkVstqF0BQgD9nS3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Psychic Warrior
 system:
+  armorProf:
+    - lgt
+    - med
+    - hvy
+    - shl
   bab: med
   classSkills:
     - acrobatics
@@ -19,7 +24,7 @@ system:
     - swim
   description:
     value: >-
-      </p><p><span class="va-quotation-text"><i>Where the psion spends his days
+      <p><span class="va-quotation-text"><i>Where the psion spends his days
       studying the intricacies of psionic power and unlocking the mysteries of
       the mind, others choose to use their internal power to augment their
       physical form. These psychic warriors use their psionic potential as a way
@@ -89,4 +94,5 @@ system:
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

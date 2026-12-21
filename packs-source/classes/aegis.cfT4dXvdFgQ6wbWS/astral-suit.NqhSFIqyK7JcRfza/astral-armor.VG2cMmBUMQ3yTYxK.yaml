@@ -1,13 +1,16 @@
 _id: VG2cMmBUMQ3yTYxK
 _key: '!items!VG2cMmBUMQ3yTYxK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: NqhSFIqyK7JcRfza
 img: systems/pf1/icons/items/armor/chain-mail.png
 name: Astral Armor
 system:
   abilityType: na
   acquired: false
+  associations:
+    classes:
+      - Aegis
   description:
     value: >-
       <p>When formed into astral armor, an astral suit resembles masterwork

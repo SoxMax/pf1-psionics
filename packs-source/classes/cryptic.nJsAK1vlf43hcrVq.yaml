@@ -1,7 +1,7 @@
 _id: nJsAK1vlf43hcrVq
 _key: '!items!nJsAK1vlf43hcrVq'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Cryptic
 system:
@@ -40,7 +40,7 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>The very fabric of the world is visible through the eyes of the
+      <p>The very fabric of the world is visible through the eyes of the
       cryptic, who sees all things as patterns of energies that can be
       understood and manipulated. This unique insight allows the cryptic the
       ability to foresee events and even manipulate the energy of her
@@ -120,4 +120,6 @@ system:
   wealth: 2d6 * 10
   weaponProf:
     - simple
+    - Rapier
+    - Shortbow
 type: class
