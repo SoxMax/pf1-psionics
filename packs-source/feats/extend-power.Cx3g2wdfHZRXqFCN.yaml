@@ -1,0 +1,40 @@
+_id: Cx3g2wdfHZRXqFCN
+_key: '!items!Cx3g2wdfHZRXqFCN'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Extend_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Extend Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can manifest powers that last longer than normal.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can manifest an extended power. An extended power lasts twice as long as normal. A power with a duration of concentration, instantaneous, or permanent is not affected by this feat.
+      </p>
+      <p>Using this feat increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '46'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '52'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '100'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

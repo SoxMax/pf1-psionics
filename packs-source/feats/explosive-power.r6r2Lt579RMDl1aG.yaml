@@ -1,0 +1,42 @@
+_id: r6r2Lt579RMDl1aG
+_key: '!items!r6r2Lt579RMDl1aG'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Explosive_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Explosive Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>Your powers that normally only affect a single creature explode on impact.</em></p>
+      <p><strong>Prerequisite:</strong> Manifester level 3rd
+      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can cause a power you manifest that deals hit point damage and has a direct target or targets (not an area effect) to explode upon impact, dealing its damage to all creatures adjacent to the target of the initial power. A successful Reflex save halves the damage from this explosion, even if the original power did not allow a save, such as energy ray, in which case calculate the save based upon the level of the power manifested.
+      </p>
+      <p>Using this feat does not increase the power point cost of the power if only a single creature was targeted by the initial effect. For powers that allow the direct targeting of multiple creatures, such as energy missile, each additional target of the initial power increases the cost of the power by 2 power points. Creatures cannot be affected by both the initial power and the explosion, nor by overlapping explosions.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '10'
+      publisher: Dreamscarred Press
+      release: '2011-12-27'
+      title: 'Psionics Expanded: Pawns and Powers'
+    - pages: 112–113
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 99–100
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

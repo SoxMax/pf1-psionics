@@ -6,15 +6,14 @@ flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Lingering_Power_(PA:FaP)
 img: icons/magic/symbols/runes-carved-stone-purple.webp
-name: Lingering Power
+name: Lingering Power (PA:FaP)
 system:
   acquired: false
   description:
     value: >-
       <p><em>You can delay the effect of a power on the target.</em></p>
 
-      <p><strong>Prerequisites:</strong><a
-      href="https://metzo.miraheze.org/wiki/Delay_Power">Delay Power</a>,
+      <p><strong>Prerequisites:</strong>@UUID[Compendium.pf1-psionics.feats.Item.XAZp7jdBbhSSlJd0]{Delay Power},
       Manifester level 5th.
 
       </p>

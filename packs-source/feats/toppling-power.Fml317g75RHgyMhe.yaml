@@ -1,0 +1,40 @@
+_id: Fml317g75RHgyMhe
+_key: '!items!Fml317g75RHgyMhe'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Toppling_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Toppling Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>Your powers with the force descriptor knock the affected creatures prone.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. The impact of your force power is strong enough to knock the target prone. If the target takes damage, fails its saving throw, or is moved by your force power, make a trip check against the target, using your manifester level plus your manifesting ability score bonus (Wisdom for psychic warriors, Intelligence for psions, and so on). This does not provoke an attack of opportunity. If the check fails, the target cannot attempt to trip you or the force effect in response.
+      </p>
+      <p>A toppling power only affects powers with the force descriptor. Using this feat does not increase the power point cost of the power.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '17'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '121'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '118'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

@@ -1,0 +1,40 @@
+_id: 8165oIgC3Vlsssui
+_key: '!items!8165oIgC3Vlsssui'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Widen_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Widen Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can increase the area of your powers.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can alter a burst, emanation, line, or spread-shaped power to increase its area. (Powers that do not have an area of one of these four sorts are not affected by this feat.) Any numeric measurements of the power's area increase by 100%.
+      </p>
+      <p>Using this feat increases the power point cost of the power by 4. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '53'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '60'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '120'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

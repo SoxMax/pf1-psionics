@@ -59,7 +59,8 @@ const PSIONIC_SOURCES = [
   'Psionic Items of Legend',
   'Seventh Path',
   'Psionic Power Cards',
-  'Occult Compilation'
+  'Occult Compilation',
+  'Lords of the Night'
 ];
 
 /**

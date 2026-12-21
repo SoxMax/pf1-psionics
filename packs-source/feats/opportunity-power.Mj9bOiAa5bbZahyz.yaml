@@ -1,0 +1,42 @@
+_id: Mj9bOiAa5bbZahyz
+_key: '!items!Mj9bOiAa5bbZahyz'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Opportunity_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Opportunity Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can make power-enhanced attacks of opportunity.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. When you make an attack of opportunity, you can use any power you know with a range of touch, if you have at least one hand free.
+      </p>
+      <p>Manifesting this power is an immediate action. You cannot use this feat with a touch power whose manifesting time is longer than 1 full-round action. Using this feat increases the power point cost of the power by 6. The power's total cost cannot exceed your manifester level.
+      </p>
+      <p><strong>Normal:</strong> Attacks of opportunity can be made only with melee weapons.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '48'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '54'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '108'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

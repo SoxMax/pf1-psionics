@@ -1,0 +1,46 @@
+_id: swBGQhHRKqlkbOwP
+_key: '!items!swBGQhHRKqlkbOwP'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Malleable_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Malleable Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You are able to shape the effect of your power to exclude targets.</em></p>
+      <p><strong>Prerequisites:</strong>@UUID[Compendium.pf1-psionics.feats.Item.zSaD5FVo2hV7ajZ4]{Selective Power}, Spellcraft 10 ranks.
+      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must spend your psionic focus. Doing so lets you manifest a malleable power. This power may exclude any number of 5-foot cubes (5' long by 5' wide by 5' high). The cubes you exclude do not otherwise hamper the power.
+      </p>
+      <p>For example, you may shoot an energy bolt from your fingertips and exclude the first two cubes of the power. The other 110' of the energy bolt would be manifest as normal.
+      </p>
+      <p>Manifesting a malleable power increases the power point cost of the power by 2. The total cost cannot exceed your manifester level.
+      </p>
+      <p>Powers that do not affect an area cannot be used with this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '16'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '116'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '105'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat
