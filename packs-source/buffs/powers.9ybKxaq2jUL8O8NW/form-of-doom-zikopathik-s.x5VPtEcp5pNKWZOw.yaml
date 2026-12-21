@@ -8,6 +8,13 @@ name: Form of Doom, Zikopathik's
 system:
   active: false
   changes:
+    FoDmClm1:
+      _id: FoDmClm1
+      formula: '10'
+      operator: add
+      priority: 0
+      target: skill.climb
+      type: untyped
     FoDmNac1:
       _id: FoDmNac1
       formula: '5'
@@ -30,21 +37,26 @@ system:
       target: str
       type: enh
   contextNotes:
-    ZsdBmcLC:
-      target: misc
+    FoDmDsg1:
+      target: skill.disguise
       text: >-
-        DR 5/—. Frightful presence (30 ft, shaken 5d6 rounds on failed Will
-        save, DC 16 + Cha). Up to 4 tentacle attacks per full attack at highest
-        BAB -5 (or at highest BAB with no penalty if only tentacle attacks): 2d8
-        + 1/2 Str. +10 bonus on Climb checks and Acrobatics (jump). +10 Disguise
-        to appear as a horrific monster.
+        +10 on Disguise checks to hide your identity and appear as a horrific
+        monster; cannot impersonate a specific individual (Form of Doom,
+        Zikopathik's)
+    ZsdBmcLC:
+      target: skill.acrobatics
+      text: +10 on Acrobatics checks made to jump (Form of Doom, Zikopathik's)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.x5VPtEcp5pNKWZOw]{Form of
       Doom, Zikopathik's}</p><p>+4 enhancement Strength, +5 enhancement natural
       armor, +10 ft land speed. DR 5/—. Frightful presence 30 ft (shaken 5d6
-      rounds). Up to 4 tentacle attacks (2d8 + 1/2 Str). Duration: [[@cl + 2 *
-      @item.dFlags.augmentBonus]] rounds.</p>
+      rounds). Up to 4 tentacle attacks (2d8 + 1/2 Str). +10 on Climb checks,
+      Acrobatics checks to jump, and Disguise checks to appear monstrous.
+      Duration: [[@cl + 2 * @item.dFlags.augmentBonus]] rounds.</p>
+  dr:
+    - formula: '5'
+      types: []
   duration:
     end: turnStart
     units: round

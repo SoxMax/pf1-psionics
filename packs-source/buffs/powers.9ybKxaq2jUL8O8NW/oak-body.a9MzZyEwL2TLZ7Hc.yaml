@@ -8,6 +8,13 @@ name: Oak Body
 system:
   active: false
   changes:
+    OakBdyA1:
+      _id: OakBdyA1
+      formula: '25'
+      operator: add
+      priority: 0
+      target: asf
+      type: untyped
     OakBdyD1:
       _id: OakBdyD1
       formula: '-2'
@@ -29,25 +36,30 @@ system:
       priority: 0
       target: str
       type: enh
-  contextNotes:
-    qeViO0I3:
-      target: misc
-      text: >-
-        DR 10/slashing. Hardness 5. Immune to ability damage, blindness,
-        deafness, disease, drowning, poison, stunning, and effects affecting
-        physiology/respiration. Half damage from cold. Vulnerable to fire. Speed
-        halved. ACP -4. Arcane spell failure 25%. Cannot drink or play wind
-        instruments. Unarmed strikes deal club damage.
+  ci:
+    - blind
+    - deaf
+    - disease
+    - poison
+    - stun
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.a9MzZyEwL2TLZ7Hc]{Oak
       Body}</p><p>+4 enhancement Strength, -2 Dexterity, +5 natural armor
       (overlap). DR 10/slashing, hardness 5. Immune to many conditions.
-      Vulnerable to fire, half damage from cold. Speed halved. ACP -4.</p>
+      Vulnerable to fire, half damage from cold. Speed halved. ACP -4. Arcane
+      spell failure 25%. Cannot drink or play wind instruments; unarmed strikes
+      deal club damage.</p>
+  dr:
+    - formula: '10'
+      types:
+        - slashing
   duration:
     end: turnStart
     units: minute
     value: '@item.level + @item.dFlags.augmentDuration'
+  dv:
+    - fire
   flags:
     dictionary:
       augmentDuration: '0'

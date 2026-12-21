@@ -8,14 +8,8 @@ name: Living Haunter
 system:
   active: false
   changes: {}
-  contextNotes:
-    i6uVNEDZ:
-      target: misc
-      text: >-
-        Soul has left body (unconscious and helpless but immune to
-        mind-affecting effects); may use standard action to Animate, create
-        Hallucinations, or alter Movement of one creature in the haunted area
-        (Living Haunter)
+  ci:
+    - mindAffecting
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.SBieNrBeiDh6n4w8]{Living

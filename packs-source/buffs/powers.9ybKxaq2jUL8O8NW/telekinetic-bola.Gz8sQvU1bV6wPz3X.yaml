@@ -7,28 +7,20 @@ img: icons/magic/control/orb-web-hold.webp
 name: Telekinetic Bola
 system:
   active: false
-  changes:
-    Ha9tRw:
-      _id: Ha9tRw
-      formula: 3 + @item.dFlags.augmentBonus
-      operator: add
-      priority: 0
-      target: sac
-      type: untyped
   contextNotes:
     oXxpBQEE:
-      target: misc
+      target: ac
       text: >-
-        Defensive mode: +[[3 + @item.dFlags.augmentBonus]] shield bonus to AC
-        (stacks with other shield bonuses). Offensive mode: animated objects
-        deal 1d3 + [[@item.dFlags.augmentBonus]]d3 damage on reaction attacks
-        (Telekinetic Bola)
+        Defensive mode: once per animated object per round (free action), +[[1 +
+        @item.dFlags.augmentBonus]] shield bonus against one attack; stacks with
+        other shield bonuses (Telekinetic Bola)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.97dSt5Q2clORQ8kZ]{Telekinetic
-      Bola}</p> <p>Three animated objects orbit you. Defensive: +[[3 +
-      @item.dFlags.augmentBonus]] shield bonus to AC (stacks). Offensive: deal
-      1d3 + [[@item.dFlags.augmentBonus]]d3 damage on reaction attacks.</p>
+      Bola}</p> <p>Three animated objects orbit you. Defensive: once per object
+      per round, +[[1 + @item.dFlags.augmentBonus]] shield bonus against one
+      attack (stacks). Offensive: deal 1d3 + [[@item.dFlags.augmentBonus]]d3
+      damage on reaction attacks.</p>
   duration:
     end: turnStart
     units: minute

@@ -8,14 +8,6 @@ name: Caustic Retribution
 system:
   active: false
   changes: {}
-  contextNotes:
-    STh4azrw:
-      target: misc
-      text: >-
-        When struck by a melee attack, the attacker must succeed at a Reflex
-        save or take [[3 + @item.dFlags.augmentBonus]]d6 acid damage (-4 save
-        penalty for natural weapons). On bleed damage, adjacent creatures must
-        Reflex save or take the same.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.P7udhj8Ey4FyqfZB]{Caustic

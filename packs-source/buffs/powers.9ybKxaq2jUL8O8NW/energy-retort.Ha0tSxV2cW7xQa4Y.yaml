@@ -8,13 +8,6 @@ name: Energy Retort
 system:
   active: false
   changes: {}
-  contextNotes:
-    u4scjowR:
-      target: misc
-      text: >-
-        Energy Retort active: first successful hit each round triggers an
-        ectoburst dealing 4d6 energy damage to attacker (Reflex or Fort half).
-        Duration: [[@item.level + @item.dFlags.augmentBonus]] minute(s)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.6Kjo6jYjXS5NYMUI]{Energy

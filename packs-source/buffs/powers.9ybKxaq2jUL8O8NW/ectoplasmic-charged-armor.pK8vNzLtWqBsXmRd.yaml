@@ -7,13 +7,6 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Ectoplasmic Charged Armor
 system:
   active: false
-  contextNotes:
-    pMKXeE25:
-      target: misc
-      text: >-
-        Creatures striking you take [[2 + 2 * @item.dFlags.augmentBonus]]d6
-        piercing damage; damage halves each discharge (min 1d6). (Ectoplasmic
-        Charged Armor)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.HONKgVp98rUSyOlh]{Ectoplasmic

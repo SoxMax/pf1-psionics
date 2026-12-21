@@ -9,10 +9,11 @@ system:
   active: false
   contextNotes:
     Wp9X0Xa6:
-      target: misc
+      target: rangedWeapon
       text: >-
-        Bolt delivers [[1 + @item.dFlags.augmentBonus]]d4 force damage when
-        recalled (Ephemeral Bolt)
+        On a hit the bolt embeds itself; recall it (swift action) to deal its
+        normal damage +[[1 + @item.dFlags.augmentBonus]]d4 force (Ephemeral
+        Bolt)
     nUdyRIGX:
       target: attack
       text: >-

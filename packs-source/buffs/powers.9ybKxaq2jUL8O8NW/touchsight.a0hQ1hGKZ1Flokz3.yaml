@@ -10,20 +10,13 @@ system:
   changeFlags:
     - seeInDarkness
     - seeInvisibility
-  contextNotes:
-    Xa5K4hBi:
-      target: misc
-      text: >-
-        Telekinetic touchsight field emanates [[60 + 10 *
-        @item.dFlags.augmentBonus]] ft. Ignore invisibility, darkness, and
-        concealment within the field (line of effect required). Pinpoint all
-        creatures within range without Perception checks.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.a0hQ1hGKZ1Flokz3]{Touchsight}</p><p>Touchsight
       field radius [[60 + 10 * @item.dFlags.augmentBonus]] ft. Ignore
       invisibility, darkness, and concealment within the field (line of effect
-      required).</p>
+      required). Pinpoint all creatures within the field without Perception
+      checks.</p>
   duration:
     end: turnStart
     units: minute

@@ -7,13 +7,6 @@ img: icons/magic/life/heart-cross-strong-blue.webp
 name: Biokinetic Endurance
 system:
   active: false
-  contextNotes:
-    JlabsZxn:
-      target: misc
-      text: >-
-        Reduce physical ability damage from external sources by [[2 +
-        @item.dFlags.augmentBonus]] per instance (minimum 0). Ends when total
-        prevented equals manifester level.
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.zTXe4tYjWqWApufR]{Biokinetic

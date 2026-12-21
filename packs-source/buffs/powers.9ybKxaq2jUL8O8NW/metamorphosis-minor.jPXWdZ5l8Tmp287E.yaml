@@ -8,12 +8,16 @@ name: Metamorphosis, Minor
 system:
   active: false
   contextNotes:
-    lRCRjQAR:
-      target: misc
+    MmMnItm1:
+      target: skill.intimidate
       text: >-
-        Metamorphosis, Minor: cosmetic change + one Enhancement Menu A choice
-        and one Abilities Menu A choice per 2 pp augment (no duplicates). +2
-        circumstance to Disguise or Intimidate (if appropriate form).
+        +2 circumstance bonus in an intimidating, horrifying, or imposing form
+        (Metamorphosis, Minor)
+    lRCRjQAR:
+      target: skill.disguise
+      text: >-
+        +2 circumstance bonus when imitating an existing person (Metamorphosis,
+        Minor)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.jPXWdZ5l8Tmp287E]{Metamorphosis,

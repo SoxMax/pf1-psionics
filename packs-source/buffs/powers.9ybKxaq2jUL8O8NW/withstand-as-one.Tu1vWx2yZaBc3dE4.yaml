@@ -10,12 +10,11 @@ system:
   changes: {}
   contextNotes:
     05ca8lzi:
-      target: misc
+      target: allSavingThrows
       text: >-
-        Withstand as One: you and linked targets share the highest base save
-        bonus for the chosen save type (Fortitude, Reflex, or Will) among all
-        targets. Only base save bonus from HD/class levels counts, not ability
-        scores, traits, or temporary effects.
+        For the chosen save type, you and linked targets may use the highest
+        base save bonus (from HD and class levels only) among you (Withstand as
+        One)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.buy32H0gTJnNEjJ4]{Withstand

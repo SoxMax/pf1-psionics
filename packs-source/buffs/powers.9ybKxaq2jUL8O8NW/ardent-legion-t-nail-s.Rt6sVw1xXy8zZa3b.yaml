@@ -15,17 +15,13 @@ system:
       priority: 0
       target: attack
       type: competence
-  contextNotes:
-    2fQPRYnM:
-      target: misc
-      text: >-
-        +3 competence bonus on attack and damage rolls (applies to summoned
-        collective members, not the manifester) (Ardent Legion, T'Nail's).
-    8d1SgJrf:
-      target: misc
-      text: >-
-        Alternatively, summoned creatures may choose +3 competence bonus on
-        saving throws and AC instead (Ardent Legion, T'Nail's).
+    Tv3xYz4a:
+      _id: Tv3xYz4a
+      formula: '3'
+      operator: add
+      priority: 0
+      target: damage
+      type: competence
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.VTSZZo36Fvtfv6xR]{Ardent
@@ -33,7 +29,8 @@ system:
       following options:</p> <ul>
         <li>+3 competence bonus on attack and damage rolls</li>
         <li>+3 competence bonus on saving throws and AC</li>
-      </ul> <p>These bonuses last for one round per manifester level.</p>
+      </ul> <p>These bonuses last for one round per manifester level. This buff
+      tracks the attack and damage option.</p>
   duration:
     end: turnStart
     units: round

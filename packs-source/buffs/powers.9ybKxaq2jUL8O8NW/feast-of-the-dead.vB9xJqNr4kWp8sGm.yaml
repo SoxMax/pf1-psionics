@@ -10,22 +10,17 @@ system:
   changes: {}
   contextNotes:
     JM6j4MHY:
-      target: misc
+      target: allSavingThrows
       text: >-
         +2 morale bonus on saves vs. curses and effects that sicken or nauseate
         (Feast of the Dead)
-    PULC52WX:
-      target: misc
-      text: >-
-        Gained [[1d8 + min(floor(@cl/2), 10)]] temporary hit points (Feast of
-        the Dead)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.L7Q21esBCV4JAiN8]{Feast of
-      the Dead}</p> <p>[[1d8 + min(floor(@cl/2), 10)]] temporary hit points. +2
-      morale bonus on saves against curses and effects that sicken or nauseate.
-      With Enhanced Feast augment: also +1 morale bonus on attack rolls and +4
-      bonus on saves vs. curses and sicken/nauseate.</p>
+      the Dead}</p> <p>[[/r 1d8 + min(floor(@cl/2), 10)]] temporary hit points.
+      +2 morale bonus on saves against curses and effects that sicken or
+      nauseate. With Enhanced Feast augment: also +1 morale bonus on attack
+      rolls and +4 bonus on saves vs. curses and sicken/nauseate.</p>
   duration:
     end: turnStart
     units: hour

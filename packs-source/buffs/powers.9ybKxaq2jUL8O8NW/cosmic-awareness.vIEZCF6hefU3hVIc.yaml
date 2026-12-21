@@ -9,13 +9,27 @@ system:
   active: false
   changes: {}
   contextNotes:
-    omIt6zNw:
-      target: misc
+    Cw4kRt7a:
+      target: cmb
       text: >-
-        Once during this buff, apply +[[@item.level]] insight bonus (max +25) to
-        any single attack roll, CMB check, opposed ability/skill check, saving
-        throw, or to AC against one attack (must declare before the roll).
-        Activating is free action. Once used, buff ends.
+        Once: +[[min(@item.level, 25)]] insight bonus on this combat maneuver
+        check (declare before rolling; the power then ends) (Cosmic Awareness)
+    Cw4kRt7b:
+      target: allSavingThrows
+      text: >-
+        Once: +[[min(@item.level, 25)]] insight bonus on this saving throw
+        (declare before rolling; the power then ends) (Cosmic Awareness)
+    Cw4kRt7c:
+      target: ac
+      text: >-
+        Once: +[[min(@item.level, 25)]] insight bonus to AC against one attack,
+        even if flat-footed (declare before rolling; the power then ends)
+        (Cosmic Awareness)
+    omIt6zNw:
+      target: attack
+      text: >-
+        Once: +[[min(@item.level, 25)]] insight bonus on this attack roll
+        (declare before rolling; the power then ends) (Cosmic Awareness)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.XoQt2ZuUxflqfODI]{Cosmic
