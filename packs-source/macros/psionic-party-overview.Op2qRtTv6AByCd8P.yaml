@@ -77,8 +77,8 @@ command: |-
     rejectClose: false,
   });
 
-  // Run the macro again to refresh the data
-  if (choice === "refresh") game.macros.getName("Psionic Party Overview")?.execute();
+  // Run the macro again to refresh the data (`this` is the running macro)
+  if (choice === "refresh") this.execute();
 img: icons/environment/people/group.webp
 name: Psionic Party Overview
 scope: global
