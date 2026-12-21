@@ -146,6 +146,7 @@ function injectAugmentCounters(app, element) {
 
     const html = pf1.utils.handlebars.renderCachedTemplate(COUNTER_TEMPLATE, {
       id: augment.id,
+      inputId: `${app.id}-augment-${augment.id}`,
       tag: augment.tag,
       name: augment.conditional.name || augment.id,
       count,

@@ -1,10 +1,11 @@
-<label class="checkbox psionics-augment" data-augment-tag="{{tag}}">
+{{!-- `for` points the label at the input: without it the label's control is its first labelable child, the "-" button (hovering or clicking the label would hover/press it). --}}
+<label class="checkbox psionics-augment" data-augment-tag="{{tag}}" for="{{inputId}}">
   {{#if isToggle}}
-  <input type="checkbox" name="conditionals.{{id}}" {{checked count}}>
+  <input id="{{inputId}}" type="checkbox" name="conditionals.{{id}}" {{checked count}}>
   {{else}}
   <span class="psionics-stepper">
     <button type="button" data-step="-1" aria-label="-1"><i class="fa-solid fa-minus"></i></button>
-    <input type="number" name="conditionals.{{id}}" value="{{count}}" min="0" {{#if maxUses}}max="{{maxUses}}"{{/if}} step="1">
+    <input id="{{inputId}}" type="number" name="conditionals.{{id}}" value="{{count}}" min="0" {{#if maxUses}}max="{{maxUses}}"{{/if}} step="1">
     <button type="button" data-step="1" aria-label="+1"><i class="fa-solid fa-plus"></i></button>
   </span>
   {{/if}}
