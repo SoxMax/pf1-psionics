@@ -1,7 +1,7 @@
 _id: 29Pc8AsG7di0Lr0B
 _key: '!items!29Pc8AsG7di0Lr0B'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Noral
@@ -14,11 +14,10 @@ system:
   description:
     value: >-
       <p>Some norals have an erliss that can grant the ability to detect nearby
-      psionic activity. A noral with this trait gains <em><a
-      href="/wiki/Detect_psionics" class="mw-redirect" title="Detect
-      psionics">detect psionics</a></em> as a psi-like ability usable at will
-      (manifester level is equal to the noral’s character level). This replaces
-      noral psionics.</li></p>
+      psionic activity. A noral with this trait gains
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.6Z0JRDul58kVdB2H]{detect
+      psionics}</em> as a psi-like ability usable at will (manifester level is
+      equal to the noral’s character level). This replaces noral psionics.</p>
   disabled: false
   inherited: false
   showInQuickbar: false

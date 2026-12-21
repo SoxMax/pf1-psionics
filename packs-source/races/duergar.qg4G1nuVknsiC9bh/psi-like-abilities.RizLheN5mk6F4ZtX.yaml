@@ -1,8 +1,7 @@
 _id: RizLheN5mk6F4ZtX
 _key: '!items!RizLheN5mk6F4ZtX'
-_raceName: Duergar (Psionic)
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Duergar (Psionic)
@@ -15,16 +14,18 @@ system:
   description:
     value: >-
       <p>Duergar tyrants gain the following psi-like abilities usable at-will:
-      <em><a href="/wiki/Cloud_Mind" title="Cloud Mind">cloud mind</a></em>,
-      <em><a href="/wiki/False_Sensory_Input" title="False Sensory Input">false
-      sensory input</a></em>, <em><a href="/wiki/Empathic_Transfer,_Hostile"
-      title="Empathic Transfer, Hostile">empathic transfer, hostile</a></em>,
-      and <em><a href="/wiki/Sustenance" title="Sustenance">sustenance</a></em>.
-      In addition, duergar tyrants gain <em><a href="/wiki/Metamorphosis"
-      title="Metamorphosis">metamorphosis</a></em> as a constant psi-like
-      ability. The manifester level for these effects is equal to the duergar
-      tyrant's level +2 (minimum 5th). The DC for these powers is
-      Charisma-based.</p>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.WNfcyXfakvGz1uHN]{cloud
+      mind}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.0t9n7NSBA3OXuyqR]{false
+      sensory input}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.DjeCOTwMtfNxMHKq]{empathic
+      transfer, hostile}</em>, and
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.emvLcxoiHHUBK2Dh]{sustenance}</em>.
+      In addition, duergar tyrants gain
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.aZtlYlIu4ejIeYSu]{metamorphosis}</em>
+      as a constant psi-like ability. The manifester level for these effects is
+      equal to the duergar tyrant's level +2 (minimum 5th). The DC for these
+      powers is Charisma-based.</p>
   subType: racial
   traitCategory: alternate
 type: feat

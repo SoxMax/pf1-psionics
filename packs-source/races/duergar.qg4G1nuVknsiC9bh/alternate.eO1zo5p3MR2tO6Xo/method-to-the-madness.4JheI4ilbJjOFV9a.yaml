@@ -1,7 +1,7 @@
 _id: 4JheI4ilbJjOFV9a
 _key: '!items!4JheI4ilbJjOFV9a'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Duergar (Psionic)
@@ -14,9 +14,9 @@ system:
   description:
     value: >-
       <p>While you might appear to be mad, there is a mental order to your
-      actions. You gain a +2 racial bonus to Will saves and gain <em><a
-      href="/wiki/Call_to_Mind,_Lanis%27s" title="Call to Mind, Lanis's">call to
-      mind, lanis's</a></em> as a psi-like ability usable once per day with a
+      actions. You gain a +2 racial bonus to Will saves and gain
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.vJMQrlPe8ryZ4cAU]{call to
+      mind, lanis's}</em> as a psi-like ability usable once per day with a
       manifester level equal to your character level.</p><p><em>This trait
       replaces the Hardy trait.</em></p>
   disabled: false
@@ -25,5 +25,4 @@ system:
   simple: false
   subType: racial
   summons: false
-  traitCategory: alternate
 type: feat

@@ -1,8 +1,7 @@
 _id: fnB7WOMC3Qgai5kT
 _key: '!items!fnB7WOMC3Qgai5kT'
-_raceName: Noral
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Noral
@@ -14,11 +13,11 @@ system:
   acquired: false
   description:
     value: >-
-      <p>Norals gain the following psi-like ability: 1/day—<em><a
-      href="/wiki/Mind_thrust" class="mw-redirect" title="Mind thrust">mind
-      thrust</a></em>. The manifester level for this effect is equal to 1/2 the
+      <p>Norals gain the following psi-like ability:
+      1/day—<em>@UUID[Compendium.pf1-psionics.powers.Item.Pc1iDmsJfiFlWZM0]{mind
+      thrust}</em>. The manifester level for this effect is equal to 1/2 the
       noral’s level (minimum 1st). The DC for this power is equal to 10 + the
-      power’s level + the noral’s Charisma modifier.</li></p>
+      power’s level + the noral’s Charisma modifier.</p>
   subType: racial
   traitCategory: magical
 type: feat
