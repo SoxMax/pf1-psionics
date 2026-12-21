@@ -13,10 +13,10 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Incite Fear:</b> The dread's next successful attack incites fear in
-      her target. The target must make a Will saving throw (DC 10 + 1/2 the
-      dread's class level + the dread's Charisma modifier) or become shaken for
-      1d4 rounds. This is a mind-affecting fear effect.</p>
+      <p>The dread's next successful attack incites fear in her target. The
+      target must make a Will saving throw (DC 10 + 1/2 the dread's class level
+      + the dread's Charisma modifier) or become shaken for 1d4 rounds. This is
+      a mind-affecting fear effect.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -29,6 +29,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: inciteFear
   tags:
     - Terror
 type: feat

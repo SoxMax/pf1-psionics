@@ -6,10 +6,17 @@ folder: L0vW1FntHTBcf2PV
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Bonus Feats
 system:
-  abilityType: ex
   associations:
     classes:
       - Psychic Warrior
+  changes:
+    zPppwZYP:
+      _id: zPppwZYP
+      formula: 1 + floor((@class.level + 1) / 3)
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>At 1st level, a psychic warrior gets a bonus combat-oriented feat in

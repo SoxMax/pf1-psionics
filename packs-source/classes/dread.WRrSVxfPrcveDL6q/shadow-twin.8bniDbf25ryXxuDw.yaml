@@ -6,7 +6,7 @@ folder: WRrSVxfPrcveDL6q
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Shadow Twin
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Dread
@@ -59,4 +59,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   tag: shadowTwin
+  uses:
+    maxFormula: '@abilities.cha.mod'
+    per: day
 type: feat

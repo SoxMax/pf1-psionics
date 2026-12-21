@@ -13,12 +13,11 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Nightmare Touch:</b> The dread can use her Devastating Touch ability
-      while using the Nightmare Form terror, even though she normally cannot
-      make physical attacks. This terror is used when Nightmare Form is
-      activated and does not take a separate use of terrors to activate. The
-      dread must be at least 10th level and have the Nightmare Form terror to
-      select this option.</p>
+      <p>The dread can use her Devastating Touch ability while using the
+      Nightmare Form terror, even though she normally cannot make physical
+      attacks. This terror is used when Nightmare Form is activated and does not
+      take a separate use of terrors to activate. The dread must be at least
+      10th level and have the Nightmare Form terror to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -31,6 +30,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: nightmareTouch
   tags:
     - Terror
 type: feat

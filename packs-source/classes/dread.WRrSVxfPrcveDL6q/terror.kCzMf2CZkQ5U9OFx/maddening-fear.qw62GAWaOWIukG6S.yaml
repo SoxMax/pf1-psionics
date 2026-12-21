@@ -13,10 +13,10 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Maddening Fear:</b> The dread's next successful attack imposes a -2
-      penalty to the struck creature's Wisdom score in addition to its normal
-      damage. This is mindaffecting fear effect. The dread must be at least 4th
-      level to select this option.</p>
+      <p>The dread's next successful attack imposes a -2 penalty to the struck
+      creature's Wisdom score in addition to its normal damage. This is
+      mindaffecting fear effect. The dread must be at least 4th level to select
+      this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -29,6 +29,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: maddeningFear
   tags:
     - Terror
 type: feat

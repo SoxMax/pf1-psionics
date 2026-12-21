@@ -6,7 +6,6 @@ folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
 name: Summoning Pattern
 system:
-  abilityType: na
   acquired: false
   associations:
     classes:
@@ -36,6 +35,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: summoningPattern
   tags:
     - Insights
 type: feat

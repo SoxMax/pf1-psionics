@@ -13,10 +13,10 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Horrible Strike:</b> The dread's attack deals an extra 1d6 points of
-      damage as she empowers her attacks through her connection to the region of
-      nightmares. For every 2 power points spent, this damage increases by 1d6.
-      The dread must be at least 4th level to select this option.</p>
+      <p>The dread's attack deals an extra 1d6 points of damage as she empowers
+      her attacks through her connection to the region of nightmares. For every
+      2 power points spent, this damage increases by 1d6. The dread must be at
+      least 4th level to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -29,6 +29,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: horribleStrike
   tags:
     - Terror
 type: feat

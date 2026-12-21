@@ -6,10 +6,17 @@ folder: WRrSVxfPrcveDL6q
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Fearsome Insight
 system:
-  abilityType: ex
   associations:
     classes:
       - Dread
+  changes:
+    6bsTl8Ej:
+      _id: 6bsTl8Ej
+      formula: max(1, floor(@class.level / 2))
+      operator: add
+      priority: 0
+      target: skill.intimidate
+      type: insight
   description:
     value: >-
       <p>The dread's connection to the fears and the subconscious grows and she

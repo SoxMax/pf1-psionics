@@ -6,7 +6,7 @@ folder: yxB21JRuF0fTjL6O
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Altered Defense
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Cryptic
@@ -45,4 +45,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   tag: alteredDefense
+  uses:
+    maxFormula: 4 + @abilities.int.mod
+    per: day
 type: feat

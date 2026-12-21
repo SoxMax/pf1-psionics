@@ -1,0 +1,68 @@
+_id: xJrryyezGnIww20A
+_key: '!items!xJrryyezGnIww20A'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Anomalous Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You possess an unstable psychic power within you in the form of
+      animus, and you've learned to bend it to martial pursuits.</em></p>
+
+      <p>Psychic warriors with the <a
+      href="https://metzo.miraheze.org/wiki/Pathwalker">pathwalker</a> archetype
+      from <em><a href="https://metzo.miraheze.org/wiki/Path_of_War">Path of
+      War</a></em> can select the anomalous path as one of their paths, treating
+      it as the path for the <a
+      href="https://metzo.miraheze.org/wiki/Elemental_Flux">Elemental Flux</a>
+      discipline.</p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.HUkHA8YMdN75YzAa]{animus
+      overload}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.crpx0PIoWuc8rzZv]{transfer
+      animus}</em></p>
+
+      <p><strong>Skills: </strong>Knowledge (arcana), Perception, Spellcraft</p>
+
+      <p><strong>Bonus Class Skill: </strong>Knowledge (arcana)</p>
+
+      <p><strong>Trance: </strong>Starting at 3rd level, whenever the psychic
+      warrior is psionically focused, he gains a +1 bonus on saving throws
+      against powers, psi-like abilities, spells, and spell-like abilities. This
+      bonus increases by +1 at 7th level and every four levels thereafter.</p>
+
+      <p><strong>Maneuver: </strong>Starting at 3rd level, as a move action, the
+      psychic warrior can expend his psionic focus to add 1d4 points of animus
+      to his animus pool (temporarily creating an <a
+      href="https://metzo.miraheze.org/wiki/Animus_(system)">animus pool</a> if
+      he does not currently possess one). the psychic warrior has an animus pool
+      from another source (such as a class feature or the
+      @UUID[Compendium.pf1-psionics.feats.Item.fZWv8h7QLWUeW6y1]{Tap Animus}
+      feat), these points are added to that pool. At 7th level and every four
+      psychic warrior levels thereafter, the psychic warrior gains another 1d4
+      points of animus when activating this ability. This ability can only be
+      used during combat, and the psychic warrior's animus pool persists for one
+      minute after the last enemy combatant is defeated or the encounter
+      otherwise end. This path counts as an animus pool for the purposes of
+      meeting prerequisites and requirements (excluding Extra Animus; the
+      psychic warrior must possess an actual animus pool to take that feat).</p>
+  sources:
+    - pages: '9'
+      publisher: Dreamscarred Press
+      release: '2017-03-01'
+      title: 'Psionics Augmented: Psychic Warrior'
+    - pages: '9'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: anomalousPath
+  tags:
+    - Warrior Path
+type: feat

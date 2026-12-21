@@ -6,7 +6,7 @@ folder: L0vW1FntHTBcf2PV
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Eternal Warrior
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Psychic Warrior
@@ -36,4 +36,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   tag: eternalWarrior
+  uses:
+    maxFormula: '1'
+    per: day
 type: feat

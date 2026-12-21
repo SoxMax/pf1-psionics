@@ -6,10 +6,17 @@ folder: WRrSVxfPrcveDL6q
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Bonus Feat
 system:
-  abilityType: ex
   associations:
     classes:
       - Dread
+  changes:
+    kHDd1QXW:
+      _id: kHDd1QXW
+      formula: floor((@class.level - 1) / 4)
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>At 5th level, the dread gains a bonus feat from the following list. The
@@ -21,19 +28,17 @@ system:
       any class gains every two levels. A dread is not limited to the list of
       feats below when choosing these other feats.
 
-      </p><p><a href="https://metzo.miraheze.org/wiki/Additional_Terror"
-      title="Additional Terror">Additional Terror</a>, <a
-      href="https://metzo.miraheze.org/wiki/Disciple_of_Fear" title="Disciple of
-      Fear">Disciple of Fear</a>, <a
-      href="https://metzo.miraheze.org/wiki/Extra_Terrors" title="Extra
-      Terrors">Extra Terrors</a>, <a
-      href="https://metzo.miraheze.org/wiki/Fear_Mastery" title="Fear
-      Mastery">Fear Mastery</a>, <a
-      href="https://metzo.miraheze.org/wiki/Multiple_Connections"
-      title="Multiple Connections">Multiple Connections</a>, <a
-      href="https://metzo.miraheze.org/wiki/Open_Door" title="Open Door">Open
-      Door</a>, <a href="https://metzo.miraheze.org/wiki/Touch_of_Terror"
-      title="Touch of Terror">Touch of Terror</a>.
+      </p><p>@UUID[Compendium.pf1-psionics.feats.Item.tyuq9r8DdzGYPmFo]{Additional
+      Terror},
+      @UUID[Compendium.pf1-psionics.feats.Item.XjMbJXfoDw5OGw5w]{Disciple of
+      Fear}, @UUID[Compendium.pf1-psionics.feats.Item.MKSjcy95f6foE7UA]{Extra
+      Terrors}, @UUID[Compendium.pf1-psionics.feats.Item.UKQ73roCKhsW3qpY]{Fear
+      Mastery},
+      @UUID[Compendium.pf1-psionics.feats.Item.BSc3f7ROhPGEfL7N]{Multiple
+      Connections},
+      @UUID[Compendium.pf1-psionics.feats.Item.UYDSRuq0xmgfAed0]{Open Door},
+      @UUID[Compendium.pf1-psionics.feats.Item.GPQ1xpdMNAMNvFn1]{Touch of
+      Terror}.
 
       </p><p>The dread gains an additional bonus feat from the same list every 4
       levels thereafter (9th, 13th, and 17th).

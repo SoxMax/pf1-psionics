@@ -13,10 +13,10 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Terrified Escape:</b> The dread's attack causes the target to flee
-      from the dread on its next turn unless it makes a successful Will save (DC
-      10 + 1/2 the dread's class level + the dread's Charisma modifier). This is
-      a mind-affecting fear effect.</p>
+      <p>The dread's attack causes the target to flee from the dread on its next
+      turn unless it makes a successful Will save (DC 10 + 1/2 the dread's class
+      level + the dread's Charisma modifier). This is a mind-affecting fear
+      effect.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -29,6 +29,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: terrifiedEscape
   tags:
     - Terror
 type: feat

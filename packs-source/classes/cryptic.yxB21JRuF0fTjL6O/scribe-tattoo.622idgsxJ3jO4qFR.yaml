@@ -6,18 +6,24 @@ folder: yxB21JRuF0fTjL6O
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Scribe Tattoo
 system:
-  abilityType: ex
   associations:
     classes:
       - Cryptic
+  changes:
+    Ue8G3dtf:
+      _id: Ue8G3dtf
+      formula: '1'
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
-      <p>At 1st level, cryptics receive <a
-      href="https://metzo.miraheze.org/wiki/Scribe_Tattoo" title="Scribe
-      Tattoo">Scribe Tattoo</a> as a bonus feat. A cryptic can scribe tattoos of
-      any power she knows (up to 3rd level). The power must be one that can be
-      made into a tattoo. The cryptic does not need to meet the prerequisites
-      for this feat.
+      <p>At 1st level, cryptics receive
+      @UUID[Compendium.pf1-psionics.feats.Item.jpms8Rzoesohy6DO]{Scribe Tattoo}
+      as a bonus feat. A cryptic can scribe tattoos of any power she knows (up
+      to 3rd level). The power must be one that can be made into a tattoo. The
+      cryptic does not need to meet the prerequisites for this feat.
 
       </p>
   sources:

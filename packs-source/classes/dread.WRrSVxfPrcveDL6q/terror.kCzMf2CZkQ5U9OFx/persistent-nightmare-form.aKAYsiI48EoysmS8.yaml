@@ -13,10 +13,9 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Persistent Nightmare Form:</b> The dread can maintain her Nightmare
-      Form inside areas of Null Psionics or dead magic areas. The dread must be
-      at least 18th level and have the Nightmare Form terror to select this
-      option.</p>
+      <p>The dread can maintain her Nightmare Form inside areas of Null Psionics
+      or dead magic areas. The dread must be at least 18th level and have the
+      Nightmare Form terror to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -29,6 +28,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: persistentNightmareForm
   tags:
     - Terror
 type: feat

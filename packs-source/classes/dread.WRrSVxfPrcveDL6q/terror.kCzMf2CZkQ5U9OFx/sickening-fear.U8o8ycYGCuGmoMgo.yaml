@@ -13,13 +13,12 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Sickening Fear:</b> The dread's attack causes the target to become
-      sickened unless it makes a successful Fortitude save (DC 10 + 1/2 the
-      dread's class level + the dread's Charisma modifier). This effect lasts
-      for 1d6 rounds. This is mind-affecting fear effect. For every additional
-      power point spent, the target also takes 1 point of damage per round the
-      effect lasts. The dread must be at least 6th level to select this
-      option.</p>
+      <p>The dread's attack causes the target to become sickened unless it makes
+      a successful Fortitude save (DC 10 + 1/2 the dread's class level + the
+      dread's Charisma modifier). This effect lasts for 1d6 rounds. This is
+      mind-affecting fear effect. For every additional power point spent, the
+      target also takes 1 point of damage per round the effect lasts. The dread
+      must be at least 6th level to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -32,6 +31,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: sickeningFear
   tags:
     - Terror
 type: feat

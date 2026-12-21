@@ -13,9 +13,8 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Invigorating Fear:</b> If the dread's reduces an enemy to 0 or fewer
-      hit points this round, she gains temporary hit points equal to her
-      Charisma modifier.</p>
+      <p>If the dread's reduces an enemy to 0 or fewer hit points this round,
+      she gains temporary hit points equal to her Charisma modifier.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -28,6 +27,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: invigoratingFear
   tags:
     - Terror
 type: feat

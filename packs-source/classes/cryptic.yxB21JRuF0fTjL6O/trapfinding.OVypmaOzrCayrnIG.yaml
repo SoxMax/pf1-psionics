@@ -6,10 +6,21 @@ folder: yxB21JRuF0fTjL6O
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Trapfinding
 system:
-  abilityType: ex
   associations:
     classes:
       - Cryptic
+  changes:
+    gV2ZKrBr:
+      _id: gV2ZKrBr
+      formula: max(1, floor(@class.level / 2))
+      operator: add
+      priority: 0
+      target: skill.disableDevice
+      type: untyped
+  contextNotes:
+    K25FZWz7:
+      target: skill.perception
+      text: +[[max(1, floor(@class.level / 2))]] to locate traps
   description:
     value: >-
       <p>A cryptic adds 1/2 her level to Perception skill checks made to locate

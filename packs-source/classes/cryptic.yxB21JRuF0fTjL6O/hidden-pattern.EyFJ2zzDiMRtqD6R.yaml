@@ -10,6 +10,14 @@ system:
   associations:
     classes:
       - Cryptic
+  changes:
+    RM8JSGRD:
+      _id: RM8JSGRD
+      formula: min(6, 2 * floor((@class.level + 1) / 3))
+      operator: add
+      priority: 0
+      target: skill.stealth
+      type: competence
   description:
     value: >-
       <p>A cryptic learns how to recognize patterns in light and sound around

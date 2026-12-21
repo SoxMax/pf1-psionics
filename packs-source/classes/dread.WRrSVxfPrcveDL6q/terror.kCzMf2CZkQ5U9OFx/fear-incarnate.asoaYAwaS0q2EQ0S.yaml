@@ -13,12 +13,12 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Fear Incarnate:</b> The dread's connection to the realm of
-      nightmares and her understanding of the fears of others gives her a
-      terrible insight into how to shake people's faith in themselves, granting
-      her a bonus to Intimidate equal to her class level while using the
-      nightmare form terror. The dread must be at least 12th level and have the
-      Nightmare Form terror to select this option.</p>
+      <p>The dread's connection to the realm of nightmares and her understanding
+      of the fears of others gives her a terrible insight into how to shake
+      people's faith in themselves, granting her a bonus to Intimidate equal to
+      her class level while using the nightmare form terror. The dread must be
+      at least 12th level and have the Nightmare Form terror to select this
+      option.</p>
   disabled: false
   inherited: false
   showInCombat: false
@@ -31,6 +31,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: fearIncarnate
   tags:
     - Terror
 type: feat

@@ -6,10 +6,17 @@ folder: yxB21JRuF0fTjL6O
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Unchanging Pattern
 system:
-  abilityType: ex
   associations:
     classes:
       - Cryptic
+  changes:
+    cS2BPQhV:
+      _id: cS2BPQhV
+      formula: 12 + @class.level
+      operator: add
+      priority: 0
+      target: spellResist
+      type: base
   description:
     value: >-
       <p>At 18th level, the cryptic gains power resistance equal to 12 + her
