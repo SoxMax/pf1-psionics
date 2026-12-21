@@ -1,12 +1,13 @@
 _id: m2VbU4MXyAYr2pvV
 _key: '!items!m2VbU4MXyAYr2pvV'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Marksman
 system:
   armorProf:
     - lgt
+    - Buckler
   bab: high
   classSkills:
     - acrobatics
@@ -25,7 +26,7 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>Masters of ranged weapons, marksmen are the elite wielders of any
+      <p>Masters of ranged weapons, marksmen are the elite wielders of any
       weapon that can be shot, fired, or thrown. Unlike rangers, who are more
       focused on tracking down their chosen enemies, marksmen focus their
       attention on harnessing their ranged combat abilities, learning to use
@@ -52,6 +53,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.HaFnsm9gyJ0ieVDK
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.7TUrWpjD22vDWDYB
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.sw3bzsNAtYrADkuX
       - level: 2
         uuid: Compendium.pf1-psionics.classes.Item.EnBfBC6SwBssyEIH
       - level: 2
@@ -85,17 +88,18 @@ system:
       value: high
   skillsPerLevel: 4
   sources:
-    - date: '2012-07-23'
-      pages: 47–50
+    - pages: 47–50
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 44–46
+    - pages: 44–46
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
   tag: marksman
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - Light, Projectile and Thrown Martial Weapons
 type: class

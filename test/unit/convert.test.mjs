@@ -577,3 +577,42 @@ describe("foldAugmentEffects", () => {
     expect(action.conditionals[PLAIN].modifiers.dc.formula).toBe("1");
   });
 });
+
+describe("v12 target renames", () => {
+  const buff = (system) => ({ _id: "buffAAAAAAAAAAAA", _key: "!items!buffAAAAAAAAAAAA", _stats: { coreVersion: "13.351" }, name: "B", type: "buff", system });
+
+  it("save change targets and energy resistance", () => {
+    const { doc } = convertDocument(buff({
+      changes: [
+        { _id: "aaaaaaaa", formula: "2", target: "willSave", type: "morale" },
+        { _id: "bbbbbbbb", formula: "1", target: "refSave", type: "morale" },
+        { _id: "cccccccc", formula: "10", target: "eres.acid", type: "untyped" },
+      ],
+    }));
+    expect(doc.system.changes.aaaaaaaa.target).toBe("will");
+    expect(doc.system.changes.bbbbbbbb.target).toBe("ref");
+    expect(doc.system.changes.cccccccc).toBeUndefined();
+    expect(doc.system.eres).toEqual([{ formula: "10", types: ["acid"] }]);
+    expect(doc._stats.coreVersion).toBe("14.371");
+  });
+
+  it("context note targets map to v12 keys; misc and bad buff durations warn", () => {
+    const { doc, warnings } = convertDocument(buff({
+      duration: { units: "day", value: "1" },
+      contextNotes: [
+        { target: "savingThrow", text: "a" },
+        { target: "skill", text: "b" },
+        { target: "damage", text: "c" },
+        { target: "misc", text: "d" },
+      ],
+    }));
+    expect(Object.values(doc.system.contextNotes).map((note) => note.target)).toEqual(["allSavingThrows", "skills", "attack", "misc"]);
+    expect(warnings.some((warning) => warning.startsWith("note-target-misc"))).toBe(true);
+    expect(warnings.some((warning) => warning.startsWith("buff-duration-units"))).toBe(true);
+  });
+
+  it("power manifestTime fullRound -> full", () => {
+    const { doc } = convertPower({ _id: "powAAAAAAAAAAAAA", name: "P", type: "pf1-psionics.power", system: { manifestTime: { units: "fullRound", value: 1 } } });
+    expect(doc.system.manifestTime.units).toBe("full");
+  });
+});

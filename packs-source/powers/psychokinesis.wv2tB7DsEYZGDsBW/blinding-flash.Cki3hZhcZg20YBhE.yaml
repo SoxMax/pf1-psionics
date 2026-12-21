@@ -1,7 +1,7 @@
 _id: Cki3hZhcZg20YBhE
 _key: '!items!Cki3hZhcZg20YBhE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Blinding_Flash
@@ -106,6 +106,7 @@ system:
       psychicWarrior: 0
       sightedSeeker: 1
       thug: 0
+      voyager: 0
       wilder: 0
   level: 0
   manifestTime:
@@ -113,17 +114,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '151'
+    - pages: '151'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '167'
+    - pages: '167'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

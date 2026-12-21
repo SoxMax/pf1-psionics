@@ -1,7 +1,7 @@
 _id: eGgAMQm68GaMSiGE
 _key: '!items!eGgAMQm68GaMSiGE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Overwhelming Fear
@@ -13,23 +13,24 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Overwhelming Fear:</b> The dread's next attack stuns her target with
-      overwhelming fear if the attack is successful. The target must make a
-      Fortitude saving throw (DC 10 + 1/2 the dread's class level + the dread's
-      Charisma modifier) or cower for 1 round. If the attack misses, the effect
-      is wasted. This is mind-affecting fear effect.</p>
+      <p>The dread's next attack stuns her target with overwhelming fear if the
+      attack is successful. The target must make a Fortitude saving throw (DC 10
+      + 1/2 the dread's class level + the dread's Charisma modifier) or cower
+      for 1 round. If the attack misses, the effect is wasted. This is
+      mind-affecting fear effect.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: overwhelmingFear
   tags:
     - Terror
 type: feat

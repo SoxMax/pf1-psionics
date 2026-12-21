@@ -35,6 +35,7 @@ import {
   delay,
   extractCategoryLinks,
   parseSourcebooks,
+  parseSourceInfo,
   extractPageCategories,
   sluggify,
   generateFoundryId,
@@ -120,14 +121,9 @@ function extractSourcesFromCategories(categories) {
       .replace(/^Source:\s*/, '')
       .trim();
 
-    sources.push({
-      title: sourceName,
-      pages: '', // Can't extract pages from categories
-      id: '',
-      errata: '',
-      date: '',
-      publisher: 'Dreamscarred Press'
-    });
+    // No page numbers in categories; parseSourceInfo adds the canonical title and release date
+    const source = parseSourceInfo(sourceName);
+    if (source) sources.push(source);
   }
 
   return sources;
@@ -247,7 +243,6 @@ function parseLegacyFeatData(html, url) {
       tags: [],
       sources: [], // Will be populated from sourcebook field
       featType: 'feat',
-      abilityType: 'none',
       // Required PF1 feat fields
       subType: 'feat',
       acquired: false,
@@ -336,11 +331,7 @@ function parseLegacyFeatData(html, url) {
   // Store type subcategories in tags
   feat.system.tags.push(...types);
 
-  // Extract prerequisites
-  const prerequisitesText = extractInfoboxData(html, 'prerequisites');
-  if (prerequisitesText && !prerequisitesText.toLowerCase().includes('none')) {
-    feat.system.tags.push(`Prerequisite: ${prerequisitesText}`);
-  }
+  // Prerequisites stay in the description text: PF1 tags are identifiers, not prose
 
   // Extract description using shared function
   feat.system.description.value = extractDescription(html);

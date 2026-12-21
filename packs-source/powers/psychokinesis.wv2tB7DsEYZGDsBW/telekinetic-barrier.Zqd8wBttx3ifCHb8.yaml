@@ -1,7 +1,7 @@
 _id: Zqd8wBttx3ifCHb8
 _key: '!items!Zqd8wBttx3ifCHb8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Telekinetic_Barrier
@@ -38,7 +38,7 @@ system:
           name: Overcome
       duration:
         units: hour
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -62,10 +62,14 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Telekinetic Barrier;level=@cl;dFlags.augmentBonus=@augments.capacity]
+            @Apply[Telekinetic
+            Barrier;level=@cl;dFlags.augmentBonus=@augments.capacity]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: touch
+        value: Personal or touch
       save:
         description: None
       sort: 0
@@ -108,9 +112,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

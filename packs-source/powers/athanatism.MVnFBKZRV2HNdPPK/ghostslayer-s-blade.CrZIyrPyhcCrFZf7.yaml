@@ -1,7 +1,7 @@
 _id: CrZIyrPyhcCrFZf7
 _key: '!items!CrZIyrPyhcCrFZf7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ghostslayer's_Blade
@@ -41,7 +41,7 @@ system:
           name: Weapons
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -67,7 +67,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Ghostslayer's Blade;level=@cl;dFlags.augmentBonus=@augments.weapons]
+            @Apply[Ghostslayer's
+            Blade;level=@cl;dFlags.augmentBonus=@augments.weapons]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -114,9 +115,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

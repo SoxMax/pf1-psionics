@@ -1,7 +1,7 @@
 _id: 9JBvwzB6OTB37cL0
 _key: '!items!9JBvwzB6OTB37cL0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Chase Terror
@@ -23,12 +23,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: chaseTerror
   tags:
     - Terror
 type: feat

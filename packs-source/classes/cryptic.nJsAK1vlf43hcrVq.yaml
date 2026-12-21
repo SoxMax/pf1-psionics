@@ -1,7 +1,7 @@
 _id: nJsAK1vlf43hcrVq
 _key: '!items!nJsAK1vlf43hcrVq'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Cryptic
 system:
@@ -40,7 +40,7 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>The very fabric of the world is visible through the eyes of the
+      <p>The very fabric of the world is visible through the eyes of the
       cryptic, who sees all things as patterns of energies that can be
       understood and manipulated. This unique insight allows the cryptic the
       ability to foresee events and even manipulate the energy of her
@@ -78,6 +78,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.OVypmaOzrCayrnIG
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.Pf00WbbTGHaCi6JC
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.Ns3MNi6pht9DfV5p
       - level: 2
         uuid: Compendium.pf1-psionics.classes.Item.EyFJ2zzDiMRtqD6R
       - level: 2
@@ -107,17 +109,19 @@ system:
       value: high
   skillsPerLevel: 4
   sources:
-    - date: '2012-07-23'
-      pages: 36–42
+    - pages: 36–42
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 34–40
+    - pages: 34–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
   tag: cryptic
-  wealth: 2d6 * 10
+  wealth: 3d6 * 10
   weaponProf:
     - simple
+    - Rapier
+    - Shortbow
 type: class

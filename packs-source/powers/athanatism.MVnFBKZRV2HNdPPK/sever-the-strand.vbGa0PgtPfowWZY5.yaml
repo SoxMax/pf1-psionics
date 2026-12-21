@@ -1,7 +1,7 @@
 _id: vbGa0PgtPfowWZY5
 _key: '!items!vbGa0PgtPfowWZY5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sever_the_Strand
@@ -59,9 +59,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

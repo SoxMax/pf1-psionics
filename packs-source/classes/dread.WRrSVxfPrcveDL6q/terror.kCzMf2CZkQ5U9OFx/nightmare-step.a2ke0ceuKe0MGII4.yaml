@@ -1,7 +1,7 @@
 _id: a2ke0ceuKe0MGII4
 _key: '!items!a2ke0ceuKe0MGII4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Nightmare Step
@@ -13,22 +13,22 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Nightmare Step:</b> When the dread is adjacent to a shaken target,
-      she can teleport up to 40 ft. away into a square adjacent to another
-      shaken target. The dread must be at least 10th level to select this
-      option.</p>
+      <p>When the dread is adjacent to a shaken target, she can teleport up to
+      40 ft. away into a square adjacent to another shaken target. The dread
+      must be at least 10th level to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: nightmareStep
   tags:
     - Terror
 type: feat

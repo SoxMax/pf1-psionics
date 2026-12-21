@@ -1,0 +1,52 @@
+_id: 4LSkFPPJMo6Tqm51
+_key: '!items!4LSkFPPJMo6Tqm51'
+_stats:
+  coreVersion: '14.371'
+folder: cfT4dXvdFgQ6wbWS
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Customization Points
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p>An aegis gains a pool of points he can use to customize his astral
+      suit, molding it to suit his needs. Modifying the customization points
+      spent on an astral suit requires 8 hours of concentration. An aegis may
+      choose to leave customization points free when he sets his customization
+      choices, allowing him to customize his suit on the fly. If he does so,
+      setting a customization in this fashion takes one minute of concentration
+      and that customization cannot be changed until the aegis spends another 8
+      hours modifying the astral suit.</p>
+
+      <p>Each astral suit provides certain free customizations; these are
+      provided on top of whatever customizations the aegis pays for with
+      customization points, and are not subject to the usual level prerequisites
+      or increased costs. If the aegis changes the type of his astral suit and
+      the free customizations would take the suit over the maximum limit (such
+      as switching from an Astral Armor with 3 Nimble customizations to Astral
+      Skin, which grants an additional Nimble customization), the excess
+      customizations go inert until the astral suit is changed to make the
+      selections valid (by reconfiguring the customization points via 8 hours of
+      concentration or Reconfigure ability or switching the astral suit
+      type).</p>
+
+      <p><em><strong>See:</strong> <a
+      href="https://metzo.miraheze.org/wiki/Aegis_Astral_Suit_Customization">Aegis
+      Astral Suit Customization</a></em></p>
+
+      <table><tr><th>Aegis Level</th><th>Customization
+      Points</th></tr><tr><td>1st</td><td>3</td></tr><tr><td>2nd</td><td>4</td></tr><tr><td>3rd</td><td>5</td></tr><tr><td>4th</td><td>7</td></tr><tr><td>5th</td><td>8</td></tr><tr><td>6th</td><td>9</td></tr><tr><td>7th</td><td>10</td></tr><tr><td>8th</td><td>11</td></tr><tr><td>9th</td><td>13</td></tr><tr><td>10th</td><td>14</td></tr><tr><td>11th</td><td>15</td></tr><tr><td>12th</td><td>16</td></tr><tr><td>13th</td><td>17</td></tr><tr><td>14th</td><td>19</td></tr><tr><td>15th</td><td>20</td></tr><tr><td>16th</td><td>21</td></tr><tr><td>17th</td><td>22</td></tr><tr><td>18th</td><td>23</td></tr><tr><td>19th</td><td>25</td></tr><tr><td>20th</td><td>26</td></tr></table>
+  sources:
+    - pages: 27–31
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 28–30, 348
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: customizationPoints
+type: feat

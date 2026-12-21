@@ -1,7 +1,7 @@
 _id: 8ICmWYkGIoGSAIaU
 _key: '!items!8ICmWYkGIoGSAIaU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Shroud of Fears
@@ -13,24 +13,25 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Shroud of Fears:</b> The dread draws on the subconscious fears of
-      those around herself while she is using the Nightmare Form terror, forming
-      translucent shapes around herself representing the inner fears and terrors
-      of those who view her. This grants her a deflection bonus to AC equal to
-      her Charisma modifier. The dread must be at least 10th level and have the
-      Nightmare Form terror to select this option.</p>
+      <p>The dread draws on the subconscious fears of those around herself while
+      she is using the Nightmare Form terror, forming translucent shapes around
+      herself representing the inner fears and terrors of those who view her.
+      This grants her a deflection bonus to AC equal to her Charisma modifier.
+      The dread must be at least 10th level and have the Nightmare Form terror
+      to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: shroudOfFears
   tags:
     - Terror
 type: feat

@@ -1,0 +1,55 @@
+_id: JQ2Ej79VsoSyFdlh
+_key: '!items!JQ2Ej79VsoSyFdlh'
+_stats:
+  coreVersion: '14.371'
+folder: DkwZG3TsSznPpQ4C
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Despot (Tenets of Oppression)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p><i>A highlord who follows the tenets of oppression is known as a
+      despot. Despots erode the will of his enemies until they cannot oppose
+      them. They are experienced in destroying a foe's ability to fight, miring
+      them in a struggle that seems hopeless long before the end truly
+      comes.</i></p><p><b>Tenet Power: </b>At 1st level, a despot gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.Ch6vrK34CohQKrlS]{suppression
+      link} </i>as a bonus power known.</p><p><b>Lifeblood Tithe (Su): </b>A
+      despot's lifeblood resonance allows him to freely drain away the life of
+      those under his rule. Once per round as a free action, the despot can deal
+      his lifeblood resonance damage to a chosen member of his collective within
+      close range (25 feet + 5 feet per two class levels). The despot is healed
+      for half the damage that they suffer, not including bonus damage from
+      other sources. At 8th level, the despot can deal this damage to up to two
+      members of the collective at once. At 15th level, the despot can deal this
+      damage to up to three members of the collective at once.</p><p><b>Mass
+      Conscription (Su): </b>As a standard action, the despot can attempt to
+      force a creature into his collective. He can force an additional creature
+      into his collective for each damage die of his lifeblood resonance
+      ability. He cannot exceed the normal limit of members of the collective
+      with this ability.</p><p><b>First Command (Su): </b>A despot gains falter
+      as his decree at 1st level.</p><p><b>Talents (Su): </b>A despot gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.cYq8ZqglUwBUr1K2]{telepathic
+      lash} </i>as a psionic talent at 1st level.</p><p><b>Affinity for
+      Oppression (Su): </b>Starting at 2nd level, a despot gains a bonus on
+      Sense Motive checks equal to 1/2 his class level. After the despot
+      successfully forces a creature into the collective, he can read the
+      creature's surface thoughts freely, as if they had failed a save against a
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.ZFoZcy5EKOPtbN28]{read
+      thoughts}</i> power.</p><p><b>Siphon Resolve (Su): </b>The despot siphons
+      his enemy's very will to fight. When the despot uses his lifeblood siphon
+      ability, if the siphoned creature is also affected by the psionic power
+      manifested, a failed save against either effect causes the creature to be
+      treated as if they failed their save against both.</p>
+  sources:
+    - pages: 7–9
+      publisher: Dreamscarred Press
+      release: '2017-08-28'
+      title: 'Psionics Augmented: Highlord'
+  subType: classFeat
+  tag: despotTenetsOfOppression
+type: feat

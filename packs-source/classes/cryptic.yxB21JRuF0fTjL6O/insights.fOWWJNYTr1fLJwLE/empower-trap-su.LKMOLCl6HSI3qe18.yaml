@@ -1,12 +1,12 @@
 _id: LKMOLCl6HSI3qe18
 _key: '!items!LKMOLCl6HSI3qe18'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
-name: Empower Trap (Su)
+name: Empower Trap
 system:
-  abilityType: na
+  abilityType: su
   acquired: false
   associations:
     classes:
@@ -23,12 +23,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 37–40
+    - pages: 37–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: empowerTrap
   tags:
     - Insights
 type: feat

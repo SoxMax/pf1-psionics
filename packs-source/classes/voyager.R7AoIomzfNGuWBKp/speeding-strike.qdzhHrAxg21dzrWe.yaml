@@ -1,0 +1,38 @@
+_id: qdzhHrAxg21dzrWe
+_key: '!items!qdzhHrAxg21dzrWe'
+_stats:
+  coreVersion: '14.371'
+folder: R7AoIomzfNGuWBKp
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Speeding Strike
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>At 13th level, the voyager adds the following ability to her list of
+      augmented attack options.</p><ul><li><i>Speeding Strike:</i> The voyager
+      can expend her psionic focus in addition to power points and points of
+      momentum. If she does so, instead of making a normal augmented attack, she
+      can teleport a distance equal to the distance she could have moved with
+      blink and dash, and make an augmented attack that strikes at every
+      creature directly between the start and end points of her teleportation.
+      She makes one attack and damage roll, and uses these rolls against each
+      target (momentum, if spent, applies damage to each target). The voyager
+      takes a –2 penalty to damage on the attack for each target damaged by this
+      attack beyond the first.</li><li>When manifesting a power with a single
+      target with power channel, the voyager chooses one creature out of the
+      ones struck to affect with the power. However, when using this ability,
+      the voyager can manifest a power that normally affects an area or multiple
+      targets with power channel and apply its effects to every creature struck
+      by this attack.</li></ul>
+  sources:
+    - pages: 2–8
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: speedingStrike
+type: feat

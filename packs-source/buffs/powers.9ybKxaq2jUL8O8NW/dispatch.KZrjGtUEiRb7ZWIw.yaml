@@ -1,7 +1,7 @@
 _id: KZrjGtUEiRb7ZWIw
 _key: '!items!KZrjGtUEiRb7ZWIw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/light/beam-strike-orange-gold.webp
 name: Dispatch
@@ -15,7 +15,7 @@ system:
         +[[4 + @item.dFlags.augmentBonus]] insight bonus on disarm and trip
         attack rolls and ability checks (Dispatch)
     bSPsNPk5:
-      target: damage
+      target: attack
       text: >-
         +[[@item.dFlags.augmentDamage]] insight bonus on damage rolls on attacks
         of opportunity (Dispatch; +1 per total PP spent on Damage augment)

@@ -1,77 +1,37 @@
 _id: IYaxEFQMcXGgMdpj
 _key: '!items!IYaxEFQMcXGgMdpj'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Dodge
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Psionic Dodge
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You are proficient at dodging blows.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Dex 13, Dodge.
-
       </p>
-
       <p><strong>Benefit: </strong>You must be psionically focused to use this
-
       feat. You receive a +1 dodge bonus to your Armor Class.
-
       This bonus stacks with the bonus from the Dodge feat.
-
       You may expend your psionic focus as an immediate
-
       action to increase this bonus to a +4 dodge bonus to your
-
       Armor Class for a single attack made against you.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>Your psionically-empowered reflexes are heightened by your mythic
-      power.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Psionic Dodge.
-
-      </p>
-
-      <p><strong>Benefit:</strong> The dodge bonus you gain from Psionic Dodge
-      is doubled. In addition, when an attack against you misses, you can expend
-      a use of mythic power as an immediate action to take a 5-foot step 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

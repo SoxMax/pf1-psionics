@@ -1,7 +1,7 @@
 _id: JNgHFXyjKUPQIYEW
 _key: '!items!JNgHFXyjKUPQIYEW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Hide_Psicrystal
@@ -62,9 +62,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2016-11-29'
       title: 'Psionics Augmented: Psicrystals'
   uses:
     cost: max(0, @sl * 2 - 1)

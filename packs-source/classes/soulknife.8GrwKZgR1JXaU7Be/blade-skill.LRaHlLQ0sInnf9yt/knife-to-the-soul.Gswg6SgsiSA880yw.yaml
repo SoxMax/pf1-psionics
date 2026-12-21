@@ -1,7 +1,7 @@
 _id: Gswg6SgsiSA880yw
 _key: '!items!Gswg6SgsiSA880yw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: LRaHlLQ0sInnf9yt
 img: systems/pf1/icons/skills/weapon_25.jpg
 name: Knife to the Soul
@@ -21,19 +21,26 @@ system:
       extra dice of damage and ability damage in any combination, so long as no
       more than half of the soulknife's extra dice of damage are converted to
       ability damage. Knife to the soul may only be used once per round.</p>
+
+      <p>Unlike the base psychic strike ability, knife to the soul is entirely
+      reliant on the creature's mind, and cannot be used on creatures immune to
+      mind-affecting abilities. The soulknife decides which ability score her
+      psychic strike damages and the division of ability damage and extra dice
+      of damage when she imbues her mind blade with the psychic strike energy. A
+      soulknife must be at least 12th level to choose this blade skill.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2015-06-01'
-      pages: 35–37
+    - pages: 35–37
       publisher: Dreamscarred Press
+      release: '2015-06-01'
       title: 'Psionics Unleashed: Revised'
-    - date: '2013-12-24'
-      pages: 59–63
+    - pages: 59–63
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false

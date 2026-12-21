@@ -1,7 +1,7 @@
 _id: N2jdqTc6zi3H8AlC
 _key: '!items!N2jdqTc6zi3H8AlC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Zealous_Fury,_Zelladariath's
@@ -75,7 +75,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Zealous Fury, Zelladariath's;level=@cl;dFlags.augmentBonus=@augments.greaterReduction+2*@augments.superiorReduction;dFlags.augmentDuration=@augments.duration]
+            @Apply[Zealous Fury,
+            Zelladariath's;level=@cl;dFlags.augmentBonus=@augments.greaterReduction+2*@augments.superiorReduction;dFlags.augmentDuration=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -121,17 +122,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '258'
+    - pages: '258'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

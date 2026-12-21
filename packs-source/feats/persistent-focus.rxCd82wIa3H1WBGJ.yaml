@@ -1,14 +1,13 @@
 _id: rxCd82wIa3H1WBGJ
 _key: '!items!rxCd82wIa3H1WBGJ'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Persistent_Focus
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Persistent Focus
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -32,13 +31,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-01-01'
-      pages: 39–40
+    - pages: 39–40
       publisher: Dreamscarred Press
+      release: '2013-10-14'
       title: Psionics Augmented
-    - date: '2013-12-24'
-      pages: '108'
+    - pages: '108'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

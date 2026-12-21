@@ -1,7 +1,7 @@
 _id: ImT8sLvLzYYSskW6
 _key: '!items!ImT8sLvLzYYSskW6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Noral
@@ -15,10 +15,9 @@ system:
     value: >-
       <p>Some norals are skilled at subtle psychic manipulation, despite their
       fellow norals’ dislike of such. Once per day, the noral may manifest
-      <em><a href="/wiki/Empathic_Connection" title="Empathic
-      Connection">empathic connection</a></em> as a psi-like ability (manifester
-      level equal to 1/2 the noral’s Hit Dice, minimum 1). This replaces noral
-      psionics.</li></p>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.DoM8eIA1aGg7avec]{empathic
+      connection}</em> as a psi-like ability (manifester level equal to 1/2 the
+      noral’s Hit Dice, minimum 1). This replaces noral psionics.</p>
   disabled: false
   inherited: false
   showInQuickbar: false

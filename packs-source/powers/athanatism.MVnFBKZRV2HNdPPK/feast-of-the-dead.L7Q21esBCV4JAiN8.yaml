@@ -1,7 +1,7 @@
 _id: L7Q21esBCV4JAiN8
 _key: '!items!L7Q21esBCV4JAiN8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Feast_of_the_Dead
@@ -64,8 +64,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Feast of the Dead;level=@cl]
+          - '@Apply[Feast of the Dead;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -122,9 +121,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

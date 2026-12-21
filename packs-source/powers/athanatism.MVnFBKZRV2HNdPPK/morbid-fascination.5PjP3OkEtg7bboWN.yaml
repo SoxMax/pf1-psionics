@@ -1,7 +1,7 @@
 _id: 5PjP3OkEtg7bboWN
 _key: '!items!5PjP3OkEtg7bboWN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Morbid_Fascination
@@ -43,7 +43,7 @@ system:
                 - >-
                   Expend psionic focus to treat Ethereal Plane creatures as
                   having concealment instead of total concealment for 1 round
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Use
       powerAttack:
@@ -97,9 +97,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: Kd3wVaY5fZ0aTd7b
 _key: '!items!Kd3wVaY5fZ0aTd7b'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Tactile Telekinesis
@@ -13,37 +13,35 @@ system:
       formula: 8 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
-      target: str
-      type: enh
+      target: carryStr
+      type: circumstance
     Mf5yXc:
       _id: Mf5yXc
       formula: 2 + @item.dFlags.augmentDamage
       operator: add
       priority: 0
       target: attack
-      type: untyped
+      type: circumstance
     Ng6zYd:
       _id: Ng6zYd
       formula: 2 + @item.dFlags.augmentDamage
       operator: add
       priority: 0
       target: damage
-      type: untyped
+      type: circumstance
   contextNotes:
     0hTZT86e:
-      target: misc
+      target: strChecks
       text: >-
-        +[[8 + @item.dFlags.augmentBonus]] enhancement to Strength (lifting and
-        dragging capacity, Strength checks to break objects). Rock throwing
-        ability. +[[2 + @item.dFlags.augmentDamage]] circumstance to attack and
-        damage rolls (Tactile Telekinesis)
+        +[[8 + @item.dFlags.augmentBonus]] circumstance bonus on Strength checks
+        to break objects (Tactile Telekinesis)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.NFeBUyoCvynxb1v6]{Tactile
-      Telekinesis}</p> <p>+[[8 + @item.dFlags.augmentBonus]] enhancement to
-      Strength for lifting/dragging/breaking. Gain rock throwing ability. +[[2 +
-      @item.dFlags.augmentDamage]] circumstance bonus to attack and damage
-      rolls.</p>
+      Telekinesis}</p> <p>+[[8 + @item.dFlags.augmentBonus]] circumstance bonus
+      to Strength for lifting/dragging/breaking. Gain rock throwing ability.
+      +[[2 + @item.dFlags.augmentDamage]] circumstance bonus to attack and
+      damage rolls.</p>
   duration:
     end: turnStart
     units: minute

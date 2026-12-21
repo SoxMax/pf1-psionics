@@ -1,7 +1,7 @@
 _id: 4F9jLPDtK1BFLrYg
 _key: '!items!4F9jLPDtK1BFLrYg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Air
@@ -31,8 +31,8 @@ system:
           name: Wind Speed
       duration:
         concentration: true
-        units: conc
-        value: up to 1 min./level
+        units: minute
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -100,17 +100,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '88'
+    - pages: '88'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 174–175
+    - pages: 174–175
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '33'
+    - pages: '33'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

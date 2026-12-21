@@ -1,7 +1,7 @@
 _id: SMunfYFAISh2p1BA
 _key: '!items!SMunfYFAISh2p1BA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Death_Pact_(power)
@@ -155,9 +155,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 27–28
+    - pages: 27–28
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

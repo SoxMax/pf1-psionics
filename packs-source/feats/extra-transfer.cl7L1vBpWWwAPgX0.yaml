@@ -1,82 +1,38 @@
 _id: cl7L1vBpWWwAPgX0
 _key: '!items!cl7L1vBpWWwAPgX0'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extra_Transfer
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extra Transfer
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You can use transfer wounds more often.
-
       </p>
-
       <p><strong>Prerequisite</strong>: Transfer wounds or sickening touch
-
       class feature.
-
       </p>
-
       <p><strong>Benefit</strong>: You can use transfer wounds or sickening
-
       touch two additional times per day.
-
       </p>
-
       <p><strong>Special: </strong>If you have both transfer wounds and
-
       sickening touch, choose which ability this feat affects
-
       when you take this feat. You may take this feat multiple
-
       times, once for each ability.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You are able to channel mythic energy to transfer wounds more often.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Extra Transfer.
-
-      </p>
-
-      <p><strong>Benefit:</strong> You gain two additional daily uses of your
-      transfer wounds or sickening touch ability. Additionally, if you have no
-      uses of transfer wounds or sickening touch remaining, you may expend one
-      use of mythic power to use your transfer wounds or sickening touch
-      ability 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

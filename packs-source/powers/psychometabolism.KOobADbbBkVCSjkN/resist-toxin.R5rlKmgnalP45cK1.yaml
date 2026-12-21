@@ -1,7 +1,7 @@
 _id: R5rlKmgnalP45cK1
 _key: '!items!R5rlKmgnalP45cK1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Resist_Toxin
@@ -38,7 +38,7 @@ system:
           name: Neutralize Poison
       duration:
         units: hour
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -121,21 +121,21 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: 177–178
+    - pages: 177–178
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '241'
+    - pages: '241'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '55'
+    - pages: '55'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   subdiscipline:
     - healing

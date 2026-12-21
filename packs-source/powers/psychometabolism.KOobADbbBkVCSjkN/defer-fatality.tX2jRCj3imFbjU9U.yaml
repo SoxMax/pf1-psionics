@@ -1,7 +1,7 @@
 _id: tX2jRCj3imFbjU9U
 _key: '!items!tX2jRCj3imFbjU9U'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Defer_Fatality
@@ -15,10 +15,10 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: immediate
         unchained:
-          cost: 2
-          type: action
+          cost: 1
+          type: reaction
       duration:
         units: inst
       name: Use
@@ -77,25 +77,25 @@ system:
       wilder: 6
   level: 6
   manifestTime:
-    units: standard
+    units: immediate
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 15–16
+    - pages: 15–16
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: '155'
+    - pages: '155'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '181'
+    - pages: '181'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

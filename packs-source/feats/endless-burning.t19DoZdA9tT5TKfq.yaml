@@ -1,26 +1,25 @@
 _id: t19DoZdA9tT5TKfq
 _key: '!items!t19DoZdA9tT5TKfq'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Endless_Burning
 img: icons/sundries/books/book-embossed-blue.webp
 name: Endless Burning
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your burning powers last longer than normal.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Burning_Power"
-      title="Burning Power">Burning Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Burning_Power">Burning Power</a>.
 
       </p>
 
       <p><strong>Benefit: </strong>When using the Burning Power <a
-      href="/wiki/Metapsionic_feat" title="Metapsionic feat">metapsionic
+      href="https://metzo.miraheze.org/wiki/Metapsionic_feat">metapsionic
       feat</a>, any target affected by the feat continues to take damage at the
       beginning of their turn, however all targets can take a standard action to
       put out the burning
@@ -31,9 +30,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '2'
+    - pages: '2'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

@@ -1,7 +1,7 @@
 _id: xzWIRh5b2vg30GHC
 _key: '!items!xzWIRh5b2vg30GHC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Lifeless_Tongues
@@ -138,9 +138,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

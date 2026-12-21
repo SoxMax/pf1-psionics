@@ -1,7 +1,7 @@
 _id: COqkkFio6vD75C2x
 _key: '!items!COqkkFio6vD75C2x'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bind_Flesh_to_Soul
@@ -57,7 +57,7 @@ system:
               effectNotes: []
               footerNotes:
                 - +[[@augments.targets]] additional target(s)
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Use
       notes:
@@ -116,9 +116,9 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 23–24
+    - pages: 23–24
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

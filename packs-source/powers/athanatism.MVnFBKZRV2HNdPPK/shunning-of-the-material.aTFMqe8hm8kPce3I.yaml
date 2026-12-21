@@ -1,7 +1,7 @@
 _id: aTFMqe8hm8kPce3I
 _key: '!items!aTFMqe8hm8kPce3I'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shunning_of_the_Material
@@ -31,7 +31,7 @@ system:
           modifiers:
             vwUSj799EkJbg3W0:
               _id: vwUSj799EkJbg3W0
-              formula: 1 * @augments.duration
+              formula: 4 * @augments.duration
               target: charges
           name: Duration
       duration:
@@ -41,11 +41,11 @@ system:
         pf1-psionics:
           augments:
             DsF86oK4B9LgO0G3:
-              cost: 1
+              cost: 4
               effectNotes: []
               footerNotes:
                 - 'Duration: [[@cl]] hours'
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       img: icons/magic/death/skull-energy-light-white.webp
       name: Area
@@ -162,9 +162,9 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '41'
+    - pages: '41'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: QKq6JnqDm0DeSUD0
 _key: '!items!QKq6JnqDm0DeSUD0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Upheaval
@@ -96,21 +96,21 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '184'
+    - pages: '184'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '256'
+    - pages: '256'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '59'
+    - pages: '59'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: Qcyk8mMi6CqEO6cS
 _key: '!items!Qcyk8mMi6CqEO6cS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Invigorating Fear
@@ -13,21 +13,21 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Invigorating Fear:</b> If the dread's reduces an enemy to 0 or fewer
-      hit points this round, she gains temporary hit points equal to her
-      Charisma modifier.</p>
+      <p>If the dread's reduces an enemy to 0 or fewer hit points this round,
+      she gains temporary hit points equal to her Charisma modifier.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: invigoratingFear
   tags:
     - Terror
 type: feat

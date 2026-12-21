@@ -1,7 +1,7 @@
 _id: ZSE2tH9SWduK8Cb3
 _key: '!items!ZSE2tH9SWduK8Cb3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Selective_Hearing
@@ -123,8 +123,6 @@ system:
       <p>The duration of mythic selective hearing becomes 1 hour/level and its
       saving throw becomes a Will save.
 
-      [[Category:Mythic Powers]
-
       </p>
   discipline: psychometabolism
   display:
@@ -145,13 +143,13 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 14–15
+    - pages: 14–15
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '82'
+    - pages: '82'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

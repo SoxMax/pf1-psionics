@@ -1,14 +1,13 @@
 _id: JSeRTM2GrJN4smSJ
 _key: '!items!JSeRTM2GrJN4smSJ'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ripple_in_Still_Water
 img: icons/skills/melee/hand-grip-sword-orange.webp
 name: Ripple in Still Water
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -16,7 +15,8 @@ system:
       deadly intent.</em></p>
 
       <p><strong>Prerequisites:</strong><em>Ki</em> pool class feature, <a
-      href="/wiki/Kineticist" title="Kineticist">kineticist</a> level 1st.
+      href="https://metzo.miraheze.org/wiki/Kineticist">kineticist</a> level
+      1st.
 
       </p>
 
@@ -34,13 +34,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2016-08-26'
       title: 'Divergent Paths: Roil Dancer'
-    - date: '2010-01-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2017-07-18'
       title: 'Psionics Augmented: Occult Compilation'
   subType: feat
   summons: false

@@ -1,14 +1,13 @@
 _id: CA6j9uMmdUCVWBrB
 _key: '!items!CA6j9uMmdUCVWBrB'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Advanced_Feral_Path
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Advanced Feral Path
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -36,17 +35,17 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '105'
+    - pages: '105'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '87'
+    - pages: '87'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

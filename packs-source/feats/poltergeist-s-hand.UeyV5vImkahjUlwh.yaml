@@ -1,28 +1,28 @@
 _id: UeyV5vImkahjUlwh
 _key: '!items!UeyV5vImkahjUlwh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Poltergeist's_Hand
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Poltergeist's Hand
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your phantom's reach extends past dimensions.</em></p>
 
-      <p><strong>Prerequisite:</strong> You must be a <a href="/wiki/Phantom"
-      title="Phantom">phantom</a>.
+      <p><strong>Prerequisite:</strong> You must be a <a
+      href="https://metzo.miraheze.org/wiki/Phantom">phantom</a>.
 
       </p>
 
       <p><strong>Benefit:</strong> While you are incorporeal or confined in a
-      spiritualist's consciousness, you can use <em><a href="/wiki/Far_Hand"
-      title="Far Hand">far hand</a></em> as a psi-like ability at will, with a
-      manifester level equal to your Hit Dice.
+      spiritualist's consciousness, you can use
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.chWy4qoWuGcvvG9R]{far
+      hand}</em> as a psi-like ability at will, with a manifester level equal to
+      your Hit Dice.
 
       </p>
   disabled: false
@@ -30,13 +30,12 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mind and Soul'
-    - date: '2010-01-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2017-07-18'
       title: 'Psionics Augmented: Occult Compilation'
   subType: feat
   summons: false

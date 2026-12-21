@@ -1,7 +1,7 @@
 _id: XbWsosxfd7p2cFgR
 _key: '!items!XbWsosxfd7p2cFgR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Battlesense
@@ -65,14 +65,13 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Battlesense;level=@cl]
+          - '@Apply[Battlesense;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
-        value: 30 feet (see text)
+        value: '30'
       save:
         description: None
       sort: 0
@@ -130,17 +129,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: 150–151
+    - pages: 150–151
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

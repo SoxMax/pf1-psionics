@@ -1,7 +1,7 @@
 _id: lk5k4I9hxCUckf8s
 _key: '!items!lk5k4I9hxCUckf8s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Distract
@@ -24,35 +24,16 @@ system:
           type: action
       ammo:
         type: none
-      conditionals:
-        8jtlTjv0Q2lj5YDq:
-          _id: 8jtlTjv0Q2lj5YDq
-          modifiers:
-            CvvL0zenIpncnS0j:
-              _id: CvvL0zenIpncnS0j
-              formula: 2 * @augments.identify
-              target: charges
-          name: Identify
       duration:
         concentration: true
         dismiss: true
         units: minute
         value: '@cl'
-      flags:
-        pf1-psionics:
-          augments:
-            8jtlTjv0Q2lj5YDq:
-              cost: 2
-              effectNotes: []
-              footerNotes: []
-              maxUses: null
-              requiresFocus: false
       img: icons/magic/control/hypnosis-mesmerism-eye.webp
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Distract;level=@cl]
+          - '@Apply[Distract;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -99,17 +80,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '98'
+    - pages: '98'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2012-07-23'
-      pages: '157'
+    - pages: '157'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

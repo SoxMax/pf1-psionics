@@ -1,12 +1,12 @@
 _id: kF1PdIz8tns3Neiv
 _key: '!items!kF1PdIz8tns3Neiv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
-name: Eternal Tattoo (Ex)
+name: Eternal Tattoo
 system:
-  abilityType: na
+  abilityType: ex
   acquired: false
   associations:
     classes:
@@ -23,12 +23,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 37–40
+    - pages: 37–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: eternalTattoo
   tags:
     - Insights
 type: feat

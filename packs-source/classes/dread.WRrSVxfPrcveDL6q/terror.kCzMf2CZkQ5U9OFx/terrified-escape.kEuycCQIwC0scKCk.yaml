@@ -1,7 +1,7 @@
 _id: kEuycCQIwC0scKCk
 _key: '!items!kEuycCQIwC0scKCk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Terrified Escape
@@ -13,22 +13,23 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Terrified Escape:</b> The dread's attack causes the target to flee
-      from the dread on its next turn unless it makes a successful Will save (DC
-      10 + 1/2 the dread's class level + the dread's Charisma modifier). This is
-      a mind-affecting fear effect.</p>
+      <p>The dread's attack causes the target to flee from the dread on its next
+      turn unless it makes a successful Will save (DC 10 + 1/2 the dread's class
+      level + the dread's Charisma modifier). This is a mind-affecting fear
+      effect.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: terrifiedEscape
   tags:
     - Terror
 type: feat

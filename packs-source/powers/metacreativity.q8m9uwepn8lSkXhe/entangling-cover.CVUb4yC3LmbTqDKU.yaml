@@ -1,7 +1,7 @@
 _id: CVUb4yC3LmbTqDKU
 _key: '!items!CVUb4yC3LmbTqDKU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Entangling_Cover
@@ -27,7 +27,7 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: spec
         value: special; see text
       save:
         description: Reflex negates
@@ -60,17 +60,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '198'
+    - pages: '198'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: gIiiwwPb6fMecoIK
 _key: '!items!gIiiwwPb6fMecoIK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Splash
@@ -241,7 +241,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: true
@@ -261,17 +261,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 23–24
+    - pages: 23–24
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '197'
+    - pages: '197'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

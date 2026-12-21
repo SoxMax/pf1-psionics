@@ -1,20 +1,13 @@
 _id: Ha0tSxV2cW7xQa4Y
 _key: '!items!Ha0tSxV2cW7xQa4Y'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/lightning/barrier-shield-crackling-orb-pink.webp
 name: Energy Retort
 system:
   active: false
   changes: {}
-  contextNotes:
-    u4scjowR:
-      target: misc
-      text: >-
-        Energy Retort active: first successful hit each round triggers an
-        ectoburst dealing 4d6 energy damage to attacker (Reflex or Fort half).
-        Duration: [[@item.level + @item.dFlags.augmentBonus]] minute(s)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.6Kjo6jYjXS5NYMUI]{Energy

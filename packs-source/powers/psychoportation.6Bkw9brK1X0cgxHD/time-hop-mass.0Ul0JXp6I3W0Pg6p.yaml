@@ -1,7 +1,7 @@
 _id: 0Ul0JXp6I3W0Pg6p
 _key: '!items!0Ul0JXp6I3W0Pg6p'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Time_Hop,_Mass
@@ -45,6 +45,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
       sort: 0
       target:
         value: All willing creatures in range
@@ -79,17 +82,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '150'
+    - pages: '150'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '252'
+    - pages: '252'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '58'
+    - pages: '58'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

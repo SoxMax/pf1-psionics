@@ -1,7 +1,7 @@
 _id: H065o1nBzVHXOwR3
 _key: '!items!H065o1nBzVHXOwR3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Inevitable_Strike,_Roshan's
@@ -107,25 +107,25 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '20'
+    - pages: '20'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2010-01-01'
-      pages: '19'
+    - pages: '19'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '168'
+    - pages: '168'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 213–214
+    - pages: 213–214
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '45'
+    - pages: '45'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

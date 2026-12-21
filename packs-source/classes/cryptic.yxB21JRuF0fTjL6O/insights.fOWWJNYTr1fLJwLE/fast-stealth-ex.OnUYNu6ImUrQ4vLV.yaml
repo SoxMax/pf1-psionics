@@ -1,12 +1,12 @@
 _id: OnUYNu6ImUrQ4vLV
 _key: '!items!OnUYNu6ImUrQ4vLV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
-name: Fast Stealth (Ex)
+name: Fast Stealth
 system:
-  abilityType: na
+  abilityType: ex
   acquired: false
   associations:
     classes:
@@ -21,12 +21,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 37–40
+    - pages: 37–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: fastStealth
   tags:
     - Insights
 type: feat

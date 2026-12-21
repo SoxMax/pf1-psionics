@@ -1,7 +1,7 @@
 _id: TyF6WM5hx8lAZP5q
 _key: '!items!TyF6WM5hx8lAZP5q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Correspond
@@ -38,7 +38,7 @@ system:
               cost: 4
               effectNotes: []
               footerNotes:
-                - 'Duration: [[10 * @cl]] minutes (instead of @cl rounds)'
+                - 'Duration: [[10 * @cl]] minutes (instead of [[@cl]] rounds)'
               maxUses: 1
               requiresFocus: false
       name: Use
@@ -46,7 +46,7 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: seeText
         value: See text
       save:
         description: None
@@ -91,17 +91,17 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 90–91
+    - pages: 90–91
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '177'
+    - pages: '177'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

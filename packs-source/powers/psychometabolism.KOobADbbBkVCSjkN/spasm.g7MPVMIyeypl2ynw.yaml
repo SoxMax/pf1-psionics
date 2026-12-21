@@ -1,7 +1,7 @@
 _id: g7MPVMIyeypl2ynw
 _key: '!items!g7MPVMIyeypl2ynw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Spasm
@@ -141,9 +141,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 13–14
+    - pages: 13–14
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,14 +1,13 @@
 _id: snm4y0pHaelGxEoA
 _key: '!items!snm4y0pHaelGxEoA'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Advanced_Mind_Knight_Path
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Advanced Mind Knight Path
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -27,13 +26,13 @@ system:
 
       <p><strong>Benefit: </strong>As long as you have both mind knight path
       powers, you can manifest both mind knight path powers at the same time as
-      a single standard action. Any time you manifest <a
-      href="/wiki/Call_Weaponry" title="Call Weaponry">call weaponry</a>, you
-      may select one other 1st level power you know; you may manifest that power
-      using martial power as if it were a path power, as long as the attack is
-      made using the weapon summoned. In addition, when using the mind knight
-      maneuver, you gain a +1 competence bonus on the attack rolls for every
-      four psychic warrior levels you have.
+      a single standard action. Any time you manifest
+      @UUID[Compendium.pf1-psionics.powers.Item.RPc01WyC5oim4XEX]{call
+      weaponry}, you may select one other 1st level power you know; you may
+      manifest that power using martial power as if it were a path power, as
+      long as the attack is made using the weapon summoned. In addition, when
+      using the mind knight maneuver, you gain a +1 competence bonus on the
+      attack rolls for every four psychic warrior levels you have.
 
       </p>
   disabled: false
@@ -41,17 +40,17 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '110'
+    - pages: '110'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '94'
+    - pages: '94'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

@@ -1,74 +1,34 @@
 _id: qbwAlYVZFVWQYlVL
 _key: '!items!qbwAlYVZFVWQYlVL'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Enervation_Fortitude
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Enervation Fortitude
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You have learned how to better handle psychic
-
       enervation.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Psychic enervation class feature.
-
       </p>
-
       <p><strong>Benefit: </strong>When you suffer psychic enervation, the
-
       penalties are calculated as if your wilder level were
-
       reduced by half (to a minimum of 1).
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You are extremely resilient against psychic enervation.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Enervation Fortitude.
-
-      </p>
-
-      <p><strong>Benefit:</strong> When you suffer psychic enervation, you do
-      not lose any hit points or power points, although you still suffer any
-      additional effects like being stunned or sickened. In addition, you can
-      expend one use of mythic power when you would suffer psychic enervation to
-      negate the psychic enervation and instead gain surging euphoria. 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

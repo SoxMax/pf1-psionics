@@ -1,7 +1,7 @@
 _id: a0hQ1hGKZ1Flokz3
 _key: '!items!a0hQ1hGKZ1Flokz3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Touchsight
@@ -48,8 +48,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Touchsight;level=@cl;dFlags.augmentBonus=@augments.radius]
+          - '@Apply[Touchsight;level=@cl;dFlags.augmentBonus=@augments.radius]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -102,17 +101,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '151'
+    - pages: '151'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '252'
+    - pages: '252'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '58'
+    - pages: '58'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

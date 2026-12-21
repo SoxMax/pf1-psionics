@@ -1,7 +1,7 @@
 _id: LT9qUVGKV5VrYsVr
 _key: '!items!LT9qUVGKV5VrYsVr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Entangling_Strike
@@ -55,7 +55,7 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: melee
         value: Melee
       save:
         description: None
@@ -101,17 +101,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '161'
+    - pages: '161'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '199'
+    - pages: '199'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subdiscipline:
     - creation

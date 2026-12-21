@@ -1,7 +1,7 @@
 _id: owGc026YUCSggSWG
 _key: '!items!owGc026YUCSggSWG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Concealed Nightmare, Improved
@@ -13,23 +13,24 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Concealed Nightmare, Improved:</b> While using the Nightmare Form
-      terror, the dread gains total concealment (50% miss chance). The dread
-      must have the Nightmare Form and Concealed Nightmare terrors to select
-      this option. This terror is used when Nightmare Form is activated and does
-      not take a separate use of terrors to activate.</p>
+      <p>While using the Nightmare Form terror, the dread gains total
+      concealment (50% miss chance). The dread must have the Nightmare Form and
+      Concealed Nightmare terrors to select this option. This terror is used
+      when Nightmare Form is activated and does not take a separate use of
+      terrors to activate.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: concealedNightmareImproved
   tags:
     - Terror
 type: feat

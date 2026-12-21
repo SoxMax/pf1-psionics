@@ -1,77 +1,36 @@
 _id: I0B8I8UpixTuKDzJ
 _key: '!items!I0B8I8UpixTuKDzJ'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Favored_Energy
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Favored Energy
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You prefer a certain energy type over all others.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Ability to manifest any power that
-
       deals fire, cold, electricity, or sonic damage, manifester
-
       level 3rd.
-
       </p>
-
       <p><strong>Benefit: </strong>Choose one type of energy to become your
-
       favored energy: cold, electricity, fire, or sonic. Any time
-
       you manifest a power that deals damage of your favored
-
       energy type, the damage is increased by +1 per die.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>Powers using your favored energy are particularly damaging.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Favored Energy.
-
-      </p>
-
-      <p><strong>Benefit:</strong> When manifesting a power that deals damage of
-      your favored energy type, the power’s damage is increased by an additional
-      50% (round down.) This stacks with the effects of Empower Power to
-      increase the damage by 100%. 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

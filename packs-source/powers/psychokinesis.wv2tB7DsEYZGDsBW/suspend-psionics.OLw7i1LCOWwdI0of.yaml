@@ -1,7 +1,7 @@
 _id: OLw7i1LCOWwdI0of
 _key: '!items!OLw7i1LCOWwdI0of'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Suspend_Psionics
@@ -21,7 +21,8 @@ system:
           type: action
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -72,13 +73,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '83'
+    - pages: '83'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

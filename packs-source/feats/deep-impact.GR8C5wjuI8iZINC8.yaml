@@ -1,40 +1,44 @@
 _id: GR8C5wjuI8iZINC8
 _key: '!items!GR8C5wjuI8iZINC8'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Deep_Impact_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Deep_Impact
 img: icons/sundries/books/book-embossed-blue.webp
 name: Deep Impact
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
-      <p><em>Your weapon finds even the slightest of openings in an enemy's
-      defenses.</em></p>
+      <p><em>You can strike your foe with a melee weapon as if making a touch
+      attack.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Deep_Impact" title="Deep
-      Impact">Deep Impact</a></p>
+      <p><strong>Prerequisites:</strong> Str 13,
+      @UUID[Compendium.pf1-psionics.feats.Item.4YGpMFFcjNQeVzBc]{Psionic
+      Weapon}, base attack bonus +6.</p>
 
-      <p><strong>Benefit:</strong> When you make an attack using Deep Impact,
-      add half your tier (minimum 1) to the attack roll. In addition, you can
-      expend a use of mythic power when using Deep Impact to treat all melee
-      attacks made during your turn as melee touch attacks.
-
-      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your
+      psionic focus as part of a melee attack. You can resolve that attack with
+      a melee weapon as a touch attack. You must decide whether or not to use
+      this feat prior to making an attack. If your attack misses, you still
+      expend your psionic focus. Abilities that do not work on touch attacks
+      similarly do not work with this feat.</p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '97'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '49'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

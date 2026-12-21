@@ -1,0 +1,36 @@
+_id: QnCcu3bVYPcGof83
+_key: '!items!QnCcu3bVYPcGof83'
+_stats:
+  coreVersion: '14.371'
+folder: pBiB2BsHL0SvoKHh
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Discipline Abilities
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p>At 2nd, 8th, 14th, and 20th level, the psion gains special abilities
+      related to his choice of discipline, as detailed below.</p>
+
+      <p>Disciplines:</p><ul><li>@UUID[Compendium.pf1-psionics.classes.Item.4hp3qlBgQeWDidzU]{Conduit
+      (Athanatism)}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.Acf3HyXFvsuEGXe7]{Egoist
+      (Psychometabolism)}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.NFJ7P9CkOZLwk5My]{Generalist}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.4mnAAlcg9xhZWsQx]{Kineticist
+      (Psychokinesis)}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.IM85rowtkf1HOraF]{Nomad
+      (Psychoportation)}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.sjAquihypYf3dURG]{Seer
+      (Clairsentience)}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.luVIhY3IdL2oPEJ5]{Shaper
+      (Metacreativity)}</li><li>@UUID[Compendium.pf1-psionics.classes.Item.BbjcmhZJn9AM9Ol5]{Telepath
+      (Telepathy)}</li></ul>
+  sources:
+    - pages: 20–25
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: 49–53
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: disciplineAbilities
+type: feat

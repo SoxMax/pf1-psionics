@@ -1,7 +1,7 @@
 _id: RyAOsFmIWgp16Byj
 _key: '!items!RyAOsFmIWgp16Byj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Prevenom_Weapon
@@ -30,6 +30,9 @@ system:
               formula: 3 * @augments.duration
               target: charges
           name: Duration
+      duration:
+        units: minute
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -80,17 +83,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '134'
+    - pages: '134'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '231'
+    - pages: '231'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   subdiscipline:
     - creation

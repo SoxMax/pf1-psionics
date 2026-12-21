@@ -1,7 +1,7 @@
 _id: I8QzyazmLBT9M7hc
 _key: '!items!I8QzyazmLBT9M7hc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Regenerative_Aura
@@ -32,7 +32,7 @@ system:
       duration:
         dismiss: true
         units: round
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -49,10 +49,11 @@ system:
         damageBonus: 2
       range:
         units: ft
-        value: 30 ft
+        value: '30'
       save:
         description: Fort negates (harmless)
         harmless: true
+        type: fort
       sort: 0
       target:
         value: 30 ft. radius sphere centered on you
@@ -85,21 +86,21 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '239'
+    - pages: '239'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '54'
+    - pages: '54'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   subdiscipline:
     - healing

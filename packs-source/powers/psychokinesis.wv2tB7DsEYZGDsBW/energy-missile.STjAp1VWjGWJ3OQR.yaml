@@ -1,7 +1,7 @@
 _id: STjAp1VWjGWJ3OQR
 _key: '!items!STjAp1VWjGWJ3OQR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Missile
@@ -58,6 +58,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: floor(@augments.damage / 2)
         description: Fortitude half
@@ -116,6 +119,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: floor(@augments.damage / 2)
         description: Fortitude half
@@ -172,6 +178,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: floor(@augments.damage / 2)
         description: Reflex half
@@ -234,6 +243,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: 2+floor(@augments.damage / 2)
         description: Reflex half
@@ -283,7 +295,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: true
@@ -301,17 +313,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '106'
+    - pages: '106'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '195'
+    - pages: '195'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 39–40
+    - pages: 39–40
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

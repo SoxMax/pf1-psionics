@@ -1,7 +1,7 @@
 _id: H2gR4z7RYfmdlC47
 _key: '!items!H2gR4z7RYfmdlC47'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ablative_Armor
@@ -27,7 +27,7 @@ system:
           modifiers:
             ScK2rQypF52dwqSt:
               _id: ScK2rQypF52dwqSt
-              formula: 1 * @augments.amplify
+              formula: 3 * @augments.amplify
               target: charges
           name: Amplify
       duration:
@@ -38,7 +38,7 @@ system:
         pf1-psionics:
           augments:
             g8oKuQ0BcjlJeHpa:
-              cost: 1
+              cost: 3
               effectNotes: []
               footerNotes: []
               maxUses: null
@@ -52,7 +52,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Ablative Armor;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Ablative
+            Armor;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -98,9 +99,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '60'
+    - pages: '60'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

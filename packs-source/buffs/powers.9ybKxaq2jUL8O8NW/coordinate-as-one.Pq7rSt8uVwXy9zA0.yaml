@@ -1,7 +1,7 @@
 _id: Pq7rSt8uVwXy9zA0
 _key: '!items!Pq7rSt8uVwXy9zA0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/energy-stream-link-blue.webp
 name: Coordinate as One
@@ -15,13 +15,13 @@ system:
       priority: 0
       target: attack
       type: insight
-  contextNotes:
-    7lvLDw15:
-      target: misc
-      text: >-
-        Coordinate as One (offensive): +[[1 + @item.dFlags.augmentBonus]]
-        insight bonus to attack rolls and damage rolls; or (defensive): +[[1 +
-        @item.dFlags.augmentBonus]] insight bonus to AC and saving throws.
+    Cd2eFg3H:
+      _id: Cd2eFg3H
+      formula: 1 + @item.dFlags.augmentBonus
+      operator: add
+      priority: 0
+      target: damage
+      type: insight
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.3hinRZ16d0TLHa4b]{Coordinate

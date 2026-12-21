@@ -1,10 +1,13 @@
 _id: vTLh8SOlu36gq0Ta
 _key: '!items!vTLh8SOlu36gq0Ta'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Aegis
 system:
+  armorProf:
+    - lgt
+    - shl
   bab: high
   classSkills:
     - acrobatics
@@ -21,9 +24,9 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>While the shaper is the master of manipulating ectoplasm and
-      creating any manner of item, the aegis has learned to take ectoplasm and
-      form it into a suit to be worn around his body, granting him a variety of
+      <p>While the shaper is the master of manipulating ectoplasm and creating
+      any manner of item, the aegis has learned to take ectoplasm and form it
+      into a suit to be worn around his body, granting him a variety of
       benefits. </p><p>The aegis can shape his astral suit into several
       different forms and is capable of altering its abilities to suit his
       needs. </p><p><b>Role:</b> An aegis is a front-line combatant. His astral
@@ -45,6 +48,8 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.F5k12vdJx8JeuyXh
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.puin0IPp2Quwfxke
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.4LSkFPPJMo6Tqm51
       - level: 2
         uuid: Compendium.pf1-psionics.classes.Item.okT0iPYixx2DMZpL
       - level: 2
@@ -72,17 +77,18 @@ system:
       value: high
   skillsPerLevel: 4
   sources:
-    - date: '2012-07-23'
-      pages: 27–31
+    - pages: 27–31
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 28–30
+    - pages: 28–30, 348
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: base
   tag: aegis
   wealth: 2d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

@@ -1,7 +1,7 @@
 _id: mOcZChtDI7br3krJ
 _key: '!items!mOcZChtDI7br3krJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Flexible_Trajectory
@@ -84,7 +84,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Flexible Trajectory;level=@cl;dFlags.augmentBonus=@augments.range]
+            @Apply[Flexible
+            Trajectory;level=@cl;dFlags.augmentBonus=@augments.range]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -135,17 +136,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '163'
+    - pages: '163'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '204'
+    - pages: '204'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

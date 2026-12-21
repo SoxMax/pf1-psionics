@@ -1,14 +1,13 @@
 _id: ouBDASVnrkrLsfwS
 _key: '!items!ouBDASVnrkrLsfwS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Fade_from_Memory
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Fade from Memory
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -38,9 +37,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: 17–18
+    - pages: 17–18
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: feat
   summons: false

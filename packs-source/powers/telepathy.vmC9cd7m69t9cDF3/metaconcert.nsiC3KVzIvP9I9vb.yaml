@@ -1,7 +1,7 @@
 _id: nsiC3KVzIvP9I9vb
 _key: '!items!nsiC3KVzIvP9I9vb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Metaconcert
@@ -177,17 +177,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 122–123
+    - pages: 122–123
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 217–219
+    - pages: 217–219
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '46'
+    - pages: '46'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

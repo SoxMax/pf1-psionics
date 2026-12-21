@@ -1,19 +1,20 @@
 _id: pR7mNkQx2sW4tY8v
 _key: '!items!pR7mNkQx2sW4tY8v'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/death/skeleton-skull-soul-blue.webp
 name: Guidance of the Ancestors
 system:
   active: false
-  changes: {}
-  contextNotes:
-    4KYeW9RP:
-      target: misc
-      text: >-
-        +[[2 + @item.dFlags.augmentBonus]] insight bonus on Knowledge skill
-        checks (Guidance of the Ancestors); may make Knowledge checks untrained
+  changes:
+    GotAKnw1:
+      _id: GotAKnw1
+      formula: 2 + @item.dFlags.augmentBonus
+      operator: add
+      priority: 0
+      target: skill.knowledge
+      type: insight
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.2ApfJMnHQlu69OXz]{Guidance of

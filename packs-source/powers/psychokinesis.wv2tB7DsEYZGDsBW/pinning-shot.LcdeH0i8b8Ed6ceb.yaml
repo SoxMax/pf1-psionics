@@ -1,7 +1,7 @@
 _id: LcdeH0i8b8Ed6ceb
 _key: '!items!LcdeH0i8b8Ed6ceb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Pinning_Shot
@@ -103,13 +103,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 13–14
+    - pages: 13–14
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '79'
+    - pages: '79'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

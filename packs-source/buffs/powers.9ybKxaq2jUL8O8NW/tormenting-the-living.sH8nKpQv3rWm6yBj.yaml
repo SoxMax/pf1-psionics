@@ -1,7 +1,7 @@
 _id: sH8nKpQv3rWm6yBj
 _key: '!items!sH8nKpQv3rWm6yBj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Tormenting the Living
@@ -13,11 +13,11 @@ system:
       formula: '-2'
       operator: add
       priority: 0
-      target: refSave
+      target: ref
       type: untyped
   contextNotes:
     sXil8NSg:
-      target: misc
+      target: ac
       text: '-2 penalty to AC against attacks of opportunity (Tormenting the Living)'
   description:
     value: >-

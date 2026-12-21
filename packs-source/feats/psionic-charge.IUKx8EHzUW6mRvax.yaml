@@ -1,14 +1,13 @@
 _id: IUKx8EHzUW6mRvax
 _key: '!items!IUKx8EHzUW6mRvax'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Charge
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Psionic Charge
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -38,45 +37,16 @@ system:
       opponent at the start of your turn.
 
       </p>
-
-      <p><br /></p>
-
-      <p>You have learned to charge a foe regardless of the path to reach him.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Psionic Charge.
-
-      </p>
-
-      <p><strong>Benefit:</strong> When using Psionic Charge, you can make a
-      number of additional 90 degree turns equal to half your tier (minimum 1).
-      For example, at 4th tier, you could make three 90 degree turns during a
-      charge 
-
-      </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

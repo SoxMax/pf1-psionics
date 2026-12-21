@@ -1,22 +1,21 @@
 _id: zcWeSNg1Iphnr2dQ
 _key: '!items!zcWeSNg1Iphnr2dQ'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Pushover
 img: icons/sundries/books/book-embossed-blue.webp
 name: Pushover
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Knocking a target over also causes them to provoke attacks of
       opportunity.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Toppling_Power"
-      title="Toppling Power">Toppling Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Toppling_Power">Toppling Power</a>.
 
       </p>
 
@@ -30,9 +29,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

@@ -1,0 +1,57 @@
+_id: APS639qS7a0wOE0G
+_key: '!items!APS639qS7a0wOE0G'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Dervish Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You are a whirlwind in combat. Your blades strike out faster than
+      the eye can perceive, sending enemies reeling from your twin-bladed
+      attacks.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.ntzTyBYvrtZSHdv2]{force
+      screen}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.I3UWxbrN7d4d4Ayt]{metaphysical
+      weapon}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Bluff, Perform</p>
+
+      <p><strong>Bonus Class Skill: </strong>Bluff</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus on attack rolls made when
+      you wield two weapons. This bonus increases by 1 every four psychic
+      warrior levels thereafter.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, you can expend your
+      psionic focus as part of a full attack when you fight with two weapons to
+      take a 5-foot step between your attacks, even if you have already taken a
+      5-foot step, but not if you have moved normally (such as by using
+      <em>hustle</em>). At 8th level and every five psychic warrior levels
+      thereafter, you gain one additional 5-foot step, but each of these 5-foot
+      steps must be made after an attack in your full attack.</p>
+  sources:
+    - pages: '12'
+      publisher: Dreamscarred Press
+      release: '2012-03-20'
+      title: 'Psionics Expanded: Master the Battle'
+    - pages: 77–78
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '56'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: dervishPath
+  tags:
+    - Warrior Path
+type: feat

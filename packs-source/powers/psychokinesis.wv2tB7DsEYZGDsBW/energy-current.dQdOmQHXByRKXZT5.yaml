@@ -1,7 +1,7 @@
 _id: dQdOmQHXByRKXZT5
 _key: '!items!dQdOmQHXByRKXZT5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Current
@@ -42,6 +42,10 @@ system:
         <p>Manifesting a current of this energy type provides a +2 bonus to the
         save DC and a +2 bonus on manifester level checks for the purpose of
         overcoming power resistance.</p>
+      duration:
+        concentration: true
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -100,6 +104,10 @@ system:
             types:
               - fire
       description: <p>A current of this energy type deals +1 point of damage per die.</p>
+      duration:
+        concentration: true
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -157,6 +165,10 @@ system:
       description: >-
         <p>A current of this energy type deals –1 point of damage per die and
         ignores an object's hardness.</p>
+      duration:
+        concentration: true
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -218,6 +230,10 @@ system:
         <p>A current of this energy type deals +1 point of damage per die. The
         saving throw to reduce damage from a cold current is a Fortitude save
         instead of a Reflex save.</p>
+      duration:
+        concentration: true
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -313,7 +329,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: false
@@ -331,17 +347,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 105–106
+    - pages: 105–106
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '195'
+    - pages: '195'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '39'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

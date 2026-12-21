@@ -1,7 +1,7 @@
 _id: yg63YJjUJWQVbn4l
 _key: '!items!yg63YJjUJWQVbn4l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Physical_Rebirth
@@ -109,9 +109,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: P10Glt6USfn8MZBz
 _key: '!items!P10Glt6USfn8MZBz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Prophetic_Song,_Euterpe's
@@ -100,7 +100,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Prophetic Song, Euterpe's;level=@cl;dFlags.augmentBonus=@augments.stanza4]
+            @Apply[Prophetic Song,
+            Euterpe's;level=@cl;dFlags.augmentBonus=@augments.stanza4]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -154,13 +155,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2015-02-07'
       title: 'Psionics Augmented: Wilders'
-    - date: '2010-01-01'
-      pages: '72'
+    - pages: '72'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

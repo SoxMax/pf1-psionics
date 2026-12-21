@@ -1,7 +1,7 @@
 _id: EziA1yPzR2ihTIAt
 _key: '!items!EziA1yPzR2ihTIAt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/My_Light
@@ -96,17 +96,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '130'
+    - pages: '130'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2012-07-23'
-      pages: '172'
+    - pages: '172'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '226'
+    - pages: '226'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

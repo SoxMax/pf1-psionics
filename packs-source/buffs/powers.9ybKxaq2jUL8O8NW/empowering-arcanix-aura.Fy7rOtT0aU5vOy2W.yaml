@@ -1,33 +1,25 @@
 _id: Fy7rOtT0aU5vOy2W
 _key: '!items!Fy7rOtT0aU5vOy2W'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/silhouette-aura-energy.webp
 name: Empowering Arcanix Aura
 system:
   active: false
-  changes:
-    Gz8sPu:
-      _id: Gz8sPu
-      formula: '2'
-      operator: add
-      priority: 0
-      target: allSavingThrows
-      type: insight
   contextNotes:
     iFdcW96r:
-      target: misc
+      target: allSavingThrows
       text: >-
-        +2 insight bonus on saves against chosen energy type (arcane, divine, or
-        psychic). On successful save, gain 1 temp HP per spell level or +1
-        insight bonus to next d20 per 3 spell levels (Empowering Arcanix Aura)
+        +2 on saves against spells of the chosen kind (arcane, divine, or
+        psychic). On a successful save, siphon the spell's energy (see power)
+        (Empowering Arcanix Aura)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.qcuo1HxyRA3ts2mp]{Empowering
-      Arcanix Aura}</p> <p>+2 insight bonus on saves against chosen spell type
-      (arcane, divine, or psychic). On successful save, siphon energy for temp
-      HP or d20 bonuses.</p>
+      Arcanix Aura}</p> <p>+2 bonus on saves against chosen spell type (arcane,
+      divine, or psychic). On successful save, siphon energy for temp HP or d20
+      bonuses.</p>
   duration:
     end: turnStart
     units: round

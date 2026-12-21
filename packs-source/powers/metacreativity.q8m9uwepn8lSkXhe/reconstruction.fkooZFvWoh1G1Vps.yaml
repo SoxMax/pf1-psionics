@@ -1,7 +1,7 @@
 _id: fkooZFvWoh1G1Vps
 _key: '!items!fkooZFvWoh1G1Vps'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Reconstruction
@@ -90,17 +90,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '141'
+    - pages: '141'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '239'
+    - pages: '239'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '54'
+    - pages: '54'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

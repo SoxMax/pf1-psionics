@@ -1,22 +1,21 @@
 _id: qStzC9W7vRhd7Jye
 _key: '!items!qStzC9W7vRhd7Jye'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Fallback_Daze
 img: icons/sundries/books/book-embossed-blue.webp
 name: Fallback Daze
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>You gain some control over the effects of your dazing
       powers.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Dazing_Power"
-      title="Dazing Power">Dazing Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Dazing_Power">Dazing Power</a>.
 
       </p>
 
@@ -32,9 +31,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '4'
+    - pages: '4'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

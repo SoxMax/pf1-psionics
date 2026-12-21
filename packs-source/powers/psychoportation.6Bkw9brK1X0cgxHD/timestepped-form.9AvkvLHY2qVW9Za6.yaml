@@ -1,7 +1,7 @@
 _id: 9AvkvLHY2qVW9Za6
 _key: '!items!9AvkvLHY2qVW9Za6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Timestepped_Form
@@ -112,9 +112,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

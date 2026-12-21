@@ -1,13 +1,16 @@
 _id: iew9DSL4Z880IDKJ
 _key: '!items!iew9DSL4Z880IDKJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: NqhSFIqyK7JcRfza
 img: systems/pf1/icons/items/armor/half-plate.png
 name: Astral Juggernaut
 system:
   abilityType: na
   acquired: false
+  associations:
+    classes:
+      - Aegis
   description:
     value: >-
       <p>When formed into astral juggernaut, an astral suit resembles masterwork
@@ -17,22 +20,34 @@ system:
       his astral suit and not that from his armor, even if his armor would
       confer better benefits.</p><p>Forming an astral suit into this form takes
       a full-round action.</p><p>The aegis gains the following free
-      customizations: <a
-      href="https://metzo.miraheze.org/wiki/Aegis_Astral_Suit_Customization#Fortification"
-      title="Aegis Astral Suit Customization">fortification</a>, <a
-      href="https://metzo.miraheze.org/wiki/Aegis_Astral_Suit_Customization#Hardy"
-      title="Aegis Astral Suit Customization">hardy</a>.</p><p>At 2nd level, the
-      aegis gains the <a
-      href="https://metzo.miraheze.org/wiki/Aegis_Astral_Suit_Customization#Stalwart"
-      title="Aegis Astral Suit Customization">stalwart</a> customization as a
-      free customization when the astral suit is in astral juggernaut
-      form.</p><p>At 7th level, the astral suit resembles and is treated as
-      masterwork full plate for all mechanical purposes.</p>
+      customizations:
+      @UUID[Compendium.pf1-psionics.classes.Item.ZsyGfgVV7qM0J29l]{fortification},
+      @UUID[Compendium.pf1-psionics.classes.Item.Wqa6l9Cn9rQUBaGP]{hardy}.</p><p>At
+      2nd level, the aegis gains the
+      @UUID[Compendium.pf1-psionics.classes.Item.4QmzuiVL2JTvgRQQ]{stalwart}
+      customization as a free customization when the astral suit is in astral
+      juggernaut form.</p><p>At 7th level, the astral suit resembles and is
+      treated as masterwork full plate for all mechanical purposes.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
+  sources:
+    - pages: 3–4
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: 29–30
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '28'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tags:
+    - Astral Suit
 type: feat

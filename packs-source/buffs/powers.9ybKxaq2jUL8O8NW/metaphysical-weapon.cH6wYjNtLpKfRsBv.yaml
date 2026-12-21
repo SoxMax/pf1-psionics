@@ -1,7 +1,7 @@
 _id: cH6wYjNtLpKfRsBv
 _key: '!items!cH6wYjNtLpKfRsBv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/skills/melee/sword-engraved-glow-purple.webp
 name: Metaphysical Weapon
@@ -14,7 +14,7 @@ system:
         +[[1 + @item.dFlags.augmentBonus]] enhancement bonus on attack rolls
         (Metaphysical Weapon)
     Utxw5b77:
-      target: damage
+      target: attack
       text: >-
         +[[1 + @item.dFlags.augmentBonus]] enhancement bonus on damage rolls
         (Metaphysical Weapon)

@@ -22,6 +22,9 @@ import { createHash } from "node:crypto";
 import { getSkillId, replaceSkillPaths } from "./skill-ids.mjs";
 
 const MODULE_ID = "pf1-psionics";
+
+/** Foundry core version stamped on converted and scraped documents (`_stats.coreVersion`) */
+export const CORE_VERSION = "14.371";
 const POWER_TYPE = `${MODULE_ID}.power`;
 const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
 
@@ -257,6 +260,38 @@ export function convertTarget(target) {
 }
 
 /**
+ * 0.x change targets PF1 v12 renamed (config.mjs `buffTargets`: the saves are `fort`/`ref`/`will`).
+ * `eres.<type>` is handled separately: v12 has no energy resistance change target.
+ */
+const CHANGE_TARGET_RENAMES = { fortSave: "fort", refSave: "ref", willSave: "will" };
+
+/**
+ * 0.x context note targets that are not v12 `contextNoteTargets` keys (config.mjs ~3465), mapped to
+ * the closest one. v12 has no damage-only target, so damage notes go to all attacks.
+ */
+const NOTE_TARGET_RENAMES = {
+  ...CHANGE_TARGET_RENAMES,
+  savingThrow: "allSavingThrows",
+  skill: "skills",
+  damage: "attack",
+};
+
+/** PF1 v12 `pf1.config.effectDurations` keys: the duration units a buff accepts */
+const BUFF_DURATION_UNITS = ["turn", "round", "minute", "hour", "combat"];
+
+/**
+ * @param {string} target
+ * @returns {string}
+ */
+const convertChangeTarget = (target) => CHANGE_TARGET_RENAMES[target] ?? convertTarget(target);
+
+/**
+ * @param {string} target
+ * @returns {string}
+ */
+const convertNoteTarget = (target) => NOTE_TARGET_RENAMES[target] ?? convertTarget(target);
+
+/**
  * Array (or record) of entries -> record keyed by id. Existing valid ids are kept.
  * @param {any} list
  * @param {object} options
@@ -295,7 +330,8 @@ function convertCommonSystem(system, docId, warn) {
   if (system.contextNotes !== undefined) {
     const notes = toRecord(system.contextNotes, { seed: `${docId}.contextNote`, length: 8, storeId: false });
     for (const note of Object.values(notes)) {
-      if (note?.target !== undefined) note.target = convertTarget(note.target);
+      if (note?.target !== undefined) note.target = convertNoteTarget(note.target);
+      if (note?.target === "misc") warn("note-target-misc", "context note target \"misc\" is not a PF1 target; pick a real one");
     }
     system.contextNotes = notes;
   }
@@ -847,6 +883,9 @@ export function convertPower(input, ctx = {}) {
     if (Object.keys(system.uses).length === 0) delete system.uses;
   }
 
+  // PF1 activation key is `full` (abilityActivationTypes), manifestTime uses the same keys
+  if (system.manifestTime?.units === "fullRound") system.manifestTime.units = "full";
+
   if (system.display && "olefactory" in system.display) {
     system.display.olfactory ??= system.display.olefactory;
     delete system.display.olefactory;
@@ -906,10 +945,24 @@ export function convertNativeItem(input, ctx = {}) {
   // Changes: _id kept (models/components/change.mjs, 8-character default)
   if (system.changes !== undefined) {
     const changes = toRecord(system.changes, { seed: `${docId}.change`, length: 8, storeId: true });
-    for (const change of Object.values(changes)) {
-      if (change.target !== undefined) change.target = convertTarget(change.target);
+    for (const [id, change] of Object.entries(changes)) {
+      if (change.target === undefined) continue;
+      // Energy resistance is an item field in v12 (BaseItemModel `eres`), not a change target
+      const eresType = /^eres\.(\w+)$/.exec(change.target)?.[1];
+      if (eresType) {
+        system.eres = Array.isArray(system.eres) ? system.eres : [];
+        system.eres.push({ formula: String(change.formula ?? ""), types: [eresType] });
+        delete changes[id];
+        continue;
+      }
+      change.target = convertChangeTarget(change.target);
     }
     system.changes = changes;
+  }
+
+  const durationUnits = system.duration?.units;
+  if (doc.type === "buff" && durationUnits && !BUFF_DURATION_UNITS.includes(durationUnits)) {
+    warn("buff-duration-units", `duration units "${durationUnits}" are not a buff duration (${BUFF_DURATION_UNITS.join(", ")})`);
   }
 
   // Class associations -> supplements (ClassModel.migrateData marks them _pending otherwise)
@@ -993,6 +1046,7 @@ export function normalizeLearnedAt(system, warn) {
  */
 export function convertClass(original, ctx = {}) {
   const { doc, warnings } = convertNativeItem(original, ctx);
+  if (doc._stats) doc._stats.coreVersion = CORE_VERSION;
   const tag = createTag(doc.name);
   doc.system.tag = tag;
 
@@ -1011,11 +1065,23 @@ export function convertClass(original, ctx = {}) {
 /**
  * Convert any packs-source document: powers and native items are converted, folders and macros
  * are returned unchanged (macros are rewritten by hand), anything else (journals) gets link rewrites.
+ * A document with `_stats` gets `_stats.coreVersion` = CORE_VERSION.
  * @param {any} input
  * @param {ConvertContext} [ctx]
  * @returns {ConvertResult}
  */
 export function convertDocument(input, ctx = {}) {
+  const result = convertDocumentData(input, ctx);
+  if (result.doc?._stats) result.doc._stats.coreVersion = CORE_VERSION;
+  return result;
+}
+
+/**
+ * @param {any} input
+ * @param {ConvertContext} ctx
+ * @returns {ConvertResult}
+ */
+function convertDocumentData(input, ctx) {
   const key = String(input?._key ?? "");
   if (key.startsWith("!folders!") || key.startsWith("!macros!")) return { doc: structuredClone(input), warnings: [] };
   if (input?.type === POWER_TYPE) return convertPower(input, ctx);

@@ -1,7 +1,7 @@
 _id: vzRwcQBBMlnaqf32
 _key: '!items!vzRwcQBBMlnaqf32'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Clairvoyant_Sense,_Dyne's
@@ -28,7 +28,7 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: seeText
         value: See text
       save:
         description: None
@@ -63,6 +63,7 @@ system:
     visual: true
   learnedAt:
     class:
+      empath: 2
       seer: 2
       sightedSeeker: 2
   level: 2
@@ -71,17 +72,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '84'
+    - pages: '84'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '170'
+    - pages: '170'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   subdiscipline:
     - scrying

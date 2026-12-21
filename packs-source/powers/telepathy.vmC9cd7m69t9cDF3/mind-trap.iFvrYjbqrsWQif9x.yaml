@@ -1,7 +1,7 @@
 _id: iFvrYjbqrsWQif9x
 _key: '!items!iFvrYjbqrsWQif9x'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Trap
@@ -99,13 +99,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-05-05'
       title: Lords of the Night
-    - date: '2010-01-01'
-      pages: '78'
+    - pages: '78'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

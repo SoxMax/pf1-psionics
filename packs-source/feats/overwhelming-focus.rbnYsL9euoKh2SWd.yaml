@@ -1,22 +1,21 @@
 _id: rbnYsL9euoKh2SWd
 _key: '!items!rbnYsL9euoKh2SWd'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Overwhelming_Focus
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Overwhelming Focus
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your focused powers are more likely to penetrate power
       resistance.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Focused_Power"
-      title="Focused Power">Focused Power</a>.
+      <p><strong>Prerequisite:</strong><a
+      href="https://metzo.miraheze.org/wiki/Focused_Power">Focused Power</a>.
 
       </p>
 
@@ -30,9 +29,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '5'
+    - pages: '5'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

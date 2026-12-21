@@ -1,12 +1,15 @@
 _id: OtFh9mttHxCFgzTd
 _key: '!items!OtFh9mttHxCFgzTd'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Highlord
 system:
   armorProf:
+    - lgt
+    - med
     - hvy
+    - shl
   bab: med
   classSkills:
     - autohypnosis
@@ -26,7 +29,7 @@ system:
     - useMagicDevice
   description:
     value: >-
-      </p><p>There are those who are meant to serve, and those who are meant to
+      <p>There are those who are meant to serve, and those who are meant to
       rule. A highlord stands proudly as one of the latter, joining minds
       together in a powerful network driven by his will and goals above all
       else. His true power shows itself when fighting alongside his allies, but
@@ -77,14 +80,24 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.Sel6goaCFTxfounU
       - level: 1
         uuid: Compendium.pf1-psionics.classes.Item.RI6v9wkndQDI3RI9
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.b5WbUeVt7C5G1VWD
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.INtdT2F2mj9p5qX7
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.wOTMimDo81wTNoZ3
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.H4sgCd69QGO1zbEB
+      - level: 1
+        uuid: Compendium.pf1-psionics.classes.Item.CyIHd1QMVYijcAPZ
       - level: 2
         uuid: Compendium.pf1-psionics.classes.Item.qCEglnWnqcPbV1N8
+      - level: 2
+        uuid: Compendium.pf1-psionics.classes.Item.Ckk9PJaqwjYZg8In
       - level: 3
         uuid: Compendium.pf1-psionics.classes.Item.M8XGtQHDs24dyNjK
       - level: 3
         uuid: Compendium.pf1-psionics.classes.Item.jutf8lAk4HRRg3SQ
-      - level: 4
-        uuid: Compendium.pf1-psionics.classes.Item.b5WbUeVt7C5G1VWD
       - level: 5
         uuid: Compendium.pf1-psionics.classes.Item.WoxLcauUvrZbJTk9
       - level: 5
@@ -95,8 +108,6 @@ system:
         uuid: Compendium.pf1-psionics.classes.Item.SK61mFpMBDbIMOfz
       - level: 20
         uuid: Compendium.pf1-psionics.classes.Item.aXK08eTE3JfiuYbs
-      - level: 1
-        uuid: Compendium.pf1-psionics.classes.Item.CyIHd1QMVYijcAPZ
   savingThrows:
     fort:
       value: high
@@ -106,13 +117,14 @@ system:
       value: high
   skillsPerLevel: 4
   sources:
-    - date: '2010-01-01'
-      pages: 2–6
+    - pages: 2–6
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   subType: base
   tag: highlord
   wealth: 5d6 * 10
   weaponProf:
     - simple
+    - martial
 type: class

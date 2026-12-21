@@ -1,0 +1,58 @@
+_id: 2G47iHoIHo06cZH9
+_key: '!items!2G47iHoIHo06cZH9'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Hungering Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>Your psionic power is a hungering scar within your psyche,
+      devouring the mental strength of your foes.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.W2kGH5BEEW0iPQD0]{corrosive
+      aura}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.DldRsfge7paGNrI5]{dissipating
+      touch}</em></p>
+
+      <p><strong>Skills: </strong>Intimidate, Knowledge (planes), Perception</p>
+
+      <p><strong>Bonus Class Skill: </strong>Knowledge (planes)</p>
+
+      <p><strong>Trance: </strong>Starting at 3rd level, whenever the psychic
+      warrior is psionically focused, creatures within 10 feet of him take a –2
+      penalty on saving throws against the psychic warrior's abilities. This
+      penalty increases by –1 at 7th level and again at 15th level. In addition,
+      the range of this ability increases to 15 feet at 11th level, and 20 feet
+      at 19th level.</p>
+
+      <p><strong>Maneuver: </strong>Starting at 3rd level, as a swift action
+      made with the a single attack (either unarmed, with a weapon, or with the
+      use of a psionic power), the psychic warrior can expend his psionic focus
+      to add his hunger to a single attack, siphoning energy from his foe to
+      feed the void. If he hits, the target loses 1d6 power points (if they
+      possess any) and 1 point from their phrenic pool (if they possess one),
+      and the psychic warrior gains 1 temporary power point. At 7th level and
+      every four levels thereafter, the lost power points increase by 1d6 and
+      both the lost phrenic pool points and the temporary power points gained
+      increases by 1. The temporary power points gained from this ability last
+      for one minute or until used, and can be spent as normal.</p>
+  sources:
+    - pages: '9'
+      publisher: Dreamscarred Press
+      release: '2017-03-01'
+      title: 'Psionics Augmented: Psychic Warrior'
+    - pages: '9'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: hungeringPath
+  tags:
+    - Warrior Path
+type: feat

@@ -1,7 +1,7 @@
 _id: r37lGXXCF1csQzMO
 _key: '!items!r37lGXXCF1csQzMO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Detect_Teleportation
@@ -93,13 +93,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '95'
+    - pages: '95'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '183'
+    - pages: '183'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

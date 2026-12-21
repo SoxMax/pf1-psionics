@@ -1,7 +1,7 @@
 _id: koMmy8wug8SkgQ04
 _key: '!items!koMmy8wug8SkgQ04'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Ranged Mindlock
@@ -13,24 +13,24 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Ranged Mindlock:</b> The dread can initiate the mindlock terror at a
-      range of 10 ft. per class level instead of as a touch attack as a standard
-      action, but she still requires initial line of sight and line of effect.
-      The target still gets a Will save as normal to resist the mindlock. The
-      dread must be at least 10th level and have the Mindlock terror to select
-      this option.</p>
+      <p>The dread can initiate the mindlock terror at a range of 10 ft. per
+      class level instead of as a touch attack as a standard action, but she
+      still requires initial line of sight and line of effect. The target still
+      gets a Will save as normal to resist the mindlock. The dread must be at
+      least 10th level and have the Mindlock terror to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: rangedMindlock
   tags:
     - Terror
 type: feat

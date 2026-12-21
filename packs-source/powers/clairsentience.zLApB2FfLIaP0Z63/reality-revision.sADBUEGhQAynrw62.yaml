@@ -1,7 +1,7 @@
 _id: sADBUEGhQAynrw62
 _key: '!items!sADBUEGhQAynrw62'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Reality_Revision
@@ -19,10 +19,16 @@ system:
         unchained:
           cost: 2
           type: action
+      duration:
+        units: spec
+        value: See text
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: seeText
+        value: See text
       save:
         description: See text
       sort: 0
@@ -107,17 +113,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 140–141
+    - pages: 140–141
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '238'
+    - pages: '238'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 53–54
+    - pages: 53–54
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

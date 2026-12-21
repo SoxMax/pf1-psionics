@@ -1,10 +1,10 @@
 _id: 439nvuEe1dMZbxTo
 _key: '!items!439nvuEe1dMZbxTo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Trigger_Power
+    sourceUrl: https://metzo.miraheze.org/wiki/Trigger_Power_(power)
 folder: zLApB2FfLIaP0Z63
 img: icons/magic/symbols/rune-sigil-horned-blue.webp
 name: Trigger Power
@@ -21,7 +21,7 @@ system:
           type: minute
       duration:
         dismiss: true
-        units: day
+        units: spec
         value: One day/level (D) or until discharged
       name: Use
       powerAttack:
@@ -84,17 +84,17 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '152'
+    - pages: '152'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '254'
+    - pages: '254'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '58'
+    - pages: '58'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

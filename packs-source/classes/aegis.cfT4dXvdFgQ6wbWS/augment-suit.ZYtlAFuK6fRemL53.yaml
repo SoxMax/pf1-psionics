@@ -1,12 +1,12 @@
 _id: ZYtlAFuK6fRemL53
 _key: '!items!ZYtlAFuK6fRemL53'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: cfT4dXvdFgQ6wbWS
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Augment Suit
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Aegis
@@ -22,14 +22,14 @@ system:
       the previous duration to end. </p> <p> An aegis may end the duration as a
       free action at any time. </p>
   sources:
-    - date: '2012-07-23'
-      pages: 27–31
+    - pages: 27–31
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 28–30
+    - pages: 28–30
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: augment-suit
+  tag: augmentSuit
 type: feat

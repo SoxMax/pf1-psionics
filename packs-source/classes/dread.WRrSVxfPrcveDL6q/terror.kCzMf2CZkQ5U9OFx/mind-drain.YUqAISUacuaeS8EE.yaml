@@ -1,7 +1,7 @@
 _id: YUqAISUacuaeS8EE
 _key: '!items!YUqAISUacuaeS8EE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Mind Drain
@@ -13,27 +13,27 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Mind Drain:</b> The dread's attack drains a number of power points
-      equal to the dread's level unless the target makes a successful Will save
-      (DC 10 + 1/2 the dread's class level + the dread's Charisma modifier).
-      When used against a target with spellcasting, the dread drains away one
-      spell at random equal to 1/2 her dread level or the next lowest level
-      available if none exist for the applicable level. If the target has both
-      spellcasting and power points, the dread chooses which to drain. This is a
-      mind-affecting fear effect. The dread must be at least 6th level to select
-      this option.</p>
+      <p>The dread's attack drains a number of power points equal to the dread's
+      level unless the target makes a successful Will save (DC 10 + 1/2 the
+      dread's class level + the dread's Charisma modifier). When used against a
+      target with spellcasting, the dread drains away one spell at random equal
+      to 1/2 her dread level or the next lowest level available if none exist
+      for the applicable level. If the target has both spellcasting and power
+      points, the dread chooses which to drain. This is a mind-affecting fear
+      effect. The dread must be at least 6th level to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: mindDrain
   tags:
     - Terror
 type: feat

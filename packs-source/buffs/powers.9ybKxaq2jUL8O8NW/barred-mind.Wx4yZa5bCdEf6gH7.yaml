@@ -1,23 +1,16 @@
 _id: Wx4yZa5bCdEf6gH7
 _key: '!items!Wx4yZa5bCdEf6gH7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/symbols/cross-circle-blue.webp
 name: Barred Mind
 system:
   active: false
-  changes:
-    Ef5gHi6J:
-      _id: Ef5gHi6J
-      formula: 8 + @item.dFlags.augmentBonus
-      operator: add
-      priority: 0
-      target: willSave
-      type: resist
+  changes: {}
   contextNotes:
     3P2lVKqW:
-      target: misc
+      target: allSavingThrows
       text: >-
         Barred Mind: protected from divination effects. +[[8 +
         @item.dFlags.augmentBonus]] resistance bonus on saving throws against
@@ -30,8 +23,8 @@ system:
       mind-affecting powers, spells, and effects.</p>
   duration:
     end: turnStart
-    units: day
-    value: '1'
+    units: hour
+    value: '24'
   flags:
     dictionary:
       augmentBonus: '0'

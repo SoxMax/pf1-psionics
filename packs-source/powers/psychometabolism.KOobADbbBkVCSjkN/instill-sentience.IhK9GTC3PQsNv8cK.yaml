@@ -1,7 +1,7 @@
 _id: IhK9GTC3PQsNv8cK
 _key: '!items!IhK9GTC3PQsNv8cK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Instill_Sentience
@@ -142,9 +142,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 11–12
+    - pages: 11–12
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import fs from 'fs';
 import yaml from 'js-yaml';
-import { convertDocument, convertClass, normalizeLearnedAt, stableId } from '../convert/transforms.mjs';
+import { convertDocument, convertClass, normalizeLearnedAt, stableId, CORE_VERSION } from '../convert/transforms.mjs';
 
 const execAsync = promisify(exec);
 
@@ -228,7 +228,7 @@ export function toV12Class(classItem) {
 }
 
 /** PF1 / Foundry version stamped on scraped documents */
-export const CORE_VERSION = '14.371';
+export { CORE_VERSION };
 
 /**
  * Ensure output file path exists and write JSON data
@@ -358,9 +358,10 @@ function findExistingItemFile(item, packsSourceDir) {
  * @param {string} folderName - Display name for the folder
  * @param {string} type - Foundry document type (e.g., 'Item')
  * @param {Set<string>} existingIds - Set of existing IDs to avoid collisions
+ * @param {string | null} [parentFolderId] - Folder id of the parent, for a nested folder
  * @returns {object} - { path: folder directory path, folderId: folder ID }
  */
-function ensureFolderDirectory(baseDir, folderName, type, existingIds) {
+function ensureFolderDirectory(baseDir, folderName, type, existingIds, parentFolderId = null) {
   const slug = sluggify(folderName);
 
   // Check if a folder directory already exists with this name
@@ -406,6 +407,7 @@ function ensureFolderDirectory(baseDir, folderName, type, existingIds) {
     _key: `!folders!${folderId}`,
     _stats: { coreVersion: CORE_VERSION }
   };
+  if (parentFolderId) folderData.folder = parentFolderId;
 
   const yamlContent = yaml.dump(folderData, {
     sortKeys: true,
@@ -430,7 +432,9 @@ function ensureFolderDirectory(baseDir, folderName, type, existingIds) {
  * @param {Array} items - Array of items to write
  * @param {string} rootDir - Root directory path
  * @param {object} options - Optional configuration
- * @param {Function} options.getSubdirectory - Function that returns subdirectory path for an item (e.g., item => item.system.discipline)
+ * @param {(item: object) => string | string[] | undefined} [options.getSubdirectoryName] - Folder name for an
+ *   item (e.g. its discipline), a list of names for nested folders (`['Xeph', 'Alternate']`), or
+ *   nothing to write it at the pack root
  * @returns {object} - Stats object with written, updated, skipped, errors
  */
 export function writeItemsWithDeduplication(packName, items, rootDir, options = {}) {
@@ -474,9 +478,9 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
       let targetDir = basePacksDir;
       let folderId = null;
 
-      if (options.getSubdirectoryName) {
-        const folderName = options.getSubdirectoryName(item);
-        const folderInfo = ensureFolderDirectory(basePacksDir, folderName, 'Item', existingIds);
+      const folderNames = [options.getSubdirectoryName?.(item) ?? []].flat().filter(Boolean);
+      for (const folderName of folderNames) {
+        const folderInfo = ensureFolderDirectory(targetDir, folderName, 'Item', existingIds, folderId);
         targetDir = folderInfo.path;
         folderId = folderInfo.folderId;
       }
@@ -493,9 +497,7 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
         item._id = existingItem._id;
         stats.updated++;
 
-        const displayPath = options.getSubdirectoryName
-          ? `${item.name} (${options.getSubdirectoryName(item)})`
-          : item.name;
+        const displayPath = folderNames.length ? `${item.name} (${folderNames.join('/')})` : item.name;
         console.log(`  📝 Updating: ${displayPath}`);
       } else {
         // Keep an id the scraper chose on purpose (class links and manifester ids derive from it),
@@ -508,9 +510,7 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
         existingIds.add(item._id);
         stats.written++;
 
-        const displayPath = options.getSubdirectoryName
-          ? `${item.name} (${options.getSubdirectoryName(item)})`
-          : item.name;
+        const displayPath = folderNames.length ? `${item.name} (${folderNames.join('/')})` : item.name;
         console.log(`  ✨ Creating: ${displayPath}`);
       }
 
@@ -649,20 +649,21 @@ const PUBLICATIONS_DATA = JSON.parse(fs.readFileSync(PUBLICATIONS_PATH, 'utf8'))
 export const SOURCE_METADATA = (() => {
   const out = {};
   for (const entry of Object.values(PUBLICATIONS_DATA.publications)) {
-    if (entry.date) {
-      out[entry.title] = { date: entry.date, publisher: entry.publisher };
-      for (const alias of entry.aliases ?? []) {
-        out[alias] = { date: entry.date, publisher: entry.publisher };
-      }
-    }
+    const metadata = { title: entry.title, release: entry.date ?? null, publisher: entry.publisher };
+    out[entry.title] = metadata;
+    for (const alias of entry.aliases ?? []) out[alias] = metadata;
   }
   return out;
 })();
 
 /**
- * Parse a single source text into a structured object with metadata
+ * Parse a single source text into a PF1 v12 source entry (models/components/source-model.mjs).
+ * Aliased titles become the canonical one. `release` is the publication date from
+ * dsp-publications.json; it and `pages` are left out when unknown (SourceModel string fields
+ * reject blanks). There is no `date` field: PF1 drops unknown keys on load.
+ *
  * @param {string} sourceText - Source text (e.g., "Ultimate Psionics, pgs. 69–72")
- * @returns {object|null} - Source object with title, pages, publisher, date
+ * @returns {{title: string, pages?: string, publisher: string, release?: string}|null}
  */
 export function parseSourceInfo(sourceText) {
   // Match pattern: "Book Name, pg(s). page-numbers"
@@ -670,20 +671,16 @@ export function parseSourceInfo(sourceText) {
 
   if (!match) return null;
 
-  const title = match[1].trim();
+  const rawTitle = match[1].trim();
   const pages = match[2] || '';
+  const metadata = SOURCE_METADATA[rawTitle];
+  if (!metadata) console.warn(`  ⚠ unknown source "${rawTitle}": add it to tools/data/dsp-publications.json`);
 
-  const metadata = SOURCE_METADATA[title] || {
-    date: '2010-01-01',
-    publisher: 'Dreamscarred Press'
-  };
-
-  return {
-    title: title,
-    pages: pages,
-    publisher: metadata.publisher,
-    date: metadata.date
-  };
+  const source = { title: metadata?.title ?? rawTitle };
+  if (pages) source.pages = pages;
+  source.publisher = metadata?.publisher ?? 'Dreamscarred Press';
+  if (metadata?.release) source.release = metadata.release;
+  return source;
 }
 
 /**
@@ -821,8 +818,20 @@ export function extractDescription(html) {
   // Remove empty paragraphs at start
   descriptionSection = descriptionSection.replace(/^[\s\S]*?<p class="mw-empty-elt"><\/p>/i, '');
 
-  // Clean up and preserve HTML formatting
-  let description = descriptionSection
+  // Decode HTML entities, make wiki links resolvable, and return
+  return rewriteWikiLinks(decodeHTMLEntities(cleanWikiHtml(descriptionSection)));
+}
+
+/**
+ * Clean a fragment of rendered wiki HTML for an item description: semantic tags, wiki chrome
+ * (headings, edit links, spans, divs) removed, block elements on their own lines.
+ * Links are left as they are (see rewriteWikiLinks); entities are not decoded.
+ *
+ * @param {string} html - Rendered wiki HTML fragment
+ * @returns {string}
+ */
+export function cleanWikiHtml(html) {
+  const cleaned = html
     // Normalize paragraph tags
     .replace(/<p[^>]*>/gi, '<p>')
     .replace(/<\/p>/gi, '</p>')
@@ -867,8 +876,9 @@ export function extractDescription(html) {
     .replace(/<\/span>/gi, '')
     .replace(/<div[^>]*>/gi, '')
     .replace(/<\/div>/gi, '')
-    // Remove comments
+    // Remove comments and category links leaked from wikitext
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\[\[Category:[^\]]*\]\]/gi, '')
     // Clean up excessive whitespace between tags
     .replace(/>\s+</g, '><')
     // Clean up empty paragraphs
@@ -879,8 +889,87 @@ export function extractDescription(html) {
     .replace(/<\/ol>/gi, '</ol>\n')
     .replace(/<\/table>/gi, '</table>\n')
     .trim();
-
-  // Decode HTML entities and return
-  return decodeHTMLEntities(description);
+  return cleaned;
 }
 
+
+
+// ---------------------------------------------------------------------------
+// Wiki links
+// ---------------------------------------------------------------------------
+
+const WIKI_BASE = 'https://metzo.miraheze.org/wiki/';
+
+/** Packs whose items wiki links may point at, in lookup order (first name wins) */
+const LINKABLE_PACKS = ['powers', 'feats', 'classes', 'races'];
+
+/** @type {Map<string, string> | null} */
+let wikiLinkIndexCache = null;
+
+/** Lowercase name without a wiki disambiguation suffix: "Duergar (Psionic)" -> "duergar" */
+const linkKey = (name) => name.replace(/\s*\((?:power|feat|psionic|race)\)\s*$/i, '').trim().toLowerCase();
+
+/**
+ * Item name -> compendium UUID over packs-source powers, feats, classes and races, for turning
+ * wiki links into @UUID links. Class features and racial traits are left out: their names repeat
+ * across classes and races.
+ *
+ * @param {string} [rootDir] - Module root
+ * @returns {Map<string, string>}
+ */
+export function loadWikiLinkIndex(rootDir = MODULE_ROOT) {
+  if (wikiLinkIndexCache) return wikiLinkIndexCache;
+  const index = new Map();
+  for (const pack of LINKABLE_PACKS) {
+    const dir = join(rootDir, 'packs-source', pack);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir, { recursive: true })) {
+      if (!String(file).endsWith('.yaml')) continue;
+      const doc = yaml.load(fs.readFileSync(join(dir, String(file)), 'utf8'));
+      if (!doc?.name || !String(doc._key ?? '').startsWith('!items!')) continue;
+      const isFeature = doc.type === 'feat' && ['classFeat', 'racial'].includes(doc.system?.subType);
+      if (isFeature || doc.type === 'pf1-psionics.manifester') continue;
+      const key = linkKey(doc.name);
+      if (!index.has(key)) index.set(key, `Compendium.pf1-psionics.${pack}.Item.${doc._id}`);
+    }
+  }
+  wikiLinkIndexCache = index;
+  return index;
+}
+
+/**
+ * Make the links of scraped wiki HTML work inside Foundry:
+ * - `<a href="/wiki/Page">label</a>` (also with the metzo.miraheze.org host or the private
+ *   mirror host some pages were scraped from) becomes `@UUID[...]{label}` when an item of ours
+ *   has that name, otherwise an absolute metzo.miraheze.org link
+ * - anchors without a usable href (red links, in-page `#` links) become their plain label
+ * - external links are left alone
+ *
+ * @param {string} html
+ * @param {Map<string, string>} [index] - Name -> UUID, from loadWikiLinkIndex
+ * @returns {string}
+ */
+export function rewriteWikiLinks(html, index = loadWikiLinkIndex()) {
+  if (!html) return html;
+  return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (match, attributes, label) => {
+    const href = /\bhref="([^"]*)"/i.exec(attributes)?.[1];
+    const wikiPage = href?.match(/^(?:https?:\/\/(?:metzo\.miraheze\.org|172\.26\.135\.170:30000))?\/wiki\/([^"#?]+)/i)?.[1];
+    if (!wikiPage) {
+      const isExternal = /^https?:\/\//i.test(href ?? '');
+      return isExternal ? match : label;
+    }
+    let pageName = wikiPage;
+    try {
+      pageName = decodeURIComponent(wikiPage);
+    } catch {
+      // keep the encoded name
+    }
+    pageName = pageName.replace(/_/g, ' ');
+    const uuid = index.get(linkKey(pageName));
+    if (uuid) {
+      const text = label.replace(/<[^>]+>/g, '').trim();
+      return `@UUID[${uuid}]{${text}}`;
+    }
+    return `<a href="${WIKI_BASE}${wikiPage}">${label}</a>`;
+  });
+}

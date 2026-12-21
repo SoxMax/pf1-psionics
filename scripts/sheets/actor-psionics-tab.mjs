@@ -1,4 +1,5 @@
 import { MODULE_ID } from "../const.mjs";
+import { maxPowerLevel } from "../models/power-points.mjs";
 
 /**
  * Psionics tab on PF1 character and NPC sheets.
@@ -105,21 +106,6 @@ function dropTargetManifester(sheet) {
 }
 
 /**
- * Highest power level the manifester can know, from its class level and progression. Uses PF1's
- * prepared caster table, as `PowerModel#getMinimumLevels` does (high: 9th at 17, med: 6th at 16,
- * low: 4th at 13), which matches the psionic class tables.
- * @param {any} manifester ManifesterModel
- * @returns {number} -1 when the manifester has no class level
- */
-function maxPowerLevel(manifester) {
-  const tables = pf1.config.casterProgression.spellsPreparedPerDay.prepared;
-  const table = tables[manifester.progression] ?? tables.high;
-  const classLevel = Math.min(manifester.classLevel ?? 0, table.length);
-  if (classLevel < 1) return -1;
-  return table[classLevel - 1].length - 1;
-}
-
-/**
  * Per-level sections for one manifester's powers. Levels the manifester cannot know yet are left
  * out unless they contain powers, which are then marked invalid.
  * @param {any} manifester ManifesterModel
@@ -129,7 +115,8 @@ function maxPowerLevel(manifester) {
 function prepareLevelSections(manifester, powers) {
   const template = pf1.config.sheetSections.psionics.power;
   const minLevel = manifester.talents ? 0 : 1;
-  const maxLevel = maxPowerLevel(manifester);
+  // Psionic class tables, not PF1's spell tables (those start low progression at 4th level).
+  const maxLevel = maxPowerLevel(manifester.progression, Math.min(manifester.classLevel ?? 0, 20));
 
   const sections = [];
   for (let level = 0; level <= 9; level++) {

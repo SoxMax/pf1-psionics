@@ -1,7 +1,7 @@
 _id: rZxuAbmyUhv1lGV4
 _key: '!items!rZxuAbmyUhv1lGV4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Carpet
@@ -97,7 +97,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Ectoplasmic Carpet;level=@cl;dFlags.augmentBonus=@augments.shield]
+            @Apply[Ectoplasmic
+            Carpet;level=@cl;dFlags.augmentBonus=@augments.shield]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -199,13 +200,13 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 9–10
+    - pages: 9–10
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: 69–70
+    - pages: 69–70
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subdiscipline:
     - creation

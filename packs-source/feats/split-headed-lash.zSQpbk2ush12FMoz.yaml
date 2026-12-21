@@ -1,14 +1,13 @@
 _id: zSQpbk2ush12FMoz
 _key: '!items!zSQpbk2ush12FMoz'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Split-Headed_Lash
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Split-Headed Lash
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -40,13 +39,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-01-01'
-      pages: '41'
+    - pages: '41'
       publisher: Dreamscarred Press
+      release: '2013-10-14'
       title: Psionics Augmented
-    - date: '2013-12-24'
-      pages: '117'
+    - pages: '117'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

@@ -1,7 +1,7 @@
 _id: UWwih4a9wRemGvLZ
 _key: '!items!UWwih4a9wRemGvLZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Induce_Nightmare
@@ -176,21 +176,21 @@ system:
     value: 10
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 29–30
+    - pages: 29–30
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 167–168
+    - pages: 167–168
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '213'
+    - pages: '213'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '45'
+    - pages: '45'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

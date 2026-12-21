@@ -1,7 +1,7 @@
 _id: ZFoZcy5EKOPtbN28
 _key: '!items!ZFoZcy5EKOPtbN28'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Read_Thoughts
@@ -31,8 +31,8 @@ system:
       duration:
         concentration: true
         dismiss: true
-        units: conc
-        value: up to 1 min./level (D)
+        units: minute
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -107,17 +107,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '140'
+    - pages: '140'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '238'
+    - pages: '238'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

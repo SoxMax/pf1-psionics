@@ -1,7 +1,7 @@
 _id: x5VPtEcp5pNKWZOw
 _key: '!items!x5VPtEcp5pNKWZOw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Form_of_Doom,_Zikopathik's
@@ -46,7 +46,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Form of Doom, Zikopathik's;level=@cl;dFlags.augmentBonus=@augments.duration]
+            @Apply[Form of Doom,
+            Zikopathik's;level=@cl;dFlags.augmentBonus=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -129,17 +130,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 114–115
+    - pages: 114–115
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 205–206
+    - pages: 205–206
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '43'
+    - pages: '43'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

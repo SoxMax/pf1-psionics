@@ -1,12 +1,12 @@
 _id: GEuNwnJ57w0J96QF
 _key: '!items!GEuNwnJ57w0J96QF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
-name: Reforming Pattern (Su)
+name: Reforming Pattern
 system:
-  abilityType: na
+  abilityType: su
   acquired: false
   associations:
     classes:
@@ -29,12 +29,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 37–40
+    - pages: 37–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: reformingPattern
   tags:
     - Insights
 type: feat

@@ -1,20 +1,33 @@
 _id: DvDdgD8HReOFGC8s
 _key: '!items!DvDdgD8HReOFGC8s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Shield Wall, Krakatal's
 system:
   active: false
+  armorProf:
+    - twr
+  changes:
+    ShWlAcp1:
+      _id: ShWlAcp1
+      formula: '@item.dFlags.acp'
+      operator: add
+      priority: 0
+      target: acpS
+      type: untyped
   contextNotes:
-    YPMmEaaV:
-      target: misc
+    ShWlAc01:
+      target: ac
       text: >-
-        Proficient with tower shields. If already proficient: tower shield AC +1
-        + [[@item.dFlags.augmentBonus]] (augment). Tower shield attack penalty
-        reduced by [[@item.dFlags.attackPenalty]]. Tower shield ACP reduced by
-        [[@item.dFlags.acp]].
+        Tower shield AC bonus +[[@item.dFlags.augmentBonus]], +1 more if you
+        were already proficient with tower shields (Shield Wall, Krakatal's)
+    YPMmEaaV:
+      target: attack
+      text: >-
+        Tower shield attack penalty reduced by [[@item.dFlags.attackPenalty]]
+        (Shield Wall, Krakatal's)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.DvDdgD8HReOFGC8s]{Shield

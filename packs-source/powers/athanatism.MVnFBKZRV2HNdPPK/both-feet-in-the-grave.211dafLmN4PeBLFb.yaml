@@ -1,7 +1,7 @@
 _id: 211dafLmN4PeBLFb
 _key: '!items!211dafLmN4PeBLFb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Both_Feet_in_the_Grave
@@ -25,6 +25,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft. / 2 levels)
       save:
         description: Will negates; see text
         harmless: false
@@ -90,9 +93,9 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 24–25
+    - pages: 24–25
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

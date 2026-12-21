@@ -2,7 +2,8 @@
  * Psionic Classes Web Scraper
  *
  * This script scrapes psionic class and class ability data from metzo.miraheze.org
- * and outputs YAML files directly to packs-source/classes/ and packs-source/class-abilities/.
+ * and outputs YAML files to packs-source/classes/ (classes at the root, class features in a
+ * folder per class, manifester items in the Manifesters folder).
  *
  * Usage:
  *   node classes-scraper.mjs                    # Scrape all classes
@@ -16,7 +17,7 @@
  *   - Extracts class features from class table "Special" column
  *   - Handles progressive abilities (single item, multiple level associations)
  *   - Creates class ability items as feats with subType: classFeat
- *   - Links abilities to classes via classAssociations with stable UUIDs
+ *   - Links abilities (and the manifester item) from the class via links.supplements
  *
  * After scraping, run `npm run packs:compile` to build the LevelDB compendium.
  */
@@ -33,6 +34,9 @@ import {
   writeYAMLPack,
   writeItemsWithDeduplication,
   parseSourceInfo,
+  rewriteWikiLinks,
+  cleanWikiHtml,
+  decodeHTMLEntities,
   toV12,
   toV12Class,
   CORE_VERSION,
@@ -286,34 +290,23 @@ function matchFeaturesToLevels(html, classFeatures) {
  * @returns {string} - Class description HTML
  */
 function extractClassDescription(html) {
-  // Find content between infobox and "Class Features" heading
-  const startRegex = /<\/aside>[\s\S]*?<p[^>]*>/;
-  const endRegex = /<div[^>]*class="mw-heading[^>]*><h2[^>]*>Class Features<\/h2>/i;
+  // Content between the infobox and the "Class Features" heading, without the table of contents
+  const start = html.indexOf('</aside>');
+  const end = html.search(/<div[^>]*class="mw-heading[^>]*><h2[^>]*>Class Features<\/h2>/i);
+  if (start === -1 || end === -1 || end < start) return '';
 
-  const startMatch = html.match(startRegex);
-  const endMatch = html.match(endRegex);
+  let description = html.substring(start + '</aside>'.length, end);
+  const toc = description.search(/<div id="toc"/);
+  if (toc !== -1) description = description.substring(0, toc);
 
-  if (!startMatch || !endMatch) return '';
-
-  const startPos = startMatch.index + startMatch[0].length - 3; // Keep the <p>
-  const endPos = endMatch.index;
-
-  let description = html.substring(startPos, endPos);
-
-  // Clean up the description
-  description = description
+  description = decodeHTMLEntities(cleanWikiHtml(description))
     .replace(/<p class="mw-empty-elt"><\/p>/g, '')
-    .replace(/\n/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/'/g, "'")
     .replace(/×/g, 'x')
+    // A fragment that starts inside a paragraph leaves a closing tag first
+    .replace(/^(?:\s*<\/p>)+/, '')
     .trim();
 
-  // Remove trailing incomplete tags at start
-  description = description.replace(/^[^<]*?>/, '');
-
-  return description;
+  return rewriteWikiLinks(description);
 }
 
 /**
@@ -512,37 +505,96 @@ function extractSources(html) {
   return sources;
 }
 
+/** "club, dagger, and heavy crossbow" -> ["Club", "Dagger", "Heavy Crossbow"] */
+function weaponNames(list) {
+  return list
+    .split(/,\s*(?:and\s+)?|\s+and\s+/)
+    .map(name => name.replace(/^(?:the|a|an)\s+/, '').trim())
+    .filter(Boolean)
+    .map(name => name.replace(/\b\w/g, letter => letter.toUpperCase()));
+}
+
 /**
- * Extract weapon and armor proficiencies from page text
- * @param {string} html - Class page HTML
- * @returns {object} - {weapons: string[], armor: string[]}
+ * Weapon and armor proficiencies from the class text ("Weapon and Armor Proficiency: ...").
+ * PF1 keys (config.mjs weaponProficiencies / armorProficiencies) where one fits; anything else,
+ * such as named weapons or bucklers, as custom text, which PF1 keeps alongside the keys.
+ * @param {string} html - Class page HTML (or the proficiency paragraph)
+ * @returns {{weapons: string[], armor: string[]}}
  */
 function extractProficiencies(html) {
-  const profRegex = /<b>Weapon and Armor Proficiencies:<\/b>\s*([^<]+(?:<[^>]+>[^<]+<\/[^>]+>)*[^<]*)/i;
-  const match = html.match(profRegex);
-
-  if (!match) return { weapons: ['simple'], armor: [] };
-
+  const match = pageText(html).match(/Weapon and Armor Proficienc(?:y|ies):\s*([^\n]*)/i);
+  if (!match) return { weapons: [], armor: [] };
   const text = match[1].toLowerCase();
 
   const weapons = [];
+  if (/\ball simple\b/.test(text)) weapons.push('simple');
+  if (/\ball (?:simple and )?martial weapons\b/.test(text)) weapons.push('martial');
+  if (/light, projectile,? and thrown martial weapons/.test(text)) weapons.push('Light, Projectile and Thrown Martial Weapons');
+  if (/\bone martial weapon\b/.test(text)) weapons.push('1 martial weapon');
+  if (/\bmind blade\b/.test(text)) weapons.push('Mind Blade');
+  // Named weapons: "proficient with the club, dagger, ..." / "all simple, plus the rapier and shortbow"
+  const named = text.match(/(?:proficient with the|plus the) ([^.]+?)\./);
+  if (named) weapons.push(...weaponNames(named[1]));
+
   const armor = [];
+  const noArmor = /not proficient with any (?:type of )?armor/.test(text);
+  if (!noArmor) {
+    const allArmor = /all types of armor|heavy armor|light, medium,? and heavy/.test(text);
+    if (allArmor) armor.push('lgt', 'med', 'hvy');
+    else if (/light and medium armor/.test(text)) armor.push('lgt', 'med');
+    else if (/light armor/.test(text)) armor.push('lgt');
+  }
+  const noShields = /not (?:proficient )?with (?:any )?shields?|armor or shield/.test(text);
+  if (/\bshields\b/.test(text) && !noShields) armor.push('shl');
+  if (/tower shields/.test(text) && !/(?:except|but not|not with) tower shields/.test(text)) armor.push('twr');
+  if (/\bbucklers?\b/.test(text)) armor.push('Buckler');
 
-  // Parse weapons
-  if (text.includes('all simple')) weapons.push('simple');
-  if (text.includes('all martial')) weapons.push('martial');
-  if (text.includes('all exotic')) weapons.push('exotic');
+  return { weapons, armor };
+}
 
-  // Parse armor
-  if (text.includes('light armor')) armor.push('lgt');
-  if (text.includes('medium armor')) armor.push('med');
-  if (text.includes('heavy armor')) armor.push('hvy');
-  if (text.includes('all armor')) armor.push('lgt', 'med', 'hvy');
+/**
+ * Manifesting data of a class page, or null when the class has no power points (Soulknife).
+ * - progression from the power points per day at 20th level in the class table: 343 (9th level
+ *   powers) high, 128 medium, 70 low
+ * - ability from "an Intelligence score of at least 10 + the power's level", else from "bonus
+ *   power points ... high Wisdom score"
+ * - talents when the class has a Talents feature or "gains N talents from the ... list"
+ * @param {string} html - Class page HTML
+ * @param {string[]} featureNames - Class feature names
+ * @returns {{ability: string, progression: string, cantrips: boolean} | null}
+ */
+function parseManifesting(html, featureNames) {
+  const pointsAt20 = classTablePowerPoints(html);
+  if (!pointsAt20) return null;
+  const progression = pointsAt20 >= 300 ? 'high' : pointsAt20 >= 100 ? 'med' : 'low';
 
-  return {
-    weapons: weapons.length > 0 ? weapons : ['simple'],
-    armor: armor
-  };
+  const text = pageText(html);
+  const abilityName = text.match(/(Intelligence|Wisdom|Charisma) score of at least 10 \+ the power/)?.[1]
+    ?? text.match(/high (Intelligence|Wisdom|Charisma) score/)?.[1];
+  const ability = { Intelligence: 'int', Wisdom: 'wis', Charisma: 'cha' }[abilityName] ?? 'int';
+  if (!abilityName) console.warn('  ⚠ manifesting ability not found in the class text; using int');
+
+  const hasTalentsFeature = featureNames.some(name => /^talents?$/i.test(name));
+  const gainsTalents = /gains? (?:\d+|one|two|three|four) talents? from the/i.test(text);
+  return { ability, progression, cantrips: hasTalentsFeature || gainsTalents };
+}
+
+/**
+ * Power points per day at the last row of the class table, or 0 when the table has no
+ * "Power Points" column.
+ * @param {string} html - Class page HTML
+ * @returns {number}
+ */
+function classTablePowerPoints(html) {
+  const section = html.match(/<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i)?.[1] ?? '';
+  const table = section.match(/<table[^>]*>[\s\S]*?<\/table>/i)?.[0];
+  if (!table) return 0;
+  const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map(row => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(cell => cell[1].replace(/<[^>]+>/g, '').trim()));
+  const header = rows.find(cells => cells.some(cell => /Power\s*Points/i.test(cell)));
+  if (!header) return 0;
+  const column = header.findIndex(cell => /Power\s*Points/i.test(cell));
+  return parseInt(rows.at(-1)?.[column]) || 0;
 }
 
 /**
@@ -564,11 +616,12 @@ function extractClassFeatures(html) {
   const section = sectionMatch[1];
 
   // Find all feature headings: <b>Feature Name (Ex):</b> or <b>Feature Name:</b>
-  const featureRegex = /<b>([^<]+?)(?:\s*\([^)]*\))?:<\/b>/g;
+  const featureRegex = /<b>([^<]+?)(?:\s*\(([^)]*)\))?:<\/b>/g;
   let match;
 
   while ((match = featureRegex.exec(section)) !== null) {
     const featureName = match[1].trim();
+    const typeTag = (match[2] ?? '').toLowerCase();
     const startPos = match.index + match[0].length;
 
     // Find the end - next feature heading or end of section
@@ -582,11 +635,31 @@ function extractClassFeatures(html) {
     // Store the feature with its full description
     features.set(featureName.toLowerCase(), {
       name: featureName,
-      description: `<p>${content}</p>`
+      abilityType: ['ex', 'su', 'sp'].includes(typeTag) ? typeTag : null,
+      description: cleanFeatureHtml(content)
     });
   }
 
   return features;
+}
+
+/**
+ * Description HTML of a class feature: the text between its bold heading and the next one.
+ * The cut leaves a dangling `<p>` / `</p>` and section headings behind; wiki links are made
+ * absolute or @UUID links.
+ * @param {string} content - HTML between two feature headings
+ * @returns {string}
+ */
+function cleanFeatureHtml(content) {
+  const html = `<p>${content}</p>`
+    .replace(/<div[^>]*class="[^"]*mw-heading[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '')
+    .replace(/<\/?div[^>]*>/gi, '')
+    .replace(/<p[^>]*>/gi, '<p>')
+    .replace(/<p>\s*<\/p>/gi, '')
+    .replace(/<p>\s*<p>/gi, '<p>')
+    .replace(/<\/p>\s*<\/p>/gi, '</p>')
+    .trim();
+  return rewriteWikiLinks(html);
 }
 
 /**
@@ -610,9 +683,10 @@ function detectAbilityType(description) {
  * @param {string} className - Class name
  * @param {string} description - Feature description HTML
  * @param {Array} sources - Source information array
+ * @param {string | null} abilityType - "ex", "su" or "sp" from the feature heading, if it had one
  * @returns {object} - Class ability item
  */
-function buildClassAbility(name, level, className, description, sources = []) {
+function buildClassAbility(name, level, className, description, sources = [], abilityType = null) {
   // Generate stable UUID based on class and feature name
   const id = generateDeterministicId(`${className}-${name}`);
 
@@ -626,7 +700,7 @@ function buildClassAbility(name, level, className, description, sources = []) {
     name: name,
     type: 'feat',
     system: {
-      abilityType: detectAbilityType(description),
+      abilityType: abilityType ?? detectAbilityType(description),
       associations: {
         classes: [className]
       },
@@ -695,19 +769,15 @@ function buildClassItem(classData, abilities, featureLevels) {
     skillsPerLevel: parseInt(classData.skillsPerLevel) || 2,
     sources: classData.sources || [],
     subType: 'base',
-    tag: sluggify(classData.name),
+    tag: createTag(classData.name),
     wealth: classData.wealth || '2d6 * 10',
-    weaponProf: classData.weaponProf || ['simple']
+    weaponProf: classData.weaponProf || []
   };
+  if (system.armorProf.length === 0) delete system.armorProf;
+  if (system.weaponProf.length === 0) delete system.weaponProf;
 
-  // Add manifesting section for psionic classes
-  if (classData.isPsionic) {
-    system.manifesting = {
-      ability: 'wis', // Default, could be parsed from page
-      cantrips: true,
-      progression: 'high' // Default, could be parsed from class table
-    };
-  }
+  // Manifesting data becomes the class's manifester item (toV12Class)
+  if (classData.manifesting) system.manifesting = classData.manifesting;
 
   return {
     _id: id,
@@ -838,12 +908,12 @@ function buildClassFromHtml(html, className, rootDir = null) {
     classSkills: classSkills,
     armorProf: proficiencies.armor,
     weaponProf: proficiencies.weapons,
-    isPsionic: true, // All classes from this scraper are psionic
     sources: sources
   };
 
   // Extract all class features from descriptions (primary source of truth)
   const classFeatures = extractClassFeatures(html);
+  classData.manifesting = parseManifesting(html, [...classFeatures.values()].map(feature => feature.name));
 
   // Match table entries to features and determine levels
   const featureLevels = matchFeaturesToLevels(html, classFeatures);
@@ -861,7 +931,7 @@ function buildClassFromHtml(html, className, rootDir = null) {
       ? featureData.description
       : `<p>${featureName}</p>`; // Fallback if feature only in table
 
-    const ability = buildClassAbility(featureName, levels[0], className, description, sources);
+    const ability = buildClassAbility(featureName, levels[0], className, description, sources, featureData?.abilityType ?? null);
 
     // If this ability already exists, use its existing ID
     if (existingAbilityIds.has(featureName)) {
@@ -880,9 +950,6 @@ function buildClassFromHtml(html, className, rootDir = null) {
   }
 
   const { classItem, manifester } = toV12Class(legacyClass);
-  if (manifester) {
-    console.warn(`  ⚠ ${className}: manifester ability/progression are defaults (${manifester.system.ability}/${manifester.system.progression}); check them against the class page`);
-  }
   return { classItem, abilities: abilities.map(toV12), manifester };
 }
 
@@ -1218,4 +1285,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
 }
 
-export { buildClassFromHtml, parseClassStats, extractClassSkills, mapSkillsToCodes };
+export { buildClassFromHtml, parseClassStats, extractClassSkills, mapSkillsToCodes, extractProficiencies, parseManifesting };

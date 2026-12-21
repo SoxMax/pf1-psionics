@@ -1,7 +1,7 @@
 _id: qwEXe6TMDLanNDd0
 _key: '!items!qwEXe6TMDLanNDd0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Sound
@@ -21,8 +21,8 @@ system:
           type: action
       duration:
         concentration: true
-        units: conc
-        value: up to 1 min./level; see text
+        units: spec
+        value: concentration, up to 1 min./level; see text
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -85,17 +85,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '90'
+    - pages: '90'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

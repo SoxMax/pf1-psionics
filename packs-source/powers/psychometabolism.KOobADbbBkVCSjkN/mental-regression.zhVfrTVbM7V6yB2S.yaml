@@ -1,7 +1,7 @@
 _id: zhVfrTVbM7V6yB2S
 _key: '!items!zhVfrTVbM7V6yB2S'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Regression_(power)
@@ -131,9 +131,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '12'
+    - pages: '12'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: 9iSGPjGmmDs8P9jz
 _key: '!items!9iSGPjGmmDs8P9jz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Clutching_the_Shroud
@@ -47,8 +47,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Clutching the Shroud;level=@cl]
+          - '@Apply[Clutching the Shroud;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -96,9 +95,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 25–26
+    - pages: 25–26
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

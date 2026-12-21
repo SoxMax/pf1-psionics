@@ -1,7 +1,7 @@
 _id: l2FdlmUV5RbZM64L
 _key: '!items!l2FdlmUV5RbZM64L'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Know_Direction_and_Location
@@ -39,7 +39,7 @@ system:
               cost: -1
               effectNotes: []
               footerNotes: []
-              maxUses: null
+              maxUses: 1
               requiresFocus: true
       img: icons/magic/perception/orb-crystal-ball-scrying.webp
       name: Use
@@ -98,17 +98,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '120'
+    - pages: '120'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 214–215
+    - pages: 214–215
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '45'
+    - pages: '45'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

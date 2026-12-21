@@ -1,7 +1,7 @@
 _id: DgwdRjbcwSwiUvRH
 _key: '!items!DgwdRjbcwSwiUvRH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/sonic/projectile-sound-rings-wave.webp
 name: Prophetic Song, Euterpe's
@@ -18,17 +18,17 @@ system:
         +[[1 + @item.dFlags.augmentBonus]] insight bonus on attack rolls
         (Prophetic Song, Euterpe's)
     ewd5nfp5:
-      target: skill
+      target: skills
       text: >-
         +[[1 + @item.dFlags.augmentBonus]] insight bonus on skill checks (Stanza
         1+ only)
     p7YNPSJo:
-      target: damage
+      target: attack
       text: >-
         +[[1 + @item.dFlags.augmentBonus]] insight bonus on weapon damage rolls
         (Stanza 2+ only)
     qJ86U2z7:
-      target: savingThrow
+      target: allSavingThrows
       text: >-
         +[[1 + @item.dFlags.augmentBonus]] insight bonus on saving throws
         (Stanza 4 only)

@@ -1,12 +1,12 @@
 _id: v8L563Ebxv7OE7dB
 _key: '!items!v8L563Ebxv7OE7dB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
-name: Rebuild Pattern (Ps)
+name: Rebuild Pattern
 system:
-  abilityType: na
+  abilityType: sp
   acquired: false
   associations:
     classes:
@@ -23,12 +23,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 37–40
+    - pages: 37–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: rebuildPattern
   tags:
     - Insights
 type: feat

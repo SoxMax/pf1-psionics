@@ -1,7 +1,7 @@
 _id: BwHoDBXvJEUNj5qW
 _key: '!items!BwHoDBXvJEUNj5qW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Barred_Mind,_Personal
@@ -21,7 +21,7 @@ system:
           type: action
       duration:
         units: day
-        value: One day
+        value: '1'
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -64,17 +64,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '80'
+    - pages: '80'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

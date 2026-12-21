@@ -1,7 +1,7 @@
 _id: 2peyHDXB8pShw3xx
 _key: '!items!2peyHDXB8pShw3xx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Entangling_Debris
@@ -54,14 +54,13 @@ system:
         concentration: true
         dismiss: true
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
             8HZKrbyYT39fwOn6:
               cost: 4
-              effectNotes:
-                - '@Damage'
+              effectNotes: []
               footerNotes: []
               maxUses: 1
               requiresFocus: false
@@ -136,17 +135,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 17–18
+    - pages: 17–18
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 198–199
+    - pages: 198–199
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

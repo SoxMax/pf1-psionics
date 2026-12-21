@@ -1,21 +1,20 @@
 _id: wrx63rMgNKhhtUcu
 _key: '!items!wrx63rMgNKhhtUcu'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extra_Animus
 img: icons/skills/melee/hand-grip-sword-orange.webp
 name: Extra Animus
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>Your reserves of animus are stronger.</em></p>
 
       <p><strong>Prerequisite:</strong> Must possess an <a
-      href="/wiki/Animus_(system)" title="Animus (system)">animus pool</a>.
+      href="https://metzo.miraheze.org/wiki/Animus_(system)">animus pool</a>.
 
       </p>
 
@@ -34,17 +33,17 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '78'
+    - pages: '78'
       publisher: Dreamscarred Press
+      release: '2016-03-16'
       title: Path of War Expanded
-    - date: '2010-01-01'
-      pages: '7'
+    - pages: '7'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Psychic Warriors II'
-    - date: '2010-01-01'
-      pages: '39'
+      release: '2017-03-22'
+      title: 'Psionics Augmented: Psychic Warrior II'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

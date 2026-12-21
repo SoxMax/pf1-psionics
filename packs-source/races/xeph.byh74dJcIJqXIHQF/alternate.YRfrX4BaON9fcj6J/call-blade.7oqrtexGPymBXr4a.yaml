@@ -1,7 +1,7 @@
 _id: 7oqrtexGPymBXr4a
 _key: '!items!7oqrtexGPymBXr4a'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Xeph
@@ -15,15 +15,15 @@ system:
     value: >-
       <p>Xephs are perhaps the race that most commonly chooses the path of the
       soulknife. Some xephs have an innate tie to summoning a weapon from thin
-      air. A xeph with this racial trait gains the ability to use <em><a
-      href="/wiki/Call_weaponry" class="mw-redirect" title="Call weaponry">call
-      weaponry</a></em> as a psi-like ability once per day with a manifester
-      level equal to the xeph’s character level.</p><p><em>This trait replaces
-      one daily use of the Burst trait and can be taken multiple
-      times.</em></p><p> Each time, it replaces one daily use of the Burst trait
-      and increases the daily uses of the <em><a href="/wiki/Call_weaponry"
-      class="mw-redirect" title="Call weaponry">call weaponry</a></em> psi-like
-      ability by one.</li></p>
+      air. A xeph with this racial trait gains the ability to use
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RPc01WyC5oim4XEX]{call
+      weaponry}</em> as a psi-like ability once per day with a manifester level
+      equal to the xeph’s character level.</p><p><em>This trait replaces one
+      daily use of the Burst trait and can be taken multiple times.</em></p><p>
+      Each time, it replaces one daily use of the Burst trait and increases the
+      daily uses of the
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RPc01WyC5oim4XEX]{call
+      weaponry}</em> psi-like ability by one.</p>
   disabled: false
   inherited: false
   showInCombat: false

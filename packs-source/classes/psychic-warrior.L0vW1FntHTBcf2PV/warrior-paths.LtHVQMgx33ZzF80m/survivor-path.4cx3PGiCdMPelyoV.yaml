@@ -1,0 +1,72 @@
+_id: 4cx3PGiCdMPelyoV
+_key: '!items!4cx3PGiCdMPelyoV'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Survivor Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You are capable of surviving in harsh environments and enduring
+      deadly assaults. You recognize the power of the body's ability to overcome
+      even the most deadly of afflictions.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.pm3fangWckge4GRK]{catfall}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.nKWLcQYKEgG30JpA]{vigor}</em></p>
+
+      <p><strong>Skills: </strong>Autohypnosis, Heal, Survival</p>
+
+      <p><strong>Bonus class skill: </strong>Survival</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain DR 2/-. This damage reduction improves by 1 every
+      four psychic warrior levels thereafter. In addition, you suffer no harm
+      from being in a hot or cold environment. You can exist comfortably in
+      conditions between –50 and 140 degrees Fahrenheit without having to make
+      Fortitude saves. Your equipment is likewise protected. This doesn't
+      provide any protection from fire or cold damage, nor does it protect
+      against other environmental hazards such as smoke, lack of air, and so
+      forth.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, you can expend your
+      psionic focus as an immediate action to be treated as having the Stalwart
+      ability until the beginning of your next turn. At 7th level and every four
+      psychic warrior levels beyond, you gain a +1 competence bonus to Will
+      saves when using this maneuver. In addition, at 11th level, when using
+      this maneuver, you are treated as having the Improved Stalwart
+      ability.</p><table><caption>Stalwart</caption><tr><td><strong>Stalwart
+      (Ex):</strong> If the [psychic warrior] is subjected to an attack that
+      normally allows a Fortitude or Will save for a reduced or partial effect,
+      he ignores the effect if he makes a successful saving throw.
+
+      <p><strong>Improved Stalwart (Ex):</strong> If the [psychic warrior] is
+      subjected to an attack that normally allows a Fortitude or Will save for a
+      reduced or partial effect, he can expend his psionic focus as an immediate
+      action to ignore the effect if he makes a successful saving throw and
+      suffers the reduced effect if the saving throw
+      fails.</p></td></tr><tr><td><strong>From:</strong> <a
+      href="https://metzo.miraheze.org/wiki/Aegis_Astral_Suit_Customization">Aegis
+      Astral Suit Customization</a>, Ultimate Psionics</td></tr></table>
+  sources:
+    - pages: 8–9
+      publisher: Dreamscarred Press
+      release: '2011-05-16'
+      title: 'Psionics Expanded: Mind Over Body'
+    - pages: '79'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '57'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: survivorPath
+  tags:
+    - Warrior Path
+type: feat

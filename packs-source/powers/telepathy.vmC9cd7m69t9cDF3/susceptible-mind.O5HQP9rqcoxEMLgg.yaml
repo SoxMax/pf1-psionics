@@ -1,7 +1,7 @@
 _id: O5HQP9rqcoxEMLgg
 _key: '!items!O5HQP9rqcoxEMLgg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Susceptible_Mind
@@ -38,7 +38,7 @@ system:
           name: Additional Target
       duration:
         units: hour
-        value: One hour/level
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -54,7 +54,7 @@ system:
               effectNotes: []
               footerNotes:
                 - Affect one additional creature in range per 2 PP spent
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Use
       powerAttack:
@@ -105,9 +105,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   uses:
     cost: max(0, @sl * 2 - 1)

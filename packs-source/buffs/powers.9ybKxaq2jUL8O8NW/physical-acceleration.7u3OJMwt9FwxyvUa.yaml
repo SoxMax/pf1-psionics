@@ -1,7 +1,7 @@
 _id: 7u3OJMwt9FwxyvUa
 _key: '!items!7u3OJMwt9FwxyvUa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/buff-flight-wings-runes-blue-white.webp
 name: Physical Acceleration
@@ -27,7 +27,7 @@ system:
       formula: '1'
       operator: add
       priority: 0
-      target: refSave
+      target: ref
       type: untyped
     PhAcSp01:
       _id: PhAcSp01
@@ -38,10 +38,10 @@ system:
       type: enh
   contextNotes:
     mPrDIVzF:
-      target: misc
+      target: attack
       text: >-
-        Additional attack at full BAB on full attack. All movement speeds +30 ft
-        (enh, max 2x normal). Does not stack with haste. Negates slow.
+        Additional attack at full BAB on a full attack; does not stack with
+        haste (Physical Acceleration)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.7u3OJMwt9FwxyvUa]{Physical

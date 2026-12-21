@@ -1,7 +1,7 @@
 _id: 0wAeiUCYQ060YEKQ
 _key: '!items!0wAeiUCYQ060YEKQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Haunting Steps
@@ -13,8 +13,7 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Haunting Steps:</b> The dread's attack <a rel="nofollow"
-      class="external text"
+      <p>The dread's attack <a rel="nofollow" class="external text"
       href="https://www.aonprd.com/SpellDisplay.aspx?ItemName=Slow"><i>slow</i></a>s
       the target (as the spell) for 1 round per dread level unless she makes a
       successful Will save (DC 10 + 1/2 the dread's class level + the dread's
@@ -26,12 +25,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: hauntingSteps
   tags:
     - Terror
 type: feat

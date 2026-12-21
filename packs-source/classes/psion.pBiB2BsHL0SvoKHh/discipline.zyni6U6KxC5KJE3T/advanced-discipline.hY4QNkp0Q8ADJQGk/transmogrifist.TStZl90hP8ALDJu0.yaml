@@ -1,0 +1,57 @@
+_id: TStZl90hP8ALDJu0
+_key: '!items!TStZl90hP8ALDJu0'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Transmogrifist
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.Acf3HyXFvsuEGXe7]{Psychometabolism}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the shared effect and infused form abilities of the
+      psychometabolism discipline.</p>
+
+      <p><strong>Empowered Alteration (Su):</strong> Starting at 8th level, you
+      can expend your psionic focus anytime you manifest a power of the
+      psychometabolism discipline that has a range of Personal and a Target of
+      you to have all numeric effects of the power increased by 50%. For
+      example, when manifesting <em>animal affinity</em>, you could expend your
+      psionic focus to gain a +6 enhancement bonus to Strength instead of +4.
+      Powers modified in this fashion cannot also be altered by effects such as
+      Empower Power.</p>
+
+      <p><strong>Infused Body (Su):</strong> At 20th level, anytime you manifest
+      one of the metamorphosis powers, you heal a number of hit points equal to
+      the number of power points spent on the manifestation.</p>
+
+      <p>In addition, your body has become so adept at changing form that you
+      become virtually indestructible. As long as some portion of your body
+      still exists, you will return to life as if affected by <em>resurrection
+      </em>one week after dying, although you gain three permanent negative
+      levels instead of only one.</p>
+  sources:
+    - pages: '8'
+      publisher: Dreamscarred Press
+      release: '2011-05-16'
+      title: 'Psionics Expanded: Mind Over Body'
+    - pages: 75–76
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '273'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: transmogrifist
+  tags:
+    - Advanced Discipline
+    - Psychometabolism
+type: feat

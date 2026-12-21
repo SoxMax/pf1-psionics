@@ -1,14 +1,13 @@
 _id: Zs83ZXkrFjorUCu0
 _key: '!items!Zs83ZXkrFjorUCu0'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Negative_Energy_Affinity
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Negative Energy Affinity
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -23,8 +22,8 @@ system:
       <p><strong>Benefit:</strong> When you select your active energy type, you
       can choose negative energy. When manifesting a power that deals cold,
       fire, electricity, or sonic damage, you instead deal negative energy. Like
-      a <a href="/wiki/Cleric" title="Cleric">cleric</a> using channel energy,
-      negative energy heals undead and harms living creatures.
+      a <a href="https://metzo.miraheze.org/wiki/Cleric">cleric</a> using
+      channel energy, negative energy heals undead and harms living creatures.
 
       </p>
   disabled: false
@@ -32,9 +31,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   subType: feat
   summons: false

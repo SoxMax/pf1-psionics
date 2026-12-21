@@ -1,7 +1,7 @@
 _id: U6xyLld4IHenVLes
 _key: '!items!U6xyLld4IHenVLes'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Localized_Windstorm
@@ -62,8 +62,8 @@ system:
           name: Weight Limit
       duration:
         concentration: true
-        units: conc
-        value: up to 1 round/level
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -216,21 +216,21 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 20–21
+    - pages: 20–21
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: 169–170
+    - pages: 169–170
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 215–216
+    - pages: 215–216
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '46'
+    - pages: '46'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

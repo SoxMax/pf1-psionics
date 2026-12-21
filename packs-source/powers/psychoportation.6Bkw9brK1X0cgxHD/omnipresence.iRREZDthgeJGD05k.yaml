@@ -1,7 +1,7 @@
 _id: iRREZDthgeJGD05k
 _key: '!items!iRREZDthgeJGD05k'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Omnipresence
@@ -134,7 +134,7 @@ system:
     value: >-
       <p>You must be a
       @UUID[Compendium.pf1-psionics.classes.Item.OtFh9mttHxCFgzTd] following the
-      <a href="http://172.26.135.170:30000/wiki/Sovereign_(Tenets_of_Dominance)"
+      <a href="https://metzo.miraheze.org/wiki/Sovereign_(Tenets_of_Dominance)"
       title="Sovereign (Tenets of Dominance)">Sovereign (Tenets of
       Dominance)</a> to manifest this power. You cannot learn this power with
       the @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw] feat or
@@ -190,9 +190,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '9'
+    - pages: '9'
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   uses:
     cost: max(0, @sl * 2 - 1)

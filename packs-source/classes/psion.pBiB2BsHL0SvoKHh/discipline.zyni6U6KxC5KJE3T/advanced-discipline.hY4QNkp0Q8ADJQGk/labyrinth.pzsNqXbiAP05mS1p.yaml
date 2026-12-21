@@ -1,0 +1,43 @@
+_id: pzsNqXbiAP05mS1p
+_key: '!items!pzsNqXbiAP05mS1p'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Labyrinth
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.IM85rowtkf1HOraF]{Psychoportation}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the nomad's step and accelerated activity abilities of
+      the psychoportation discipline.</p>
+
+      <p><strong>Incomprehensible Rhythm (Su):</strong> Starting at 2nd level,
+      when you are psionically focused, your movements do not trigger blindsense
+      or tremorsense, and you increase the saving throw DCs of your psion powers
+      by 2 against foes that have attacked you and missed in the last round.</p>
+
+      <p><strong>Here Before (Su):</strong> Starting at 14th level, you add
+      twice your psion level to all Survival and Knowledge (geography)
+      checks.</p>
+  sources:
+    - pages: '6'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: labyrinth
+  tags:
+    - Advanced Discipline
+    - Psychoportation
+type: feat

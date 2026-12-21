@@ -1,7 +1,7 @@
 _id: iJlUbOTmDl6t3S3r
 _key: '!items!iJlUbOTmDl6t3S3r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Trinket
@@ -21,28 +21,10 @@ system:
           type: action
       ammo:
         type: none
-      conditionals:
-        8jtlTjv0Q2lj5YDq:
-          _id: 8jtlTjv0Q2lj5YDq
-          modifiers:
-            zWlDkuPeIJENWKfA:
-              _id: zWlDkuPeIJENWKfA
-              formula: 2 * @augments.identify
-              target: charges
-          name: Identify
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      flags:
-        pf1-psionics:
-          augments:
-            8jtlTjv0Q2lj5YDq:
-              cost: 2
-              effectNotes: []
-              footerNotes: []
-              maxUses: null
-              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -94,17 +76,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '159'
+    - pages: '159'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 190–191
+    - pages: 190–191
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subdiscipline:
     - creation

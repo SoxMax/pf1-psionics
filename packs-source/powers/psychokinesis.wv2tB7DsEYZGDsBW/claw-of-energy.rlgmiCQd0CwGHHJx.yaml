@@ -1,7 +1,7 @@
 _id: rlgmiCQd0CwGHHJx
 _key: '!items!rlgmiCQd0CwGHHJx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Claw_of_Energy
@@ -41,37 +41,6 @@ system:
       sort: 0
       target:
         value: You
-    UMne7sDyU4HYdWtF:
-      _id: UMne7sDyU4HYdWtF
-      actionType: other
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      ammo:
-        type: none
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - electric
-      duration:
-        units: round
-        value: '@cl'
-      name: Electricity
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: personal
-        value: Personal
-      save:
-        description: None
-      sort: 100000
-      target:
-        value: You
     AvuO9U8IomYGBroh:
       _id: AvuO9U8IomYGBroh
       actionType: other
@@ -103,6 +72,37 @@ system:
       sort: 200000
       target:
         value: You
+    UMne7sDyU4HYdWtF:
+      _id: UMne7sDyU4HYdWtF
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - electric
+      duration:
+        units: round
+        value: '@cl'
+      name: Electricity
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: personal
+        value: Personal
+      save:
+        description: None
+      sort: 100000
+      target:
+        value: You
   description:
     value: >-
       <p>If you have a claw attack (either from an actual natural weapon or from
@@ -130,7 +130,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, or fire
   discipline: psychokinesis
   display:
     auditory: false
@@ -147,17 +147,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 84–85
+    - pages: 84–85
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '171'
+    - pages: '171'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

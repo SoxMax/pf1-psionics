@@ -1,7 +1,7 @@
 _id: NFeBUyoCvynxb1v6
 _key: '!items!NFeBUyoCvynxb1v6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Tactile_Telekinesis
@@ -65,7 +65,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Tactile Telekinesis;level=@cl;dFlags.augmentBonus=@augments.strBonus;dFlags.augmentDamage=@augments.attackDamage]
+            @Apply[Tactile
+            Telekinesis;level=@cl;dFlags.augmentBonus=@augments.strBonus;dFlags.augmentDamage=@augments.attackDamage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -109,13 +110,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

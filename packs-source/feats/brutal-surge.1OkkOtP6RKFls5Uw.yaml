@@ -1,14 +1,13 @@
 _id: 1OkkOtP6RKFls5Uw
 _key: '!items!1OkkOtP6RKFls5Uw'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Brutal_Surge
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Brutal Surge
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -45,11 +44,8 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

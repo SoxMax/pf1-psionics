@@ -1,14 +1,13 @@
 _id: SQlZCR5QxLyA8Hk3
 _key: '!items!SQlZCR5QxLyA8Hk3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Strike_the_Heart_River
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Strike the Heart River
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -22,8 +21,9 @@ system:
       Weapon}, @UUID[Compendium.pf1-psionics.feats.Item.dNb8KdrgA0rqyqvg]{Cortex
       Strike},
       @UUID[Compendium.pf1-psionics.feats.Item.Ev5ad7mRaA5fA5ka]{Superior
-      Psicrystal} (<a href="/wiki/Psicrystal_Weapon" title="Psicrystal
-      Weapon">Psicrystal Weapon</a> variant), sneak attack +3d6.
+      Psicrystal} (<a
+      href="https://metzo.miraheze.org/wiki/Psicrystal_Weapon">Psicrystal
+      Weapon</a> variant), sneak attack +3d6.
 
       </p>
 
@@ -41,9 +41,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '10'
+    - pages: '10'
       publisher: Dreamscarred Press
+      release: '2016-11-29'
       title: 'Psionics Augmented: Psicrystals'
   subType: feat
   summons: false

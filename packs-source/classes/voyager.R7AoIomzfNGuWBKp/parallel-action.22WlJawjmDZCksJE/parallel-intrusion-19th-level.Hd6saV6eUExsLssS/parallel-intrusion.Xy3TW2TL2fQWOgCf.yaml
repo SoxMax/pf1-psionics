@@ -1,0 +1,30 @@
+_id: Xy3TW2TL2fQWOgCf
+_key: '!items!Xy3TW2TL2fQWOgCf'
+_stats:
+  coreVersion: '14.371'
+folder: Hd6saV6eUExsLssS
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Parallel Intrusion
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's parallel selves can interfere directly, breaking through
+      into the voyager's time stream to act as she would for a brief instant.
+      When the voyager uses this parallel action, she gains one round's worth of
+      actions as if she had manifested the <i><a
+      href="https://metzo.miraheze.org/wiki/Temporal_Acceleration">temporal
+      acceleration</a></i> power. She cannot use parallel actions on this
+      additional round's worth of actions. Once this parallel action is used,
+      she cannot use it again for 1 minute.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: parallelIntrusion
+type: feat

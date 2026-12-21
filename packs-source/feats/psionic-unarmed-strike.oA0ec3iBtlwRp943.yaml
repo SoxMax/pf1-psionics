@@ -1,14 +1,13 @@
 _id: oA0ec3iBtlwRp943
 _key: '!items!oA0ec3iBtlwRp943'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Unarmed_Strike
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Psionic Unarmed Strike
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -24,8 +23,8 @@ system:
       psionic focus. You can attempt to make a single unarmed melee attack as a
       standard action against a target that is sheltered behind a wall, wall of
       force effect, or similar barrier. Your attack briefly skips through the <a
-      href="/wiki/Astral_Plane" title="Astral Plane">Astral Plane</a> to bypass
-      the barrier. This does not grant you line of sight or extra reach,
+      href="https://metzo.miraheze.org/wiki/Astral_Plane">Astral Plane</a> to
+      bypass the barrier. This does not grant you line of sight or extra reach,
       requiring you to make the attack without being able to see the target or
       use some other method of seeing the target (such as <a rel="nofollow"
       class="external text"
@@ -38,13 +37,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-07-23'
-      pages: '119'
+    - pages: '119'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '113'
+    - pages: '113'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

@@ -1,7 +1,7 @@
 _id: 3x2uwp9e7Qumvqta
 _key: '!items!3x2uwp9e7Qumvqta'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Barrier
@@ -54,13 +54,14 @@ system:
               effectNotes: []
               footerNotes:
                 - 'Deflection bonus to AC: +[[4+@augments.amplify]]'
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @Apply[Mental Barrier;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=@augments.duration]
+            @Apply[Mental
+            Barrier;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -114,17 +115,17 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '121'
+    - pages: '121'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '217'
+    - pages: '217'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '46'
+    - pages: '46'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

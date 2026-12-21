@@ -1,7 +1,7 @@
 _id: Rsj21ec2cnqvDAfu
 _key: '!items!Rsj21ec2cnqvDAfu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Tortured_Visions
@@ -169,9 +169,9 @@ system:
     value: 10
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '44'
+    - pages: '44'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

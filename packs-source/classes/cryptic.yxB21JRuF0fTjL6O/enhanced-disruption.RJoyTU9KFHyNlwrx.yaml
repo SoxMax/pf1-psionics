@@ -1,12 +1,11 @@
 _id: RJoyTU9KFHyNlwrx
 _key: '!items!RJoyTU9KFHyNlwrx'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: yxB21JRuF0fTjL6O
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Enhanced Disruption
 system:
-  abilityType: ex
   associations:
     classes:
       - Cryptic
@@ -20,14 +19,14 @@ system:
 
       </p>
   sources:
-    - date: '2012-07-23'
-      pages: 36–42
+    - pages: 36–42
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 34–40
+    - pages: 34–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: enhanced-disruption
+  tag: enhancedDisruption
 type: feat

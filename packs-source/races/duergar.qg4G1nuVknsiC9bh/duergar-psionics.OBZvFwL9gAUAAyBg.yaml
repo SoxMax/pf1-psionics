@@ -1,8 +1,7 @@
 _id: OBZvFwL9gAUAAyBg
 _key: '!items!OBZvFwL9gAUAAyBg'
-_raceName: Duergar (Psionic)
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Duergar (Psionic)
@@ -14,14 +13,16 @@ system:
   acquired: false
   description:
     value: >-
-      <p>Duergars gain the following psi-like abilities: 1/day—<em><a
-      href="/wiki/Expansion,_Karak%27s" title="Expansion, Karak's">expansion,
-      karak's</a></em> and <em><a href="/wiki/Cloud_Mind" title="Cloud
-      Mind">cloud mind</a></em>. These abilities affect only the duergar and his
-      gear. The manifester level for these effects is equal to the duergar's
-      level (minimum 3rd). The DC for <em><a href="/wiki/Cloud_Mind"
-      title="Cloud Mind">cloud mind</a></em> is equal to 10 + the power's level
-      + the duergar's Charisma modifier.</li></p>
+      <p>Duergars gain the following psi-like abilities:
+      1/day—<em>@UUID[Compendium.pf1-psionics.powers.Item.RIya2MLyCheCHfCH]{expansion,
+      karak's}</em> and
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.WNfcyXfakvGz1uHN]{cloud
+      mind}</em>. These abilities affect only the duergar and his gear. The
+      manifester level for these effects is equal to the duergar's level
+      (minimum 3rd). The DC for
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.WNfcyXfakvGz1uHN]{cloud
+      mind}</em> is equal to 10 + the power's level + the duergar's Charisma
+      modifier.</p>
   subType: racial
   traitCategory: magical
 type: feat

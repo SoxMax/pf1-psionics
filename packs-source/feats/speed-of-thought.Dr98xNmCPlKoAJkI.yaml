@@ -1,76 +1,37 @@
 _id: Dr98xNmCPlKoAJkI
 _key: '!items!Dr98xNmCPlKoAJkI'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Speed_of_Thought
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Speed of Thought
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>The energy of your mind energizes the alacrity of your
-
       body.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Wis 13.
-
       </p>
-
       <p><strong>Benefit: </strong>As long as you are psionically focused and
-
       not wearing heavy armor, you gain an insight bonus
-
       to your speed of 10 feet.  You may expend your psionic
-
       focus to increase the insight bonus to your speed to 30
-
       feet for your turn.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You are faster than the eye can see.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Speed of Thought.
-
-      </p>
-
-      <p><strong>Benefit:</strong> Double the bonus to your speed from Speed of
-      Thought. In addition, you can expend a use of mythic power when taking a
-      5-foot step to instead move your full speed. 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

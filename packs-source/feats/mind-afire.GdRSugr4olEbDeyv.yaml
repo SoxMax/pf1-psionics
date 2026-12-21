@@ -1,25 +1,25 @@
 _id: GdRSugr4olEbDeyv
 _key: '!items!GdRSugr4olEbDeyv'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Afire
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Mind Afire
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
       <p><em>You can fuel your psychic powers with the same mental fortitude
       that strengthens your body.</em></p>
 
-      <p><strong>Prerequisites:</strong><a href="/wiki/Kineticist"
-      title="Kineticist">Kineticist</a> level 1st, must use an ability score
-      other than Constitution to determine your hit points (such as by
-      possessing the <a href="/wiki/Altered_Life" title="Altered Life">Altered
-      Life</a> feat).
+      <p><strong>Prerequisites:</strong><a
+      href="https://metzo.miraheze.org/wiki/Kineticist">Kineticist</a> level
+      1st, must use an ability score other than Constitution to determine your
+      hit points (such as by possessing the <a
+      href="https://metzo.miraheze.org/wiki/Altered_Life">Altered Life</a>
+      feat).
 
       </p>
 
@@ -35,13 +35,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2016-08-26'
       title: 'Divergent Paths: Roil Dancer'
-    - date: '2010-01-01'
-      pages: 80–81
+    - pages: 80–81
       publisher: Dreamscarred Press
+      release: '2017-07-18'
       title: 'Psionics Augmented: Occult Compilation'
   subType: feat
   summons: false

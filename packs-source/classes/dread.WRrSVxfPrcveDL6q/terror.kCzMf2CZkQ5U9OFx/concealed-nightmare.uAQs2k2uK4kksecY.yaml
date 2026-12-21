@@ -1,7 +1,7 @@
 _id: uAQs2k2uK4kksecY
 _key: '!items!uAQs2k2uK4kksecY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Concealed Nightmare
@@ -13,24 +13,24 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Concealed Nightmare:</b> The dread gains a shroud of materializing
-      fears around her while using the nightmare form terror, giving her
-      concealment (20% miss chance). The dread must be at least 14th level and
-      have the Nightmare Form terror to select this option. This terror is used
-      when Nightmare Form is activated and does not take a separate use of
-      terrors to activate.</p>
+      <p>The dread gains a shroud of materializing fears around her while using
+      the nightmare form terror, giving her concealment (20% miss chance). The
+      dread must be at least 14th level and have the Nightmare Form terror to
+      select this option. This terror is used when Nightmare Form is activated
+      and does not take a separate use of terrors to activate.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: concealedNightmare
   tags:
     - Terror
 type: feat

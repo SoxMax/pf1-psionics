@@ -1,7 +1,7 @@
 _id: vRPliXqQjVxYVHIk
 _key: '!items!vRPliXqQjVxYVHIk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Contagion
@@ -121,17 +121,17 @@ system:
       wilder: 6
   level: 5
   manifestTime:
-    units: fullRound
+    units: full
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2015-02-07'
       title: 'Psionics Augmented: Wilders'
-    - date: '2010-01-01'
-      pages: '77'
+    - pages: '77'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

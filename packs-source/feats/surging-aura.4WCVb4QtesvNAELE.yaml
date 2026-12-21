@@ -1,74 +1,36 @@
 _id: 4WCVb4QtesvNAELE
 _key: '!items!4WCVb4QtesvNAELE'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Surging_Aura
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Surging Aura
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>Your wild surge enhances the aim of nearby allies.
-
       </p>
-
       <p><strong>Prerequisites: </strong>Wild surge +1.
-
       </p>
-
       <p><strong>Benefit: </strong>You gain a 10’ surging aura. When you use
-
       your wild surge class feature, you can designate one ally
-
       for every +1 of your wild surge within the surging aura
-
       to gain an insight bonus to attack rolls equal to your wild
-
       surge until the end of their next turn.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>Your wild surges inspire your allies in battle.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Surging Aura.
-
-      </p>
-
-      <p><strong>Benefit:</strong> The insight bonus from your surging aura
-      doubles and the effect lasts a number of rounds equal to your mythic
-      tier. 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

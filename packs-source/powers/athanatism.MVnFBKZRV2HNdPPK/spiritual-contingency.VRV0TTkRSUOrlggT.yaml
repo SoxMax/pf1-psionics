@@ -1,7 +1,7 @@
 _id: VRV0TTkRSUOrlggT
 _key: '!items!VRV0TTkRSUOrlggT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Spiritual_Contingency
@@ -21,7 +21,7 @@ system:
           type: minute
       duration:
         dismiss: true
-        units: day
+        units: spec
         value: One day/level (D) or until discharged
       name: Use
       powerAttack:
@@ -80,9 +80,9 @@ system:
     value: 10
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '43'
+    - pages: '43'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: xQLwU2ozdlgBhIZ9
 _key: '!items!xQLwU2ozdlgBhIZ9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Battle Transformation, Galen's
@@ -15,29 +15,33 @@ system:
       priority: 0
       target: attack
       type: luck
+    BtTrStC1:
+      _id: BtTrStC1
+      formula: 2 + @item.dFlags.augmentBonus
+      operator: add
+      priority: 0
+      target: strChecks
+      type: luck
+    BtTrStS1:
+      _id: BtTrStS1
+      formula: 2 + @item.dFlags.augmentBonus
+      operator: add
+      priority: 0
+      target: strSkills
+      type: luck
     LbYpTSNm:
       _id: LbYpTSNm
       formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
-      target: damage
+      target: wdamage
       type: luck
   contextNotes:
-    9r7QmilU:
-      target: misc
-      text: >-
-        [[1 * @item.level]] temporary hit points (Battle Transformation,
-        Galen's)
     hTbHRstN:
       target: attack
       text: >-
         May make one additional attack at full base attack bonus on a
         full-attack action (not cumulative with similar effects)
-    uzT3f74e:
-      target: misc
-      text: >-
-        +[[2 + @item.dFlags.augmentBonus]] luck bonus on Strength checks and
-        Strength-based skill checks (Battle Transformation, Galen's)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.ZJLQsarT8BswEPs6]{Battle

@@ -1,7 +1,7 @@
 _id: 97dSt5Q2clORQ8kZ
 _key: '!items!97dSt5Q2clORQ8kZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Telekinetic_Bola
@@ -53,13 +53,14 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Telekinetic Bola;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Telekinetic
+            Bola;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
-        value: 5 feet
+        value: '5'
       save:
         description: None
       sort: 0
@@ -127,13 +128,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '83'
+    - pages: '83'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

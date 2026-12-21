@@ -1,7 +1,7 @@
 _id: 6Kjo6jYjXS5NYMUI
 _key: '!items!6Kjo6jYjXS5NYMUI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Retort
@@ -40,8 +40,7 @@ system:
         effect:
           - +2 vs power resistance
         footer:
-          - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
+          - '@Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -82,8 +81,7 @@ system:
       name: Fire
       notes:
         footer:
-          - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
+          - '@Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -127,8 +125,7 @@ system:
         effect:
           - Ignores hardness
         footer:
-          - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
+          - '@Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -193,7 +190,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=@augments.duration]
+            @Apply[Energy
+            Retort;level=@cl;dFlags.augmentBonus=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -252,7 +250,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: false
@@ -271,17 +269,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '107'
+    - pages: '107'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 196–197
+    - pages: 196–197
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,15 +1,20 @@
 _id: dtygVowbi3UPpTDb
 _key: '!items!dtygVowbi3UPpTDb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Wild_Talent
 img: icons/sundries/books/book-embossed-blue.webp
 name: Wild Talent
 system:
-  abilityType: na
   acquired: false
+  changes:
+    ppdtygVo:
+      _id: ppdtygVo
+      formula: '2'
+      target: pf1-psionics.powerPoints
+      type: untyped
   description:
     value: >-
       <p><em>Your mind wakes to a previously unrealized talent for
@@ -29,9 +34,9 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: '120'
+    - pages: '120'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

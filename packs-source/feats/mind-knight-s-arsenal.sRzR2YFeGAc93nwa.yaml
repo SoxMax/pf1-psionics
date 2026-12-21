@@ -1,14 +1,13 @@
 _id: sRzR2YFeGAc93nwa
 _key: '!items!sRzR2YFeGAc93nwa'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Knight’s_Arsenal
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Mind Knight’s Arsenal
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -43,13 +42,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-01-01'
-      pages: '39'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2013-10-14'
       title: Psionics Augmented
-    - date: '2013-12-24'
-      pages: '107'
+    - pages: '107'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: feat
   summons: false

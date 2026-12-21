@@ -1,7 +1,7 @@
 _id: CqgLH9IlNP5wHiwz
 _key: '!items!CqgLH9IlNP5wHiwz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Vanishing_Strike
@@ -15,9 +15,9 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: full
         unchained:
-          cost: 2
+          cost: 3
           type: action
       duration:
         units: inst
@@ -60,21 +60,21 @@ system:
       voyager: 4
   level: 4
   manifestTime:
-    units: standard
+    units: full
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 34–35
+    - pages: 34–35
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 184–185
+    - pages: 184–185
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '256'
+    - pages: '256'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

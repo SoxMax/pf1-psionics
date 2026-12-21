@@ -1,7 +1,7 @@
 _id: hT5wQnBkLmRsXvZp
 _key: '!items!hT5wQnBkLmRsXvZp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Ephemeral Bolt
@@ -9,10 +9,11 @@ system:
   active: false
   contextNotes:
     Wp9X0Xa6:
-      target: misc
+      target: rangedWeapon
       text: >-
-        Bolt delivers [[1 + @item.dFlags.augmentBonus]]d4 force damage when
-        recalled (Ephemeral Bolt)
+        On a hit the bolt embeds itself; recall it (swift action) to deal its
+        normal damage +[[1 + @item.dFlags.augmentBonus]]d4 force (Ephemeral
+        Bolt)
     nUdyRIGX:
       target: attack
       text: >-

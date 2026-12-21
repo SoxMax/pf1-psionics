@@ -1,7 +1,7 @@
 _id: m5Z1rCHN4qqAZzhU
 _key: '!items!m5Z1rCHN4qqAZzhU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Expose_Weakness
@@ -30,7 +30,7 @@ system:
           name: Flat-Footed
       duration:
         units: round
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -39,15 +39,14 @@ system:
               effectNotes: []
               footerNotes:
                 - >-
-                  Target is considered @Condition[flat-footed] rather than
+                  Target is considered @Condition[flatFooted] rather than
                   flanked
               maxUses: 1
               requiresFocus: false
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Expose Weakness;level=@cl]
+          - '@Apply[Expose Weakness;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -95,17 +94,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '162'
+    - pages: '162'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 201–202
+    - pages: 201–202
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

@@ -1,7 +1,7 @@
 _id: 3hinRZ16d0TLHa4b
 _key: '!items!3hinRZ16d0TLHa4b'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Coordinate_as_One
@@ -62,7 +62,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Coordinate as One;level=@cl;dFlags.augmentBonus=@augments.increasedInsightBonus]
+            @Apply[Coordinate as
+            One;level=@cl;dFlags.augmentBonus=@augments.increasedInsightBonus]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -121,17 +122,17 @@ system:
     value: 1
   pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '153'
+    - pages: '153'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '177'
+    - pages: '177'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   uses:
     cost: max(0, @sl * 2 - 1)

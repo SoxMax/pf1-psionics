@@ -1,7 +1,7 @@
 _id: Qs5rUv0wWx7yYz2z
 _key: '!items!Qs5rUv0wWx7yYz2z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/light/beam-deflect-path-yellow.webp
 name: Flexible Trajectory
@@ -10,24 +10,24 @@ system:
   changes: {}
   contextNotes:
     7sc1Hwx9:
-      target: misc
+      target: ranged
       text: >-
         If augmented (Ignore All Miss Chances): Ranged attacks ignore all miss
         chances including total concealment and mirror image (Flexible
         Trajectory).
     E8dshbxb:
-      target: misc
+      target: ranged
       text: >-
         If augmented (Range): +[[@item.dFlags.augmentBonus * 10]] ft. to range
         increment, maximum range, and ranged touch attack range (Flexible
         Trajectory).
     IZnbJZsz:
-      target: misc
+      target: ranged
       text: >-
         If augmented (Ignore Concealment): Ranged attacks ignore concealment but
         not total concealment (Flexible Trajectory).
     aKB9CgNa:
-      target: misc
+      target: ranged
       text: >-
         Ranged attacks ignore range increment penalties and bonuses to AC from
         cover (total cover still blocks) (Flexible Trajectory).

@@ -1,7 +1,7 @@
 _id: PjgkEJvwuIw2hQom
 _key: '!items!PjgkEJvwuIw2hQom'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ghostward
@@ -21,7 +21,8 @@ system:
           type: action
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -65,13 +66,13 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '73'
+    - pages: '73'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

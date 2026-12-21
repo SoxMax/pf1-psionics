@@ -1,7 +1,7 @@
 _id: 4kbzA9KwrVYKQPiv
 _key: '!items!4kbzA9KwrVYKQPiv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Cloned_Twin
@@ -157,9 +157,9 @@ system:
     value: 1
   pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '67'
+    - pages: '67'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   uses:
     cost: max(0, @sl * 2 - 1)

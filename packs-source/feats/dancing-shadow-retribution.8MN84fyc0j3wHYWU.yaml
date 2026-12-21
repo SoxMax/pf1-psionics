@@ -1,14 +1,13 @@
 _id: 8MN84fyc0j3wHYWU
 _key: '!items!8MN84fyc0j3wHYWU'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dancing_Shadow_Retribution
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Dancing Shadow Retribution
 system:
-  abilityType: none
   acquired: false
   description:
     value: >-
@@ -24,34 +23,31 @@ system:
 
       </p>
 
-      <p><strong>Benefit</strong>: When performing a cloak dance as a fullround
-      action, you gain total concealment and you mayrecharge your psychic strike
-      while moving up to yourbase speed. When foes make attacks against you,
-      theseattacks provoke attacks of opportunity from you whileyou’re under
-      concealment from your cloak dance.
+      <p><strong>Benefit</strong>: When performing a cloak dance as a full-round
+      action, you gain total concealment and you may recharge your psychic
+      strike while moving up to your base speed. When foes make attacks against
+      you, these attacks provoke attacks of opportunity from you while you’re
+      under concealment from your cloak dance.
 
       </p>
 
-      <p><br /></p>
-
-      <p><br /></p><ul><li>This feat is erroneously categorized as a style feat
-      in <em><a href="/wiki/Psionics_Augmented:_Soulknives_II" title="Psionics
-      Augmented: Soulknives II">Psionics Augmented: Soulknives II</a></em>,
-      which was fixed in <em><a href="/wiki/Psionics_Augmented:_Compilation_II"
-      title="Psionics Augmented: Compilation II">Psionics Augmented: Compilation
-      II</a></em>.</li></ul>
+      <ul><li>This feat is erroneously categorized as a style feat in <em><a
+      href="https://metzo.miraheze.org/wiki/Psionics_Augmented:_Soulknives_II">Psionics
+      Augmented: Soulknives II</a></em>, which was fixed in <em><a
+      href="https://metzo.miraheze.org/wiki/Psionics_Augmented:_Compilation_II">Psionics
+      Augmented: Compilation II</a></em>.</li></ul>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '3'
+    - pages: '3'
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: '38'
+    - pages: '38'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

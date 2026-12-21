@@ -1,14 +1,13 @@
 _id: Pvwv4fyd3EjLrVt3
 _key: '!items!Pvwv4fyd3EjLrVt3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Expanded_Collective
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Expanded Collective
 system:
-  abilityType: none
   acquired: false
   description:
     value: |-
@@ -32,17 +31,10 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

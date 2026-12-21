@@ -1,74 +1,35 @@
 _id: xLXWDUZB03PicB80
 _key: '!items!xLXWDUZB03PicB80'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extra_Strategy
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extra Strategy
 system:
-  abilityType: none
   acquired: false
   description:
-    value: >-
+    value: |-
       <p>You gain extra daily uses of your strategy ability.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Strategy class feature
-
       </p>
-
       <p><strong>Benefit: </strong>You gain two additional daily uses of your
-
       strategy class feature.
-
       </p>
-
       <p><strong>Special: </strong>You can gain this feat multiple times. Its
-
       effects stack.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You are able to use your mythic energy to gain strategic opportunities.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Extra Strategy.
-
-      </p>
-
-      <p><strong>Benefit:</strong> You gain two additional daily uses of your
-      strategy ability. Additionally, if you have no uses of strategy remaining,
-      you may expend one use of mythic power to use your strategy ability. 
-
       </p>
   disabled: false
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

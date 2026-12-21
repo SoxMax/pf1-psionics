@@ -1,7 +1,7 @@
 _id: asoaYAwaS0q2EQ0S
 _key: '!items!asoaYAwaS0q2EQ0S'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Fear Incarnate
@@ -13,24 +13,25 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Fear Incarnate:</b> The dread's connection to the realm of
-      nightmares and her understanding of the fears of others gives her a
-      terrible insight into how to shake people's faith in themselves, granting
-      her a bonus to Intimidate equal to her class level while using the
-      nightmare form terror. The dread must be at least 12th level and have the
-      Nightmare Form terror to select this option.</p>
+      <p>The dread's connection to the realm of nightmares and her understanding
+      of the fears of others gives her a terrible insight into how to shake
+      people's faith in themselves, granting her a bonus to Intimidate equal to
+      her class level while using the nightmare form terror. The dread must be
+      at least 12th level and have the Nightmare Form terror to select this
+      option.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: fearIncarnate
   tags:
     - Terror
 type: feat

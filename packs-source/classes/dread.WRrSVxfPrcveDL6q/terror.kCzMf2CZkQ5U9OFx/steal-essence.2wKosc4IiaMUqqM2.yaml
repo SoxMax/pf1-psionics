@@ -1,7 +1,7 @@
 _id: 2wKosc4IiaMUqqM2
 _key: '!items!2wKosc4IiaMUqqM2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: kCzMf2CZkQ5U9OFx
 img: icons/svg/book.svg
 name: Steal Essence
@@ -13,24 +13,24 @@ system:
       - Dread
   description:
     value: >-
-      <p><b>Steal Essence:</b> The dread's next devastating touch attack works
-      as a conduit between the target's subconscious and her own, turning some
-      of the damage she does into healing energy, reinvigorating the dread. She
-      heals an amount of damage equal to the damage she deals with her
-      Devastating Touch. The dread must be at least 8th level to select this
-      option.</p>
+      <p>The dread's next devastating touch attack works as a conduit between
+      the target's subconscious and her own, turning some of the damage she does
+      into healing energy, reinvigorating the dread. She heals an amount of
+      damage equal to the damage she deals with her Devastating Touch. The dread
+      must be at least 8th level to select this option.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 40–43
+    - pages: 40–43
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: stealEssence
   tags:
     - Terror
 type: feat

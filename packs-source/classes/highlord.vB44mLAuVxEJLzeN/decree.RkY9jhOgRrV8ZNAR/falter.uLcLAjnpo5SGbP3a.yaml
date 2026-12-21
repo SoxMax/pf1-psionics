@@ -1,7 +1,7 @@
 _id: uLcLAjnpo5SGbP3a
 _key: '!items!uLcLAjnpo5SGbP3a'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: RkY9jhOgRrV8ZNAR
 img: icons/svg/book.svg
 name: Falter
@@ -15,16 +15,26 @@ system:
     value: >-
       <p>As a swift action, the highlord chooses a member of the collective to
       suffer one of the following penalties for a number of rounds equal to the
-      highlord’s Charisma modifier (minimum 1 round): </p>
+      highlord’s Charisma modifier (minimum 1 round):</p><ul><li>–2 penalty on
+      attack rolls, and double that penalty on skill checks.</li><li>–1 penalty
+      to armor class and on saving throws.</li><li>–1 penalty to the save DCs of
+      the creature’s abilities (including spells and powers).</li></ul><p>When
+      the highlord has this decree active, as a swift action, he can inflict an
+      additional penalty to a member of the collective for the same duration as
+      the original decree. Successive uses of this ability for the same penalty
+      do not stack; however, the highlord can afflict a creature with multiple
+      penalties at once, if he uses this decree on a target multiple
+      times.</p><p>At 7th level and every six highlord levels thereafter, these
+      penalties increase by 1. This decree is not a mind-affecting effect.</p>
   disabled: false
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2017-08-28'
-      pages: 10–14
+    - pages: 10–14
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   subType: classFeat
   summons: false

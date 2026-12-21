@@ -1,0 +1,47 @@
+_id: wZ0rSaT4Ug2LPI6s
+_key: '!items!wZ0rSaT4Ug2LPI6s'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Chill
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.4mnAAlcg9xhZWsQx]{Psychokinesis}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the kinetic aura and psychokinetic recharge abilities of
+      the psychokinesis discipline.</p>
+
+      <p><strong>Sluggish Cold (Su):</strong> Starting at 8th level, so long as
+      you maintain psionic focus, whenever you manifest a power that deals cold
+      damage, all targets of that power have all of their movement speeds
+      reduced by 5 feet, to a minimum of 5 feet. This penalty increases to 10
+      feet at 12th level, 15 feet at 16th level, and 20 feet at 20th level.</p>
+
+      <p><strong>Frostbitten Waste (Su):</strong> Starting at 14th level, you
+      can expend your psionic focus as a free action when you manifest a power
+      that deals cold damage. In doing so, all targets of that power must make a
+      Fortitude save against the normal DC of that power of be staggered for
+      1d6+2 rounds. If they succeed at their save, they are instead staggered
+      for 1 round.</p>
+  sources:
+    - pages: 4–5
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '6'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: chill
+  tags:
+    - Advanced Discipline
+    - Psychokinesis
+type: feat
