@@ -54,6 +54,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: personal
+        value: Personal
       save:
         dc: floor(@augments.damage/2)
         description: Reflex half

@@ -30,8 +30,8 @@ system:
           name: Range
       duration:
         concentration: true
-        units: spec
-        value: concentration, up to 10 min./level
+        units: minute
+        value: 10 * @cl
       flags:
         pf1-psionics:
           augments:

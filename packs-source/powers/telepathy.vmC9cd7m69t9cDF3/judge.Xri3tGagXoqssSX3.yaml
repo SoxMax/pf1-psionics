@@ -47,8 +47,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Judge;level=@cl;dFlags.augmentBonus=@augments.senseMotive]
+          - '@Apply[Judge;level=@cl;dFlags.augmentBonus=@augments.senseMotive]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -80,9 +79,9 @@ system:
       sightedSeeker: 1
       voyager: 1
       wilder: 1
-  level: 1
+  level: 0
   manifestTime:
-    units: standard
+    units: swift
     value: 1
   pr: false
   sources:

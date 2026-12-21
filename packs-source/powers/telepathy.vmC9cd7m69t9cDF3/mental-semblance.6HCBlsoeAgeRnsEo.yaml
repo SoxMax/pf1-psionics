@@ -42,13 +42,14 @@ system:
               effectNotes: []
               footerNotes:
                 - +2 Bluff/Disguise bonus and +1 DC to disbelieve per 2 PP spent
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @Apply[Mental Semblance;level=@cl;dFlags.augmentBonus=@augments.improvedDisguise]
+            @Apply[Mental
+            Semblance;level=@cl;dFlags.augmentBonus=@augments.improvedDisguise]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

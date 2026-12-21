@@ -15,9 +15,9 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: swift
         unchained:
-          cost: 2
+          cost: 1
           type: action
       ammo:
         type: none
@@ -114,7 +114,7 @@ system:
       vitalist: 1
   level: 1
   manifestTime:
-    units: standard
+    units: swift
     value: 1
   pr: true
   sources:

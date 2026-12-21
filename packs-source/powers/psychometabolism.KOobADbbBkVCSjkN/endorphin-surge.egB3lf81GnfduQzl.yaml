@@ -31,7 +31,7 @@ system:
       duration:
         dismiss: true
         units: round
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -48,7 +48,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Endorphin Surge;level=@cl;dFlags.augmentBonus=@augments.greaterSurge]
+            @Apply[Endorphin
+            Surge;level=@cl;dFlags.augmentBonus=@augments.greaterSurge]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

@@ -38,7 +38,7 @@ system:
           name: Overcome
       duration:
         units: hour
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -62,10 +62,14 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Telekinetic Barrier;level=@cl;dFlags.augmentBonus=@augments.capacity]
+            @Apply[Telekinetic
+            Barrier;level=@cl;dFlags.augmentBonus=@augments.capacity]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: touch
+        value: Personal or touch
       save:
         description: None
       sort: 0

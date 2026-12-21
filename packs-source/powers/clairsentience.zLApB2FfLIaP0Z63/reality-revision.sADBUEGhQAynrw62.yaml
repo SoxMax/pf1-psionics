@@ -19,10 +19,16 @@ system:
         unchained:
           cost: 2
           type: action
+      duration:
+        units: spec
+        value: See text
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: seeText
+        value: See text
       save:
         description: See text
       sort: 0

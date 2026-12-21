@@ -35,6 +35,7 @@ system:
               target: charges
           name: Alert
       duration:
+        concentration: true
         units: spec
         value: Concentration
       flags:

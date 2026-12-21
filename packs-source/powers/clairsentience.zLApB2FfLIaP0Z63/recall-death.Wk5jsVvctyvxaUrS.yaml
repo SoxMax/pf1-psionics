@@ -24,10 +24,15 @@ system:
           - formula: 5d6
             types:
               - untyped
+      duration:
+        units: inst
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         description: Will partial; see text
         harmless: false

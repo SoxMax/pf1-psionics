@@ -41,7 +41,7 @@ system:
           name: Area
       duration:
         units: round
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -68,7 +68,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Gravitational Well;level=@cl;dFlags.augmentBonus=@augments.rangedDeflection]
+            @Apply[Gravitational
+            Well;level=@cl;dFlags.augmentBonus=@augments.rangedDeflection]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

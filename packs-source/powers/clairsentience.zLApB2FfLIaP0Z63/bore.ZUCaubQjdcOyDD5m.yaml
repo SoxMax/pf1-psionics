@@ -30,6 +30,10 @@ system:
               formula: 5 * @augments.amplify
               target: charges
           name: Amplify
+      duration:
+        concentration: true
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

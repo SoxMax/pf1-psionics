@@ -15,9 +15,9 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: swift
         unchained:
-          cost: 2
+          cost: 1
           type: action
       ammo:
         type: none
@@ -46,8 +46,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Broker;level=@cl;dFlags.augmentBonus=@augments.amplify]
+          - '@Apply[Broker;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -83,7 +82,7 @@ system:
       wilder: 1
   level: 1
   manifestTime:
-    units: standard
+    units: swift
     value: 1
   pr: false
   sources:

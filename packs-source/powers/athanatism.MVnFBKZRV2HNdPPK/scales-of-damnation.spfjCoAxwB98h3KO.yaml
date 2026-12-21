@@ -60,13 +60,14 @@ system:
                 - >-
                   Spend 2 pp and lose 5 HP: insight bonus to AC and saves
                   increased by 1
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @Apply[Scales of Damnation;level=@cl;dFlags.augmentBonus=@augments.amplify]
+            @Apply[Scales of
+            Damnation;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

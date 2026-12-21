@@ -31,7 +31,7 @@ system:
           modifiers:
             vwUSj799EkJbg3W0:
               _id: vwUSj799EkJbg3W0
-              formula: 1 * @augments.duration
+              formula: 4 * @augments.duration
               target: charges
           name: Duration
       duration:
@@ -41,11 +41,11 @@ system:
         pf1-psionics:
           augments:
             DsF86oK4B9LgO0G3:
-              cost: 1
+              cost: 4
               effectNotes: []
               footerNotes:
                 - 'Duration: [[@cl]] hours'
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       img: icons/magic/death/skull-energy-light-white.webp
       name: Area

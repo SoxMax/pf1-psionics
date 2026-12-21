@@ -50,6 +50,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: '@augments.amplify'
         description: Will negates

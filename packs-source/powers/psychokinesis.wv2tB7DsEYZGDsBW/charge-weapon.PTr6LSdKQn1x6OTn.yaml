@@ -54,7 +54,7 @@ system:
               - sonic
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -134,7 +134,7 @@ system:
               - cold
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -214,7 +214,7 @@ system:
               - electric
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -294,7 +294,7 @@ system:
               - fire
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

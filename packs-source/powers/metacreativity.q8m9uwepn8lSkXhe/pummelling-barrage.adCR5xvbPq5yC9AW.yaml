@@ -39,6 +39,8 @@ system:
               formula: 3 * @augments.sticky
               target: charges
           name: Sticky
+      duration:
+        units: inst
       flags:
         pf1-psionics:
           augments:

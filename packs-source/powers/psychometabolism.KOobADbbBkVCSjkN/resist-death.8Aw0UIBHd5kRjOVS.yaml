@@ -30,7 +30,7 @@ system:
           name: Extra Effects
       duration:
         units: hour
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -47,7 +47,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Resist Death;level=@cl;dFlags.augmentBonus=@augments.extraEffects]
+            @Apply[Resist
+            Death;level=@cl;dFlags.augmentBonus=@augments.extraEffects]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

@@ -21,28 +21,10 @@ system:
           type: action
       ammo:
         type: none
-      conditionals:
-        8jtlTjv0Q2lj5YDq:
-          _id: 8jtlTjv0Q2lj5YDq
-          modifiers:
-            zWlDkuPeIJENWKfA:
-              _id: zWlDkuPeIJENWKfA
-              formula: 2 * @augments.identify
-              target: charges
-          name: Identify
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      flags:
-        pf1-psionics:
-          augments:
-            8jtlTjv0Q2lj5YDq:
-              cost: 2
-              effectNotes: []
-              footerNotes: []
-              maxUses: null
-              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1

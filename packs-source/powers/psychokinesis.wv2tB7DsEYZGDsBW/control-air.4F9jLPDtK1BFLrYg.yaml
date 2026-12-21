@@ -31,8 +31,8 @@ system:
           name: Wind Speed
       duration:
         concentration: true
-        units: spec
-        value: concentration, up to 1 min./level
+        units: minute
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

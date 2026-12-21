@@ -18,10 +18,10 @@ system:
       actionType: msak
       activation:
         cost: 1
-        type: standard
+        type: minute
         unchained:
-          cost: 2
-          type: action
+          cost: 1
+          type: minute
       conditionals:
         G8h9I0j1K2l3M4n5:
           _id: G8h9I0j1K2l3M4n5
@@ -121,7 +121,7 @@ system:
       wilder: 5
   level: 5
   manifestTime:
-    units: standard
+    units: minute
     value: 1
   pr: true
   sources:

@@ -102,8 +102,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Insubstantial;level=@cl]
+          - '@Apply[Insubstantial;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -165,6 +164,7 @@ system:
     class:
       conduit: 3
       dread: 2
+      thug: 2
   level: 2
   manifestTime:
     units: standard

@@ -30,7 +30,7 @@ system:
           name: Amplify
       duration:
         units: day
-        value: One day
+        value: '1'
       flags:
         pf1-psionics:
           augments:
@@ -46,8 +46,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Barred Mind;level=@cl;dFlags.augmentBonus=@augments.amplify]
+          - '@Apply[Barred Mind;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

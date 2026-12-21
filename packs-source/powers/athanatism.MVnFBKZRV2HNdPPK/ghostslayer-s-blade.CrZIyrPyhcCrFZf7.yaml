@@ -41,7 +41,7 @@ system:
           name: Weapons
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:
@@ -67,7 +67,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Ghostslayer's Blade;level=@cl;dFlags.augmentBonus=@augments.weapons]
+            @Apply[Ghostslayer's
+            Blade;level=@cl;dFlags.augmentBonus=@augments.weapons]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

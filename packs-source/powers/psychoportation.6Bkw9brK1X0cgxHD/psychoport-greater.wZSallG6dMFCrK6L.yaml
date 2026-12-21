@@ -19,10 +19,15 @@ system:
         unchained:
           cost: 2
           type: action
+      duration:
+        units: inst
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: personal
+        value: Personal and touch
       sort: 0
   description:
     value: >-

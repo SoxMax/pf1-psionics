@@ -21,8 +21,8 @@ system:
           type: action
       duration:
         concentration: true
-        units: spec
-        value: concentration, up to 1 round/level
+        units: round
+        value: '@cl'
       name: Use
       powerAttack:
         critMultiplier: 1

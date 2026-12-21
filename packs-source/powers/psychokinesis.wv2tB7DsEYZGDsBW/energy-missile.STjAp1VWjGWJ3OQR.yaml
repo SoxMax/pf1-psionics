@@ -58,6 +58,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: floor(@augments.damage / 2)
         description: Fortitude half
@@ -116,6 +119,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: floor(@augments.damage / 2)
         description: Fortitude half
@@ -172,6 +178,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: floor(@augments.damage / 2)
         description: Reflex half
@@ -234,6 +243,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         dc: 2+floor(@augments.damage / 2)
         description: Reflex half
@@ -283,7 +295,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: true

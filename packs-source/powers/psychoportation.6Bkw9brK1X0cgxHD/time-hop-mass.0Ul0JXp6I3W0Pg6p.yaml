@@ -45,6 +45,9 @@ system:
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
       sort: 0
       target:
         value: All willing creatures in range

@@ -30,6 +30,9 @@ system:
               formula: 3 * @augments.duration
               target: charges
           name: Duration
+      duration:
+        units: minute
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Telekinetic_Maneuver
+    sourceUrl: https://metzo.miraheze.org/wiki/Telekinetic_Maneuver_(power)
 folder: wv2tB7DsEYZGDsBW
 img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Telekinetic Maneuver
@@ -30,8 +30,8 @@ system:
           name: Amplify
       duration:
         concentration: true
-        units: spec
-        value: concentration, up to 1 round/level
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

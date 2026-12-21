@@ -47,7 +47,7 @@ system:
               cost: 2
               effectNotes: []
               footerNotes: []
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       held: 1h
       name: Touch
@@ -103,7 +103,7 @@ system:
               cost: 2
               effectNotes: []
               footerNotes: []
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       name: Ranged
       naturalAttack:
@@ -115,6 +115,10 @@ system:
         damageBonus: 2
       range:
         units: close
+      save:
+        description: Fortitude partial
+        harmless: false
+        type: fort
       sort: 100000
       uses:
         cost: max(0, @sl*2-1) + 2

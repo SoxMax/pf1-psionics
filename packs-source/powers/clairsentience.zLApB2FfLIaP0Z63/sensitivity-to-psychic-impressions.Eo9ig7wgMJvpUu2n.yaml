@@ -24,8 +24,8 @@ system:
           type: hour
       duration:
         concentration: true
-        units: spec
-        value: concentration, up to 10 min./level
+        units: minute
+        value: 10 * @cl
       name: Use
       powerAttack:
         critMultiplier: 1

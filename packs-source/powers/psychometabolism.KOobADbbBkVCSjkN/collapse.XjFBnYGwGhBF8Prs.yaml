@@ -53,14 +53,14 @@ system:
                 - '@Condition[fatigued;duration=@cl]'
                 - '@Condition[sickened;duration=@cl]'
                 - '@Condition[staggered;duration=@cl]'
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
             T2F3uVRojXSaRBVS:
               cost: 4
               effectNotes: []
               footerNotes:
                 - '@Condition[nauseated;duration=@cl]'
-              maxUses: null
+              maxUses: 1
               requiresFocus: false
       img: icons/magic/control/silhouette-fall-slip-prone.webp
       name: Use

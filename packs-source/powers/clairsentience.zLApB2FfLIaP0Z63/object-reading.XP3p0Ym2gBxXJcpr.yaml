@@ -4,7 +4,7 @@ _stats:
   coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Object_Reading
+    sourceUrl: https://metzo.miraheze.org/wiki/Object_Reading_(power)
 folder: zLApB2FfLIaP0Z63
 img: icons/magic/symbols/runes-carved-stone-yellow.webp
 name: Object Reading
@@ -31,8 +31,8 @@ system:
       duration:
         concentration: true
         dismiss: true
-        units: spec
-        value: concentration, up to 10 min./level (D)
+        units: minute
+        value: 10 * @cl
       flags:
         pf1-psionics:
           augments:

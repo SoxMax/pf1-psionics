@@ -19,10 +19,15 @@ system:
         unchained:
           cost: 2
           type: action
+      duration:
+        units: inst
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./2 levels)
       sort: 0
       target:
         value: Up to 100 cu. ft./level

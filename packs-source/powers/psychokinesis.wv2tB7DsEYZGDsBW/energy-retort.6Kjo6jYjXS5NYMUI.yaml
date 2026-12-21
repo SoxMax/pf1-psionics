@@ -40,8 +40,7 @@ system:
         effect:
           - +2 vs power resistance
         footer:
-          - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
+          - '@Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -82,8 +81,7 @@ system:
       name: Fire
       notes:
         footer:
-          - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
+          - '@Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -127,8 +125,7 @@ system:
         effect:
           - Ignores hardness
         footer:
-          - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]
+          - '@Apply[Energy Retort;level=@cl;dFlags.augmentBonus=0]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -193,7 +190,8 @@ system:
       notes:
         footer:
           - >-
-            @Apply[Energy Retort;level=@cl;dFlags.augmentBonus=@augments.duration]
+            @Apply[Energy
+            Retort;level=@cl;dFlags.augmentBonus=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -252,7 +250,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: false

@@ -24,6 +24,7 @@ system:
       area: Cone-shaped emanation centered on you.
       duration:
         concentration: true
+        dismiss: true
         units: minute
         value: '@cl'
       img: icons/magic/death/undead-ghosts-trio-blue.webp

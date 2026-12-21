@@ -15,9 +15,9 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: full
         unchained:
-          cost: 2
+          cost: 3
           type: action
       duration:
         units: inst
@@ -60,7 +60,7 @@ system:
       voyager: 4
   level: 4
   manifestTime:
-    units: standard
+    units: full
     value: 1
   pr: false
   sources:

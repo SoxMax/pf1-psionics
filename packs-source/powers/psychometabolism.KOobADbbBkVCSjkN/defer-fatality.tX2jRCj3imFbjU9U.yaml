@@ -15,10 +15,10 @@ system:
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: immediate
         unchained:
-          cost: 2
-          type: action
+          cost: 1
+          type: reaction
       duration:
         units: inst
       name: Use
@@ -77,7 +77,7 @@ system:
       wilder: 6
   level: 6
   manifestTime:
-    units: standard
+    units: immediate
     value: 1
   pr: false
   sources:

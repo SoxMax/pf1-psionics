@@ -62,8 +62,8 @@ system:
           name: Weight Limit
       duration:
         concentration: true
-        units: spec
-        value: concentration, up to 1 round/level
+        units: round
+        value: '@cl'
       flags:
         pf1-psionics:
           augments:

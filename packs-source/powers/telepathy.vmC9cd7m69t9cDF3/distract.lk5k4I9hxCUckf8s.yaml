@@ -24,35 +24,16 @@ system:
           type: action
       ammo:
         type: none
-      conditionals:
-        8jtlTjv0Q2lj5YDq:
-          _id: 8jtlTjv0Q2lj5YDq
-          modifiers:
-            CvvL0zenIpncnS0j:
-              _id: CvvL0zenIpncnS0j
-              formula: 2 * @augments.identify
-              target: charges
-          name: Identify
       duration:
         concentration: true
         dismiss: true
         units: minute
         value: '@cl'
-      flags:
-        pf1-psionics:
-          augments:
-            8jtlTjv0Q2lj5YDq:
-              cost: 2
-              effectNotes: []
-              footerNotes: []
-              maxUses: null
-              requiresFocus: false
       img: icons/magic/control/hypnosis-mesmerism-eye.webp
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Distract;level=@cl]
+          - '@Apply[Distract;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2

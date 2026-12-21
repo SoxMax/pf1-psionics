@@ -19,6 +19,9 @@ system:
         unchained:
           cost: 2
           type: action
+      duration:
+        units: minute
+        value: '@cl'
       name: Use
       powerAttack:
         critMultiplier: 1

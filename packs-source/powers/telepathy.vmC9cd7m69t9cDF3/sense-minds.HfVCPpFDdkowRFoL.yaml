@@ -27,6 +27,10 @@ system:
       areaTemplate:
         size: '60'
         type: cone
+      duration:
+        concentration: true
+        units: minute
+        value: '@cl'
       img: icons/skills/wounds/anatomy-organ-brain-pink-red.webp
       name: Use
       powerAttack:
