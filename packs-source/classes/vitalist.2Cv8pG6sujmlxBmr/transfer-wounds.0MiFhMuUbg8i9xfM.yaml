@@ -6,7 +6,7 @@ folder: 2Cv8pG6sujmlxBmr
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Transfer Wounds
 system:
-  abilityType: ex
+  abilityType: su
   acquired: false
   actions:
     AdgubjwDhOdjtbDk:
@@ -75,6 +75,6 @@ system:
   tag: transferwounds
   uses:
     maxFormula: 3 + @abilities.wis.mod
-    per: charges
+    per: day
     value: 3
 type: feat

@@ -6,7 +6,7 @@ folder: 2Cv8pG6sujmlxBmr
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Steal Life
 system:
-  abilityType: ex
+  abilityType: su
   acquired: false
   actions:
     7o9fP9cx02fauOOn:
@@ -91,8 +91,4 @@ system:
   subType: classFeat
   summons: false
   tag: steallife
-  uses:
-    maxFormula: '1'
-    per: minute
-    value: 1
 type: feat

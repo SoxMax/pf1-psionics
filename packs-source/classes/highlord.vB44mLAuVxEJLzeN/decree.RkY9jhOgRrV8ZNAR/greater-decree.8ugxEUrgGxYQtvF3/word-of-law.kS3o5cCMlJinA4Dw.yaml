@@ -25,7 +25,12 @@ system:
       continue the action on later turns. At the end of each turn after the
       first, creatures that failed the initial save is allowed another Will save
       at the same DC to free themselves from the effect. The following are
-      forbiddable actions: </p>
+      forbiddable actions:</p><ul><li>Attacking (melee)</li><li>Attacking
+      (ranged)</li><li>Magic item activation</li><li>Aid another
+      action</li><li>Casting a spell</li><li>Charging</li><li>Combat
+      maneuvers</li><li>Interacting with a specified item or
+      object</li><li>Movement</li><li>Readying an action</li><li>Using a
+      specified skill</li><li>Using a specified ability</li></ul>
   disabled: false
   inherited: false
   showInCombat: false

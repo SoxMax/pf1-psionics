@@ -1,0 +1,64 @@
+_id: 0H0te36Ct0T2oCg6
+_key: '!items!0H0te36Ct0T2oCg6'
+_stats:
+  coreVersion: '14.371'
+folder: DkwZG3TsSznPpQ4C
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Shepherd (Tenets of Unity)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p><i>A highlord who follows the tenets of unity is known as a shepherd. A
+      shepherd coordinates with his subjects in order to destroy their enemies.
+      Shepherds focus on guiding and protecting their allies in combat, and
+      ensure that their strength is available to each member of their
+      collective.</i></p><p><b>Tenet Power: </b>At 1st level, a shepherd gains
+      <i><a href="https://metzo.miraheze.org/wiki/Champion_the_Flock">champion
+      the flock</a></i> as a bonus power known.</p><p><b>Lifeblood Bond (Su):
+      </b>The shepherd's lifeblood resonance allows him to empower a member of
+      the collective, and allows his flock to pool their power to aid the chosen
+      target. Once per round, when a member of the shepherd's collective
+      successfully damages another member of the collective, the shepherd can
+      deal his lifeblood resonance damage to the damaged member as a free
+      action, even if it isn't his turn.</p><p>By expending a move action, any
+      member of the collective with at least half as many Hit Dice as the
+      shepherd can amplify the damage of the shepherd's lifeblood bond for 1
+      round. The first member of the collective to do so increases the damage of
+      the lifeblood resonance by half, including bonuses to its dice rolls. Any
+      further members of the collective who do so add 1 damage for each damage
+      die of lifeblood resonance ability.</p><p>At 8th level, the shepherd can
+      use this ability twice per round. At 15th level, the shepherd can use this
+      ability three times per round.</p><p><b>Fall in Line (Su): </b>When
+      another member of the collective strikes a creature, the shepherd may
+      attempt to force that creature to join the collective as an immediate
+      action.</p><p><b>First Command (Su): </b>A shepherd gains highlord's
+      command as his decree at 1st level.</p><p><b>Talents (Su): </b>A shepherd
+      gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.B3mTkwSo1FkG9Lw0]{empathy}</i>
+      as a psionic talent at 1st level.</p><p><b>Affinity for Unity (Su):
+      </b>Starting at 2nd level, a shepherd gains a bonus on Sense Motive checks
+      equal to 1/2 his class level. In addition, the shepherd can concentrate as
+      a standard action to use
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.Zt4rRZBzAkX4P6Ms]{detect
+      hostile intent}</i> as a psi-like ability. except the area emanates from a
+      chosen member of his collective. The duration of this ability lasts as
+      long as the shepherd concentrates, and ends when he stops
+      concentrating.</p><p><b>Sacrificial Siphon (Su): </b>If a shepherd uses
+      lifeblood siphon on a willing ally, the shepherd may forgo the staggering
+      effect of the ability to grant the ally the effects of the
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.7u3OJMwt9FwxyvUa]{physical
+      acceleration}</i> power for 1 round. In addition, the ally gains a number
+      of temporary hit points equal to twice the amount of damage they took from
+      the ability.</p>
+  sources:
+    - pages: 9–10
+      publisher: Dreamscarred Press
+      release: '2017-09-12'
+      title: 'Psionics Augmented: Highlord II'
+  subType: classFeat
+  tag: shepherdTenetsOfUnity
+type: feat

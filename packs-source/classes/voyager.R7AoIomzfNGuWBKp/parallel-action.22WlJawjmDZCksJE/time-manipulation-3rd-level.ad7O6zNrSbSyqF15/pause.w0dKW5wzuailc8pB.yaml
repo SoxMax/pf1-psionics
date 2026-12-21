@@ -1,0 +1,30 @@
+_id: w0dKW5wzuailc8pB
+_key: '!items!w0dKW5wzuailc8pB'
+_stats:
+  coreVersion: '14.371'
+folder: ad7O6zNrSbSyqF15
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Pause
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's parallel selves can direct their focus into attempting to
+      stop the flow of time around a creature. A creature adjacent to the
+      voyager vanishes as if they were affected by the
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.HaG8FNzUjeOpRyS6]{time
+      hop}</i> power for 1 round unless they succeed at a Will save. Unlike time
+      hop, however, creatures affected by pause leave behind a phantom image of
+      themselves during their absence. A creature successfully affected by pause
+      cannot be affected by it again for one round after it returns.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: pause
+type: feat

@@ -6,7 +6,7 @@ folder: 1eB0rnnz4sKJdi7L
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Strategy
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Tactician
@@ -37,4 +37,7 @@ system:
       title: Ultimate Psionics
   subType: classFeat
   tag: strategy
+  uses:
+    maxFormula: 3 + @abilities.cha.mod
+    per: day
 type: feat

@@ -6,10 +6,17 @@ folder: vB44mLAuVxEJLzeN
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Bonus Feats
 system:
-  abilityType: ex
   associations:
     classes:
       - Highlord
+  changes:
+    hlBnsFt1:
+      _id: hlBnsFt1
+      formula: floor((@class.level + 5) / 7)
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>At 2nd, 9th, and 16th levels, a highlord gains a <a

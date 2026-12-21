@@ -6,7 +6,7 @@ folder: vB44mLAuVxEJLzeN
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Highlord's Decrees
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Highlord
@@ -24,13 +24,13 @@ system:
       psionic focus he spent to use the decree. In any round after the one he
       activated the decree in, the highlord can dismiss its effect as a move
       action, regaining the psionic focus he expended to use it. If the highlord
-      possesses the <a href="https://metzo.miraheze.org/wiki/Psionic_Meditation"
-      title="Psionic Meditation">Psionic Meditation</a> feat, he can instead
-      dismiss decrees as swift actions. A highlord who has multiple psionic
-      focuses (such as through the <a
-      href="https://metzo.miraheze.org/wiki/Psicrystal_Containment"
-      title="Psicrystal Containment">Psicrystal Containment</a> feat) can have
-      multiple active decrees at once—one for each psionic focus.
+      possesses the
+      @UUID[Compendium.pf1-psionics.feats.Item.6qtDPTlrrggGYxj7]{Psionic
+      Meditation} feat, he can instead dismiss decrees as swift actions. A
+      highlord who has multiple psionic focuses (such as through the
+      @UUID[Compendium.pf1-psionics.feats.Item.V1CagkWoRvEsPXhr]{Psicrystal
+      Containment} feat) can have multiple active decrees at once—one for each
+      psionic focus.
 
       </p><p>Unless specifically noted, decrees are mind-affecting effects, and
       if a member of the highlord's collective is unwilling to be affected by

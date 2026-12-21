@@ -6,19 +6,18 @@ folder: vB44mLAuVxEJLzeN
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Guarded Rulership
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Highlord
   description:
     value: >-
-      <p>At 1st level, a highlord gains <a
-      href="https://metzo.miraheze.org/wiki/Unwilling_Participant"
-      title="Unwilling Participant">Unwilling Participant</a> as a bonus feat,
-      except that its save DC is equal to 10 + 1/2 the highlord's manifester
-      level + the highlord's Charisma modifier. When an unwilling member of the
-      highlord's collective dies, the highlord does not need to make a save to
-      avoid losing power points and being sickened.
+      <p>At 1st level, a highlord gains
+      @UUID[Compendium.pf1-psionics.feats.Item.7XE0My1J5CQNd32B]{Unwilling
+      Participant} as a bonus feat, except that its save DC is equal to 10 + 1/2
+      the highlord's manifester level + the highlord's Charisma modifier. When
+      an unwilling member of the highlord's collective dies, the highlord does
+      not need to make a save to avoid losing power points and being sickened.
 
       </p>
   sources:

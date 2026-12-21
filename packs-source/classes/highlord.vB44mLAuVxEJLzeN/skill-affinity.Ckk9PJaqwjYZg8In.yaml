@@ -1,0 +1,25 @@
+_id: Ckk9PJaqwjYZg8In
+_key: '!items!Ckk9PJaqwjYZg8In'
+_stats:
+  coreVersion: '14.371'
+folder: vB44mLAuVxEJLzeN
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Skill Affinity
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p>At 2nd level, a highlord's choice of tenets enhances his own mind,
+      granting him a bonus on checks with a single skill equal to 1/2 his class
+      level, as well as an additional ability related to it.</p>
+  sources:
+    - pages: 2–6
+      publisher: Dreamscarred Press
+      release: '2017-08-28'
+      title: 'Psionics Augmented: Highlord'
+  subType: classFeat
+  tag: skillAffinity
+type: feat

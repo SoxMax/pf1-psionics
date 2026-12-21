@@ -1,0 +1,60 @@
+_id: rIP5Lzt4aF6eGD3z
+_key: '!items!rIP5Lzt4aF6eGD3z'
+_stats:
+  coreVersion: '14.371'
+folder: DkwZG3TsSznPpQ4C
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Caretaker (Tenets of Cultivation)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p><i>A highlord who follows the tenets of cultivation is known as a
+      caretaker. Caretakers highly prize their allies. They are highly
+      protective, harshly punishing enemies who dare to strike at the members of
+      their collective. Caretakers believe that their collective should be able
+      to not simply exist and fight for them, but thrive under their protection
+      and reach their full potential.</i></p><p><b>Tenet Power: </b>At 1st
+      level, a caretaker gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.jwK3lEzuslJmK7vK]{caring
+      hands}</i> as a bonus power known.</p><p><b>Lifeblood Shield (Su): </b>A
+      caretaker's lifeblood resonance allows him to send a psychic backlash at
+      enemies who dare harm those under his care. Once per round, as a free
+      action that can be taken whenever a member of the caretaker's collective
+      is damaged by another creature (even if it isn't his turn), the caretaker
+      may deal his lifeblood resonance damage to the offending creature. The
+      member of the collective is healed for half of that damage, up to a
+      maximum amount of healing equal to the damage taken from the triggering
+      attack. At 8th level, the highlord can use this ability up to two times
+      each round. At 15th level, the highlord can use this ability up to three
+      times each round.</p><p><b>Group Conscription (Su): </b>Members of the
+      caretaker's collective can force creatures into the collective as if they
+      had the Unwilling Participant feat. The DC to resist their use of the
+      Unwilling Participant feat is DC 10 + 1/2 the member's Hit Dice + the
+      highlord's Charisma modifier.</p><p><b>First Command (Su): </b>A caretaker
+      gains inspire as his decree at 1st level.</p><p><b>Talents (Su): </b>A
+      caretaker gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.HyD8WG9YeMvUXmDI]{missive}</i>
+      as a psionic talent at 1st level.</p><p><b>Affinity for Cultivation (Su):
+      </b>Starting at 2nd level, a caretaker gains a bonus on Diplomacy checks
+      equal to 1/2 his class level. In addition, he gains the ability to make
+      aid another attempts for members of his collective as a move action, and
+      can do so regardless of distance, line of sight, and line of effect, so
+      long as he is aware of the roll being made.</p><p><b>Nurture Lifeblood
+      (Su): </b>When used on willing members of the collective, the caretaker
+      can choose not to damage or stagger creatures with his lifeblood siphon.
+      Instead, the caretaker can heal them for a number of hit points equal to
+      his Charisma bonus times 1/2 the number of power points spent on the
+      power. If used in this way, the caretaker does not refund any power points
+      expended by the power.</p>
+  sources:
+    - pages: 6–7
+      publisher: Dreamscarred Press
+      release: '2017-08-28'
+      title: 'Psionics Augmented: Highlord'
+  subType: classFeat
+  tag: caretakerTenetsOfCultivation
+type: feat
