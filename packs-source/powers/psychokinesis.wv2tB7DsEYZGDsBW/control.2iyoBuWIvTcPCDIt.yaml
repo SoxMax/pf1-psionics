@@ -39,10 +39,6 @@ system:
         Vk2wY8zA4eB1fG6h:
           _id: Vk2wY8zA4eB1fG6h
           modifiers:
-            BCutnI25Oo9ibhhM:
-              _id: BCutnI25Oo9ibhhM
-              formula: 1 * @augments.dc
-              target: dc
             S83EffemKOfdvmt9:
               _id: S83EffemKOfdvmt9
               formula: 2 * @augments.dc
@@ -81,6 +77,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.dc
         description: Fortitude OR Will (see text)
         harmless: false
         type: fort

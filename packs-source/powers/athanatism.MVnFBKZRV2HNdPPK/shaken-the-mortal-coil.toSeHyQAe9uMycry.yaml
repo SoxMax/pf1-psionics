@@ -30,13 +30,6 @@ system:
               _id: F1kCdBKkhUVnr3EM
               formula: 1 * @augments.damage
               target: charges
-            icfbIMLhxpAXwf6x:
-              _id: icfbIMLhxpAXwf6x
-              damageType:
-                - untyped
-              formula: 10 * @augments.damage
-              subTarget: allDamage
-              target: damage
           name: Damage
         Lo6TsKvVxA9cFq4J:
           _id: Lo6TsKvVxA9cFq4J
@@ -53,14 +46,10 @@ system:
               _id: 1eSmnXE9qGFsfzpa
               formula: 2 * @augments.dc
               target: charges
-            DrqcXfcDGcDydepA:
-              _id: DrqcXfcDGcDydepA
-              formula: 1 * @augments.dc
-              target: dc
           name: DC
       damage:
         parts:
-          - formula: '150'
+          - formula: 150 + 10 * @augments.damage
             types:
               - untyped
       duration:
@@ -99,6 +88,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.dc
         description: Will partial
         harmless: false
         type: will

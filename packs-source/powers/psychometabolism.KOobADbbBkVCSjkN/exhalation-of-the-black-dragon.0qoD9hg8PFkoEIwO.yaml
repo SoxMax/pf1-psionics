@@ -26,13 +26,6 @@ system:
         Sf2bBuG0oX5lLv1e:
           _id: Sf2bBuG0oX5lLv1e
           modifiers:
-            bwQyCe82JMU3PMzh:
-              _id: bwQyCe82JMU3PMzh
-              damageType:
-                - acid
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             hcIlK5VXSflhrEhQ:
               _id: hcIlK5VXSflhrEhQ
               formula: 2 * @augments.damage
@@ -40,7 +33,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.damage)d6
             types:
               - acid
       duration:

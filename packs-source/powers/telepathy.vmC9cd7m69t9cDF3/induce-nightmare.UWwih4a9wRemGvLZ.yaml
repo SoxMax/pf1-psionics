@@ -27,17 +27,10 @@ system:
               _id: 3EWRnbhk2PHg3EkY
               formula: 2 * @augments.damage
               target: charges
-            xmgziigZzmbubEQo:
-              _id: xmgziigZzmbubEQo
-              damageType:
-                - untyped
-              formula: (@augments.damage)d10
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 1d10
+          - formula: 1d10 + (@augments.damage)d10
             types:
               - untyped
       duration:

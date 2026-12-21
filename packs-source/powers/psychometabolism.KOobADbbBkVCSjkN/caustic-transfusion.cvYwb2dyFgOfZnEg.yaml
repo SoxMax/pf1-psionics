@@ -23,29 +23,14 @@ system:
         Xk1gGzM9tC4qQa0j:
           _id: Xk1gGzM9tC4qQa0j
           modifiers:
-            2HuVNfcs7ubucYKC:
-              _id: 2HuVNfcs7ubucYKC
-              damageType:
-                - acid
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             6nH6Tf88jlbcypat:
               _id: 6nH6Tf88jlbcypat
               formula: 2 * @augments.damage
               target: charges
-            eltWOuO02UQIODMC:
-              _id: eltWOuO02UQIODMC
-              formula: 1 * @augments.damage
-              target: dc
           name: Damage
         Yl2hHaN0uD5rRb1k:
           _id: Yl2hHaN0uD5rRb1k
           modifiers:
-            8qmfMWzAnRhkDBMN:
-              _id: 8qmfMWzAnRhkDBMN
-              formula: 2 * @augments.nauseate
-              target: dc
             WQ2FBI7W6vYDQUZw:
               _id: WQ2FBI7W6vYDQUZw
               formula: 4 * @augments.nauseate
@@ -53,7 +38,7 @@ system:
           name: Nauseate
       damage:
         parts:
-          - formula: 2d6
+          - formula: 2d6 + (@augments.damage)d6
             types:
               - acid
       duration:
@@ -85,6 +70,7 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
+        dc: 1 * @augments.damage + 2 * @augments.nauseate
         description: Fortitude partial (see text)
         harmless: false
         type: fort

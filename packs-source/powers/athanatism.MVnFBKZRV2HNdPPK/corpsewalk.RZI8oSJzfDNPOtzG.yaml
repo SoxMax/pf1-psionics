@@ -27,10 +27,6 @@ system:
               _id: mnaiAG9mhtLSw16o
               formula: 2 * @augments.amplify
               target: charges
-            vYL9PLnsP2C1By8E:
-              _id: vYL9PLnsP2C1By8E
-              formula: 1 * @augments.amplify
-              target: dc
           name: Amplify
       duration:
         dismiss: true
@@ -58,6 +54,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./level)
       save:
+        dc: 1 * @augments.amplify
         description: Will negates
         harmless: false
         type: will

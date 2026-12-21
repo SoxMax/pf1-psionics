@@ -24,13 +24,6 @@ system:
         Rg8sU4vW0aX7bC2d:
           _id: Rg8sU4vW0aX7bC2d
           modifiers:
-            L0ToF1m2VIxOhP9i:
-              _id: L0ToF1m2VIxOhP9i
-              damageType:
-                - force
-              formula: (@augments.amplify)d6
-              subTarget: allDamage
-              target: damage
             fbcU6laz2mC5Fk0U:
               _id: fbcU6laz2mC5Fk0U
               formula: 2 * @augments.amplify
@@ -46,7 +39,7 @@ system:
           name: Redirect
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.amplify)d6
             types:
               - force
       duration:

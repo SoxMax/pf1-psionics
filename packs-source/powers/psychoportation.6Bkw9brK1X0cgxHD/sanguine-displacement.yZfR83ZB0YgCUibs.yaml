@@ -23,10 +23,6 @@ system:
         Jj6kKl7lLm8mMn9o:
           _id: Jj6kKl7lLm8mMn9o
           modifiers:
-            3MfBAp9iNtpSQ58B:
-              _id: 3MfBAp9iNtpSQ58B
-              formula: 2 * @augments.amplify
-              target: dc
             UgjIkpoQcerDFlPG:
               _id: UgjIkpoQcerDFlPG
               formula: 4 * @augments.amplify
@@ -54,6 +50,7 @@ system:
         units: close
         value: Close (25 ft. plus 5 ft./2 levels)
       save:
+        dc: 2 * @augments.amplify
         description: Fortitude partial
         harmless: false
         type: fort

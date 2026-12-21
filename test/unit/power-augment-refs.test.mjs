@@ -67,6 +67,19 @@ describe("power augment references", () => {
     expect(failures).toEqual([]);
   });
 
+  it("augment conditionals carry only the charges modifier (effects live in the action formulas)", () => {
+    const failures = [];
+    for (const power of powers()) {
+      for (const action of Object.values(power.system?.actions ?? {})) {
+        for (const { conditional } of augmentsOf(action)) {
+          const targets = Object.values(conditional.modifiers ?? {}).map((modifier) => modifier.target);
+          if (targets.some((target) => target !== "charges")) failures.push(`${power.name}: ${conditional.name} (${targets.join(", ")})`);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
   it("augment metadata stores no tag (the key comes from the name)", () => {
     const failures = [];
     for (const power of powers()) {

@@ -23,13 +23,6 @@ system:
         Pe6qS2tU8yV5zA0b:
           _id: Pe6qS2tU8yV5zA0b
           modifiers:
-            9PITHl60tJmVK3bG:
-              _id: 9PITHl60tJmVK3bG
-              damageType:
-                - force
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             NG0bO7d9whPLPRr4:
               _id: NG0bO7d9whPLPRr4
               formula: 2 * @augments.damage
@@ -45,7 +38,7 @@ system:
           name: Targets
       damage:
         parts:
-          - formula: 1d6
+          - formula: 1d6 + (@augments.damage)d6
             types:
               - force
       duration:

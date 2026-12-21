@@ -32,10 +32,6 @@ system:
               _id: IwqLtHLHCjjYdTn9
               formula: 2 * @augments.dcBonus
               target: charges
-            pSeG02NJqIdJeKZT:
-              _id: pSeG02NJqIdJeKZT
-              formula: 1 * @augments.dcBonus
-              target: dc
           name: DC Bonus
         K2rdHMShYXMR1Hat:
           _id: K2rdHMShYXMR1Hat
@@ -44,10 +40,6 @@ system:
               _id: 8gIVw0zKoCv6JBMq
               formula: 4 * @augments.frighten
               target: charges
-            H8rA1pEUe5F9Mcc0:
-              _id: H8rA1pEUe5F9Mcc0
-              formula: 2 * @augments.frighten
-              target: dc
           name: Frighten
         tSw87pcAsyNTKLoq:
           _id: tSw87pcAsyNTKLoq
@@ -98,6 +90,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.dcBonus + 2 * @augments.frighten
         description: Will negates or Will partial (see text);
         harmless: false
         type: will

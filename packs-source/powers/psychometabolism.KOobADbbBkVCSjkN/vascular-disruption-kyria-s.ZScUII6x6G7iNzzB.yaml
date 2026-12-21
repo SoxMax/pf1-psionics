@@ -35,17 +35,10 @@ system:
               _id: Rle4of85l0PKInJB
               formula: 1 * @augments.damage
               target: charges
-            okhTPD8Xxed9IwQg:
-              _id: okhTPD8Xxed9IwQg
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 9d6
+          - formula: 9d6 + (@augments.damage)d6
             types:
               - untyped
       duration:

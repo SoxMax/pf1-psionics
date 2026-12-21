@@ -26,13 +26,6 @@ system:
         Ll2mMn3oOp4pPq5r:
           _id: Ll2mMn3oOp4pPq5r
           modifiers:
-            a9fNMYQ8XGDzNAaF:
-              _id: a9fNMYQ8XGDzNAaF
-              damageType:
-                - untyped
-              formula: (2 * @augments.damage)d6
-              subTarget: allDamage
-              target: damage
             xXVUrDojGKpjVOw3:
               _id: xXVUrDojGKpjVOw3
               formula: 1 * @augments.damage
@@ -40,7 +33,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 22d6
+          - formula: 22d6 + (2 * @augments.damage)d6
             types:
               - untyped
       duration:

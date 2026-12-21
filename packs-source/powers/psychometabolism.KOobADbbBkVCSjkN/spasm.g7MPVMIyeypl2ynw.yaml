@@ -23,17 +23,6 @@ system:
         Kx1tTmZ9gP5dDn6w:
           _id: Kx1tTmZ9gP5dDn6w
           modifiers:
-            NH3ImFUNA4QNFTfi:
-              _id: NH3ImFUNA4QNFTfi
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
-            kvPMitYpfFKtEr4x:
-              _id: kvPMitYpfFKtEr4x
-              formula: floor(0.5 * @augments.damage)
-              target: dc
             prvBb1HgpeEcnXnB:
               _id: prvBb1HgpeEcnXnB
               formula: 1 * @augments.damage
@@ -46,18 +35,10 @@ system:
               _id: gA3eGlh3jLReZ9hC
               formula: 2 * @augments.targets
               target: charges
-            jhkfdgmJ6f7FtJn9:
-              _id: jhkfdgmJ6f7FtJn9
-              formula: floor(0.5 * @augments.targets)
-              target: dc
           name: Targets
         Mz3vVoB1iR7fFp8y:
           _id: Mz3vVoB1iR7fFp8y
           modifiers:
-            Xhf7EKPDU9uLCIdn:
-              _id: Xhf7EKPDU9uLCIdn
-              formula: floor(0.5 * @augments.range)
-              target: dc
             hkJVjesuvZ7uEeHH:
               _id: hkJVjesuvZ7uEeHH
               formula: 2 * @augments.range
@@ -65,7 +46,7 @@ system:
           name: Range
       damage:
         parts:
-          - formula: 5d6
+          - formula: 5d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -101,6 +82,9 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: >-
+          floor(0.5 * @augments.damage) + floor(0.5 * @augments.targets) +
+          floor(0.5 * @augments.range)
         description: Fortitude OR Will (see text)
         harmless: false
         type: fort

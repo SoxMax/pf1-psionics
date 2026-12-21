@@ -27,18 +27,10 @@ system:
               _id: bndo6GyAVnwQpTVr
               formula: 2 * @augments.damage
               target: charges
-            hLbndRFeW000WERL:
-              _id: hLbndRFeW000WERL
-              formula: 1 * @augments.damage
-              target: dc
           name: Damage
         Wj6fFyK4sB0pPz5i:
           _id: Wj6fFyK4sB0pPz5i
           modifiers:
-            JdBKqq7XJRk6nxvd:
-              _id: JdBKqq7XJRk6nxvd
-              formula: 2 * @augments.targets
-              target: dc
             vddMuWdWKNt0EPLv:
               _id: vddMuWdWKNt0EPLv
               formula: 4 * @augments.targets
@@ -69,8 +61,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Fracture Pattern;level=@cl]
+          - '@Apply[Fracture Pattern;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -78,6 +69,7 @@ system:
         units: medium
         value: Medium (100 ft. plus 10 ft. per level)
       save:
+        dc: 1 * @augments.damage + 2 * @augments.targets
         description: Fortitude negates
         harmless: false
         type: fort

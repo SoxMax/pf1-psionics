@@ -23,13 +23,6 @@ system:
         Kt5wFpBxJnMqGr8v:
           _id: Kt5wFpBxJnMqGr8v
           modifiers:
-            A8XOmYgxOq9kFldv:
-              _id: A8XOmYgxOq9kFldv
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
             SIKv80XUSWKortj8:
               _id: SIKv80XUSWKortj8
               formula: 1 * @augments.damage
@@ -37,7 +30,7 @@ system:
           name: Damage
       damage:
         parts:
-          - formula: 2d6
+          - formula: 2d6 + (@augments.damage)d6
             types:
               - untyped
       duration:

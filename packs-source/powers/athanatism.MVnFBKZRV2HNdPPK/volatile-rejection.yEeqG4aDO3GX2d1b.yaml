@@ -27,13 +27,6 @@ system:
               _id: MhaEOpK4eUgCnKks
               formula: 2 * @augments.damage
               target: charges
-            fuMgQko1uIwTJKQu:
-              _id: fuMgQko1uIwTJKQu
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
         Hk2PpRsTtV5yBl8F:
           _id: Hk2PpRsTtV5yBl8F
@@ -46,10 +39,6 @@ system:
         Ip3QqStTuV6zCm9G:
           _id: Ip3QqStTuV6zCm9G
           modifiers:
-            Ts7P0DCPpb690yOZ:
-              _id: Ts7P0DCPpb690yOZ
-              formula: 1 * @augments.dc
-              target: dc
             tzlurCKc7cCsDvQE:
               _id: tzlurCKc7cCsDvQE
               formula: 2 * @augments.dc
@@ -57,7 +46,7 @@ system:
           name: DC
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.damage)d6
             types:
               - untyped
       duration:
@@ -96,6 +85,7 @@ system:
         units: touch
         value: Touch
       save:
+        dc: 1 * @augments.dc
         description: Will negates
         harmless: false
         type: will

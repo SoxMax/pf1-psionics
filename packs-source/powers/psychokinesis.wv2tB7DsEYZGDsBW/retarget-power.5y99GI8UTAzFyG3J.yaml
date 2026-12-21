@@ -30,10 +30,6 @@ system:
               _id: QT36JvvHUmooucCU
               formula: 2 * @augments.dc
               target: charges
-            TQVszDR2hBfVZO0U:
-              _id: TQVszDR2hBfVZO0U
-              formula: 1 * @augments.dc
-              target: dc
           name: DC
       duration:
         units: spec
@@ -55,6 +51,7 @@ system:
         units: touch
         value: Close (25 ft. + 5 ft./level) and touch
       save:
+        dc: 1 * @augments.dc
         description: Will negates; see text
         harmless: false
         type: will

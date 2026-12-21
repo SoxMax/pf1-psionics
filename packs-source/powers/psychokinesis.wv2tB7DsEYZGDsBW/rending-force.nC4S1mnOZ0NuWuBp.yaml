@@ -46,13 +46,6 @@ system:
               _id: QKIeQcgbRA4x5bxt
               formula: 1 * @augments.damage
               target: charges
-            mqoiSflhFqAv8DG8:
-              _id: mqoiSflhFqAv8DG8
-              damageType:
-                - untyped
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
         Zo2aB8fF4iG1jK6l:
           _id: Zo2aB8fF4iG1jK6l
@@ -64,7 +57,7 @@ system:
           name: Larger Dice
       damage:
         parts:
-          - formula: 9d6
+          - formula: 9d6 + (@augments.damage)d6
             types:
               - untyped
           - formula: 9d6

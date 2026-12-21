@@ -676,6 +676,52 @@ function convertAugments(action, augments, docId, warn) {
       footerNotes,
     };
   }
+
+  foldAugmentEffects(action, warn);
+}
+
+/**
+ * Move augment effects into the action's own formulas: the augment editor shows no effects, so an
+ * augment conditional keeps only its `charges` modifier. `dc` effects join the save DC offset,
+ * `damage` effects the damage part of the same type (or a new part). Other targets stay, with a
+ * warning. Mutates `action` (v12 source).
+ * @param {any} action
+ * @param {(kind: string, detail: string) => void} warn
+ */
+export function foldAugmentEffects(action, warn) {
+  const where = `action "${action.name ?? action._id}"`;
+  const augmentIds = Object.keys(action.flags?.[MODULE_ID]?.augments ?? {});
+  const join = (/** @type {unknown} */ old, /** @type {string} */ formula) => (old ? `${old} + ${formula}` : formula);
+
+  for (const id of augmentIds) {
+    const modifiers = action.conditionals?.[id]?.modifiers ?? {};
+    for (const [modifierId, modifier] of Object.entries(modifiers)) {
+      if (modifier.target === "charges") continue;
+
+      if (modifier.target === "dc") {
+        action.save = isPlainObject(action.save) ? action.save : {};
+        action.save.dc = join(action.save.dc, modifier.formula);
+      }
+      else if (modifier.target === "damage") {
+        action.damage = isPlainObject(action.damage) ? action.damage : {};
+        action.damage.parts = Array.isArray(action.damage.parts) ? action.damage.parts : [];
+        const parts = action.damage.parts;
+        const types = Array.isArray(modifier.damageType) ? modifier.damageType : [];
+        const sameTypes = (/** @type {any} */ part) => {
+          const partTypes = [...(part.types ?? [])];
+          return partTypes.length === types.length && types.every((type) => partTypes.includes(type));
+        };
+        const part = types.length ? parts.find(sameTypes) : parts[0];
+        if (part) part.formula = join(part.formula, modifier.formula);
+        else parts.push({ formula: modifier.formula, types: [...types] });
+      }
+      else {
+        warn("augment-effect-unfolded", `${where}, augment "${action.conditionals[id].name}": ${modifier.target} "${modifier.formula}" kept on the conditional`);
+        continue;
+      }
+      delete modifiers[modifierId];
+    }
+  }
 }
 
 /**

@@ -51,10 +51,6 @@ system:
               _id: 3jA7ZhFqMZS6eato
               formula: 2 * @augments.pacify
               target: charges
-            ql4SPk6Nyowq99E8:
-              _id: ql4SPk6Nyowq99E8
-              formula: 1 * @augments.pacify
-              target: dc
           name: Pacify
         Uj7vW3zA9dE6fF1g:
           _id: Uj7vW3zA9dE6fF1g
@@ -122,6 +118,7 @@ system:
         units: close
         value: Close (25 ft. +5 ft/level)
       save:
+        dc: 1 * @augments.pacify
         description: None, see text
       sort: 0
       target:

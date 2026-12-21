@@ -28,17 +28,10 @@ system:
               _id: aEGLGPRpRJZF8bxa
               formula: 1 * @augments.damage
               target: charges
-            k7WJeh7JcCJf9yPG:
-              _id: k7WJeh7JcCJf9yPG
-              damageType:
-                - piercing
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 9d6
+          - formula: 9d6 + (@augments.damage)d6
             types:
               - piercing
       duration:

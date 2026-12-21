@@ -27,10 +27,6 @@ system:
               _id: 1G7WpnJMLXMlWpDh
               formula: 2 * @augments.dc
               target: charges
-            f4buSYyYkRrcSkdd:
-              _id: f4buSYyYkRrcSkdd
-              formula: 1 * @augments.dc
-              target: dc
           name: DC
       duration:
         units: round
@@ -52,6 +48,7 @@ system:
         units: personal
         value: Personal
       save:
+        dc: 1 * @augments.dc
         description: None
       sort: 0
       target:

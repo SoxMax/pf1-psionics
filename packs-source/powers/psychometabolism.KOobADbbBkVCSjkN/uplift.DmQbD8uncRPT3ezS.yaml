@@ -35,10 +35,6 @@ system:
               _id: 3fRS4dE0uAUOLrzn
               formula: 2 * @augments.dc
               target: charges
-            fv7cvoSoN4Qfkn6U:
-              _id: fv7cvoSoN4Qfkn6U
-              formula: 1 * @augments.dc
-              target: dc
           name: DC
       duration:
         dismiss: true
@@ -70,6 +66,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./level)
       save:
+        dc: 1 * @augments.dc
         description: Will negates
         harmless: false
         type: will

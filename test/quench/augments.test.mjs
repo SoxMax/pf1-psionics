@@ -22,11 +22,12 @@ async function psionActor() {
 }
 
 /**
- * Energy Ray: level 1 (1 PP), 1d6 fire, augment "Damage" = +1d6 and +1 PP per use.
+ * Energy Ray: level 1 (1 PP), 1d6 fire, augment "Damage" = +1d6 (in the damage formula) and +1 PP per use.
  * @param {any} actor
  * @param {object} [augment] Metadata merged over `{ cost: 1 }`
+ * @param {object} [action] Merged over the action's data
  */
-function energyRay(actor, augment = {}) {
+function energyRay(actor, augment = {}, action = {}) {
   return createOwnedItem(actor, {
     name: "Energy Ray",
     type: `${MODULE_ID}.power`,
@@ -40,21 +41,14 @@ function energyRay(actor, augment = {}) {
           name: "Manifest",
           actionType: "spellsave",
           save: { type: "ref" },
-          damage: { parts: [{ formula: "1d6", types: ["fire"] }] },
+          damage: { parts: [{ formula: "1d6 + (@augments.damage)d6", types: ["fire"] }] },
           notes: { footer: ["Augment dice: [[@augments.damage]]"] },
+          ...action,
           conditionals: {
             [AUGMENT_ID]: {
               _id: AUGMENT_ID,
               name: "Damage",
               modifiers: {
-                dmgmod0000000001: {
-                  _id: "dmgmod0000000001",
-                  target: "damage",
-                  subTarget: "allDamage",
-                  critical: "normal",
-                  formula: "(@augments.damage)d6",
-                  damageType: ["fire"],
-                },
                 chgmod0000000001: { _id: "chgmod0000000001", target: "charges", formula: "1 * @augments.damage" },
               },
             },
@@ -165,6 +159,15 @@ export function registerAugmentTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.available, 16);
         });
 
+        it("a DC augment in the save DC offset raises the card DC per use", async function () {
+          this.timeout(30000);
+          const actor = await psionActor();
+          const item = await energyRay(actor, {}, { save: { type: "ref", dc: "1 * @augments.damage" } });
+          const none = await useWithCount(item, 0);
+          const two = await useWithCount(item, 2);
+          assert.strictEqual(two.shared.saveDC, none.shared.saveDC + 2);
+        });
+
         it("count 0 applies no conditional; @augments.damage is 0 in notes", async function () {
           this.timeout(20000);
           const actor = await psionActor();
@@ -175,7 +178,7 @@ export function registerAugmentTests(quench) {
             assert.strictEqual(result.shared.rollData.augments.damage, 0);
             assert.strictEqual(result.shared.rollData.augment.totalCost, 0);
             assert.strictEqual(actor.psionics.powerPoints.available, 19);
-            assert.notMatch(damageFormulas(result), /\d+\)?d6.*d6/);
+            assert.notMatch(damageFormulas(result), /\([1-9]\d*\)d6/);
             const text = textOf(messages.map((m) => m.content).join(""));
             assert.include(text, "Augment dice: 0");
             assert.notInclude(text, "Augmented footer");

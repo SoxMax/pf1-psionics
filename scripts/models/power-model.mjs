@@ -340,20 +340,22 @@ export function definePowerModel() {
     /**
      * Save DC: manifester DC formula + the action's own DC offset, plus the conditional DC bonus,
      * the universal DC bonus and the bonus of the equivalent spell school.
-     * An unlinked power uses the minimum ability score for its level, as PF1 does for spells.
+     * An unlinked power uses the minimum ability score for its level, as PF1 does for spells, plus
+     * the action's DC offset (augment DC effects live there, unlike PF1 spells' fallback).
      * @param {Record<string, any>} rollData Action roll data (`action`, `dcBonus`, `magic`...)
      * @returns {number}
      */
     getDC(rollData) {
       const dcBonus = rollData.dcBonus ?? 0;
+      const offset = rollData.action?.save?.dc;
       const manifester = this.getManifester();
       if (!manifester) {
         const [level] = this.getMinimumLevels(); // same level as the unlinked roll data `@sl`
-        return 10 + level + Math.floor(level / 2) + dcBonus;
+        const offsetTotal = offset ? RollPF.safeRollSync(String(offset), rollData).total : 0;
+        return 10 + level + Math.floor(level / 2) + offsetTotal + dcBonus;
       }
 
       let formula = manifester.dc.formula;
-      const offset = rollData.action?.save?.dc;
       if (offset) formula += ` + ${offset}`;
 
       const school = DISCIPLINE_TO_SCHOOL[this.discipline];

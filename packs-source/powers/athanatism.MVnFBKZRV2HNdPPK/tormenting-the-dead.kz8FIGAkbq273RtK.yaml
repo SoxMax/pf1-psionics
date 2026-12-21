@@ -43,10 +43,6 @@ system:
               _id: K73aOW0biGvLgjg7
               formula: 2 * @augments.dc
               target: charges
-            Yj6KhbekFSNlEvGi:
-              _id: Yj6KhbekFSNlEvGi
-              formula: 1 * @augments.dc
-              target: dc
           name: DC
         Zc2HhJkKlM6qTd9X:
           _id: Zc2HhJkKlM6qTd9X
@@ -55,17 +51,10 @@ system:
               _id: DkmamRmlMIqdiLZ6
               formula: 1 * @augments.damage
               target: charges
-            gPKTazuFa14IXEW3:
-              _id: gPKTazuFa14IXEW3
-              damageType:
-                - untyped
-              formula: (@augments.damage)d8
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 5d8
+          - formula: 5d8 + (@augments.damage)d8
             types:
               - untyped
       duration:
@@ -113,6 +102,7 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
+        dc: 1 * @augments.dc
         description: Fortitude half
         harmless: false
         type: fort

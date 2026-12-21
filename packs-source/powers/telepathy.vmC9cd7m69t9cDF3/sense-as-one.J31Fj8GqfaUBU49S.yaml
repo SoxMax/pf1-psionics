@@ -23,10 +23,6 @@ system:
         P9q0R1s2T3u4V5w6:
           _id: P9q0R1s2T3u4V5w6
           modifiers:
-            2QXkjGRrFkcTz4B5:
-              _id: 2QXkjGRrFkcTz4B5
-              formula: 1 * @augments.blindsight
-              target: dc
             AYBdC3AarfiEVJbE:
               _id: AYBdC3AarfiEVJbE
               formula: 2 * @augments.blindsight
@@ -35,10 +31,6 @@ system:
         Q0r1S2t3U4v5W6x7:
           _id: Q0r1S2t3U4v5W6x7
           modifiers:
-            O8iyOK6ZFLRndUcM:
-              _id: O8iyOK6ZFLRndUcM
-              formula: 1 * @augments.unwillingTarget
-              target: dc
             fsXA52cS4Uwe8gOS:
               _id: fsXA52cS4Uwe8gOS
               formula: 2 * @augments.unwillingTarget
@@ -75,6 +67,7 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.blindsight + 1 * @augments.unwillingTarget
         description: None (see text)
       sort: 0
       target:

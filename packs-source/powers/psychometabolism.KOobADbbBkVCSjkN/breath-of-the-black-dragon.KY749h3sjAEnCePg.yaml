@@ -27,17 +27,10 @@ system:
               _id: GfqVzHMofqWhB8l0
               formula: 1 * @augments.damage
               target: charges
-            luM2GEw6q4RehM2G:
-              _id: luM2GEw6q4RehM2G
-              damageType:
-                - acid
-              formula: (@augments.damage)d6
-              subTarget: allDamage
-              target: damage
           name: Damage
       damage:
         parts:
-          - formula: 11d6
+          - formula: 11d6 + (@augments.damage)d6
             types:
               - acid
       duration:

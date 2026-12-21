@@ -23,10 +23,6 @@ system:
         L1m2N3o4P5q6R7s8:
           _id: L1m2N3o4P5q6R7s8
           modifiers:
-            FnNAb0MjcS6N7nDt:
-              _id: FnNAb0MjcS6N7nDt
-              formula: 1 * @augments.additionalSaveType
-              target: dc
             lQCoZlhlUjVl3ySR:
               _id: lQCoZlhlUjVl3ySR
               formula: 2 * @augments.additionalSaveType
@@ -39,18 +35,10 @@ system:
               _id: 9JHBjdbNS2w0EV0n
               formula: 4 * @augments.shareSavemodifyingFeature
               target: charges
-            UPjP8jCFycJItyFJ:
-              _id: UPjP8jCFycJItyFJ
-              formula: 2 * @augments.shareSavemodifyingFeature
-              target: dc
           name: Share Save-Modifying Feature
         Wn4tQp7vMr2sZk8b:
           _id: Wn4tQp7vMr2sZk8b
           modifiers:
-            CZk65n5acohGBj6C:
-              _id: CZk65n5acohGBj6C
-              formula: 3 * @augments.allSaveTypes
-              target: dc
             hYfFEO7XPpoiYwyr:
               _id: hYfFEO7XPpoiYwyr
               formula: 6 * @augments.allSaveTypes
@@ -88,8 +76,7 @@ system:
       name: Use
       notes:
         footer:
-          - >-
-            @Apply[Withstand as One;level=@cl]
+          - '@Apply[Withstand as One;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -97,6 +84,9 @@ system:
         units: close
         value: Close (25 ft. + 5 ft/2 levels)
       save:
+        dc: >-
+          1 * @augments.additionalSaveType + 2 *
+          @augments.shareSavemodifyingFeature + 3 * @augments.allSaveTypes
         description: Will negates (harmless, see text)
         harmless: true
         type: will

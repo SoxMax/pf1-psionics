@@ -35,21 +35,10 @@ system:
               _id: JVPiKyu7burhu5zC
               formula: 4 * @augments.damage
               target: charges
-            kB1Md4FGC2eLYaLN:
-              _id: kB1Md4FGC2eLYaLN
-              damageType:
-                - untyped
-              formula: (@augments.damage)d10
-              subTarget: allDamage
-              target: damage
           name: Damage
         Vy7DdFfGgH0mPz5T:
           _id: Vy7DdFfGgH0mPz5T
           modifiers:
-            9Jhm5SCVgKjMGqbe:
-              _id: 9Jhm5SCVgKjMGqbe
-              formula: 1 * @augments.dc
-              target: dc
             Th1V7mRgeJYIFdSz:
               _id: Th1V7mRgeJYIFdSz
               formula: 2 * @augments.dc
@@ -57,7 +46,7 @@ system:
           name: DC
       damage:
         parts:
-          - formula: 2d10
+          - formula: 2d10 + (@augments.damage)d10
             types:
               - untyped
       duration:
@@ -98,6 +87,7 @@ system:
         units: personal
         value: Personal
       save:
+        dc: 1 * @augments.dc
         description: Fortitude partial
         harmless: false
         type: fort

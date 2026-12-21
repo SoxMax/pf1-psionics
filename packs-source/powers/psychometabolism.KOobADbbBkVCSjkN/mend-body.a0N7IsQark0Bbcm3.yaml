@@ -26,13 +26,6 @@ system:
         Gt6pPiV9cL4zZj1s:
           _id: Gt6pPiV9cL4zZj1s
           modifiers:
-            QmCVDPlVc9yYBPQS:
-              _id: QmCVDPlVc9yYBPQS
-              damageType:
-                - untyped
-              formula: (@augments.amplify)d8
-              subTarget: allDamage
-              target: damage
             iZPxPCqXfFtEatR6:
               _id: iZPxPCqXfFtEatR6
               formula: 2 * @augments.amplify
@@ -48,7 +41,7 @@ system:
           name: Improved Healing
       damage:
         parts:
-          - formula: 3d8
+          - formula: 3d8 + (@augments.amplify)d8
             types:
               - untyped
       duration:
