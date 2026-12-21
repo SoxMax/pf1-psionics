@@ -122,21 +122,26 @@
     },
     "Augments": {
       "New": "New Augment",
-      "Cost": "Power Point Cost",
+      "Delete": "Delete Augment",
       "CostEach": "{cost} PP each",
+      "CostEachLabel": "PP each",
       "MaxShort": "max {max}",
       "FocusShort": "focus",
       "MaxUses": "Maximum Uses",
       "Unlimited": "Unlimited",
-      "RequiresFocus": "Requires Psionic Focus",
+      "RequiresFocus": "Expends Psionic Focus",
+      "Effects": "Effects",
       "EffectNotes": "Effect Notes",
       "FooterNotes": "Footer Notes",
-      "Panel": {
-        "Title": "Augment",
-        "NotesPlaceholder": "One note per line",
-        "PerUseHint": "Formulas on this augment must include @augments.{tag} to scale with each use.",
-        "FormulaMismatch": "The power point charges formula is not \"{cost} * @augments.{tag}\", so the dialog total may not match it. Editing the cost leaves a customized formula alone.",
-        "DuplicateTag": "Another augment also uses @augments.{tag}; they share one count. Give each augment its own tag."
+      "NotesPlaceholder": "One note per line",
+      "Section": {
+        "Title": "Augments",
+        "Conditionals": "Conditionals"
+      },
+      "Warning": {
+        "NoKey": "An augment name needs at least one letter: it becomes @augments.<name>.",
+        "FormulaMismatch": "The power point charges formula is not \"{cost} * @augments.{key}\", so the dialog total may not match it. Editing PP each or the name leaves a customized formula alone.",
+        "DuplicateKey": "Another augment also uses @augments.{key}; they share one count. Give each augment its own name."
       }
     },
     "Error": {

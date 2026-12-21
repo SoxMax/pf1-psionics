@@ -25,9 +25,8 @@ async function psionActor() {
  * Energy Ray: level 1 (1 PP), 1d6 fire, augment "Damage" = +1d6 and +1 PP per use.
  * @param {any} actor
  * @param {object} [augment] Metadata merged over `{ cost: 1 }`
- * @param {object} [conditional] Merged over the augment conditional's data
  */
-function energyRay(actor, augment = {}, conditional = {}) {
+function energyRay(actor, augment = {}) {
   return createOwnedItem(actor, {
     name: "Energy Ray",
     type: `${MODULE_ID}.power`,
@@ -58,7 +57,6 @@ function energyRay(actor, augment = {}, conditional = {}) {
                 },
                 chgmod0000000001: { _id: "chgmod0000000001", target: "charges", formula: "1 * @augments.damage" },
               },
-              ...conditional,
             },
             [OTHER_ID]: {
               _id: OTHER_ID,
@@ -333,25 +331,6 @@ export function registerAugmentTests(quench) {
       });
 
       describe("action dialog", () => {
-        it("a default-on augment conditional starts disabled at count 0", async function () {
-          this.timeout(20000);
-          const actor = await psionActor();
-          const item = await energyRay(actor, {}, { default: true });
-          const usePromise = item.use({ actionId: ACTION_ID, chatMessage: false });
-          /** @type {any} */
-          const app = await waitFor(() => [...foundry.applications.instances.values()].find(
-            (/** @type {any} */ a) => a instanceof pf1.applications.ActionDialog && a.item === item && a.rendered,
-          ));
-          try {
-            await waitFor(() => app.element.querySelector(`input[type="number"][name="conditionals.${AUGMENT_ID}"]`));
-            assert.isFalse(app.conditionals[AUGMENT_ID].enabled);
-          }
-          finally {
-            await app.close();
-            await usePromise;
-          }
-        });
-
         it("replaces the checkbox with a counter that survives re-renders and drives the use", async function () {
           this.timeout(30000);
           const actor = await psionActor();

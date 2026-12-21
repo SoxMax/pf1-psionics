@@ -179,12 +179,12 @@ Design:
   `(@augments.damage)d6`, PP cost (`charges`) `2 * @augments.damage`, DC `@augments.dc`.
 - **Psionic metadata** lives in `action.flags["pf1-psionics"].augments[conditionalId]`:
   `{ cost, maxUses, requiresFocus, effectNotes[], footerNotes[] }`. A small `AugmentData` helper
-  (plain object or light `DataModel`) reads/cleans it. `tag` = PF1's `createTag(conditional.name)`
-  unless overridden.
+  (plain object or light `DataModel`) reads/cleans it. `tag` = PF1's `createTag(conditional.name)`,
+  always derived, never stored (see `2026-12-20-augments-section-design.md`).
 - **PP cost** (spike decided): the metadata `cost` auto-maintains a `charges` modifier
   `<cost> * @augments.<tag>` on the conditional. PF1's `handleConditionals()` adds it to
-  `rollData.chargeCostBonus`, and the cost stays visible in the ActionSheet Conditionals tab. No
-  augment cost is written to `chargeCostBonus` from the dialog.
+  `rollData.chargeCostBonus`. The generated modifier is hidden in the augment editor (a customized
+  one is shown with a warning). No augment cost is written to `chargeCostBonus` from the dialog.
 - **Dialog** (spike decided): the `renderActionDialog` hook **replaces** the augment
   conditional's checkbox with a number input (0…maxUses) **named `conditionals.<id>`**. Do not
   give it class `conditional`: PF1's `_onToggleConditional` would set `enabled = checked`, which is
@@ -211,10 +211,9 @@ Design:
   at `pf1.action.finished` (successful uses only).
 - **Roll data**: `@augments.<tag>` (count). `@augment.totalCost` kept (sum of augment PP); other
   `@augment.*` (10 uses) rewritten in content during conversion.
-- **Editing**: PF1's ActionSheet Conditionals tab edits the mechanics. A `renderActionSheet` hook
-  adds an "Augment" panel per conditional (cost, max uses, focus, notes) and a "New Augment" button
-  that creates a conditional pre-marked as an augment. 0.x's separate AugmentEditor app likely goes
-  away; keep a small AppV2 dialog only if notes editing needs more room.
+- **Editing**: an "Augments" section at the top of the ActionSheet Conditionals tab, one card per
+  augment (name = key, PP each, max uses, focus, effects, notes); augment conditionals are removed
+  from PF1's list. See `2026-12-20-augments-section-design.md`.
 - **Repeatable augments**: PF1 conditionals are on/off, so the *count* lives in roll data, not on
   the conditional. The dialog counter (0…`maxUses`, unlimited if unset) sets `@augments.<tag>` and
   enables the conditional once when count > 0. Modifier formulas multiply by the count, so PF1's

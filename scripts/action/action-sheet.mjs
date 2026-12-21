@@ -2,16 +2,19 @@ import { MODULE_ID } from "../const.mjs";
 import { getAugments, chargesFormula, isGeneratedCharges, uniqueAugmentName } from "./augments.mjs";
 
 const POWER_TYPE = `${MODULE_ID}.power`;
-const PANEL_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-panel.hbs`;
+const SECTION_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-section.hbs`;
 
 /**
- * Augment editing in PF1's ActionSheet (Conditionals tab).
+ * Augment editing in PF1's ActionSheet: an "Augments" section at the top of the Conditionals tab.
  *
- * Every augment conditional on a power gets a panel with its psionic metadata. "New Augment" creates
- * the conditional, its metadata and its `charges` modifier in one `action.update()`.
+ * The `renderActionSheet` hook removes PF1's rows for augment conditionals and inserts one card per
+ * augment instead. A card's effect rows reuse PF1's input names and `data-action`s, so PF1's form
+ * handler saves them and PF1's own actions add, delete and pick damage types. The card's own fields
+ * (`data-field`, no `name`) are saved here and kept away from PF1's form.
  *
- * The roll data key (`@augments.<tag>`) comes from the conditional name (see augments.mjs). New
- * augments get a name whose key is unique; duplicates made by hand get a warning in the panel.
+ * The roll data key (`@augments.<tag>`) comes from the conditional name (see augments.mjs).
+ * Renaming re-points the generated `charges` formula; other formulas are left alone. The generated
+ * `charges` modifier is hidden; a customized one shows as an ordinary effect with a warning.
  *
  * Deleting a conditional goes through PF1's own handler, so orphaned metadata is removed on the
  * next sheet render (`pruneOrphans`) rather than by wrapping PF1 code. `getAugments()` ignores
@@ -20,7 +23,7 @@ const PANEL_TEMPLATE = `modules/${MODULE_ID}/templates/action/augment-panel.hbs`
 
 /** @returns {Promise<any>} */
 export function preloadActionSheetTemplates() {
-  return foundry.applications.handlebars.loadTemplates([PANEL_TEMPLATE]);
+  return foundry.applications.handlebars.loadTemplates([SECTION_TEMPLATE]);
 }
 
 /** Register the hook. Call from `init`. */
@@ -32,7 +35,7 @@ export function registerActionSheetHooks() {
 const deletion = () => foundry.data.operators.ForcedDeletion.create();
 
 /**
- * `renderActionSheet`. Also fires for partial renders: every injection checks for its own markup.
+ * `renderActionSheet`. Also fires for partial renders: the injection checks for its own markup.
  * @param {any} app PF1 ActionSheet
  * @param {HTMLElement} element
  */
@@ -41,8 +44,7 @@ export function onRenderActionSheet(app, element) {
   if (!app.isEditable) return;
 
   pruneOrphans(app.action);
-  injectNewAugmentButton(app, element);
-  injectPanels(app, element).catch((err) => console.error(`${MODULE_ID} | Failed to render augment panels`, err));
+  injectAugmentSection(app, element).catch((err) => console.error(`${MODULE_ID} | Failed to render the augments section`, err));
 }
 
 /** Uuids of actions whose orphan prune is in flight; renders landing meanwhile must not repeat it. */
@@ -71,60 +73,99 @@ async function pruneOrphans(action) {
 }
 
 /**
+ * Replace PF1's rows for augment conditionals with the Augments section.
  * @param {any} app
  * @param {HTMLElement} element
  */
-function injectNewAugmentButton(app, element) {
-  if (element.querySelector('[data-action="psionicsAddAugment"]')) return;
-  const addConditional = element.querySelector(".add-conditional")?.closest("li");
-  if (!addConditional) return;
+async function injectAugmentSection(app, element) {
+  const tab = element.querySelector('section.tab[data-tab="conditionals"]');
+  const list = tab?.querySelector("ol.conditionals");
+  if (!tab || !list || tab.querySelector(".psionics-augments")) return;
 
-  const item = document.createElement("li");
-  item.classList.add("conditional", "flexrow");
-  item.innerHTML = `<a class="conditional-control" data-action="psionicsAddAugment">
-    <i class="fa-solid fa-brain fa-fw" inert></i> ${game.i18n.localize("PF1-Psionics.Augments.New")}</a>`;
-  item.querySelector("a")?.addEventListener("click", (event) => {
+  const action = app.action;
+  const augments = getAugments(action);
+  for (const augment of augments) list.querySelector(`li.conditional[data-conditional="${augment.id}"]`)?.remove();
+
+  const html = await foundry.applications.handlebars.renderTemplate(SECTION_TEMPLATE, sectionContext(action, augments));
+  if (tab.querySelector(".psionics-augments")) return; // a concurrent render got there first
+
+  const template = document.createElement("template");
+  template.innerHTML = html.trim();
+  const section = /** @type {HTMLElement} */ (template.content.firstElementChild);
+
+  section.querySelector('[data-action="psionicsAddAugment"]')?.addEventListener("click", (event) => {
     event.preventDefault();
-    addAugment(app.action).catch((err) => console.error(`${MODULE_ID} | Failed to add augment`, err));
+    addAugment(action).catch((err) => console.error(`${MODULE_ID} | Failed to add augment`, err));
   });
-  addConditional.before(item);
+  // Card fields have no `name`; keep their changes away from PF1's form handler. Effect rows bubble.
+  section.addEventListener("change", (event) => {
+    const input = /** @type {HTMLInputElement} */ (event.target);
+    if (!input.dataset?.field) return;
+    event.stopPropagation();
+    const id = input.closest(".psionics-augment")?.getAttribute("data-conditional");
+    if (!id) return;
+    onFieldChange(action, id, input).catch((err) => console.error(`${MODULE_ID} | Failed to save augment ${id}`, err));
+  });
+
+  list.before(section);
 }
 
 /**
- * @param {any} app
- * @param {HTMLElement} element
+ * Template data for the section. Effect rows are prepared like PF1's `_prepareConditionalsTab`.
+ * @param {any} action
+ * @param {import("./augments.mjs").Augment[]} augments
+ * @returns {object}
  */
-async function injectPanels(app, element) {
-  const augments = getAugments(app.action);
-  for (const augment of augments) {
-    const row = element.querySelector(`li.conditional[data-conditional="${augment.id}"]`);
-    if (!row || row.querySelector(".psionics-augment-panel")) continue;
+function sectionContext(action, augments) {
+  const conditionalTargets = action.getConditionalTargets();
+  return {
+    conditionalTargets,
+    augments: augments.map((augment) => {
+      const charges = findCharges(augment);
+      const generated = isGeneratedCharges(charges?.formula, augment.cost, augment.tag);
+      const modifiers = [...augment.conditional.modifiers]
+        .filter((modifier) => !(generated && modifier === charges))
+        .map((modifier) => modifierContext(action, augment.id, modifier, conditionalTargets));
 
-    const duplicate = augments.some((other) => other.id !== augment.id && other.tag === augment.tag);
-    const html = await foundry.applications.handlebars.renderTemplate(PANEL_TEMPLATE, {
-      id: augment.id,
-      tag: augment.tag,
-      cost: augment.cost,
-      maxUses: augment.maxUses,
-      requiresFocus: augment.requiresFocus,
-      effectNotes: augment.effectNotes.join("\n"),
-      footerNotes: augment.footerNotes.join("\n"),
-      duplicate,
-      formulaMismatch: !isGeneratedCharges(findCharges(augment)?.formula, augment.cost, augment.tag),
-    });
-    if (row.querySelector(".psionics-augment-panel")) continue; // a concurrent render got there first
+      return {
+        id: augment.id,
+        name: augment.conditional.name,
+        key: augment.tag,
+        cost: augment.cost,
+        maxUses: augment.maxUses,
+        requiresFocus: augment.requiresFocus,
+        effectNotes: augment.effectNotes.join("\n"),
+        footerNotes: augment.footerNotes.join("\n"),
+        modifiers,
+        formulaWarning: !!charges && !generated,
+        duplicate: augments.some((other) => other.id !== augment.id && other.tag === augment.tag),
+      };
+    }),
+  };
+}
 
-    const template = document.createElement("template");
-    template.innerHTML = html.trim();
-    const panel = /** @type {HTMLElement} */ (template.content.firstElementChild);
-    // The panel's inputs have no `name`: the sheet's form handler must not see them
-    panel.addEventListener("change", (event) => {
-      event.stopPropagation();
-      onPanelChange(app.action, augment.id, /** @type {HTMLInputElement} */ (event.target))
-        .catch((err) => console.error(`${MODULE_ID} | Failed to save augment ${augment.id}`, err));
-    });
-    row.append(panel);
-  }
+/**
+ * One effect row, as PF1's `_prepareConditionalsTab` prepares it.
+ * @param {any} action
+ * @param {string} conditionalId
+ * @param {any} modifier PF1 ConditionalModifier
+ * @param {Record<string, any>} targets
+ * @returns {object}
+ */
+function modifierContext(action, conditionalId, modifier, targets) {
+  const targetEntry = targets[modifier.target];
+  return {
+    ...modifier,
+    _id: modifier.id,
+    _path: `conditionals.${conditionalId}.modifiers.${modifier.id}`,
+    targetEntry,
+    subTargets: targetEntry?.choices,
+    choices: {
+      modifierTypes: action.getConditionalModifierTypes(modifier.target),
+      critical: action.getConditionalCritical(modifier.target),
+    },
+    damage: new pf1.models.action.DamagePartModel({ types: modifier.damageType }),
+  };
 }
 
 /**
@@ -156,15 +197,17 @@ export async function addAugment(action) {
 }
 
 /**
- * Save one panel field.
+ * Save one card field.
  * @param {any} action
  * @param {string} id Conditional id
  * @param {HTMLInputElement | HTMLTextAreaElement} input
  */
-async function onPanelChange(action, id, input) {
+async function onFieldChange(action, id, input) {
   const field = input.dataset.field;
   const augment = getAugments(action).find((entry) => entry.id === id);
   if (!field || !augment) return;
+
+  if (field === "name") return rename(action, augment, input);
 
   /** @type {Record<string, any>} */
   const meta = {};
@@ -191,6 +234,33 @@ async function onPanelChange(action, id, input) {
   }
 
   await action.update({ ...update, flags: { [MODULE_ID]: { augments: { [id]: meta } } } });
+}
+
+/**
+ * Rename an augment: its key follows the name. The generated `charges` formula is re-pointed at the
+ * new key; other formulas that use the old key are left alone. A name without a key is refused.
+ * @param {any} action
+ * @param {import("./augments.mjs").Augment} augment
+ * @param {HTMLInputElement | HTMLTextAreaElement} input
+ */
+async function rename(action, augment, input) {
+  const name = input.value.trim();
+  const tag = pf1.utils.createTag(name);
+  if (!tag) {
+    console.log(`${MODULE_ID} | Augment ${augment.id}: name "${name}" gives no key, rename refused`);
+    ui.notifications.warn(game.i18n.localize("PF1-Psionics.Augments.Warning.NoKey"));
+    input.value = augment.conditional.name;
+    return;
+  }
+
+  /** @type {Record<string, any>} */
+  const conditional = { name };
+  const charges = findCharges(augment);
+  if (charges && isGeneratedCharges(charges.formula, augment.cost, augment.tag)) {
+    conditional.modifiers = { [charges.id]: { formula: chargesFormula(augment.cost, tag) } };
+  }
+  console.log(`${MODULE_ID} | Augment ${augment.id}: @augments.${augment.tag} -> @augments.${tag}`);
+  await action.update({ conditionals: { [augment.id]: conditional } });
 }
 
 /**
