@@ -1,0 +1,31 @@
+_id: DnVqhcfBlXzG0oAl
+_key: '!items!DnVqhcfBlXzG0oAl'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Improved Armor
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 1 customization point.</p>
+
+      <p>The astral suit thickens and strengthens, increasing the aegis's Armor
+      bonus by +1. This customization can be taken once for every five levels
+      the aegis possesses and stacks with any Armor bonus granted from the
+      astral suit itself. The aegis must be at least 5th level before selecting
+      this customization.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: improvedArmor
+  tags:
+    - Astral Suit Customization
+    - 1 Point Customization
+type: feat

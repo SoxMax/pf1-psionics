@@ -1,0 +1,67 @@
+_id: b6pMnnFBSLfA9gPc
+_key: '!items!b6pMnnFBSLfA9gPc'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Initiator's Soul
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The aegis gains the ability to learn and ready martial maneuvers. He
+      learns three maneuvers and one stance when he takes this customization.
+      The disciplines available to the aegis are Sleeping Goddess and two other
+      disciplines of his choice. If one of his selected disciplines' associated
+      skills is not on his class skill list, he gains it as a class skill. The
+      aegis' initiation modifier is Intelligence, and each aegis level is
+      counted as a full initiator level. In addition, the aegis gains Knowledge
+      (martial) as a class skill.</p>
+
+      <p>Once the aegis knows a maneuver, he must ready it before he can use it
+      (see below). A maneuver usable by aegii is considered an extraordinary
+      ability unless otherwise noted in it or its discipline's description. An
+      aegis' maneuvers are not affected by spell resistance, and he does not
+      provoke attacks of opportunity when he initiates one.</p>
+
+      <p>The aegis can ready all three of his maneuvers known, but if he gains
+      additional aegis maneuvers, he must choose which maneuvers to ready. An
+      aegis must always ready his maximum number of maneuvers readied. He
+      readies his maneuvers by tinkering with his astral suit for ten minutes.
+      The maneuvers he chooses remain readied until he decides to practice again
+      and change them. The aegis does not need to sleep or rest for any long
+      period of time in order to ready his maneuvers; any time he spends ten
+      minutes adjusting his suit, he can change his readied maneuvers.</p>
+
+      <p>An aegis begins an encounter with all his readied maneuvers unexpended,
+      regardless of how many times he might have already used them since he
+      chose them. When he initiates a maneuver, he expends it for the current
+      encounter, so each of his readied maneuvers can be used once per encounter
+      (unless he recovers them, as described below).</p>
+
+      <p>In order for the aegis to recover maneuvers, he must realign himself to
+      his astral suit a full-round action. When he does so, he recovers a number
+      of maneuvers equal to his aegis initiation modifier (minimum 2) and can
+      exchange up to 1 point of customizations per four class levels (minimum 1)
+      for new customizations. These new customizations last for one minute, at
+      which point they return to their prior state. Alternately, the aegis may
+      take a moment to focus, recovering a single maneuver as a standard
+      action.</p>
+
+      <p><strong>Special:</strong> This customization can be taken by aberrant
+      aegii.</p>
+  sources:
+    - pages: 37–38
+      publisher: Dreamscarred Press
+      release: '2016-03-16'
+      title: Path of War Expanded
+  subType: classFeat
+  tag: initiatorsSoul
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

@@ -6,10 +6,17 @@ folder: pBiB2BsHL0SvoKHh
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Bonus Feats
 system:
-  abilityType: ex
   associations:
     classes:
       - Psion
+  changes:
+    psBnsFt1:
+      _id: psBnsFt1
+      formula: 1 + floor(@class.level / 5)
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>A psion gains a bonus feat at 1st level, 5th level, 10th level, 15th

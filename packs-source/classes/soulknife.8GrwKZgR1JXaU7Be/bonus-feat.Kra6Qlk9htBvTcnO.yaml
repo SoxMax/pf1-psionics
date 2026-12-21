@@ -6,10 +6,17 @@ folder: 8GrwKZgR1JXaU7Be
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Bonus Feat
 system:
-  abilityType: ex
   associations:
     classes:
       - Soulknife
+  changes:
+    skBnsFt1:
+      _id: skBnsFt1
+      formula: '1'
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
   description:
     value: >-
       <p>The soulknife may choose <a rel="nofollow" class="external text"

@@ -1,0 +1,34 @@
+_id: Pj66bLU8NEaIP5Hb
+_key: '!items!Pj66bLU8NEaIP5Hb'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Push
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 1 customization point.</p>
+
+      <p>The aegis gains the ability to push creatures away with a successful
+      attack. Whenever the aegis makes a successful melee attack, he can attempt
+      a free combat maneuver check. If successful, the target of the attack is
+      pushed 5 feet directly away from the aegis. This ability only works on
+      creatures of a size equal to or smaller than the aegis. Creatures pushed
+      in this way do not provoke attacks of opportunity. If there is
+      insufficient room for the target to be pushed away, the attempt
+      automatically fails.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: push
+  tags:
+    - Astral Suit Customization
+    - 1 Point Customization
+type: feat

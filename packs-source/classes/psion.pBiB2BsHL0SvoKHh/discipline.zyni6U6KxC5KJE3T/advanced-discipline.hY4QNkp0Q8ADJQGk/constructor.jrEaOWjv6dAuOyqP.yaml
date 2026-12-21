@@ -1,0 +1,61 @@
+_id: jrEaOWjv6dAuOyqP
+_key: '!items!jrEaOWjv6dAuOyqP'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Constructor
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.luVIhY3IdL2oPEJ5]{Metacreativity}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the Ectoplasmic Protection and Maestro of Ectoplasm
+      abilities of the metacreativity discipline.</p>
+
+      <p><strong>Improved Constructs:</strong> At 8th level, you gain your
+      choice of the
+      @UUID[Compendium.pf1-psionics.feats.Item.SBXovqefw24EnSuR]{Advanced
+      Constructs} or
+      @UUID[Compendium.pf1-psionics.feats.Item.LGADRcwc3ej9Dtl0]{Boost
+      Construct} feat as a bonus feat. If you already have one of the feats, you
+      gain the other instead. If you already possess both feats, you gain a
+      bonus psionic feat of your choice. You must meet any applicable
+      prerequisites to select the feat.</p>
+
+      <p><strong>Maestro of Constructs:</strong> At 14th level, once per day as
+      a standard action, you can choose to create up to half your psion level in
+      <a
+      href="https://metzo.miraheze.org/wiki/Astral_Construct_(creature)">astral
+      constructs</a>, divided at your discretion (For example, for a 14th level
+      constructor, a 5th-level construct and a 2nd-level construct, a single
+      7th-level construct, seven 1st-level constructs, etc.), repair a damaged
+      astral construct for up to 30 hit points plus 1 hit point per psion level,
+      or summon two <a
+      href="https://metzo.miraheze.org/wiki/Astral_Swarm">astral swarms</a> plus
+      one astral swarm for each three levels beyond 14th, to a maximum of 4 at
+      20th level.</p>
+  sources:
+    - pages: '10'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '74'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '272'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: constructor
+  tags:
+    - Advanced Discipline
+    - Metacreativity
+type: feat

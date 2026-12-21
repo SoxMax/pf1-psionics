@@ -1,0 +1,48 @@
+_id: 7jRRFIqQUMYRIrUI
+_key: '!items!7jRRFIqQUMYRIrUI'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Plasmic
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.luVIhY3IdL2oPEJ5]{Metacreativity}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the ectoplasmic projection and maestro of ectoplasm
+      abilities of the metacreativity discipline.</p>
+
+      <p><strong>Right Tool for the Job (Su):</strong> Starting at 8th level, so
+      long as you maintain psionic focus, you may use a move action to
+      manipulate ectoplasm in such a way to create a tool to assist with a skill
+      you have ranks in. This tool provides a circumstance bonus to skill checks
+      with that skill equal to one-fourth your psion level. You may expend
+      psionic focus when you use this tool to increase the bonus to one-half
+      your psion level, but the tool breaks after being used in such a way.</p>
+
+      <p><strong>Persistent Plasma (Su):</strong> Starting at 14th level, so
+      long as you maintain psionic focus, you gain a +2 bonus to all skill
+      checks in which you have ranks, even when not using a tool. Using an
+      actual tool causes you to lose this bonus. This bonus increases to +3 at
+      17th level and to +4 at 20th level.</p>
+  sources:
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '5'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: plasmic
+  tags:
+    - Advanced Discipline
+    - Metacreativity
+type: feat

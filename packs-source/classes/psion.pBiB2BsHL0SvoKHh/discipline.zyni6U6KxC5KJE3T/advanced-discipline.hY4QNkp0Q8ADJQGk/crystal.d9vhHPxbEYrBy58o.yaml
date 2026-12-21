@@ -1,0 +1,48 @@
+_id: d9vhHPxbEYrBy58o
+_key: '!items!d9vhHPxbEYrBy58o'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Crystal
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.luVIhY3IdL2oPEJ5]{Metacreativity}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the summoner's call and ectoplasmic projection abilities
+      of the metacreativity discipline.</p>
+
+      <p><strong>Crystal Shot (Su):</strong> Starting at 2nd level, you may
+      expend psionic focus as a swift action to make a ranged attack with a
+      range of 30 feet and two range increments. This attack deals 1d8 piercing
+      damage, threatens a critical hit on a natural 20, and deals triple damage
+      on a critical hit. The damage increases by 1d8 at 5th level and every 3
+      levels thereafter (2d8 at 5th level, 3d8 at 8th level, and so on). You may
+      use your Intelligence modifier instead of your Dexterity modifier to
+      determine your bonus to the attack roll.</p>
+
+      <p><strong>Crystal Edge (Su):</strong> Starting at 8th level, so long as
+      you maintain psionic focus, you add the number of damage dice for your
+      crystal shot ability to all attack and damage rolls with manufactured
+      weapons.</p>
+  sources:
+    - pages: '3'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '5'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: crystal
+  tags:
+    - Advanced Discipline
+    - Metacreativity
+type: feat

@@ -1,0 +1,63 @@
+_id: NFJ7P9CkOZLwk5My
+_key: '!items!NFJ7P9CkOZLwk5My'
+_stats:
+  coreVersion: '14.371'
+folder: zyni6U6KxC5KJE3T
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Generalist
+system:
+  associations:
+    classes:
+      - Psion
+  classSkills:
+    - useMagicDevice
+  description:
+    value: >-
+      <p><strong>Class Skills:</strong> Use Magic Device (Cha) and any one skill
+      chosen from the other discipline lists.</p>
+
+      <p><em>A psion who chooses to remain more general in his studies of
+      psionics is known as a&#160;generalist. While he does not gain the unique
+      abilities each discipline grants to the specialized psions, he is able to
+      broaden his powers and blend them in unique ways.</em></p>
+
+      <p><strong>Bonus Feat:</strong> At 2nd level and every five psion levels
+      thereafter, you gain a bonus feat. You must choose a metapsionic feat, an
+      item creation feat, or&#160;Expanded Knowledge. You must still meet all
+      prerequisites for the bonus feat, including minimum manifester level
+      requirements. These bonus feats are in addition to the feats that a
+      character of any class gets from advancing levels. You are not limited to
+      the categories of&#160;item creation feats, metapsionic feats,
+      or&#160;Expanded Knowledgewhen choosing those feats.</p>
+
+      <p><strong>Breach Power Resistance (Su):</strong> At 8th level, anytime
+      you manifest a power, you may expend your psionic focus to add
+      your&#160;Intelligence&#160;modifier on any check to overcome power
+      resistance. This bonus increases by 1 every two psion levels
+      thereafter.</p>
+
+      <p><strong>Double Manifest (Ex):</strong> At 14th level, once per day, you
+      may manifest two powers with a single action, but the combined power point
+      cost cannot exceed your manifester level and the two powers must be of
+      different disciplines. The two powers must have the same manifesting time
+      and if they have a target, the targets for the powers may be
+      different.</p>
+
+      <p><strong>Expanded Mind (Ex):</strong> At 20th level, each day when you
+      meditate to regain power points, you may choose any one power from any
+      class power list and add it to your powers known for the day. This power
+      does not count against your number of powers known.</p>
+  sources:
+    - pages: '20'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: 52–53
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: generalist
+  tags:
+    - Discipline
+type: feat
