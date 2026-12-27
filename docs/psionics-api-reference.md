@@ -4,14 +4,7 @@ Targets PF1 12.x on Foundry 14. Everything here is available to macros and other
 
 ## Entry points
 
-```javascript
-const api = game.modules.get("pf1-psionics").api;
-api.powerPoints   // static power point helpers (actor or actor id first)
-api.focus         // static psionic focus helpers
-api.models        // { PowerModel, ManifesterModel } (the item data model classes)
-```
-
-On an actor (`ActorPF`):
+Everything hangs off the actor (`ActorPF`):
 
 | Property | Meaning |
 |----------|---------|
@@ -20,27 +13,27 @@ On an actor (`ActorPF`):
 | `actor.system.psionics.activeEnergy` | Active energy type key (`cold`, `electricity`, `fire`, `sonic`, or `""`), set on the Psionics tab; in roll data as `@psionics.activeEnergy` |
 | `actor.psionics.manifesters` | Manifester models by identifier (prepared: `cl.total`, `concentration.total`, ...); the items are in `actor.itemTypes["pf1-psionics.manifester"]` |
 
-Item types are namespaced: `pf1-psionics.power` and `pf1-psionics.manifester`.
+Item types are namespaced: `pf1-psionics.power` and `pf1-psionics.manifester`. Their data model
+classes are `CONFIG.Item.dataModels["pf1-psionics.power"]` and `CONFIG.Item.dataModels["pf1-psionics.manifester"]`.
 
 ## Power points
 
 Stored in actor flags (`flags.pf1-psionics.powerPoints.{current,temporary}`); the maximum is derived
 from manifesters and buffs and is never stored. Temporary points are spent first.
 
-| Static (`api.powerPoints.*(actor, ...)`) | Instance (`actor.psionics.powerPoints`) | Description |
-|---|---|---|
-| `get(actor)` | | The helper instance |
-| `spend(actor, n)` | `spend(n)` | Spend `n` (temporary first); resolves false if too few |
-| `canSpend(actor, n)` | `canSpend(n)` | Enough available points? |
-| `add(actor, n)` | `add(n)` | Add to current (gains stop at the maximum; never lowers a current above it; never below 0) |
-| `addTemporary(actor, n)` | `addTemporary(n)` | Add temporary points |
-| `setCurrent(actor, n)` / `setTemporary(actor, n)` | same | Set directly |
-| `restore(actor)` | `restore()` | Fill to maximum |
-| `getAvailable/getCurrent/getTemporary/getMaximum(actor)` | `available/current/temporary/maximum` | Reads |
+| `actor.psionics.powerPoints` | Description |
+|---|---|
+| `spend(n)` | Spend `n` (temporary first); resolves false if too few |
+| `canSpend(n)` | Enough available points? |
+| `add(n)` | Add to current (gains stop at the maximum; never lowers a current above it; never below 0) |
+| `addTemporary(n)` | Add temporary points |
+| `setCurrent(n)` / `setTemporary(n)` | Set directly |
+| `restore()` | Fill to maximum |
+| `available/current/temporary/maximum` | Reads |
 
 ```javascript
-const actor = canvas.tokens.controlled[0]?.actor;
-if (api.powerPoints.canSpend(actor, 5)) await api.powerPoints.spend(actor, 5);
+const pp = canvas.tokens.controlled[0]?.actor?.psionics.powerPoints;
+if (pp?.canSpend(5)) await pp.spend(5);
 ```
 
 Resting (`actor.performRest()`) refills power points and focus.
@@ -49,13 +42,13 @@ Resting (`actor.performRest()`) refills power points and focus.
 
 Characters with a power point maximum have one focus (more through buffs targeting "Psionic Focus").
 
-| Static (`api.focus.*(actor)`) | Instance (`actor.psionics.focus`) | Description |
-|---|---|---|
-| `isFocused`, `canExpend` | `isFocused`, `canExpend()` | Is a focus available to spend |
-| `expend(actor)` | `expend()` | Spend focus; resolves false when unfocused |
-| `gain(actor)` | `gain()` | Regain focus; resolves false when already full |
-| `restore(actor)` | `restore()` | Fill to maximum |
-| `getCurrent/getMaximum(actor)` | `current/maximum` | Reads |
+| `actor.psionics.focus` | Description |
+|---|---|
+| `isFocused`, `canExpend()` | Is a focus available to spend |
+| `expend()` | Spend focus; resolves false when unfocused |
+| `gain()` | Regain focus; resolves false when already full |
+| `restore()` | Fill to maximum |
+| `current/maximum` | Reads |
 
 ## Manifesters and rolls
 

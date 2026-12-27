@@ -42,7 +42,7 @@ Do not run `presubmit`-style heavy checks unless needed; prefer the targeted com
 
 ## Architecture (`scripts/`)
 
-Entry point `psionics.mjs`: one `init` hook wires everything, then sets `module.api`. The `pf1.register.ScriptCalls` hook adds the power type to script call categories.
+Entry point `psionics.mjs`: one `init` hook wires everything. The `pf1.register.ScriptCalls` hook adds the power type to script call categories.
 
 - `const.mjs`, `config.mjs`: module id, `pf1.config` additions (buff targets, categories, disciplines, sheet sections, `pf1.config.psionics`).
 - `models/`: `power-model.mjs` (`PowerModel` on PF1's `ActionItemModel`: discipline, level, learnedAt, descriptors, DC, charges = PP cost; also the `Action#getDC` wrapper and chat-message hook), `manifester-model.mjs` (`ManifesterModel` on `BaseItemModel`: CL, concentration, PP progression, rolls, hooks `pf1.roll.cl|concentration(.configure)`), `power-points.mjs` (pure PP tables/maths). Classes are built inside `init` because PF1 classes exist only after PF1's init.
@@ -50,7 +50,7 @@ Entry point `psionics.mjs`: one `init` hook wires everything, then sets `module.
 - `action/`: `action-use.mjs` (PP cost and focus at `pf1.action.*` hooks, augment counts into `@augments.<tag>`), `augments.mjs` (augment metadata read from conditionals), `action-dialog.mjs` (counter UI), `action-sheet.mjs` (augment editor on the Conditionals tab).
 - `sheets/`: `actor-psionics-tab.mjs` (Psionics tab and per-manifester sub-tabs), `manifester-sheet.mjs`, `power-sheet.mjs` (AppV2 item sheets).
 - `browser/`: psionic powers compendium browser and filters.
-- `enrichers.mjs`: `@Apply` augment flags hook and related enrichers. `skills.mjs`: psionic skill presets in `pf1.config.skillPresets` plus a one-time GM notice (never writes `pf1.skills`). `api.mjs`: public API. `data/`: discipline map, PP tables.
+- `enrichers.mjs`: `@Apply` augment flags hook and related enrichers. `skills.mjs`: psionic skill presets in `pf1.config.skillPresets` plus a one-time GM notice (never writes `pf1.skills`). `data/`: discipline map, PP tables.
 
 Templates in `templates/{action,actor,manifester,power}`, styles in `styles/`, strings in `lang/en.json` (`PF1-Psionics.*`; all user-facing strings go through `game.i18n`).
 
