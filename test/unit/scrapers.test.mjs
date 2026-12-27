@@ -2,7 +2,7 @@
  * Scraper document builders against saved metzo.miraheze.org pages (test/fixtures/scrapers).
  * No network: the builders take HTML. Output must be PF1 v12 shaped.
  */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { parsePowerData, parseRange, parseDuration, unchainedActivation } from "../../tools/scrapers/powers-scraper.mjs";
@@ -15,8 +15,9 @@ import {
   mapSkillsToIds,
   extractProficiencies,
   parseManifesting,
+  matchFeaturesToLevels,
 } from "../../tools/scrapers/classes-scraper.mjs";
-import { parseSourceInfo, rewriteWikiLinks, extractCategoryLinks, createTag, stableId } from "../../tools/scrapers/common.mjs";
+import { parseSourceInfo, rewriteWikiLinks, extractCategoryLinks, createTag, stableId, decodeHTMLEntities, CORE_VERSION } from "../../tools/scrapers/common.mjs";
 
 const FIXTURES = path.join(import.meta.dirname, "../fixtures/scrapers");
 const html = (name) => fs.readFileSync(path.join(FIXTURES, name), "utf8");
@@ -35,7 +36,7 @@ function expectV12Item(doc) {
     for (const id of system.classSkills) expect(id).not.toMatch(/^(kps|kar|crf|prf|pro)$/);
   }
   if (system.changeFlags !== undefined) expect(Array.isArray(system.changeFlags)).toBe(true);
-  expect(doc._stats?.coreVersion ?? "14.371").toBe("14.371");
+  expect(doc._stats?.coreVersion ?? CORE_VERSION).toBe(CORE_VERSION);
 }
 
 describe("powers scraper", () => {
@@ -189,19 +190,28 @@ describe("feats scraper", () => {
 });
 
 describe("races scraper", () => {
-  const race = parseRaceData(html("race-xeph.html"), "https://example.test/Xeph");
-  it("emits a v12 race and trait items", () => {
+  const { race, traits, alternateTraits } = parseRaceData(html("race-xeph.html"), "https://example.test/Xeph");
+  it("emits a v12 race and trait items, with no helper keys on the race", () => {
     expect(race.type).toBe("race");
     expectV12Item(race);
     expect(race.system.changes === undefined || isRecord(race.system.changes)).toBe(true);
-    expect(race._parsedTraits.length).toBeGreaterThan(0);
-    for (const trait of race._parsedTraits) expectV12Item(trait);
+    expect(traits.length).toBeGreaterThan(0);
+    for (const trait of [...traits, ...alternateTraits]) expectV12Item(trait);
+    expect(Object.keys(race).filter((key) => key.startsWith("_"))).toEqual([]);
   });
   it("race changes are keyed records with 8-char ids", () => {
     for (const [key, change] of Object.entries(race.system.changes)) {
       expect(key).toBe(change._id);
       expect(key).toHaveLength(8);
     }
+  });
+  it("ability modifiers come from the infobox stat cells (regression: none were read)", () => {
+    const modifiers = Object.values(race.system.changes).map((change) => [change.target, change.formula]);
+    expect(modifiers).toEqual([["str", "-2"], ["dex", "2"], ["cha", "2"]]);
+  });
+  it("race change ids are the same on every scrape (regression: random ids)", () => {
+    const again = parseRaceData(html("race-xeph.html"), "https://example.test/Xeph").race;
+    expect(Object.keys(again.system.changes)).toEqual(Object.keys(race.system.changes));
   });
 });
 
@@ -414,8 +424,8 @@ describe("wiki links", () => {
   });
   it("scraped descriptions have no relative wiki links", () => {
     const feat = parseFeatData(html("feat-absolute-focus.html"), "u");
-    const race = parseRaceData(html("race-xeph.html"), "u");
-    const texts = [feat, race, ...race._parsedTraits].map((doc) => doc.system.description.value);
+    const { race, traits } = parseRaceData(html("race-xeph.html"), "u");
+    const texts = [feat, race, ...traits].map((doc) => doc.system.description.value);
     for (const text of texts) expect(text).not.toMatch(/href="\/wiki|\[\[Category:/);
   });
 });
@@ -476,8 +486,8 @@ describe("class proficiencies and manifesting", () => {
 });
 
 describe("race traits", () => {
-  const race = parseRaceData(html("race-xeph.html"), "u");
-  const traits = race._parsedTraits;
+  const { race, traits: standardTraits, alternateTraits } = parseRaceData(html("race-xeph.html"), "u");
+  const traits = [...standardTraits, ...alternateTraits];
   const categories = ["defense", "featSkills", "magical", "movement", "senses", "offense", "other", "weakness"];
 
   it("reads the race sources from the infobox", () => {
@@ -490,14 +500,68 @@ describe("race traits", () => {
       expect(trait.system.description.value).not.toContain("</li>");
     }
   });
-  it("alternate traits are marked as alternates, standard ones are not", () => {
-    const isAlternate = (name) => traits.find((trait) => trait.name === name).flags["pf1-psionics"].alternate === true;
-    expect(isAlternate("Burst")).toBe(false);
-    expect(isAlternate("Bladeborn")).toBe(true);
+  it("alternate traits are kept apart from standard ones, with no marker flag", () => {
+    expect(standardTraits.map((trait) => trait.name)).toContain("Burst");
+    expect(alternateTraits.map((trait) => trait.name)).toContain("Bladeborn");
+    for (const trait of traits) expect(trait.flags["pf1-psionics"].alternate).toBeUndefined();
   });
   it("ability type comes from the heading tag, not from words in the text", () => {
     const byName = Object.fromEntries(traits.map((trait) => [trait.name, trait.system.abilityType]));
     expect(byName.Burst).toBe("su");
     expect(byName["Innate Resistance"]).toBe("na");
+  });
+});
+
+describe("HTML entities", () => {
+  it("decodes each entity once (regression: &amp;lt; became <)", () => {
+    expect(decodeHTMLEntities("&amp;lt;b&amp;gt;")).toBe("&lt;b&gt;");
+    expect(decodeHTMLEntities("Mind &amp; Body")).toBe("Mind & Body");
+  });
+
+  it("decodes numeric entities", () => {
+    expect(decodeHTMLEntities("1&#8212;2 &#x2013; 3&#39;s")).toBe("1\u20142 \u2013 3's");
+  });
+
+  it("leaves unknown entities alone", () => {
+    expect(decodeHTMLEntities("&bogus; &")).toBe("&bogus; &");
+  });
+});
+
+describe("class table feature levels", () => {
+  const page = (special) => `<h2>Class Features</h2><table>
+    <tr><th>Level</th><th>Special</th></tr>
+    <tr><td>1st</td><td>${special}</td></tr>
+  </table>`;
+  const features = new Map([
+    ["psionic focus", { name: "Psionic Focus" }],
+    ["greater psionic focus", { name: "Greater Psionic Focus" }],
+    ["mind blade", { name: "Mind Blade" }],
+  ]);
+
+  it("matches exact names and a single partial candidate", () => {
+    const levels = matchFeaturesToLevels(page("Psionic focus, blade"), features);
+    expect(levels.get("Psionic Focus")).toEqual([1]);
+    expect(levels.get("Mind Blade")).toEqual([1]);
+  });
+
+  it("skips an entry matching several features, with a warning (regression: first match won)", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const levels = matchFeaturesToLevels(page("focus"), features);
+      expect(levels.size).toBe(0);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("matches several features"));
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("reports an entry matching no feature", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(matchFeaturesToLevels(page("trance"), features).size).toBe(0);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("matches no feature"));
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

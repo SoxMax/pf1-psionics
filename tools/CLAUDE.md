@@ -22,8 +22,6 @@ tools/
 │   ├── feats-scraper.mjs
 │   ├── classes-scraper.mjs   # classes, class features, manifester items
 │   └── races-scraper.mjs     # races and racial traits
-├── convert/transforms.mjs    # temporary createTag re-export for two unit tests; delete once they
-│                             # import from scrapers/common.mjs
 ├── data/
 │   └── dsp-publications.json # canonical DSP titles, aliases and release dates for sources
 ├── docs/                # IMPORT-GUIDE.md, PF1-Duration-Units-Reference.md, AVAILABLE-ICONS.md
@@ -98,12 +96,14 @@ Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists
   `collectCategoryUrls()` walks a category's pages. `extractCategoryLinks()` drops the site navigation
   (`/wiki/Power`, `/wiki/Feat`, ...) by exact name, never by prefix: `Power_Leech` is a power.
 - `isPsionicSource()` (common.mjs) holds the one list of psionic books used by the feat and race filters.
+- Infobox values: `extractInfoboxData()` for `<div>` rows, `extractInfoboxCell()` for table-style rows
+  (`<td data-source="bab">`, race `statstr`...); `decodeHTMLEntities()` is the one entity decoder.
 - `writeItemsWithDeduplication(pack, items, rootDir, { getSubdirectoryName })` keeps existing ids (matched
   by slug) and writes `{slug}.{id}.yaml`; `getSubdirectoryName` may return a folder name, a list for nested
   folders (`['Xeph', 'Alternate']`) or nothing for the pack root. Never put helper keys on items to route
   them (a `_raceName` key used to end up in the YAML).
 - Powers: range/duration via `parseRange` / `parseDuration`; augments are not scraped (add them by hand
-  as conditionals, see the spec). Action inference from the description (`inferActionData`) is a rough
+  as conditionals, see the Augments section of `docs/psionics-api-reference.md`). Action inference from the description (`inferActionData`) is a rough
   guess: review attack type, damage and area.
 - Feats: type tags from the infobox or the wiki categories (`psionic`, `metapsionic`, `combat`, ...;
   `feat` when only "General feats").
@@ -111,7 +111,8 @@ Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists
   `Rapier`, `Buckler`, `Mind Blade`); manifesting from the class table (power points at 20th: 343 high,
   128 med, 70 low; no power points column, no manifester), the key ability from the "score of at least 10
   + the power's level" text, talents from a Talents feature or "gains N talents from the ... list".
-- Races: traits are split by the page headings: standard traits, "Alternate Racial Traits" (each its own
+- Races: `parseRaceData()` returns `{ race, traits, alternateTraits }`; main writes the traits first, then
+  each race once, linking the trait files in its folder. Traits are split by the page headings: standard traits, "Alternate Racial Traits" (each its own
   item, in the `Alternate` folder), and variants such as "Duergar Tyrant" (ONE alternate trait holding the
   whole section).
 

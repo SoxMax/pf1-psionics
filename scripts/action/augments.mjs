@@ -38,10 +38,13 @@ import { MODULE_ID } from "../const.mjs";
 /**
  * The augments of an action, in conditional order. Metadata entries whose conditional no
  * longer exists are skipped.
- * @param {any} action PF1 Action
+ * @param {any} action PF1 Action, or plain data of the same shape (`flags`, iterable `conditionals`
+ *   with `id` and `name`), as the pack data unit tests pass
+ * @param {(name: string) => string} [createTag] PF1's `pf1.utils.createTag` (the default); unit tests
+ *   pass the same function, as Vitest has no PF1
  * @returns {Augment[]}
  */
-export function getAugments(action) {
+export function getAugments(action, createTag = pf1.utils.createTag) {
   /** @type {Record<string, AugmentFlag>} */
   const stored = action?.flags?.[MODULE_ID]?.augments ?? {};
   const augments = [];
@@ -53,7 +56,7 @@ export function getAugments(action) {
     augments.push({
       id: conditional.id,
       conditional,
-      tag: pf1.utils.createTag(conditional.name),
+      tag: createTag(conditional.name),
       cost: Number(data.cost) || 0,
       maxUses,
       requiresFocus: data.requiresFocus === true,

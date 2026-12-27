@@ -26,18 +26,19 @@ import {
   getScraperPaths,
   fetchHTML,
   extractInfoboxData,
+  extractInfoboxCell,
   extractTitle,
   extractDescription,
   writeItemsWithDeduplication,
   urlsFromArgs,
   isPsionicSource,
   extractPageCategories,
-  generateFoundryId,
   sluggify,
   cleanWikiHtml,
   decodeHTMLEntities,
   rewriteWikiLinks,
   parseSourcebooks,
+  stableId,
 } from "./common.mjs";
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
@@ -54,46 +55,43 @@ function isPsionicRaceByCategories(categories) {
   });
 }
 
+const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"];
+
 /**
- * Parse ability score modifications from the infobox into PF1 v12 changes (a record keyed by
- * the 8-character change id).
- * Expected format: "+2 Int, +2 Dex, -2 Str"
+ * Racial ability score modifiers as PF1 v12 changes (a record keyed by the 8-character change id).
+ * Read from the infobox table cells (`statstr`, `statdex`, ...: "+2", "-2"), else from a text field
+ * ("+2 Int, +2 Dex, -2 Str"). Ids are stable per race and ability, so a rescrape gives the same ids.
+ * @param {string} html - Race page HTML
+ * @param {string} raceName
+ * @returns {Record<string, object>}
  */
-function parseAbilityScores(abilityText) {
-  const changes = {};
+function parseAbilityScores(html, raceName) {
+  const modifiers = new Map();
+  for (const ability of ABILITIES) {
+    const cell = extractInfoboxCell(html, `stat${ability}`);
+    const value = parseInt(cell?.replace("\u2013", "-") ?? "");
+    if (value) modifiers.set(ability, value);
+  }
 
-  if (!abilityText) return changes;
-
-  // Match patterns like "+2 Int", "-2 Str", etc.
-  const regex = /([+-]?\d+)\s+(Str|Dex|Con|Int|Wis|Cha)/gi;
-  let match;
-
-  const abilityMap = {
-    "str": "str",
-    "dex": "dex",
-    "con": "con",
-    "int": "int",
-    "wis": "wis",
-    "cha": "cha"
-  };
-
-  while ((match = regex.exec(abilityText)) !== null) {
-    const modifier = match[1];
-    const ability = abilityMap[match[2].toLowerCase()];
-
-    if (ability) {
-      const id = generateFoundryId().substring(0, 8);
-      changes[id] = {
-        _id: id,
-        formula: modifier,
-        operator: "add",
-        priority: 0,
-        target: ability,
-        type: "racial"
-      };
+  if (modifiers.size === 0) {
+    const abilityText = extractInfoboxData(html, "ability") || extractInfoboxData(html, "ability-scores") || "";
+    for (const match of abilityText.matchAll(/([+-]?\d+)\s+(Str|Dex|Con|Int|Wis|Cha)/gi)) {
+      modifiers.set(match[2].toLowerCase(), parseInt(match[1]));
     }
   }
 
+  const changes = {};
+  for (const [ability, value] of modifiers) {
+    const id = stableId(`${raceName}.change.${ability}`, 8);
+    changes[id] = {
+      _id: id,
+      formula: String(value),
+      operator: "add",
+      priority: 0,
+      target: ability,
+      type: "racial"
+    };
+  }
   return changes;
 }
 
@@ -424,7 +422,6 @@ function buildTraitItem(race, trait) {
   // linked from the race (see main)
   const category = inferTraitCategory(trait.name, trait.description);
   if (category) item.system.traitCategory = category;
-  if (trait.isAlternate) item.flags["pf1-psionics"].alternate = true;
 
   return item;
 }
@@ -508,11 +505,13 @@ function parseTraits(html, traitsHTML) {
 }
 
 /**
- * Parse a race page into a PF1 v12 race document with `_parsedTraits` (v12 trait items).
+ * Parse a race page into a PF1 v12 race document and its trait items. Standard traits are linked
+ * from the race; alternate traits go in the race's Alternate folder, unlinked (see main).
  *
  * @param {string} html - Page HTML
  * @param {string} url - Source URL
- * @returns {object | null} - v12 race item, or null when the page is not a psionic race
+ * @returns {{race: object, traits: object[], alternateTraits: object[]} | null} - null when the page
+ *   is not a psionic race
  */
 function parseRaceData(html, url) {
   const race = {
@@ -547,8 +546,7 @@ function parseRaceData(html, url) {
       return null;
     }
   }
-  const abilityText = extractInfoboxData(html, "ability") || extractInfoboxData(html, "ability-scores");
-  race.system.changes = parseAbilityScores(abilityText);
+  race.system.changes = parseAbilityScores(html, race.name);
   const sizeText = extractInfoboxData(html, "size");
   if (sizeText) race.system.size = parseSize(sizeText);
   const typeText = extractInfoboxData(html, "type");
@@ -567,10 +565,12 @@ function parseRaceData(html, url) {
   const sourcebookMatch = html.match(/<td[^>]*data-source="sourcebook"[^>]*>([\s\S]*?)<\/td>/i);
   if (sourcebookMatch) race.system.sources = parseSourcebooks(sourcebookMatch[1]);
 
-  race._parsedTraits = parseTraits(html, traitsHTML).map(t => buildTraitItem(race, t));
+  const parsedTraits = parseTraits(html, traitsHTML);
+  const traits = parsedTraits.filter(t => !t.isAlternate).map(t => buildTraitItem(race, t));
+  const alternateTraits = parsedTraits.filter(t => t.isAlternate).map(t => buildTraitItem(race, t));
 
   race.img = selectRaceIcon(race);
-  return race;
+  return { race, traits, alternateTraits };
 }
 
 /**
@@ -581,12 +581,11 @@ async function scrapeRace(url) {
   try {
     const html = await fetchHTML(url);
     console.log(`  Fetched ${html.length} bytes`);
-    const race = parseRaceData(html, url);
-    if (race) {
-      console.log(`  ✓ Parsed: ${race.name}`);
-      const traitCount = race._parsedTraits ? race._parsedTraits.length : 0;
-      console.log(`  Traits parsed: ${traitCount}`);
-      return race;
+    const parsed = parseRaceData(html, url);
+    if (parsed) {
+      console.log(`  ✓ Parsed: ${parsed.race.name}`);
+      console.log(`  Traits parsed: ${parsed.traits.length} standard, ${parsed.alternateTraits.length} alternate`);
+      return parsed;
     } else {
       console.log("  ⊘ Skipped: Not a psionic race");
       return null;
@@ -598,94 +597,76 @@ async function scrapeRace(url) {
 }
 
 /**
+ * Links to every trait file directly in the race's folder (standard traits, including ones added by
+ * hand; the Alternate subfolder is not read), sorted by name.
+ * @param {string} rootDir - Module root
+ * @param {string} raceName
+ * @returns {{name: string, uuid: string}[]}
+ */
+function standardTraitLinks(rootDir, raceName) {
+  const packDir = join(rootDir, "packs-source", "races");
+  const raceSlug = sluggify(raceName);
+  const folder = fs.readdirSync(packDir, { withFileTypes: true })
+    .find(entry => entry.isDirectory() && entry.name.startsWith(`${raceSlug}.`));
+  if (!folder) return [];
+
+  const folderPath = join(packDir, folder.name);
+  const links = [];
+  for (const file of fs.readdirSync(folderPath)) {
+    const isTraitFile = /\.ya?ml$/.test(file) && file !== "_Folder.yaml";
+    if (!isTraitFile) continue;
+    try {
+      const data = yaml.load(fs.readFileSync(join(folderPath, file), "utf8"));
+      if (data?._id && data.name) links.push({ name: data.name, uuid: `Compendium.pf1-psionics.races.Item.${data._id}` });
+    } catch (error) {
+      console.warn(`  ⚠ skipping unreadable ${join(folderPath, file)}: ${error.message}`);
+    }
+  }
+  return links.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
  * Main execution
  */
 async function main() {
   const args = process.argv.slice(2);
-  const races = [];
+  const parsedRaces = [];
   try {
     // fetchHTML spaces the requests
     for (const url of await urlsFromArgs(args, CATEGORY_URL)) {
-      const race = await scrapeRace(url);
-      if (race) races.push(race);
+      const parsed = await scrapeRace(url);
+      if (parsed) parsedRaces.push(parsed);
     }
 
-    // Separate base races and trait items
-    const baseRaceItems = races.filter(r => r);
     // Trait folder per race; alternate traits in a nested "Alternate" folder (not linked from
     // the race, so PF1 does not grant them). Kept in a map, not on the items, so no helper key
     // ends up in the YAML.
-    const traitItems = [];
     const traitFolders = new Map();
-    for (const r of baseRaceItems) {
-      for (const trait of r._parsedTraits ?? []) {
-        const isAlternate = trait.flags?.["pf1-psionics"]?.alternate === true;
-        if (isAlternate) delete trait.flags["pf1-psionics"].alternate;
-        traitFolders.set(trait, isAlternate ? [r.name, "Alternate"] : [r.name]);
-        traitItems.push(trait);
-      }
-      delete r._parsedTraits;
+    for (const { race, traits, alternateTraits } of parsedRaces) {
+      for (const trait of traits) traitFolders.set(trait, [race.name]);
+      for (const trait of alternateTraits) traitFolders.set(trait, [race.name, "Alternate"]);
     }
+    const traitItems = [...traitFolders.keys()];
+    const races = parsedRaces.map(parsed => parsed.race);
+    console.log(`\n🧬 Races: ${races.length}, Trait items: ${traitItems.length}`);
 
-    console.log(`\n🧬 Races: ${baseRaceItems.length}, Trait items: ${traitItems.length}`);
-
-    // Write all items together so trait items get subdirectory folder
+    // Traits first, so their files (and ids) exist when the races link them
     const rootDir = join(TOOLS_DIR, "..");
-    const combined = [
-      ...baseRaceItems,
-      ...traitItems
-    ];
-
-    const stats = writeItemsWithDeduplication("races", combined, rootDir, {
+    const traitStats = writeItemsWithDeduplication("races", traitItems, rootDir, {
       getSubdirectoryName: (item) => traitFolders.get(item)
     });
 
-    // After writing, gather trait IDs per race and update base race links
-    for (const r of baseRaceItems) {
-      try {
-        const packsSourceDir = join(rootDir, "packs-source", "races");
-        const raceSlug = sluggify(r.name);
-        // Locate base race file
-        const baseFileRegex = new RegExp(`^${raceSlug}\\.[A-Za-z0-9]{16}\\.ya?ml$`);
-        const files = fs.readdirSync(packsSourceDir);
-        const baseFileName = files.find(f => baseFileRegex.test(f));
-        if (!baseFileName) continue;
-        const baseFilePath = join(packsSourceDir, baseFileName);
-        // Locate folder directory
-        const entries = fs.readdirSync(packsSourceDir, { withFileTypes: true });
-        const folderDir = entries.find(e => e.isDirectory() && e.name.startsWith(`${raceSlug}.`));
-        if (!folderDir) continue; // Traits folder may not exist if no traits
-        const folderPath = join(packsSourceDir, folderDir.name);
-        const traitFiles = fs.readdirSync(folderPath).filter(f => f.endsWith(".yaml") || f.endsWith(".yml"));
-        const supplements = [];
-        for (const tf of traitFiles) {
-          if (tf === "_Folder.yaml") continue;
-          const content = fs.readFileSync(join(folderPath, tf), "utf8");
-          let data;
-          try {
-            data = yaml.load(content);
-          } catch (error) {
-            console.warn(`  ⚠ skipping unreadable ${join(folderPath, tf)}: ${error.message}`);
-            continue;
-          }
-          if (data && data._id && data.name) {
-            supplements.push({ name: data.name, uuid: `Compendium.pf1-psionics.races.Item.${data._id}` });
-          }
-        }
-        // Update base race file
-        const baseContent = fs.readFileSync(baseFilePath, "utf8");
-        const baseData = yaml.load(baseContent);
-        baseData.system = baseData.system || {};
-        baseData.system.links = baseData.system.links || {};
-        baseData.system.links.supplements = supplements.sort((a, b) => a.name.localeCompare(b.name));
-        const updatedYaml = yaml.dump(baseData, { sortKeys: true, lineWidth: -1 });
-        fs.writeFileSync(baseFilePath, updatedYaml, "utf8");
-        console.log(`  🔗 Linked ${supplements.length} traits to ${r.name}`);
-      } catch (e) {
-        console.error(`  ⚠ Failed linking traits for ${r.name}: ${e.message}`);
-      }
+    for (const race of races) {
+      race.system.links.supplements = standardTraitLinks(rootDir, race.name);
+      console.log(`  🔗 Linking ${race.system.links.supplements.length} traits to ${race.name}`);
     }
+    const raceStats = writeItemsWithDeduplication("races", races, rootDir);
 
+    const stats = {
+      written: traitStats.written + raceStats.written,
+      updated: traitStats.updated + raceStats.updated,
+      errors: [...traitStats.errors, ...raceStats.errors],
+    };
     console.log(`\n✅ Done! Written: ${stats.written}, Updated: ${stats.updated}, Errors: ${stats.errors.length}`);
     console.log("\n💡 Next: Review trait files, adjust mechanical changes, then run npm run packs:compile");
   } catch (error) {
