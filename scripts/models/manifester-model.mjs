@@ -44,7 +44,7 @@ const warnedFormulas = new Set();
  * Prep cycle (mirrors SpellcastingModel):
  * - `_prepareDependentData()` runs from the actor's prepareEmbeddedDocuments,
  *   after `actor.classes` exists. Computes class level and the base `cl.total`.
- * - Actor changes are applied (Task 7 targets `cl.total` / `concentration.total`).
+ * - Actor changes are applied (they target `cl.total` / `concentration.total`).
  * - `_finalizeData()` runs after changes. Computes concentration, PP max, ranges.
  *
  * @returns {any} ManifesterModel class
@@ -100,13 +100,6 @@ export function defineManifesterModel() {
       delete schema.subType;
 
       return schema;
-    }
-
-    /**
-     * Tolerates leftover/partial data. Nothing to rename yet.
-     */
-    static migrateData(source, ...args) {
-      return super.migrateData(source, ...args);
     }
 
     /**

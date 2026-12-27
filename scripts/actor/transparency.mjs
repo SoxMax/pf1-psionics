@@ -44,8 +44,6 @@ export function psionicChangeTargets(target, actor) {
       return [...manifesterIds.map(manifesterConcentration), ...spellIds.map(spellConcentration)];
     case `${MODULE_ID}.psionicDC`:
       return ["system.magic.school.all.dc"];
-    case `${MODULE_ID}.psionicResistance`:
-      return ["system.attributes.sr.total"];
   }
 
   const disciplineMatch = DISCIPLINE_TARGET.exec(target);

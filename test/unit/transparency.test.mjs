@@ -43,10 +43,6 @@ describe("psionicChangeTargets", () => {
     expect(psionicChangeTargets("pf1-psionics.discipline.psychoportation.dc", actor)).toEqual([]);
   });
 
-  it("psionicResistance aliases spell resistance", () => {
-    expect(psionicChangeTargets("pf1-psionics.psionicResistance", actor)).toEqual(["system.attributes.sr.total"]);
-  });
-
   it("unrelated targets and actors without psionics give nothing", () => {
     expect(psionicChangeTargets("ac", actor)).toEqual([]);
     expect(psionicChangeTargets("cl", { system: {} })).toEqual([]);

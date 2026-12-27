@@ -9,8 +9,7 @@ import { getAugments, augmentTotals, clampAugmentCount } from "./augments.mjs";
  * (`@augments.<tag>`), checks the rules and adds the notes. The one ActionUse wrapper replaces
  * PF1's "insufficient charges" refusal with a power point one (see `registerActionUseHooks`).
  *
- * @typedef {object} UseState Per-use state, `actionUse.shared["pf1-psionics"]`
- * @property {boolean} initialized Set at `pf1.action.init`; marks the post-dialog configure call
+ * @typedef {object} UseState Per-use state, `actionUse.shared["pf1-psionics"]`, set at `pf1.action.init`
  * @property {boolean} configured The post-dialog configure call has run
  * @property {number} chargeCostBonusBase `rollData.chargeCostBonus` at init, for the PP offset
  * @property {number} ppOffset PP offset chosen in the dialog
@@ -130,7 +129,6 @@ export function onActionInit(actionUse) {
 
   /** @type {UseState} */
   const state = {
-    initialized: true,
     configured: false,
     chargeCostBonusBase: rollData.chargeCostBonus ?? 0,
     ppOffset: 0,
@@ -146,7 +144,7 @@ export function onActionInit(actionUse) {
  * `pf1.action.configure`. PF1 fires this hook twice per use: first from the ActionUse
  * constructor (`_configure()`, before `pf1.action.init`, roll data and the dialog), then as a
  * vetoable `Hooks.call` late in `process()`, after conditionals and the charge cost. Only the
- * second call has the init mark; the first is ignored. `configured` guards against a repeat.
+ * second call has the use state; the first is ignored. `configured` guards against a repeat.
  *
  * Refuses the use when the PP cost exceeds the manifester level, or a used augment requires
  * focus the actor does not have. Otherwise adds the used augments' notes. Focus itself is
@@ -156,7 +154,7 @@ export function onActionInit(actionUse) {
  */
 export function onActionConfigure(actionUse) {
   const state = getUseState(actionUse);
-  if (!state?.initialized || state.configured) return;
+  if (!state || state.configured) return;
   state.configured = true;
 
   const { rollData } = actionUse.shared;
@@ -238,7 +236,7 @@ function addAugmentNotes(actionUse, augments, counts) {
  * @param {any} actionUse
  */
 export function onActionMessageConfigureAugments(actionUse) {
-  if (!getUseState(actionUse)?.initialized) return;
+  if (!getUseState(actionUse)) return;
   const messageData = actionUse.shared.messageData;
   messageData.flags ??= {};
   messageData.flags[MODULE_ID] ??= {};
@@ -251,7 +249,7 @@ export function onActionMessageConfigureAugments(actionUse) {
  * @param {any} actionUse
  */
 export function onActionMessageConfigureCost(actionUse) {
-  if (!getUseState(actionUse)?.initialized) return;
+  if (!getUseState(actionUse)) return;
   const prefix = `${game.i18n.localize("PF1.Charge.Cost")}: `;
   const label = `${game.i18n.localize("PF1-Psionics.PowerPoints.Plural")}: `;
   const properties = actionUse.shared.templateData?.properties ?? [];

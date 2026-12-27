@@ -255,7 +255,7 @@ async function onFieldChange(action, id, input) {
     case "cost": {
       const cost = Math.max(0, Math.floor(Number(input.value)) || 0);
       meta.cost = cost;
-      Object.assign(update, chargesUpdate(action, augment, cost));
+      Object.assign(update, chargesUpdate(augment, cost));
       break;
     }
     case "maxUses":
@@ -343,12 +343,11 @@ function findCharges(augment) {
  * The conditional update for a new cost: the generated `charges` formula, replacing a customized
  * one (augment effects cannot be edited in the sheet, so a customized formula would be stuck). A
  * conditional without a `charges` modifier gets one.
- * @param {any} action
  * @param {import("./augments.mjs").Augment} augment
  * @param {number} cost
  * @returns {object}
  */
-function chargesUpdate(action, augment, cost) {
+function chargesUpdate(augment, cost) {
   const formula = chargesFormula(cost, augment.tag);
   const charges = findCharges(augment);
   if (!charges) {

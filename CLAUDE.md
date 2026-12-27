@@ -11,7 +11,7 @@ FoundryVTT module that adds Dreamscarred Press' Psionics to the Pathfinder 1e sy
 **Compatibility**: Foundry 14.370+ (verified 14), PF1 system 12.0+ (verified 12.0)
 **Required dependency**: `lib-wrapper`
 
-1.0 is a rewrite for PF1 v12. There is no migration from 0.x and no migration system.
+1.0 is a rewrite for PF1 v12. There is no migration from 0.x, no migration system and no 0.x data tolerance (no `migrateData` shims, no 0.x aliases).
 
 ## Prerequisites
 
@@ -63,7 +63,7 @@ Templates in `templates/{action,actor,manifester,power}`, styles in `styles/`, s
 
 ### libWrapper policy
 
-Prefer a hook, data model method, PARTS/TABS entry or supplement. Where none exists, `WRAPPER` registrations, each with a justification comment at the registration site; `MIXED` only when calling PF1's method would repeat its side effect (one case, justified at its site). Current list (eleven): `BaseActorModel#getChangeTargets`, static `BaseActorModel.getChangeTargetOptions` (`actor/psionics-actor.mjs`); `Action#getDC` (`models/power-model.mjs`); `ActionDialog#_prepareContext` (`action/action-dialog.mjs`); `ActionUse#checkAttackRequirements`, MIXED (`action/action-use.mjs`); six `BaseCharacterSheetPF` methods (`sheets/actor-psionics-tab.mjs`). Keep this list and the spec's "libWrapper usage" section in sync.
+Prefer a hook, data model method, PARTS/TABS entry or supplement. Where none exists, `WRAPPER` registrations, each with a justification comment at the registration site; `MIXED` only when calling PF1's method would repeat its side effect (one case, justified at its site). Current list (eleven): `BaseActorModel#getChangeTargets`, static `BaseActorModel.getChangeTargetOptions` (`actor/psionics-actor.mjs`); `Action#getDC` (`models/power-model.mjs`); `ActionDialog#_prepareContext` (`action/action-dialog.mjs`); `ActionUse#checkAttackRequirements`, MIXED (`action/action-use.mjs`); six `BaseCharacterSheetPF` methods (`sheets/actor-psionics-tab.mjs`). Keep this list in sync.
 
 ## Testing
 
@@ -84,7 +84,7 @@ A Playwright MCP may be unavailable in a session; Quench is the live-verificatio
 
 ## Compendium packs
 
-Source is YAML in `packs-source/` (committed); `packs/` LevelDB is gitignored and built with `npm run packs:compile`. Packs: powers, feats, classes, races, buffs, macros, rules, skills. YAML filenames contain Foundry document ids; do not change them. Stop Foundry before `packs:compile` or `packs:extract` (LevelDB is single-process). Scrapers emit v12 data through `tools/convert/transforms.mjs`; see `tools/CLAUDE.md` and `tools/README.md`.
+Source is YAML in `packs-source/` (committed); `packs/` LevelDB is gitignored and built with `npm run packs:compile`. Packs: powers, feats, classes, races, buffs, macros, rules, skills. YAML filenames contain Foundry document ids; do not change them. Stop Foundry before `packs:compile` or `packs:extract` (LevelDB is single-process). Scrapers emit v12 data directly (shared helpers in `tools/scrapers/common.mjs`); see `tools/CLAUDE.md` and `tools/README.md`.
 
 ## Code style
 
@@ -94,7 +94,7 @@ Double quotes, semicolons, ES modules (`.mjs`), unused variables prefixed `_`, J
 
 - Branch `v1.0` is the 1.0 integration branch: feature/content branches are cut from it and merged back; `v1.0` merges to `main` when 1.0 is ready. Releases are cut by CI when `module.json` changes on `main`.
 - **Never commit `.superpowers/`** (agent working files). Stage files explicitly.
-- Docs: `docs/psionics-api-reference.md`, `docs/Psionics-Magic-Transparency.md`, `docs/compendium-upload-troubleshooting.md`; design spec in `docs/superpowers/specs/`.
+- Docs: `docs/psionics-api-reference.md`, `docs/Psionics-Magic-Transparency.md`, `docs/compendium-upload-troubleshooting.md`.
 
 ## Gotchas
 

@@ -1,17 +1,10 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createPsion, createOwnedItem } from "./helpers.mjs";
 
 /** Actor with a level-5 psion (int 16: CL 5, concentration 8) and a level-5 PF1 wizard-style spellbook. */
 async function mixedCaster() {
-  const actor = await createTestActor();
-  await actor.update({ "system.abilities.int.value": 16 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
+  const actor = await createPsion();
   await createOwnedItem(actor, { name: "Wizard", type: "class", system: { tag: "wizard", level: 5 } });
-  await createOwnedItem(actor, {
-    name: "Psion Manifesting",
-    type: `${MODULE_ID}.manifester`,
-    system: { identifier: "psion", class: "psion", ability: "int", progression: "high" },
-  });
   await createOwnedItem(actor, {
     name: "Wizard Casting",
     type: "spellcasting",
@@ -32,25 +25,12 @@ function buff(target, formula, type = "untyped") {
 export function registerTransparencyTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.transparency`,
-    ({ describe, it, after, assert }) => {
-      after(async function () {
-        this.timeout(60000);
-        await cleanupTestDocuments();
-      });
-
+    ({ describe, it, assert }) => {
       const psion = (actor) => actor.system.psionics.manifesters.psion;
       const arcane = (actor) => actor.system.spells.arcane;
 
       describe("PF1-native targets reach manifesters", () => {
-        it("fixture: both casters exist", async function () {
-          this.timeout(15000);
-          const actor = await mixedCaster();
-          assert.isDefined(psion(actor));
-          assert.isDefined(arcane(actor));
-        });
-
         it("a concentration change raises both concentration totals", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           const manifester0 = psion(actor).concentration.total;
           const spell0 = arcane(actor).concentration.total;
@@ -60,7 +40,6 @@ export function registerTransparencyTests(quench) {
         });
 
         it("a cl change raises manifester CL and, through it, concentration", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           const cl0 = psion(actor).cl.total;
           const conc0 = psion(actor).concentration.total;
@@ -70,7 +49,6 @@ export function registerTransparencyTests(quench) {
         });
 
         it("a spellResist change is shown as the actor's SR", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff("spellResist", "5"));
           assert.strictEqual(actor.system.attributes.sr.total, 5);
@@ -93,7 +71,6 @@ export function registerTransparencyTests(quench) {
 
       describe("module targets", () => {
         it("per-manifester target affects only that manifester", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           const spell0 = arcane(actor).cl.total;
           const cl0 = psion(actor).cl.total;
@@ -103,7 +80,6 @@ export function registerTransparencyTests(quench) {
         });
 
         it("manifesterLevel also raises spellcasting CL", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           const spell0 = arcane(actor).cl.total;
           const cl0 = psion(actor).cl.total;
@@ -112,15 +88,7 @@ export function registerTransparencyTests(quench) {
           assert.strictEqual(arcane(actor).cl.total, spell0 + 1);
         });
 
-        it("psionicResistance alias feeds spell resistance", async function () {
-          this.timeout(15000);
-          const actor = await mixedCaster();
-          await createOwnedItem(actor, buff(`${MODULE_ID}.psionicResistance`, "7"));
-          assert.strictEqual(actor.system.attributes.sr.total, 7);
-        });
-
         it("discipline DC applies to the equivalent school", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff(`${MODULE_ID}.discipline.telepathy.dc`, "2"));
           assert.strictEqual(actor.system.magic.school.enc.dc, 2);
@@ -142,7 +110,6 @@ export function registerTransparencyTests(quench) {
         });
 
         it("offers per-manifester targets for an actor's manifesters", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           const options = pf1.utils.internal.getBuffTargets("buffs", { actor });
           assert.isDefined(options["cl.manifester.psion"]);
@@ -151,7 +118,6 @@ export function registerTransparencyTests(quench) {
         });
 
         it("offers per-manifester note targets, not change targets, for context notes", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           const options = pf1.utils.internal.getBuffTargets("contextNotes", { actor });
           assert.isDefined(options[`${MODULE_ID}.cl.psion`]);
@@ -172,7 +138,6 @@ export function registerTransparencyTests(quench) {
         const quiet = { skipDialog: true, chatMessage: false, dice: "10" };
 
         it("cl roll: base part is the CL, change part follows, totals match", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff("cl", "2"));
           const result = await psion(actor).rollCasterLevel({ ...quiet });
@@ -183,7 +148,6 @@ export function registerTransparencyTests(quench) {
         });
 
         it("concentration roll: formula bonus is a positive remainder part", async function () {
-          this.timeout(15000);
           const actor = await mixedCaster();
           await createOwnedItem(actor, buff("concentration", "2"));
           await actor.items.getName("Psion Manifesting").update({ "system.concentration.formula": "1" });

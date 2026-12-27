@@ -1,23 +1,7 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
 import { showSkillsNotice } from "../../scripts/skills.mjs";
 import { getAugments } from "../../scripts/action/augments.mjs";
-import { createTestActor, cleanupTestDocuments } from "./helpers.mjs";
-
-/**
- * Poll until `fn` returns a truthy value.
- * @param {() => any} fn
- * @param {number} [timeout]
- * @returns {Promise<any>}
- */
-async function waitFor(fn, timeout = 15000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    const result = await fn();
-    if (result) return result;
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error(`waitFor timed out: ${fn}`);
-}
+import { createTestActor, waitFor } from "./helpers.mjs";
 
 /** Every Item compendium this module ships. */
 const itemPacks = () => game.packs.filter((pack) => pack.metadata.packageName === MODULE_ID && pack.documentName === "Item");
@@ -35,7 +19,6 @@ export function registerPacksTests(quench) {
       after(async function () {
         this.timeout(60000);
         await pf1.applications.compendiums.psionicPowers?.close();
-        await cleanupTestDocuments();
       });
 
       describe("Compendium content", function () {

@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, createPsion, createOwnedItem, waitFor, withMessages } from "./helpers.mjs";
 
 const FLAGS = `flags.${MODULE_ID}`;
 
@@ -21,14 +21,7 @@ function run(macro, scope) {
 
 /** Psion 3 with int 16, 5 power points, focused. */
 async function psionActor() {
-  const actor = await createTestActor();
-  await actor.update({ "system.abilities.int.value": 16 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 3 } });
-  await createOwnedItem(actor, {
-    name: "Psion Manifesting",
-    type: `${MODULE_ID}.manifester`,
-    system: { identifier: "psion", class: "psion", ability: "int", progression: "high" },
-  });
+  const actor = await createPsion({ level: 3 });
   await actor.update({ [`${FLAGS}.powerPoints`]: { current: 5, temporary: 0 }, [`${FLAGS}.focus.current`]: 1 });
   return actor;
 }
@@ -38,17 +31,13 @@ const flagItem = (/** @type {any} */ actor, /** @type {Record<string, any>} */ d
   createOwnedItem(actor, { name: "Macro Test Feat", type: "feat", system: { flags: { dictionary } } });
 
 /**
- * Poll until a DialogV2 matching `predicate` is open.
+ * Wait until a DialogV2 matching `predicate` is open.
  * @param {(app: any) => any} [predicate]
+ * @returns {Promise<any>}
  */
-async function waitForDialog(predicate = () => true) {
+function waitForDialog(predicate = () => true) {
   const DialogV2 = foundry.applications.api.DialogV2;
-  for (let i = 0; i < 200; i++) {
-    const app = [...foundry.applications.instances.values()].find((a) => a instanceof DialogV2 && predicate(a));
-    if (app) return /** @type {any} */ (app);
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error("dialog did not open");
+  return waitFor(() => [...foundry.applications.instances.values()].find((a) => a instanceof DialogV2 && predicate(a)));
 }
 
 async function closeDialogs() {
@@ -58,17 +47,12 @@ async function closeDialogs() {
   }
 }
 
-/** Newest chat message containing `text`, if any. */
-const findMessage = (/** @type {string} */ text) => game.messages.contents.reverse().find((m) => m.content.includes(text));
-
 export function registerMacroTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.macros`,
     ({ describe, it, before, after, afterEach, assert }) => {
       /** @type {Map<string, any>} */
       let macros;
-      /** @type {any[]} */
-      const messages = [];
       /** @type {any} */
       let player;
 
@@ -85,9 +69,7 @@ export function registerMacroTests(quench) {
       after(async function () {
         this.timeout(60000);
         await closeDialogs();
-        for (const message of messages) await message.delete();
         await player?.delete();
-        await cleanupTestDocuments();
       });
 
       describe("Macros pack", function () {
@@ -233,33 +215,53 @@ export function registerMacroTests(quench) {
 
         it("Psionic Status Report posts the actor's resources to chat", async () => {
           const actor = await psionActor();
-          await run(macros.get("Psionic Status Report"), { actor });
-          const message = findMessage("Psionic Status");
-          assert.ok(message, "message created");
-          messages.push(message);
-          assert.include(message.content, actor.name);
-          assert.include(message.content, "5 / ");
-          assert.include(message.content, "Psion Manifesting");
+          const { messages, cleanup } = await withMessages(() => run(macros.get("Psionic Status Report"), { actor }));
+          try {
+            const message = messages.find((m) => m.content.includes("Psionic Status"));
+            assert.ok(message, "message created");
+            assert.include(message.content, actor.name);
+            assert.include(message.content, "5 / ");
+            assert.include(message.content, "Psion Manifesting");
+          }
+          finally {
+            await cleanup();
+          }
         });
 
         it("Psionic API Examples whispers the reference to the user", async () => {
-          await run(macros.get("Psionic API Examples"), {});
-          const message = findMessage("PF1-Psionics API Reference");
-          assert.ok(message, "message created");
-          messages.push(message);
-          assert.deepEqual(message.whisper, [game.user.id]);
+          const { messages, cleanup } = await withMessages(() => run(macros.get("Psionic API Examples"), {}));
+          try {
+            const message = messages.find((m) => m.content.includes("PF1-Psionics API Reference"));
+            assert.ok(message, "message created");
+            assert.deepEqual(message.whisper, [game.user.id]);
+          }
+          finally {
+            await cleanup();
+          }
         });
 
-        it("Wild Surge either grants temporary PP or drains PP, and flags the roll", async () => {
+        it("Wild Surge without a natural 1 grants temporary PP and flags the roll", async () => {
           const actor = await psionActor();
-          await run(macros.get("Wild Surge (Example)"), { actor });
-          const message = game.messages.contents.reverse().find((m) => /** @type {any} */ (m).getFlag(MODULE_ID, "wildSurge"));
-          assert.ok(message, "roll message created");
-          messages.push(message);
-          const pp = actor.psionics.powerPoints;
-          const surged = pp.temporary === 2 && pp.current === 5;
-          const enervated = pp.temporary === 0 && pp.current < 5;
-          assert.isTrue(surged || enervated, `temp ${pp.temporary}, current ${pp.current}`);
+          // Fix the d20 at 10 (Foundry maps u to ceil((1 - u) * faces)); a natural 1 would drain PP instead
+          const randomUniform = CONFIG.Dice.randomUniform;
+          CONFIG.Dice.randomUniform = () => 0.5;
+          let result;
+          try {
+            result = await withMessages(() => run(macros.get("Wild Surge (Example)"), { actor }));
+          }
+          finally {
+            CONFIG.Dice.randomUniform = randomUniform;
+          }
+          try {
+            const message = result.messages.find((m) => m.getFlag(MODULE_ID, "wildSurge"));
+            assert.ok(message, "roll message created");
+            assert.strictEqual(message.rolls[0].total, 10);
+            assert.strictEqual(actor.psionics.powerPoints.temporary, 2);
+            assert.strictEqual(actor.psionics.powerPoints.current, 5);
+          }
+          finally {
+            await result.cleanup();
+          }
         });
       });
 

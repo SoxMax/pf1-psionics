@@ -1,24 +1,9 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createPsion, createOwnedItem, waitFor, edit } from "./helpers.mjs";
 
-const wait = (ms) => new Promise((resolve) => globalThis.setTimeout(resolve, ms));
-
-/** Change an input/select inside the sheet and fire `change` so submitOnChange saves it. */
-async function edit(sheet, name, value) {
-  const input = sheet.element.querySelector(`[name="${name}"]`);
-  if (!input) throw new Error(`No field ${name} in sheet`);
-  input.value = value;
-  input.dispatchEvent(new Event("change", { bubbles: true }));
-  await wait(600);
-}
-
+/** A psion with a second, wilder manifester: the manifester select has two options. */
 async function psionActor() {
-  const actor = await createTestActor();
-  await createOwnedItem(actor, {
-    name: "Psion Manifesting",
-    type: `${MODULE_ID}.manifester`,
-    system: { identifier: "psion", class: "psion", ability: "int" },
-  });
+  const actor = await createPsion();
   await createOwnedItem(actor, {
     name: "Wilder Manifesting",
     type: `${MODULE_ID}.manifester`,
@@ -35,24 +20,24 @@ function choiceLabels(app) {
     .map((i) => i.closest("label")?.textContent.trim());
 }
 
+/** Click a sheet's trait editor button and return the TraitSelector it opens, once rendered with choices. */
+async function openTraitSelector(item, options) {
+  item.sheet.element.querySelector(`[data-action="editTraits"][data-options="${options}"]`).click();
+  return waitFor(() => Object.values(item.apps).find((a) => a instanceof pf1.applications.TraitSelector
+    && a.rendered && a.element.querySelector('input[type="checkbox"]')));
+}
+
 /** Open the subdiscipline trait selector of a sheet and return its checkbox values. */
 async function openSubdisciplineChoices(item) {
-  item.sheet.element.querySelector('[data-action="editTraits"][data-options="subdiscipline"]').click();
-  await wait(600);
-  const app = Object.values(item.apps).find((a) => a instanceof pf1.applications.TraitSelector);
-  if (!app) throw new Error("No TraitSelector opened");
+  const app = await openTraitSelector(item, "subdiscipline");
   return { app, values: choiceLabels(app) };
 }
 
 export function registerPowerSheetTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.power-sheet`,
-    ({ describe, it, after, assert }) => {
-      after(cleanupTestDocuments);
-
-      describe("PowerSheet", function () {
-        this.timeout(15000);
-
+    ({ describe, it, assert }) => {
+      describe("PowerSheet", () => {
         it("is the registered sheet class and renders the main fields", async () => {
           const actor = await psionActor();
           const item = await createOwnedItem(actor, powerData());
@@ -113,14 +98,15 @@ export function registerPowerSheetTests(quench) {
           const item = await createOwnedItem(actor, powerData());
           try {
             await item.sheet.render({ force: true });
-            await edit(item.sheet, "system.level", "3");
+            await edit(item.sheet, '[name="system.level"]', "3");
             assert.strictEqual(actor.items.get(item.id).system.level, 3);
-            await edit(item.sheet, "system.discipline", "telepathy");
+            await edit(item.sheet, '[name="system.discipline"]', "telepathy");
             assert.strictEqual(actor.items.get(item.id).system.discipline, "telepathy");
-            await edit(item.sheet, "system.manifester", "psion");
+            await edit(item.sheet, '[name="system.manifester"]', "psion");
             assert.strictEqual(actor.items.get(item.id).system.manifester, "psion");
-            await edit(item.sheet, "system.display.visual", "true");
-            await edit(item.sheet, "system.modifiers.cl", "2");
+            await edit(item.sheet, '[name="system.display.visual"]', true);
+            assert.isTrue(actor.items.get(item.id).system.display.visual);
+            await edit(item.sheet, '[name="system.modifiers.cl"]', "2");
             assert.strictEqual(actor.items.get(item.id).system.modifiers.cl, 2);
           }
           finally { await item.sheet.close(); }
@@ -134,18 +120,17 @@ export function registerPowerSheetTests(quench) {
             assert.strictEqual(item.sheet.element.querySelectorAll(".item-list [data-action-id]").length, 0);
 
             item.sheet.element.querySelector('[data-action="createAction"]').click();
-            await wait(800);
+            const row = await waitFor(() => item.sheet.element.querySelector(".item-list [data-action-id]"));
             const live = actor.items.get(item.id);
             assert.strictEqual(Object.keys(live.system._source.actions).length, 1);
             const [id] = Object.keys(live.system._source.actions);
-            assert.exists(item.sheet.element.querySelector(`.item-list [data-action-id="${id}"]`));
+            assert.strictEqual(row.dataset.actionId, id);
 
             // Close the action's own sheet, then delete (shift skips the confirm dialog)
             for (const app of Object.values(live.actions.get(id).apps ?? {})) await app.close();
             const del = item.sheet.element.querySelector(`[data-action-id="${id}"] [data-action="deleteAction"]`);
             del.dispatchEvent(new globalThis.MouseEvent("click", { bubbles: true, shiftKey: true }));
-            await wait(800);
-            assert.strictEqual(Object.keys(actor.items.get(item.id).system._source.actions).length, 0);
+            await waitFor(() => Object.keys(actor.items.get(item.id).system._source.actions).length === 0);
           }
           finally { await item.sheet.close(); }
         });
@@ -159,7 +144,7 @@ export function registerPowerSheetTests(quench) {
             assert.sameMembers(first.values, ["Charm", "Compulsion"]);
             await first.app.close();
 
-            await edit(item.sheet, "system.discipline", "psychoportation");
+            await edit(item.sheet, '[name="system.discipline"]', "psychoportation");
             const second = await openSubdisciplineChoices(item);
             assert.sameMembers(second.values, ["Teleportation"]);
             await second.app.close();
@@ -172,10 +157,7 @@ export function registerPowerSheetTests(quench) {
           const item = await createOwnedItem(actor, powerData());
           try {
             await item.sheet.render({ force: true });
-            item.sheet.element.querySelector('[data-action="editTraits"][data-options="spellDescriptors"]').click();
-            await wait(600);
-            const app = Object.values(item.apps).find((a) => a instanceof pf1.applications.TraitSelector);
-            assert.exists(app);
+            const app = await openTraitSelector(item, "spellDescriptors");
             const expected = Object.values(pf1.config.spellDescriptors).map((l) => game.i18n.localize(l));
             assert.sameMembers(choiceLabels(app), expected);
             await app.close();

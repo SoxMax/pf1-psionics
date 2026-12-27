@@ -1,22 +1,14 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
 import { setAugmentCount, setPowerPointOffset, getUseState } from "../../scripts/action/action-use.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createPsion, createOwnedItem, waitFor, withMessages } from "./helpers.mjs";
 
 const ACTION_ID = "rayact0000000001";
 const AUGMENT_ID = "dmgcond000000001";
 const OTHER_ID = "othcond000000001";
 
-/** Level-5 psion with Int 16: manifester level 5. */
+/** Level-5 psion with Int 16 (manifester level 5) and 20 PP. */
 async function psionActor() {
-  const actor = await createTestActor();
-  await actor.update({ "system.abilities.int.value": 16 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
-  await createOwnedItem(actor, {
-    name: "Psion Manifesting",
-    type: `${MODULE_ID}.manifester`,
-    system: { identifier: "psion", class: "psion", ability: "int", progression: "high" },
-  });
-  actor.reset();
+  const actor = await createPsion();
   await actor.psionics.powerPoints.setCurrent(20);
   return actor;
 }
@@ -103,32 +95,9 @@ function damageFormulas(actionUse) {
   return actionUse.shared.chatAttacks.flatMap((/** @type {any} */ a) => a.damage.rolls.map((/** @type {any} */ r) => r.formula)).join(" + ");
 }
 
-/** Messages created while running `fn`, deleted afterwards. */
-async function withMessages(fn) {
-  const before = new Set(game.messages.map((m) => m.id));
-  const result = await fn();
-  const messages = game.messages.filter((m) => !before.has(m.id));
-  return { result, messages, cleanup: async () => { for (const m of messages) await m.delete(); } };
-}
-
 /** @param {string} html */
 function textOf(html) {
   return new globalThis.DOMParser().parseFromString(html, "text/html").body.textContent.replace(/\s+/g, " ");
-}
-
-/**
- * Poll until `fn` returns a truthy value.
- * @param {() => any} fn
- * @param {number} [timeout]
- */
-async function waitFor(fn, timeout = 5000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    const value = fn();
-    if (value) return value;
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error("waitFor timed out");
 }
 
 /** @param {HTMLInputElement} input @param {string} value */
@@ -140,12 +109,7 @@ function setInput(input, value) {
 export function registerAugmentTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.augments`,
-    ({ describe, it, after, assert }) => {
-      after(async function () {
-        this.timeout(60000);
-        await cleanupTestDocuments();
-      });
-
+    ({ describe, it, assert }) => {
       describe("counts through the conditional", () => {
         it("count 3 adds 3d6 and 3 PP", async function () {
           this.timeout(20000);

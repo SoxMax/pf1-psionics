@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, createOwnedItem } from "./helpers.mjs";
 
 function manifesterData(identifier, cls, extra = {}) {
   return {
@@ -31,12 +31,7 @@ function changeFeat(target, formula) {
 export function registerActorPsionicsTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.actor`,
-    ({ describe, it, after, assert }) => {
-      after(async function () {
-        this.timeout(60000); // deleting every test actor exceeds mocha's 2s default
-        await cleanupTestDocuments();
-      });
-
+    ({ describe, it, assert }) => {
       describe("Actor psionics", function () {
         this.timeout(20000);
 
@@ -82,6 +77,23 @@ export function registerActorPsionicsTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.current, 0);
           await actor.psionics.powerPoints.addTemporary(4);
           assert.strictEqual(actor.psionics.powerPoints.temporary, 4);
+        });
+
+        it("add never lowers a current above the maximum (regression)", async () => {
+          const actor = await multiclassActor();
+          const above = actor.psionics.powerPoints.maximum + 5;
+          await actor.update({ [`flags.${MODULE_ID}.powerPoints.current`]: above });
+          await actor.psionics.powerPoints.add(1);
+          assert.strictEqual(actor.psionics.powerPoints.current, above);
+          await actor.psionics.powerPoints.add(-2);
+          assert.strictEqual(actor.psionics.powerPoints.current, above - 2);
+        });
+
+        it("active energy is in roll data as @psionics.activeEnergy", async () => {
+          const actor = await multiclassActor();
+          assert.strictEqual(actor.getRollData({ refresh: true }).psionics.activeEnergy, "");
+          await actor.update({ [`flags.${MODULE_ID}.activeEnergy`]: "cold" });
+          assert.strictEqual(actor.getRollData({ refresh: true }).psionics.activeEnergy, "cold");
         });
 
         it("focus max is 1 with PP, 0 without; expend clears focus", async () => {
