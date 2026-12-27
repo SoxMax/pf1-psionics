@@ -1,12 +1,10 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, createOwnedItem } from "./helpers.mjs";
 
 export function registerPowerModelTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.power-model`,
-    ({ describe, it, after, assert }) => {
-      after(cleanupTestDocuments);
-
+    ({ describe, it, assert }) => {
       describe("PowerModel", () => {
         it("creates a power with v12 defaults", () => {
           const item = /** @type {any} */ (new Item.implementation(/** @type {any} */ ({ name: "Test Power", type: `${MODULE_ID}.power` })));
@@ -30,17 +28,6 @@ export function registerPowerModelTests(quench) {
           });
           assert.strictEqual(item.actions.get("abc12345").name, "Use");
           assert.isEmpty(item.system._pending ?? {});
-        });
-
-        it("tolerates leftover 0.x data", () => {
-          const item = /** @type {any} */ (new Item.implementation(/** @type {any} */ ({
-            name: "Old",
-            type: `${MODULE_ID}.power`,
-            system: { manifestor: "primary", display: { olefactory: true }, actions: [{ name: "Use" }] },
-          })));
-          assert.isTrue(item.system.display.olfactory);
-          assert.strictEqual(item.system.manifester, "primary");
-          assert.strictEqual(item.actions.size, 1);
         });
 
         it("registers powers for use/postUse script calls", () => {

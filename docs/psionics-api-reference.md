@@ -17,6 +17,7 @@ On an actor (`ActorPF`):
 |----------|---------|
 | `actor.psionics.powerPoints` | Power point pool helper (below) |
 | `actor.psionics.focus` | Psionic focus helper (below) |
+| `actor.system.psionics.activeEnergy` | Active energy type key (`cold`, `electricity`, `fire`, `sonic`, or `""`), set on the Psionics tab; in roll data as `@psionics.activeEnergy` |
 | `actor.psionics.manifesters` | Manifester models by identifier (prepared: `cl.total`, `concentration.total`, ...); the items are in `actor.itemTypes["pf1-psionics.manifester"]` |
 
 Item types are namespaced: `pf1-psionics.power` and `pf1-psionics.manifester`.
@@ -31,7 +32,7 @@ from manifesters and buffs and is never stored. Temporary points are spent first
 | `get(actor)` | | The helper instance |
 | `spend(actor, n)` | `spend(n)` | Spend `n` (temporary first); resolves false if too few |
 | `canSpend(actor, n)` | `canSpend(n)` | Enough available points? |
-| `add(actor, n)` | `add(n)` | Add to current (clamped to maximum) |
+| `add(actor, n)` | `add(n)` | Add to current (gains stop at the maximum; never lowers a current above it; never below 0) |
 | `addTemporary(actor, n)` | `addTemporary(n)` | Add temporary points |
 | `setCurrent(actor, n)` / `setTemporary(actor, n)` | same | Set directly |
 | `restore(actor)` | `restore()` | Fill to maximum |
@@ -91,8 +92,8 @@ what the Quench tests do).
 ## Buff targets
 
 Registered in `pf1.config.buffTargets`: `pf1-psionics.powerPoints`, `pf1-psionics.focus`,
-`pf1-psionics.manifesterLevel`, `pf1-psionics.concentration`, `pf1-psionics.psionicDC`,
-`pf1-psionics.psionicResistance` (alias of spell resistance), and per-discipline
+`pf1-psionics.manifesterLevel`, `pf1-psionics.concentration`, `pf1-psionics.psionicDC`, and
+per-discipline
 `pf1-psionics.discipline.<discipline>.{dc,cl}` (not for psychoportation, which has no equivalent
 school). Per-manifester `cl.manifester.<id>` and `concentration.manifester.<id>` appear in the
 change target selector for actors that have the manifester; the context note selector offers

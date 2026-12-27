@@ -1,16 +1,10 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createPsion, createOwnedItem } from "./helpers.mjs";
 
 /** Level-5 psion, int 16 (+3): CL 5, concentration 8. */
 async function psionManifester() {
-  const actor = await createTestActor();
-  await actor.update({ "system.abilities.int.value": 16 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
-  const item = await createOwnedItem(actor, {
-    name: "Psion Manifesting",
-    type: `${MODULE_ID}.manifester`,
-    system: { identifier: "psion", class: "psion", ability: "int", progression: "high" },
-  });
+  const actor = await createPsion();
+  const item = actor.itemTypes[`${MODULE_ID}.manifester`][0];
   return { actor, item };
 }
 
@@ -20,9 +14,7 @@ const quiet = { skipDialog: true, chatMessage: false, dice: "10" };
 export function registerManifesterRollsTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.manifester-rolls`,
-    ({ describe, it, after, assert }) => {
-      after(cleanupTestDocuments);
-
+    ({ describe, it, assert }) => {
       describe("rollConcentration", () => {
         it("rolls d20 + concentration total", async () => {
           const { item } = await psionManifester();
@@ -64,27 +56,18 @@ export function registerManifesterRollsTests(quench) {
       });
 
       describe("change parts", () => {
-        /** Make actor.getPathChanges return fake changes (isolates the label logic; real changes are covered in transparency.test.mjs). */
-        function fakeChanges(actor, changes) {
-          actor.getPathChanges = () => changes;
-        }
-        const base = { isActive: true, type: "untyped" };
-
-        it("coerces string-valued changes instead of concatenating", async () => {
-          const { actor, item } = await psionManifester();
-          fakeChanges(actor, [{ ...base, operator: "add", value: "2", formulaPart: "2[Fake]" }]);
-          const result = await item.system.rollCasterLevel({ ...quiet });
-          // total 5 = base 3 + change 2
-          assert.strictEqual(result.roll.total, 10 + 5);
-          assert.match(result.roll.formula, /2\[Fake\]/);
-        });
-
         it("labels the base with a set change's name", async () => {
           const { actor, item } = await psionManifester();
-          fakeChanges(actor, [{ ...base, operator: "set", value: 5, flavor: "Override", formulaPart: "5[Override]" }]);
-          const result = await item.system.rollCasterLevel({ ...quiet });
-          assert.strictEqual(result.roll.total, 10 + 5);
-          assert.match(result.roll.formula, /5\[Override\]/);
+          await createOwnedItem(actor, {
+            name: "Override",
+            type: "feat",
+            system: { changes: { setcl001: { formula: "8", operator: "set", target: "cl.manifester.psion", type: "untyped" } } },
+          });
+          const manifester = actor.items.get(item.id).system;
+          assert.strictEqual(manifester.cl.total, 8);
+          const result = await manifester.rollCasterLevel({ ...quiet });
+          assert.strictEqual(result.roll.total, 10 + 8);
+          assert.match(result.roll.formula, /8\[Override\]/);
         });
       });
 
@@ -104,8 +87,7 @@ export function registerManifesterRollsTests(quench) {
           }
         }
 
-        it("reduces CL and adds a note and penalty part to both rolls", async function () {
-          this.timeout(15000); // several actor updates and two setting writes
+        it("reduces CL and adds a note and penalty part to both rolls", async () => {
           await withWoundThresholds(async () => {
             const { actor, item } = await psionManifester();
             // 3/4 of max HP lost -> critical (level 3), penalty 3
@@ -122,8 +104,13 @@ export function registerManifesterRollsTests(quench) {
             /** @type {any[]} */
             let notes = [];
             const id = /** @type {any} */ (Hooks).on("pf1.roll.cl.configure", (_a, _m, opts) => (notes = opts.notes.generic));
-            const cl = await manifester.rollCasterLevel({ ...quiet });
-            /** @type {any} */ (Hooks).off("pf1.roll.cl.configure", id);
+            let cl;
+            try {
+              cl = await manifester.rollCasterLevel({ ...quiet });
+            }
+            finally {
+              /** @type {any} */ (Hooks).off("pf1.roll.cl.configure", id);
+            }
             assert.strictEqual(cl.roll.total, 10 + 5 - penalty);
             assert.match(cl.roll.formula, new RegExp(`- ?${penalty}\\[`));
             assert.isAbove(notes.length, 0, "wound threshold note present");

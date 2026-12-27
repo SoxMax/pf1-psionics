@@ -20,7 +20,12 @@ Requirements: Foundry running with world `patfhinderdev` active, and the `quench
 
 ## Helpers
 
-`test/quench/helpers.mjs`: `createTestActor(data)`, `createOwnedItem(actor, data)`, `cleanupTestDocuments()`.
+`test/quench/helpers.mjs`:
+
+- `createTestActor(data)`, `createOwnedItem(actor, data)`, `createPsion({ level, int, type, manifester })` (default: Psion 5, Int 16, a high-progression `psion` manifester).
+- `cleanupTestDocuments()` deletes every actor named "Quench Test Actor", leftovers of aborted runs included. `index.mjs` runs it after every batch, so test files do not register it.
+- `waitFor(fn, timeout)` polls until `fn` is truthy. `nextRender(app)` resolves on the app's next render; `edit(app, selector, value)` changes a field and waits for the re-render its save causes. Wait on these, not on fixed sleeps.
+- `withMessages(fn)` returns the chat messages `fn` created (by id diff, so leftovers never match) and a `cleanup()`.
 
 ## Other checks
 

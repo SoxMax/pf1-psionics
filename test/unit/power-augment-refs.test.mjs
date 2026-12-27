@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
-import { createTag } from "../../tools/convert/transforms.mjs";
+import { createTag } from "../../tools/scrapers/common.mjs";
 
 const POWERS = path.join(import.meta.dirname, "../../packs-source/powers");
 

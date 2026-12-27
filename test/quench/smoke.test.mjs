@@ -1,24 +1,13 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
 import { getAugments } from "../../scripts/action/augments.mjs";
 import { setAugmentCount, getUseState } from "../../scripts/action/action-use.mjs";
-import { createTestActor, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, waitFor } from "./helpers.mjs";
 
 const POWER_NAMES = ["Energy Ray", "Force Screen", "Expansion, Karak's"];
 const NOISE = /pf1-psionics|deprecat|compatibility/i;
 // PF1 12.0's own compendium browser uses the global `SearchFilter` (deprecated in Foundry 13);
 // the warning fires when the browser first opens and is not ours.
 const PF1_OWN_DEPRECATIONS = /global "SearchFilter"/;
-
-/** Poll until `fn` returns truthy. */
-async function waitFor(fn, timeout = 15000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    const value = await fn();
-    if (value) return value;
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error(`waitFor timed out: ${fn}`);
-}
 
 /**
  * Record console errors and warnings that mention this module or a deprecation.
@@ -75,7 +64,6 @@ export function registerSmokeTests(quench) {
         this.timeout(60000);
         await pf1.applications.compendiums.psionicPowers?.close();
         for (const id of messageIds) await game.messages.get(id)?.delete();
-        await cleanupTestDocuments();
       });
 
       describe("smoke", () => {

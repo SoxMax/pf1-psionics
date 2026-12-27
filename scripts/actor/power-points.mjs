@@ -11,8 +11,9 @@ import { MODULE_ID } from "../const.mjs";
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 /**
- * An actor's power point pool. Temporary points are spent first;
- * current is clamped to [0, maximum].
+ * An actor's power point pool. Temporary points are spent first.
+ * Current never goes below 0. It may exceed the maximum (like HP, e.g. edited on the sheet):
+ * gains stop at the maximum but never lower a current that is already above it.
  *
  * Reads go through `actor.getFlag`/`actor.system`, so an instance never goes stale.
  * Obtain via `actor.psionics.powerPoints`.
@@ -72,14 +73,21 @@ export class PowerPoints {
   }
 
   /**
-   * Add (or with a negative amount remove) current points, clamped to [0, maximum].
+   * Add (or with a negative amount remove) current points. Gains stop at the maximum, or at
+   * the current value when that is already above it; the result is never below 0.
    * @param {number} amount
    */
   async add(amount) {
-    await this.setCurrent(this.current + amount);
+    const current = this.current;
+    let value = current + amount;
+    if (amount > 0) {
+      const cap = Math.max(current, this.maximum);
+      value = Math.min(value, cap);
+    }
+    await this.actor.update({ [`flags.${MODULE_ID}.powerPoints.current`]: Math.max(0, value) });
   }
 
-  /** @param {number} value */
+  /** @param {number} value clamped to [0, maximum] */
   async setCurrent(value) {
     const current = clamp(value, 0, this.maximum);
     await this.actor.update({ [`flags.${MODULE_ID}.powerPoints.current`]: current });

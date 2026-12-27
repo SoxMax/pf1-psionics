@@ -207,36 +207,6 @@ export function definePowerModel() {
       return schema;
     }
 
-    /**
-     * Tolerates leftover 0.x data.
-     */
-    static migrateData(source, ...args) {
-      // 0.x typo/spelling fixes
-      if (source.manifestor !== undefined) {
-        source.manifester ||= source.manifestor;
-        delete source.manifestor;
-      }
-      if (source.display && "olefactory" in source.display) {
-        source.display.olfactory ??= source.display.olefactory;
-        delete source.display.olefactory;
-      }
-      // 0.x stored subdiscipline/descriptors as arrays or objects; SetField accepts arrays only
-      for (const key of ["subdiscipline", "descriptors"]) {
-        const value = source[key];
-        if (value && !Array.isArray(value) && !(value instanceof Set) && typeof value === "object") {
-          source[key] = [...(value.base ?? []), ...(value.custom ?? [])];
-        }
-        else if (typeof value === "string") {
-          source[key] = value ? [value] : [];
-        }
-      }
-      // 0.x level could be a string
-      if (typeof source.level === "string") source.level = parseInt(source.level) || 0;
-
-      return super.migrateData(source, ...args);
-    }
-
-
     // GETTERS
 
     /**

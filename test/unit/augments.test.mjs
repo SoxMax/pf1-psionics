@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { augmentTotals, clampAugmentCount, isGeneratedCharges, uniqueAugmentName } from "../../scripts/action/augments.mjs";
-import { createTag } from "../../tools/convert/transforms.mjs";
+import { createTag } from "../../tools/scrapers/common.mjs";
 
 describe("augmentTotals", () => {
   const augments = [

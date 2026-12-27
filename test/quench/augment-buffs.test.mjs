@@ -1,5 +1,5 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, waitFor } from "./helpers.mjs";
 
 /** Mirrors packs-source buff "Expansion, Karak's" in v12 shape, with declared dictionary flags. */
 const BUFF_DATA = {
@@ -47,17 +47,6 @@ async function click(link) {
   await pf1.chat.enrichers.onApply(new Event("click"), link);
 }
 
-/** Poll until `fn` returns truthy. */
-async function waitFor(fn, timeout = 5000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    const value = fn();
-    if (value) return value;
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error("waitFor timed out");
-}
-
 const rollOf = (item, formula) => RollPF.safeRollSync(formula, item.getRollData()).total;
 
 export function registerAugmentBuffTests(quench) {
@@ -68,7 +57,6 @@ export function registerAugmentBuffTests(quench) {
         this.timeout(60000);
         for (const m of messages.splice(0)) if (game.messages.has(m.id)) await m.delete();
         for (const i of worldItems.splice(0)) if (game.items.has(i.id)) await i.delete();
-        await cleanupTestDocuments();
       });
 
       describe("message roll data", () => {
@@ -84,6 +72,7 @@ export function registerAugmentBuffTests(quench) {
           this.timeout(30000);
           const actor = await createTestActor();
           const CC = /** @type {any} */ (foundry.documents.collections.CompendiumCollection);
+          await game.packs.get("world.quench-buffs")?.deleteCompendium(); // left by an aborted run
           const pack = await CC.createCompendium({ type: "Item", label: "Quench Buffs", name: "quench-buffs", packageType: "world" });
           try {
             const [entry] = await /** @type {any} */ (Item.implementation).createDocuments([foundry.utils.deepClone(BUFF_DATA)], { pack: pack.collection });

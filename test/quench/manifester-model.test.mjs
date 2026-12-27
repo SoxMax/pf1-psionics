@@ -1,17 +1,9 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
 import { POINTS_PER_LEVEL } from "../../scripts/data/powerpoints.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, createPsion, createOwnedItem } from "./helpers.mjs";
 
-/**
- * Actor with a level-5 psion class and int 16.
- * Ability scores are set by update: a partial `abilities` object in create data breaks PF1 actor prep.
- */
-async function psionActor(extra = {}) {
-  const actor = await createTestActor(extra);
-  await actor.update({ "system.abilities.int.value": 16 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
-  return actor;
-}
+/** Actor with a level-5 psion class and int 16, no manifester: each test adds its own. */
+const psionActor = () => createPsion({ manifester: false });
 
 function manifesterData(system = {}) {
   return {
@@ -24,9 +16,7 @@ function manifesterData(system = {}) {
 export function registerManifesterModelTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.manifester-model`,
-    ({ describe, it, after, assert }) => {
-      after(cleanupTestDocuments);
-
+    ({ describe, it, assert }) => {
       describe("ManifesterModel", () => {
         it("is exposed on the module api with defaults", () => {
           const item = /** @type {any} */ (new Item.implementation(/** @type {any} */ ({ name: "M", type: `${MODULE_ID}.manifester` })));
@@ -42,6 +32,7 @@ export function registerManifesterModelTests(quench) {
           const m = await createOwnedItem(actor, manifesterData());
           assert.strictEqual(m.system.classLevel, 5);
           assert.strictEqual(m.system.cl.total, 5);
+          // Concentration is derived in the finalize stage: earlier, the Int modifier is not ready yet
           assert.strictEqual(m.system.concentration.total, 5 + 3);
           assert.strictEqual(m.system.powerPoints.max, POINTS_PER_LEVEL.high[5] + Math.floor(5 * 3 * 0.5));
           assert.isAbove(m.system.range.close, 0);
@@ -105,7 +96,8 @@ export function registerManifesterModelTests(quench) {
         });
 
         it("energy drain lowers CL", async () => {
-          const actor = await psionActor({ system: { attributes: { energyDrain: 2 } } });
+          const actor = await psionActor();
+          await actor.update({ "system.attributes.energyDrain": 2 });
           const m = await createOwnedItem(actor, manifesterData());
           assert.strictEqual(m.system.cl.total, 3);
         });
@@ -124,14 +116,6 @@ export function registerManifesterModelTests(quench) {
           assert.strictEqual(data.cl, 5);
           assert.strictEqual(data.ablMod, 3);
           assert.strictEqual(data.class.level, 5);
-        });
-
-        it("derives concentration in the finalize stage, when ability modifiers are ready", async () => {
-          // Ability mods exist only after actor derived data; a stale read in the dependent stage would give -5 (int 1) or 0.
-          const actor = await psionActor();
-          const m = await createOwnedItem(actor, manifesterData());
-          const wrapped = m.system.concentration.total;
-          assert.strictEqual(wrapped, m.system.cl.total + 3);
         });
 
         it("tolerates a manifester without an actor", () => {

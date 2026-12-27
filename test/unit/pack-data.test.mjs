@@ -58,7 +58,6 @@ const MODULE_CHANGE_TARGETS = [
   "pf1-psionics.manifesterLevel",
   "pf1-psionics.concentration",
   "pf1-psionics.psionicDC",
-  "pf1-psionics.psionicResistance",
   ...Object.entries(DISCIPLINE_TO_SCHOOL)
     .filter(([, school]) => school)
     .flatMap(([discipline]) => [`pf1-psionics.discipline.${discipline}.dc`, `pf1-psionics.discipline.${discipline}.cl`]),
@@ -121,6 +120,18 @@ const actionsOf = (doc) => Object.values(doc.system?.actions ?? {});
 describe("pack data is valid PF1 v12 data", () => {
   it("found the packs", () => {
     expect(itemDocs.length).toBeGreaterThan(500);
+  });
+
+  it("actions, changes and action conditionals are id-keyed records, not arrays (v12 blocks updates otherwise)", () => {
+    expectNoProblems((doc) => {
+      const problems = [];
+      if (Array.isArray(doc.system?.actions)) problems.push("system.actions is an array");
+      if (Array.isArray(doc.system?.changes)) problems.push("system.changes is an array");
+      for (const action of actionsOf(doc)) {
+        if (Array.isArray(action.conditionals)) problems.push(`action "${action.name}" conditionals is an array`);
+      }
+      return problems;
+    });
   });
 
   it("_stats.coreVersion is 14.371", () => {

@@ -30,7 +30,7 @@ export function preloadActionDialogTemplates() {
  */
 export function onRenderActionDialog(app, element) {
   if (app.item?.type !== POWER_TYPE) return;
-  if (!getUseState(app.actionUse)?.initialized) return;
+  if (!getUseState(app.actionUse)) return;
   injectAugmentCounters(app, element);
   injectPowerPointOffset(app, element);
   bindLevelOffsets(app, element);

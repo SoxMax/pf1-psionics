@@ -1,27 +1,11 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, createPsion, createOwnedItem, waitFor } from "./helpers.mjs";
 
 const POWER_TYPE = `${MODULE_ID}.power`;
 const ACTION_ID = "tabact0000000001";
 
 /** Created world items, deleted after the batch. */
 const worldItems = [];
-
-/**
- * Poll until `fn` returns a truthy value.
- * @param {() => any} fn
- * @param {number} [timeout]
- * @returns {Promise<any>}
- */
-async function waitFor(fn, timeout = 5000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    const result = fn();
-    if (result) return result;
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error(`waitFor timed out: ${fn}`);
-}
 
 function manifesterData(identifier, className, ability) {
   return {
@@ -44,15 +28,13 @@ function changeFeat(target, formula) {
  * @param {{wilder?: boolean, type?: string}} [options]
  */
 async function psionActor({ wilder = false, type = "character" } = {}) {
-  const actor = await createTestActor({ type });
-  await actor.update({ "system.abilities.int.value": 16, "system.abilities.cha.value": 14 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
-  await createOwnedItem(actor, manifesterData("psion", "Psion", "int"));
+  const actor = await createPsion({ type });
   if (wilder) {
+    await actor.update({ "system.abilities.cha.value": 14 });
     await createOwnedItem(actor, { name: "Wilder", type: "class", system: { tag: "wilder", level: 3 } });
     await createOwnedItem(actor, manifesterData("wilder", "Wilder", "cha"));
+    actor.reset();
   }
-  actor.reset();
   return actor;
 }
 
@@ -106,6 +88,17 @@ async function clickTab(sheet, group, tab) {
   await waitFor(() => sheet.tabGroups[group] === tab);
 }
 
+/**
+ * Drop a world item on a sheet, as PF1's drop handler sees it.
+ * @param {any} sheet
+ * @param {any} source
+ */
+function drop(sheet, source) {
+  const dataTransfer = new globalThis.DataTransfer();
+  dataTransfer.setData("text/plain", JSON.stringify(source.toDragData()));
+  return sheet._onDrop(new globalThis.DragEvent("drop", { dataTransfer, bubbles: true }));
+}
+
 const navTabs = (el, group) => [...el.querySelectorAll(`nav[data-group="${group}"] [data-tab]`)].map((a) => a.dataset.tab);
 
 export function registerActorTabTests(quench) {
@@ -114,7 +107,6 @@ export function registerActorTabTests(quench) {
     ({ describe, it, after, assert }) => {
       after(async function () {
         this.timeout(60000);
-        await cleanupTestDocuments();
         while (worldItems.length) await worldItems.pop().delete();
       });
 
@@ -153,6 +145,16 @@ export function registerActorTabTests(quench) {
             const list = el.querySelector('.tab[data-group="manifesters"][data-tab="psion"] .item-list[data-level="6"]');
             assert.isTrue(list.classList.contains("invalid"));
             assert.exists(list.querySelector(`.item[data-item-id="${tooHigh.id}"]`));
+          });
+        });
+
+        it("a manifester without talents has no level-0 section", async () => {
+          const actor = await psionActor();
+          await actor.itemTypes[`${MODULE_ID}.manifester`][0].update({ "system.talents": false });
+          await withSheet(actor, async (_sheet, el) => {
+            const psionTab = el.querySelector('.tab[data-group="manifesters"][data-tab="psion"]');
+            const levels = Array.from(psionTab.querySelectorAll(".item-list[data-level]"), (l) => /** @type {HTMLElement} */ (l).dataset.level);
+            assert.deepEqual(levels, ["1", "2", "3"]);
           });
         });
 
@@ -430,23 +432,15 @@ export function registerActorTabTests(quench) {
           const source = /** @type {any} */ (await Item.create(/** @type {any} */ (powerData("Dropped Power", { manifester: "" }))));
           worldItems.push(source);
 
-          /** @param {any} sheet */
-          const drop = async (sheet) => {
-            const dataTransfer = new globalThis.DataTransfer();
-            dataTransfer.setData("text/plain", JSON.stringify(source.toDragData()));
-            const event = new globalThis.DragEvent("drop", { dataTransfer, bubbles: true });
-            return sheet._onDrop(event);
-          };
-
           await withSheet(actor, async (sheet) => {
             await clickTab(sheet, "primary", "psionics");
             await clickTab(sheet, "manifesters", "wilder");
-            await drop(sheet);
+            await drop(sheet, source);
             const toWilder = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Dropped Power"));
             assert.strictEqual(toWilder.system.manifester, "wilder");
 
             await clickTab(sheet, "manifesters", "psion");
-            await drop(sheet);
+            await drop(sheet, source);
             const toPsion = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Dropped Power" && i !== toWilder));
             assert.strictEqual(toPsion.system.manifester, "psion");
           });
@@ -456,16 +450,6 @@ export function registerActorTabTests(quench) {
       describe("unlinked powers", function () {
         this.timeout(20000);
 
-        /**
-         * Drop a world item on a sheet, as PF1's drop handler sees it.
-         * @param {any} sheet
-         * @param {any} source
-         */
-        const drop = (sheet, source) => {
-          const dataTransfer = new globalThis.DataTransfer();
-          dataTransfer.setData("text/plain", JSON.stringify(source.toDragData()));
-          return sheet._onDrop(new globalThis.DragEvent("drop", { dataTransfer, bubbles: true }));
-        };
         const unlinkedRow = (el, item) => el.querySelector(`.tab[data-tab="psionics"] .unlinked-powers .item[data-item-id="${item.id}"]`);
 
         it("a power of a deleted manifester is listed as unlinked, usable and editable", async () => {
@@ -549,9 +533,7 @@ export function registerActorTabTests(quench) {
             assert.notInclude(navTabs(sheet.element, "primary"), "psionics");
             assert.notExists(sheet.element.querySelector('[data-application-part="psionics"]'));
 
-            const dataTransfer = new globalThis.DataTransfer();
-            dataTransfer.setData("text/plain", JSON.stringify(source.toDragData()));
-            await sheet._onDrop(new globalThis.DragEvent("drop", { dataTransfer, bubbles: true }));
+            await drop(sheet, source);
             const created = await waitFor(() => actor.itemTypes[POWER_TYPE].find((i) => i.name === "Lite Drop"));
             assert.strictEqual(created.system.manifester, "");
           }

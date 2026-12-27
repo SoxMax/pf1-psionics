@@ -1,23 +1,7 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createPsion, waitFor } from "./helpers.mjs";
 
 const BROWSER_ID = "psionicPowers";
-
-/**
- * Poll until `fn` returns a truthy value.
- * @param {() => any} fn
- * @param {number} [timeout]
- * @returns {Promise<any>}
- */
-async function waitFor(fn, timeout = 15000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    const result = fn();
-    if (result) return result;
-    await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-  }
-  throw new Error(`waitFor timed out: ${fn}`);
-}
 
 const PACK_NAME = "psionic-browser-test";
 
@@ -64,6 +48,7 @@ export function registerBrowserTests(quench) {
 
       before(async function () {
         this.timeout(60000);
+        await game.packs.get(`world.${PACK_NAME}`)?.deleteCompendium(); // left by an aborted run
         await createTestPack();
         browser()._initPacks();
       });
@@ -73,7 +58,6 @@ export function registerBrowserTests(quench) {
         await browser()?.close();
         await game.packs.get(`world.${PACK_NAME}`)?.deleteCompendium();
         browser()._initPacks();
-        await cleanupTestDocuments();
       });
 
       describe("Psionic power browser", function () {
@@ -149,15 +133,7 @@ export function registerBrowserTests(quench) {
         });
 
         it("opens with level and class filters from the actor sheet Browse button", async () => {
-          const actor = await createTestActor();
-          await actor.update({ "system.abilities.int.value": 16 });
-          await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
-          await createOwnedItem(actor, {
-            name: "Psion Manifesting",
-            type: `${MODULE_ID}.manifester`,
-            system: { identifier: "psion", class: "psion", ability: "int", progression: "high" },
-          });
-          actor.reset();
+          const actor = await createPsion();
 
           const sheet = actor.sheet;
           await sheet.render({ force: true, editMode: true });

@@ -1,8 +1,7 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createTestActor, createOwnedItem, waitFor, nextRender, edit } from "./helpers.mjs";
 
 const ACTION_ID = "sheetact00000001";
-const wait = (ms) => new Promise((resolve) => globalThis.setTimeout(resolve, ms));
 
 /** An actor with a power (or other item type) holding one action. */
 async function itemWithAction(type = `${MODULE_ID}.power`) {
@@ -14,11 +13,10 @@ async function itemWithAction(type = `${MODULE_ID}.power`) {
   });
 }
 
-/** Open the action sheet on its Conditionals tab and wait for the render. */
+/** Open the action sheet on its Conditionals tab. */
 async function openSheet(item) {
   const action = item.actions.get(ACTION_ID);
   await action.sheet.render({ force: true });
-  await wait(500);
   action.sheet.changeTab("conditionals", "primary");
   return action.sheet;
 }
@@ -30,47 +28,36 @@ const chargesOf = (item, id) => [...actionOf(item).conditionals.get(id).modifier
 
 const card = (id) => `.psionics-augment[data-conditional="${id}"]`;
 
-/** Poll until `check()` is truthy (up to 5 s). */
-async function waitFor(check) {
-  for (let i = 0; i < 50; i++) {
-    if (check()) return;
-    await wait(100);
-  }
-  throw new Error("Timed out waiting for condition");
-}
-
-/** Change a field and fire `change`. */
-async function edit(sheet, selector, value) {
-  const input = sheet.element.querySelector(selector);
-  if (!input) throw new Error(`No ${selector} in action sheet`);
-  input.value = value;
-  input.dispatchEvent(new Event("change", { bubbles: true }));
-  await wait(700);
-}
-
-async function clickNewAugment(sheet) {
-  const button = sheet.element.querySelector('[data-action="psionicsAddAugment"]');
-  if (!button) throw new Error("No New Augment button");
+/** Click `selector` in the sheet and wait for the re-render its save causes. */
+async function click(sheet, selector) {
+  const button = sheet.element.querySelector(selector);
+  if (!button) throw new Error(`No ${selector} in action sheet`);
+  const rendered = nextRender(sheet);
   button.click();
-  await wait(700);
+  await rendered;
+}
+
+const clickNewAugment = (sheet) => click(sheet, '[data-action="psionicsAddAugment"]');
+
+/** Run `fn` (a data change) and wait for the sheet's re-render. */
+async function rerendered(sheet, fn) {
+  const rendered = nextRender(sheet);
+  const result = await fn();
+  await rendered;
+  return result;
 }
 
 /** An ordinary (non-augment) conditional on the action. */
-async function addPlainConditional(item) {
-  const [conditional] = await pf1.models.components.Conditional.create([{ name: "Plain" }], { parent: actionOf(item) });
-  await wait(700);
+async function addPlainConditional(sheet, item) {
+  const [conditional] = await rerendered(sheet, () =>
+    pf1.models.components.Conditional.create([{ name: "Plain" }], { parent: actionOf(item) }));
   return conditional;
 }
 
 export function registerAugmentSheetTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.augment-sheet`,
-    ({ describe, it, after, assert }) => {
-      after(async function () {
-        this.timeout(30000);
-        await cleanupTestDocuments();
-      });
-
+    ({ describe, it, assert }) => {
       describe("Augments section in the action sheet", function () {
         this.timeout(20000);
 
@@ -119,7 +106,7 @@ export function registerAugmentSheetTests(quench) {
           const sheet = await openSheet(item);
           try {
             await clickNewAugment(sheet);
-            const plain = await addPlainConditional(item);
+            const plain = await addPlainConditional(sheet, item);
             const augment = conditionalsOf(item).find((c) => c.id !== plain.id);
 
             assert.notExists(sheet.element.querySelector(`ol.conditionals > li.conditional[data-conditional="${augment.id}"]`));
@@ -153,16 +140,17 @@ export function registerAugmentSheetTests(quench) {
           try {
             await clickNewAugment(sheet);
             const [conditional] = conditionalsOf(item);
-            await edit(sheet, `${card(conditional.id)} [data-field="name"]`, "!!");
-
-            assert.strictEqual(actionOf(item).conditionals.get(conditional.id).name, "New Augment");
-            assert.strictEqual(chargesOf(item, conditional.id).formula, "1 * @augments.newAugment");
+            // Refused before any save, so no re-render to wait for: the input is reset in place
             const input = sheet.element.querySelector(`${card(conditional.id)} [data-field="name"]`);
-            assert.strictEqual(input.value, "New Augment");
+            input.value = "!!";
+            input.dispatchEvent(new Event("change", { bubbles: true }));
 
             const message = game.i18n.localize("PF1-Psionics.Augments.Warning.NoKey");
-            const shown = Array.from(document.querySelectorAll("#notifications .notification"), (el) => el.textContent.trim());
-            assert.include(shown, message, "the whole warning is shown");
+            const shown = () => Array.from(document.querySelectorAll("#notifications .notification"), (el) => el.textContent.trim());
+            await waitFor(() => shown().includes(message));
+            assert.strictEqual(input.value, "New Augment");
+            assert.strictEqual(actionOf(item).conditionals.get(conditional.id).name, "New Augment");
+            assert.strictEqual(chargesOf(item, conditional.id).formula, "1 * @augments.newAugment");
           } finally {
             await sheet.close();
           }
@@ -172,10 +160,14 @@ export function registerAugmentSheetTests(quench) {
           const item = await itemWithAction();
           const sheet = await openSheet(item);
           try {
+            // A fixed height, so four augments overflow the tab whatever the window size
+            sheet.setPosition({ height: 400 });
             for (let i = 0; i < 4; i++) await clickNewAugment(sheet);
             const tab = sheet.element.querySelector('section.tab[data-tab="conditionals"]');
+            // The module records the position in its own scroll listener; wait for that event
+            const scrolledEvent = new Promise((resolve) => tab.addEventListener("scroll", resolve, { once: true }));
             tab.scrollTop = tab.scrollHeight;
-            await wait(200);
+            await scrolledEvent;
             const scrolled = tab.scrollTop;
             assert.isAbove(scrolled, 100, "the tab scrolls with four augments");
 
@@ -195,8 +187,7 @@ export function registerAugmentSheetTests(quench) {
             await clickNewAugment(sheet);
             const [conditional] = conditionalsOf(item);
             sheet.element.querySelector(`${card(conditional.id)} [data-field="maxUses"]`).focus();
-            await actionOf(item).update({ flags: { [MODULE_ID]: { augments: { [conditional.id]: { cost: 2 } } } } });
-            await wait(700);
+            await rerendered(sheet, () => actionOf(item).update({ flags: { [MODULE_ID]: { augments: { [conditional.id]: { cost: 2 } } } } }));
 
             const focused = sheet.element.querySelector(`${card(conditional.id)} [data-field="maxUses"]`);
             assert.strictEqual(document.activeElement, focused);
@@ -271,10 +262,7 @@ export function registerAugmentSheetTests(quench) {
             await clickNewAugment(sheet);
             const [conditional] = conditionalsOf(item);
             await edit(sheet, `${card(conditional.id)} [data-field="maxUses"]`, "3");
-            const focus = sheet.element.querySelector(`${card(conditional.id)} [data-field="requiresFocus"]`);
-            focus.checked = true;
-            focus.dispatchEvent(new Event("change", { bubbles: true }));
-            await wait(700);
+            await edit(sheet, `${card(conditional.id)} [data-field="requiresFocus"]`, true);
 
             const meta = flagsOf(item)[conditional.id];
             assert.strictEqual(meta.maxUses, 3);
@@ -290,10 +278,7 @@ export function registerAugmentSheetTests(quench) {
           try {
             await clickNewAugment(sheet);
             const [conditional] = conditionalsOf(item);
-            const addNote = async (field) => {
-              sheet.element.querySelector(`${card(conditional.id)} [data-note-add="${field}"]`).click();
-              await wait(700);
-            };
+            const addNote = (field) => click(sheet, `${card(conditional.id)} [data-note-add="${field}"]`);
             const note = (field, index) => `${card(conditional.id)} input[data-field="${field}"][data-index="${index}"]`;
 
             await addNote("effectNotes");
@@ -306,8 +291,7 @@ export function registerAugmentSheetTests(quench) {
             assert.deepEqual(flagsOf(item)[conditional.id].effectNotes, ["one", "two"]);
             assert.deepEqual(flagsOf(item)[conditional.id].footerNotes, ["foot"]);
 
-            sheet.element.querySelector(`${card(conditional.id)} [data-note-delete="effectNotes"][data-index="0"]`).click();
-            await wait(700);
+            await click(sheet, `${card(conditional.id)} [data-note-delete="effectNotes"][data-index="0"]`);
             assert.deepEqual(flagsOf(item)[conditional.id].effectNotes, ["two"]);
             assert.notExists(sheet.element.querySelector(`${card(conditional.id)} textarea`));
           } finally {
@@ -321,10 +305,9 @@ export function registerAugmentSheetTests(quench) {
           try {
             await clickNewAugment(sheet);
             const [conditional] = conditionalsOf(item);
-            await pf1.models.components.ConditionalModifier.create([{ target: "dc", formula: "1" }], {
+            await rerendered(sheet, () => pf1.models.components.ConditionalModifier.create([{ target: "dc", formula: "1" }], {
               parent: actionOf(item).conditionals.get(conditional.id),
-            });
-            await wait(700);
+            }));
 
             assert.notExists(sheet.element.querySelector(".psionics-augments .conditional-modifier"));
             assert.notExists(sheet.element.querySelector('.psionics-augments [data-action="addConditionalModifier"]'));
@@ -339,14 +322,14 @@ export function registerAugmentSheetTests(quench) {
           const sheet = await openSheet(item);
           try {
             await clickNewAugment(sheet);
-            const plain = await addPlainConditional(item);
+            const plain = await addPlainConditional(sheet, item);
             const augment = conditionalsOf(item).find((c) => c.id !== plain.id);
             await actionOf(item).conditionals.get(augment.id).delete();
-            await wait(1000);
+            // The render after the delete prunes the orphaned metadata in a second update
+            await waitFor(() => Object.keys(flagsOf(item)).length === 0);
 
             assert.deepEqual(conditionalsOf(item).map((c) => c.id), [plain.id]);
-            assert.deepEqual(Object.keys(flagsOf(item)), []);
-            assert.notExists(sheet.element.querySelector(".psionics-augment"));
+            await waitFor(() => !sheet.element.querySelector(".psionics-augment"));
           } finally {
             await sheet.close();
           }

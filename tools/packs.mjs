@@ -52,14 +52,6 @@ function sluggify(name) {
 }
 
 /**
- * Sanitize HTML - replace unicode non-breaking spaces
- */
-function sanitizeHTML(text) {
-  if (typeof text !== "string") return text;
-  return text;
-}
-
-/**
  * Clean up _stats entry to contain only the bare minimum
  */
 function sanitizeStats(entry, keep = []) {
@@ -126,27 +118,6 @@ function sanitizePackEntry(entry, { childDocument = false } = {}) {
     }
     pruneObject(entry.flags);
     if (Object.keys(entry.flags).length === 0) delete entry.flags;
-  }
-
-  // Sanitize HTML fields based on document type
-  const htmlFields = {
-    class: ["system.description.value", "system.description.summary"],
-    feat: ["system.description.value"],
-    default: ["system.description.value", "system.description.augment"],
-  };
-
-  const fieldsToSanitize = htmlFields[entry.type] || htmlFields.default;
-  for (const fieldPath of fieldsToSanitize) {
-    const parts = fieldPath.split(".");
-    let obj = entry;
-    for (let i = 0; i < parts.length - 1; i++) {
-      if (!obj[parts[i]]) break;
-      obj = obj[parts[i]];
-    }
-    const lastPart = parts[parts.length - 1];
-    if (obj && obj[lastPart]) {
-      obj[lastPart] = sanitizeHTML(obj[lastPart]);
-    }
   }
 
   // PF1 v12 marks data it could not migrate safely in system._pending and then blocks updates

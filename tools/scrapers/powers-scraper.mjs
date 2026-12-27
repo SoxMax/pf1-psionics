@@ -12,55 +12,94 @@
  *
  * Examples:
  *   node powers-scraper.mjs                                   # Scrape all → packs-source/powers/*.yaml
- *   node powers-scraper.mjs --list tools/data/power-urls.txt  # Bulk import to YAML
+ *   node powers-scraper.mjs --list my-powers.txt             # Bulk import to YAML
  *   node powers-scraper.mjs "https://metzo.miraheze.org/wiki/Crystal_Shard"  # Single power
  *   node powers-scraper.mjs --category "https://metzo.miraheze.org/wiki/Category:Custom_Powers"
  *
  * After scraping, run `npm run packs:compile` to build the LevelDB compendium.
  */
 
-import fs from 'fs';
-import { join } from 'path';
-import yaml from 'js-yaml';
+import { join } from "path";
 import {
   getScraperPaths,
-  decodeHTMLEntities,
   fetchHTML,
   extractInfoboxData,
   extractTitle,
   extractDescription,
-  extractNextPageLink,
-  writeYAMLPack,
   writeItemsWithDeduplication,
-  delay,
-  extractCategoryLinks,
+  urlsFromArgs,
   parseSourcebooks,
-  sluggify,
-  generateFoundryId,
-  toV12,
-} from './common.mjs';
+  createTag,
+  stableId,
+} from "./common.mjs";
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
 
-const CATEGORY_URL = 'https://metzo.miraheze.org/wiki/Category:Dreamscarred_Press_powers';
-const BASE_URL = 'https://metzo.miraheze.org/wiki/';
+const CATEGORY_URL = "https://metzo.miraheze.org/wiki/Category:Dreamscarred_Press_powers";
 
-// Discipline mapping
-const DISCIPLINE_MAP = {
-  'athanatism': 'athanatism',
-  'clairsentience': 'clairsentience',
-  'metacreativity': 'metacreativity',
-  'psychokinesis': 'psychokinesis',
-  'psychometabolism': 'psychometabolism',
-  'psychoportation': 'psychoportation',
-  'telepathy': 'telepathy'
-};
+const DISCIPLINES = new Set([
+  "athanatism",
+  "clairsentience",
+  "metacreativity",
+  "psychokinesis",
+  "psychometabolism",
+  "psychoportation",
+  "telepathy",
+]);
 
+/** `pf1.config.psionics.subdisciplines` keys (scripts/config.mjs) */
+const SUBDISCIPLINE_KEYS = ["charm", "compulsion", "creation", "healing", "scrying", "teleportation"];
+
+/** PF1 v12 `pf1.config.spellDescriptors` keys (module/config.mjs) */
+const SPELL_DESCRIPTOR_KEYS = [
+  "acid", "air", "chaotic", "cold", "curse", "darkness", "death", "disease", "draconic", "earth",
+  "electricity", "emotion", "evil", "fear", "fire", "force", "good", "languageDependent", "lawful",
+  "light", "meditative", "mindAffecting", "pain", "poison", "ruse", "shadow", "sonic", "water",
+];
+
+/** Lowercase, letters and digits only: "mind-affecting" and "mindAffecting" compare equal */
+const looseKey = (text) => String(text).toLowerCase().replaceAll(/[^a-z0-9]/g, "");
+
+/**
+ * Wiki values -> config keys ("mind-affecting" -> "mindAffecting"), duplicates removed. A value
+ * with no key is kept as custom text, with a warning to review.
+ * @param {string[]} values
+ * @param {string[]} keys
+ * @param {string} kind - Warning kind, e.g. "descriptor-unknown"
+ * @param {string} powerName
+ * @returns {string[]}
+ */
+function toConfigKeys(values, keys, kind, powerName) {
+  const byLooseKey = new Map(keys.map((key) => [looseKey(key), key]));
+  const result = values.map((value) => {
+    const key = byLooseKey.get(looseKey(value));
+    if (!key) console.warn(`  ⚠ ${kind}: ${powerName}: "${value}"`);
+    return key ?? value;
+  });
+  return [...new Set(result)];
+}
+
+/**
+ * Unchained Action Economy equivalent of a standard activation, as PF1's own core spells map
+ * them: standard -> action (2), round/full N -> action (3N), swift/move -> action (1),
+ * immediate -> reaction; the rest keep type and cost.
+ * @param {{type: string, cost: number}} activation
+ * @returns {{type: string, cost: number}}
+ */
+function unchainedActivation({ type, cost }) {
+  cost ||= 1;
+  if (type === "standard") return { type: "action", cost: 2 };
+  if (type === "round" || type === "full") return { type: "action", cost: 3 * cost };
+  if (type === "swift" || type === "move") return { type: "action", cost: 1 };
+  if (type === "immediate") return { type: "reaction", cost: 1 };
+  if (type === "free") return { type: "free", cost: 1 };
+  return { type, cost };
+}
 
 /**
  * Parse class availability into learnedAt format
  * @param {string} html - Raw HTML from class1 field
- * @returns {object} - learnedAt.class object with class names and levels
+ * @returns {object} - learnedAt.class: class tag (`psychicWarrior`) -> level
  */
 function parseClassAvailability(html) {
   const learnedAt = {};
@@ -74,8 +113,13 @@ function parseClassAvailability(html) {
     const className = match[1].trim().toLowerCase();
     const level = parseInt(match[2]);
 
-    // Store with lowercase key for consistency
-    learnedAt[className] = level;
+    // Keyed by class tag, as manifesters and PF1 match classes by tag
+    const tag = createTag(className);
+    if (!tag) {
+      console.warn(`  ⚠ learned-at-key: "${className}" has no tag form; dropped`);
+      continue;
+    }
+    learnedAt[tag] = tag in learnedAt ? Math.min(learnedAt[tag], level) : level;
   }
 
   return learnedAt;
@@ -94,12 +138,12 @@ const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven
 function levelFormula(count, perLevel, divisor) {
   const number = Number(NUMBER_WORDS[count.toLowerCase()] ?? count);
   if (!perLevel) return String(number);
-  const levels = divisor ? `floor(@cl / ${divisor})` : '@cl';
+  const levels = divisor ? `floor(@cl / ${divisor})` : "@cl";
   return number === 1 ? levels : `${number} * ${levels}`;
 }
 
-const COUNT = '(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)';
-const PER_LEVEL = '(\\s*(?:\\/|per)\\s*(?:(\\d+)\\s*)?levels?)?';
+const COUNT = "(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)";
+const PER_LEVEL = "(\\s*(?:\\/|per)\\s*(?:(\\d+)\\s*)?levels?)?";
 
 /**
  * Power infobox range -> PF1 action range (`pf1.config.distanceUnits`). Close, medium and long
@@ -110,30 +154,30 @@ const PER_LEVEL = '(\\s*(?:\\/|per)\\s*(?:(\\d+)\\s*)?levels?)?';
  */
 export function parseRange(text) {
   const lower = text.toLowerCase().trim();
-  if (lower.startsWith('personal')) return { units: 'personal' };
-  if (lower.startsWith('touch')) return { units: 'touch' };
-  if (lower.startsWith('close')) return { units: 'close' };
-  if (lower.startsWith('medium')) return { units: 'medium' };
-  if (lower.startsWith('long')) return { units: 'long' };
-  if (lower.startsWith('unlimited')) return { units: 'unlimited' };
+  if (lower.startsWith("personal")) return { units: "personal" };
+  if (lower.startsWith("touch")) return { units: "touch" };
+  if (lower.startsWith("close")) return { units: "close" };
+  if (lower.startsWith("medium")) return { units: "medium" };
+  if (lower.startsWith("long")) return { units: "long" };
+  if (lower.startsWith("unlimited")) return { units: "unlimited" };
 
-  const plain = lower.replace(/\b(?:feet|foot)\b/g, 'ft').replace(/\s+/g, ' ');
+  const plain = lower.replace(/\b(?:feet|foot)\b/g, "ft").replace(/\s+/g, " ");
   const feet = new RegExp(`^${COUNT}\\s*ft\\.?${PER_LEVEL}$`).exec(plain);
-  if (feet) return { units: 'ft', value: levelFormula(feet[1], feet[2], feet[3]) };
+  if (feet) return { units: "ft", value: levelFormula(feet[1], feet[2], feet[3]) };
   const feetPlus = new RegExp(`^(\\d+)\\s*ft\\.?\\s*(?:\\+|plus)\\s*${COUNT}\\s*ft\\.?${PER_LEVEL}$`).exec(plain);
-  if (feetPlus && feetPlus[3]) return { units: 'ft', value: `${feetPlus[1]} + ${levelFormula(feetPlus[2], feetPlus[3], feetPlus[4])}` };
+  if (feetPlus && feetPlus[3]) return { units: "ft", value: `${feetPlus[1]} + ${levelFormula(feetPlus[2], feetPlus[3], feetPlus[4])}` };
   const miles = new RegExp(`^${COUNT}\\s*(?:miles?|mi\\.?)${PER_LEVEL}$`).exec(plain);
-  if (miles) return { units: 'mi', value: levelFormula(miles[1], miles[2], miles[3]) };
+  if (miles) return { units: "mi", value: levelFormula(miles[1], miles[2], miles[3]) };
 
-  return { units: 'spec', value: text.trim() };
+  return { units: "spec", value: text.trim() };
 }
 
 /** Wiki duration unit words -> PF1 `pf1.config.timePeriods` keys */
 const DURATION_UNITS = [
-  [/^(?:rounds?|rds?\.?)$/, 'round'],
-  [/^(?:minutes?|mins?\.?)$/, 'minute'],
-  [/^(?:hours?|hrs?\.?)$/, 'hour'],
-  [/^days?$/, 'day'],
+  [/^(?:rounds?|rds?\.?)$/, "round"],
+  [/^(?:minutes?|mins?\.?)$/, "minute"],
+  [/^(?:hours?|hrs?\.?)$/, "hour"],
+  [/^days?$/, "day"],
 ];
 
 /**
@@ -153,22 +197,22 @@ export function parseDuration(text) {
   const dismiss = /\(d\)/.test(lower);
   const withDismiss = (duration) => (dismiss ? { ...duration, dismiss: true } : duration);
 
-  if (lower.startsWith('instantaneous')) return { units: 'inst' };
-  if (lower.startsWith('permanent') && !lower.includes(';')) return withDismiss({ units: 'perm' });
-  if (lower.startsWith('concentration')) {
+  if (lower.startsWith("instantaneous")) return { units: "inst" };
+  if (lower.startsWith("permanent") && !lower.includes(";")) return withDismiss({ units: "perm" });
+  if (lower.startsWith("concentration")) {
     // "Concentration, up to 1 min./level": PF1 renders "Concentration, up to ..." itself from
     // a timed duration with `concentration: true` (but not for `spec`), so parse the limit.
-    const limit = lower.replace(/^concentration,?\s*(?:up to\s*)?/, '');
+    const limit = lower.replace(/^concentration,?\s*(?:up to\s*)?/, "");
     const timed = parseTimed(limit);
     if (timed) return withDismiss({ ...timed, concentration: true });
     const label = trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
-    return withDismiss({ units: 'spec', value: label, concentration: true });
+    return withDismiss({ units: "spec", value: label, concentration: true });
   }
 
   const timed = parseTimed(lower);
   if (timed) return withDismiss(timed);
 
-  return withDismiss({ units: 'spec', value: trimmed });
+  return withDismiss({ units: "spec", value: trimmed });
 }
 
 /**
@@ -177,7 +221,7 @@ export function parseDuration(text) {
  * @returns {{units: string, value: string} | null}
  */
 function parseTimed(lower) {
-  const plain = lower.replace(/\s*\(d\)\s*$/, '').replace(/\s+/g, ' ');
+  const plain = lower.replace(/\s*\(d\)\s*$/, "").replace(/\s+/g, " ");
   const match = new RegExp(`^${COUNT}\\s*([a-z]+\\.?)${PER_LEVEL}$`).exec(plain);
   const units = match && DURATION_UNITS.find(([pattern]) => pattern.test(match[2]))?.[1];
   if (!units) return null;
@@ -185,28 +229,28 @@ function parseTimed(lower) {
 }
 
 /**
- * Use AI to infer action data from power description
+ * Guess attack type, damage, area and healing from keywords in the power description.
+ * A rough guess: review the result.
  * @param {object} power - The power object to enhance
  * @param {object} action - The action object to populate
  */
 function inferActionData(power, action) {
   const description = power.system.description.value.toLowerCase();
-  const name = power.name.toLowerCase();
 
   // Determine if it's an attack power
-  const isAttack = description.includes('attack') ||
-                   description.includes('ray') ||
-                   description.includes('touch') ||
-                   description.includes('damage');
+  const isAttack = description.includes("attack") ||
+                   description.includes("ray") ||
+                   description.includes("touch") ||
+                   description.includes("damage");
 
   // Determine attack type
   if (isAttack) {
-    if (description.includes('ranged touch attack') || description.includes('ray')) {
-      action.actionType = 'rsak'; // Ranged spell attack
-    } else if (description.includes('melee touch attack') || description.includes('touch')) {
-      action.actionType = 'msak'; // Melee spell attack
+    if (description.includes("ranged touch attack") || description.includes("ray")) {
+      action.actionType = "rsak"; // Ranged spell attack
+    } else if (description.includes("melee touch attack") || description.includes("touch")) {
+      action.actionType = "msak"; // Melee spell attack
     } else if (action.save && action.save.type) {
-      action.actionType = 'save'; // Saving throw
+      action.actionType = "save"; // Saving throw
     }
   }
 
@@ -217,68 +261,58 @@ function inferActionData(power, action) {
     const damageDice = damageMatch[1];
 
     // Determine damage type from context
-    let damageType = '';
+    let damageType = "";
 
     // Check if it's a variable energy type power
-    const hasVariableEnergy = description.includes('energy type') ||
-                              description.includes('choose') ||
-                              (description.includes('cold') &&
-                               description.includes('fire') &&
-                               description.includes('electricity'));
+    const hasVariableEnergy = description.includes("energy type") ||
+                              description.includes("choose") ||
+                              (description.includes("cold") &&
+                               description.includes("fire") &&
+                               description.includes("electricity"));
 
     if (hasVariableEnergy) {
       // For variable damage, use 'untyped' and let the user configure it
-      damageType = 'untyped';
+      damageType = "untyped";
     } else {
       // Single damage type - determine from context
-      if (description.includes('cold')) damageType = 'cold';
-      else if (description.includes('fire')) damageType = 'fire';
-      else if (description.includes('electricity')) damageType = 'electricity';
-      else if (description.includes('sonic')) damageType = 'sonic';
-      else if (description.includes('acid')) damageType = 'acid';
-      else if (description.includes('force')) damageType = 'force';
-      else damageType = 'untyped';
+      if (description.includes("cold")) damageType = "cold";
+      else if (description.includes("fire")) damageType = "fire";
+      else if (description.includes("electricity")) damageType = "electricity";
+      else if (description.includes("sonic")) damageType = "sonic";
+      else if (description.includes("acid")) damageType = "acid";
+      else if (description.includes("force")) damageType = "force";
+      else damageType = "untyped";
     }
 
-    // Add damage part
+    // Add damage part ("+1 point per die" style modifiers stay in the description)
     action.damage.parts.push({ formula: damageDice, types: [damageType] });
-
-    // Check for modifiers (e.g., "+1 per die")
-    if (description.includes('+1 point') && description.includes('per die')) {
-      // This is handled in the description, Foundry will handle it manually
-    }
   }
 
   // Check for area effects (from description or target field which might have area info)
-  const areaText = (action.target?.value || '').toLowerCase() + ' ' + description;
-  if (areaText.includes('radius') || areaText.includes('cone') || areaText.includes('line') || areaText.includes('burst')) {
+  const areaText = (action.target?.value || "").toLowerCase() + " " + description;
+  if (areaText.includes("radius") || areaText.includes("cone") || areaText.includes("line") || areaText.includes("burst")) {
     const radiusMatch = areaText.match(/(\d+)[-\s]*(?:ft\.?|foot|feet)[-\s]*(?:radius|cone|line|burst)/i);
     if (radiusMatch) {
       action.area = action.area || {};
       action.area.value = radiusMatch[1];
 
-      if (areaText.includes('cone')) action.area.shape = 'cone';
-      else if (areaText.includes('line')) action.area.shape = 'line';
-      else if (areaText.includes('burst') || areaText.includes('radius')) action.area.shape = 'sphere';
-      else action.area.shape = 'sphere';
+      if (areaText.includes("cone")) action.area.shape = "cone";
+      else if (areaText.includes("line")) action.area.shape = "line";
+      else if (areaText.includes("burst") || areaText.includes("radius")) action.area.shape = "sphere";
+      else action.area.shape = "sphere";
 
-      action.area.units = 'ft';
+      action.area.units = "ft";
     }
   }
 
   // Check for healing
-  if (description.includes('heal') || description.includes('restore') || description.includes('hit points')) {
+  if (description.includes("heal") || description.includes("restore") || description.includes("hit points")) {
     const healMatch = description.match(/(\d+d\d+)\s*(?:points? of)?\s*(?:damage|hit points)/i);
-    if (healMatch && (description.includes('heal') || description.includes('restore'))) {
+    if (healMatch && (description.includes("heal") || description.includes("restore"))) {
       action.damage = action.damage || { parts: [] };
-      action.damage.parts.push({ formula: healMatch[1], types: ['untyped'] }); // healing is untyped, actionType 'heal' makes it heal
-      action.actionType = 'heal';
+      action.damage.parts.push({ formula: healMatch[1], types: ["untyped"] }); // healing is untyped, actionType 'heal' makes it heal
+      action.actionType = "heal";
     }
-  }
-
-  // Check for buffs/penalties
-  if (description.includes('bonus') || description.includes('penalty')) {
-    // These are typically handled in the item's changes array, not in action damage
   }
 
   return action;
@@ -294,67 +328,71 @@ function selectPowerIcon(power) {
 
   // Check descriptors first (most specific)
   // Use high-quality webp icons from Foundry base installation
-  if (descriptors.includes('fire')) return 'icons/magic/fire/flame-burning-skull-orange.webp';
-  if (descriptors.includes('cold')) return 'icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp';
-  if (descriptors.includes('electricity') || descriptors.includes('electric')) return 'icons/magic/lightning/bolt-strike-blue-white.webp';
-  if (descriptors.includes('acid')) return 'icons/magic/unholy/projectile-missile-green.webp';
-  if (descriptors.includes('sonic') || descriptors.includes('sound')) return 'icons/magic/sonic/projectile-sound-rings-wave.webp';
-  if (descriptors.includes('mind-affecting')) return 'icons/magic/perception/eye-ringed-glow-angry-small-teal.webp';
-  if (descriptors.includes('force')) return 'icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp';
-  if (descriptors.includes('light')) return 'icons/magic/light/explosion-star-glow-silhouette.webp';
-  if (descriptors.includes('darkness')) return 'icons/magic/unholy/orb-glowing-purple.webp';
+  if (descriptors.includes("fire")) return "icons/magic/fire/flame-burning-skull-orange.webp";
+  if (descriptors.includes("cold")) return "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp";
+  if (descriptors.includes("electricity") || descriptors.includes("electric")) return "icons/magic/lightning/bolt-strike-blue-white.webp";
+  if (descriptors.includes("acid")) return "icons/magic/unholy/projectile-missile-green.webp";
+  if (descriptors.includes("sonic") || descriptors.includes("sound")) return "icons/magic/sonic/projectile-sound-rings-wave.webp";
+  if (descriptors.includes("mindAffecting")) return "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp";
+  if (descriptors.includes("force")) return "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp";
+  if (descriptors.includes("light")) return "icons/magic/light/explosion-star-glow-silhouette.webp";
+  if (descriptors.includes("darkness")) return "icons/magic/unholy/orb-glowing-purple.webp";
 
   // Check name keywords for specific effects
-  if (name.includes('heal') || name.includes('cure')) return 'icons/magic/life/heart-cross-strong-blue.webp';
-  if (name.includes('teleport') || name.includes('dimension')) return 'icons/magic/movement/trail-streak-zigzag-yellow.webp';
-  if (name.includes('shield') || name.includes('armor') || name.includes('protect')) return 'icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp';
-  if (name.includes('detect') || name.includes('sense')) return 'icons/magic/perception/eye-ringed-glow-angry-small-teal.webp';
-  if (name.includes('summon') || name.includes('call')) return 'icons/magic/holy/angel-winged-humanoid-blue.webp';
-  if (name.includes('dominate') || name.includes('control') || name.includes('charm')) return 'icons/magic/control/hypnosis-mesmerism-eye-tan.webp';
-  if (name.includes('blast') || name.includes('ray') || name.includes('bolt')) return 'icons/magic/fire/projectile-fireball-smoke-large-orange.webp';
-  if (name.includes('wall') || name.includes('barrier')) return 'icons/magic/earth/strike-body-stone-crumble.webp';
+  if (name.includes("heal") || name.includes("cure")) return "icons/magic/life/heart-cross-strong-blue.webp";
+  if (name.includes("teleport") || name.includes("dimension")) return "icons/magic/movement/trail-streak-zigzag-yellow.webp";
+  if (name.includes("shield") || name.includes("armor") || name.includes("protect")) return "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp";
+  if (name.includes("detect") || name.includes("sense")) return "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp";
+  if (name.includes("summon") || name.includes("call")) return "icons/magic/holy/angel-winged-humanoid-blue.webp";
+  if (name.includes("dominate") || name.includes("control") || name.includes("charm")) return "icons/magic/control/hypnosis-mesmerism-eye-tan.webp";
+  if (name.includes("blast") || name.includes("ray") || name.includes("bolt")) return "icons/magic/fire/projectile-fireball-smoke-large-orange.webp";
+  if (name.includes("wall") || name.includes("barrier")) return "icons/magic/earth/strike-body-stone-crumble.webp";
 
   // Check discipline (general category)
   switch (discipline) {
-    case 'telepathy':
-      return 'icons/magic/perception/eye-ringed-glow-angry-small-teal.webp';
-    case 'psychokinesis':
-      return 'icons/magic/unholy/projectile-fireball-green.webp';
-    case 'psychoportation':
-      return 'icons/magic/movement/trail-streak-zigzag-yellow.webp';
-    case 'metacreativity':
-      return 'icons/magic/symbols/runes-star-magenta.webp';
-    case 'clairsentience':
-      return 'icons/magic/perception/third-eye-blue-red.webp';
-    case 'psychometabolism':
-      return 'icons/magic/life/heart-glowing-red.webp';
-    case 'athanatism':
-      return 'icons/magic/death/skull-energy-light-purple.webp';
+    case "telepathy":
+      return "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp";
+    case "psychokinesis":
+      return "icons/magic/unholy/projectile-fireball-green.webp";
+    case "psychoportation":
+      return "icons/magic/movement/trail-streak-zigzag-yellow.webp";
+    case "metacreativity":
+      return "icons/magic/symbols/runes-star-magenta.webp";
+    case "clairsentience":
+      return "icons/magic/perception/third-eye-blue-red.webp";
+    case "psychometabolism":
+      return "icons/magic/life/heart-glowing-red.webp";
+    case "athanatism":
+      return "icons/magic/death/skull-energy-light-purple.webp";
     default:
       // Default psionic power icon
-      return 'icons/magic/symbols/runes-star-magenta.webp';
+      return "icons/magic/symbols/runes-star-magenta.webp";
   }
 }
 
 /**
- * Parse power data from HTML
+ * Parse a power page into a PF1 v12 power document (scripts/models/power-model.mjs).
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object} - v12 power item
  */
-function parseLegacyPowerData(html, url) {
+function parsePowerData(html, url) {
   const power = {
-    name: '',
-    type: 'pf1-psionics.power',
+    name: "",
+    type: "pf1-psionics.power",
     system: {
       description: {
-        value: '',
-        instructions: ''
+        value: "",
+        instructions: ""
       },
-      discipline: 'athanatism',
+      discipline: "athanatism",
       subdiscipline: [],
       descriptors: [],
       level: 1,
       manifestTime: {
         value: 1,
-        units: 'standard'
+        units: "standard"
       },
       display: {
         auditory: false,
@@ -363,41 +401,38 @@ function parseLegacyPowerData(html, url) {
         olfactory: false,
         visual: false
       },
-      actions: [],
+      actions: {},
       tags: [],
       sources: [], // Will be populated from sourcebook field
       learnedAt: {
         class: {}
       },
-      sr: true,
-      known: false,
-      prepared: false,
-      manifester: '',
+      pr: true,
       uses: {
-        autoDeductChargesCost: 'max(0, @sl * 2 - 1)' // Default power point formula
+        cost: "max(0, @sl * 2 - 1)" // Default power point formula
       }
     },
-    img: 'icons/svg/mystery-man.svg',
+    img: "icons/svg/mystery-man.svg",
     flags: {
-      'pf1-psionics': {
+      "pf1-psionics": {
         sourceUrl: url
       }
     }
   };
 
   // Extract title using common utility
-  power.name = extractTitle(html) || '';
+  power.name = extractTitle(html) || "";
 
   // Strip "(power)" suffix from name if present
-  power.name = power.name.replace(/\s*\(power\)\s*$/i, '').trim();
+  power.name = power.name.replace(/\s*\(power\)\s*$/i, "").trim();
 
   // Extract discipline from infobox
-  const disciplineText = extractInfoboxData(html, 'discipline');
+  const disciplineText = extractInfoboxData(html, "discipline");
   if (disciplineText) {
     const disciplineMatch = disciplineText.match(/^([a-zA-Z]+)/);
     if (disciplineMatch) {
       const discipline = disciplineMatch[1].toLowerCase();
-      if (DISCIPLINE_MAP[discipline]) {
+      if (DISCIPLINES.has(discipline)) {
         power.system.discipline = discipline;
       }
     }
@@ -406,7 +441,7 @@ function parseLegacyPowerData(html, url) {
     const subdisciplineMatch = disciplineText.match(/\(([^)]+)\)/);
     if (subdisciplineMatch) {
       const subdiscipline = subdisciplineMatch[1].toLowerCase();
-      power.system.subdiscipline.push(subdiscipline);
+      power.system.subdiscipline = toConfigKeys([subdiscipline], SUBDISCIPLINE_KEYS, "subdiscipline-unknown", power.name);
     }
   }
 
@@ -429,62 +464,66 @@ function parseLegacyPowerData(html, url) {
   }
 
   // Extract display components
-  const displayText = extractInfoboxData(html, 'display');
+  const displayText = extractInfoboxData(html, "display");
   if (displayText) {
     const displays = displayText.toLowerCase();
-    power.system.display.auditory = displays.includes('auditory');
-    power.system.display.material = displays.includes('material');
-    power.system.display.mental = displays.includes('mental');
-    power.system.display.olfactory = displays.includes('olfactory');
-    power.system.display.visual = displays.includes('visual');
+    power.system.display.auditory = displays.includes("auditory");
+    power.system.display.material = displays.includes("material");
+    power.system.display.mental = displays.includes("mental");
+    power.system.display.olfactory = displays.includes("olfactory");
+    power.system.display.visual = displays.includes("visual");
   }
 
   // Extract manifesting time
-  const timeText = extractInfoboxData(html, 'time');
+  const timeText = extractInfoboxData(html, "time");
   if (timeText) {
     const timeMatch = timeText.match(/(\d+)\s+([a-z\s]+)/i);
     if (timeMatch) {
       power.system.manifestTime.value = parseInt(timeMatch[1]);
       const unit = timeMatch[2].toLowerCase().trim();
-      if (unit.includes('standard')) power.system.manifestTime.units = 'standard';
-      else if (unit.includes('swift')) power.system.manifestTime.units = 'swift';
-      else if (unit.includes('immediate')) power.system.manifestTime.units = 'immediate';
-      else if (unit.includes('full')) power.system.manifestTime.units = 'full';
-      else if (unit.includes('round')) power.system.manifestTime.units = 'round';
-      else if (unit.includes('minute')) power.system.manifestTime.units = 'minute';
-      else if (unit.includes('hour')) power.system.manifestTime.units = 'hour';
+      if (unit.includes("standard")) power.system.manifestTime.units = "standard";
+      else if (unit.includes("swift")) power.system.manifestTime.units = "swift";
+      else if (unit.includes("immediate")) power.system.manifestTime.units = "immediate";
+      else if (unit.includes("full")) power.system.manifestTime.units = "full";
+      else if (unit.includes("round")) power.system.manifestTime.units = "round";
+      else if (unit.includes("minute")) power.system.manifestTime.units = "minute";
+      else if (unit.includes("hour")) power.system.manifestTime.units = "hour";
     }
   }
 
   // Extract power resistance
-  const resistanceText = extractInfoboxData(html, 'resistance');
+  const resistanceText = extractInfoboxData(html, "resistance");
   if (resistanceText) {
-    power.system.sr = !resistanceText.toLowerCase().includes('no');
+    power.system.pr = !resistanceText.toLowerCase().includes("no");
   }
 
-  // Create a default action object with extracted data
-  // Note: _id is omitted - Foundry VTT will auto-generate unique IDs during import
+  // One action, with a stable id so a rescrape keeps it
+  const activation = {
+    cost: power.system.manifestTime.value,
+    type: power.system.manifestTime.units
+  };
+  activation.unchained = unchainedActivation(activation);
   const action = {
-    name: 'Use',
-    activation: {
-      cost: power.system.manifestTime.value,
-      type: power.system.manifestTime.units
-    },
+    _id: stableId(`pf1-psionics.power.${power.name}.action`),
+    name: "Use",
+    sort: 0,
+    activation,
     range: {},
     duration: {},
     target: {},
     save: {},
-    actionType: ''
+    // "save" when the infobox names a save; inferActionData may make it an attack or heal
+    actionType: "other"
   };
 
   // Extract and populate range
-  const rangeText = extractInfoboxData(html, 'range');
+  const rangeText = extractInfoboxData(html, "range");
   if (rangeText) action.range = parseRange(rangeText);
 
   // Extract target, effect, or area
-  const targetText = extractInfoboxData(html, 'target');
-  const effectText = extractInfoboxData(html, 'effect');
-  const areaText = extractInfoboxData(html, 'area');
+  const targetText = extractInfoboxData(html, "target");
+  const effectText = extractInfoboxData(html, "effect");
+  const areaText = extractInfoboxData(html, "area");
 
   if (targetText) {
     action.target.value = targetText;
@@ -495,46 +534,31 @@ function parseLegacyPowerData(html, url) {
   }
 
   // Extract duration
-  const durationText = extractInfoboxData(html, 'duration');
+  const durationText = extractInfoboxData(html, "duration");
   if (durationText) action.duration = parseDuration(durationText);
 
   // Extract saving throw
-  const saveText = extractInfoboxData(html, 'savingthrow');
+  const saveText = extractInfoboxData(html, "savingthrow");
   if (saveText) {
     action.save.description = saveText;
     const saveLower = saveText.toLowerCase();
 
     // Determine save type
-    if (saveLower.includes('fortitude')) action.save.type = 'fort';
-    else if (saveLower.includes('reflex')) action.save.type = 'ref';
-    else if (saveLower.includes('will')) action.save.type = 'will';
+    if (saveLower.includes("fortitude")) action.save.type = "fort";
+    else if (saveLower.includes("reflex")) action.save.type = "ref";
+    else if (saveLower.includes("will")) action.save.type = "will";
 
-    // Set action type based on save
-    if (action.save.type) {
-      action.actionType = 'save';
-      // Removed default base DC formula; base now comes from manifester (psibook)
-      // action.save.dc = '10 + @sl + @ablMod';
-    }
+    // The save DC base comes from the manifester, so the action sets none
+    if (action.save.type) action.actionType = "save";
 
     // Check for harmless
-    if (saveLower.includes('harmless')) {
+    if (saveLower.includes("harmless")) {
       action.save.harmless = true;
     }
   }
 
-  // Determine action type if not set by save
-  if (!action.actionType) {
-    // Check if it's an attack or just utility
-    const descLower = power.system.description.value?.toLowerCase() || '';
-    if (descLower.includes('attack') || descLower.includes('damage')) {
-      action.actionType = 'msak'; // Default to melee spell attack, could be refined
-    } else {
-      action.actionType = 'other';
-    }
-  }
-
   // Add the action to the power
-  power.system.actions.push(action);
+  power.system.actions[action._id] = action;
 
   // Extract description using shared function
   power.system.description.value = extractDescription(html);
@@ -544,7 +568,7 @@ function parseLegacyPowerData(html, url) {
   const descriptorMatch = html.match(/data-source="descriptor1"[^>]*>([\s\S]*?)<\/(?:div|td)>/i);
   if (descriptorMatch) {
     const descriptorHtml = descriptorMatch[1];
-    if (!descriptorHtml.toLowerCase().includes('none')) {
+    if (!descriptorHtml.toLowerCase().includes("none")) {
       // Extract text from all <a> tags - these are the actual descriptors
       const descriptors = [];
       const linkRegex = /<a[^>]*>([^<]+)<\/a>/gi;
@@ -555,7 +579,7 @@ function parseLegacyPowerData(html, url) {
           descriptors.push(descriptor);
         }
       }
-      power.system.descriptors = descriptors;
+      power.system.descriptors = toConfigKeys(descriptors, SPELL_DESCRIPTOR_KEYS, "descriptor-unknown", power.name);
     }
   }
 
@@ -565,26 +589,13 @@ function parseLegacyPowerData(html, url) {
     power.system.sources = parseSourcebooks(sourcebookMatch[1]);
   }
 
-  // Use AI inference to enhance action data after we have the description
-  if (power.system.actions.length > 0) {
-    inferActionData(power, power.system.actions[0]);
-  }
+  // Guess attack, damage and area from the description
+  inferActionData(power, action);
 
   // Select an appropriate icon based on power characteristics
   power.img = selectPowerIcon(power);
 
   return power;
-}
-
-/**
- * Parse a power page into a PF1 v12 power document.
- *
- * @param {string} html - Page HTML
- * @param {string} url - Source URL
- * @returns {object} - v12 power item
- */
-function parsePowerData(html, url) {
-  return toV12(parseLegacyPowerData(html, url));
 }
 
 /**
@@ -596,12 +607,7 @@ async function scrapePower(url) {
   try {
     const html = await fetchHTML(url);
     console.log(`  Fetched ${html.length} bytes`);
-
-    // Debug: save fetched HTML
-    // fs.writeFileSync('debug-fetched.html', html);
-
     const power = parsePowerData(html, url);
-
     console.log(`  ✓ Parsed: ${power.name} (Level ${power.system.level} ${power.system.discipline})`);
     return power;
   } catch (error) {
@@ -611,177 +617,36 @@ async function scrapePower(url) {
 }
 
 /**
- * Extract power links from category page
- */
-function extractPowerLinks(html) {
-  // Use common function but with power-specific exclusions
-  const skipPrefixes = [
-    'Category:',
-    'Special:',
-    'File:',
-    'Library_of_Metzofitz',
-    'Class',
-    'Feat',
-    'Equipment',
-    'Magic_Items',
-    'Martial_Ability',
-    'Monster',
-    'Mythic_Path',
-    'Power',
-    'Prestige_Class',
-    'Psionic_Items',
-    'Race',
-    'Rules',
-    'Spell',
-    'Trait',
-    'Veil',
-    'Deity'
-  ];
-
-  return extractCategoryLinks(html, { skipPrefixes });
-}
-
-
-/**
- * Extract all power URLs from category pages with pagination
- */
-async function extractAllPowerUrls(categoryUrl = CATEGORY_URL) {
-  console.log('Extracting power URLs from category pages...\n');
-
-  const allPowerNames = new Set();
-  let currentUrl = categoryUrl;
-  let pageNum = 1;
-
-  // Extract the category name pattern from the provided URL for flexible pagination
-  // Pattern: https://metzo.miraheze.org/wiki/Category:SomeCategory
-  const categoryMatch = categoryUrl.match(/\/Category:([^?&\s]+)/);
-  const categoryName = categoryMatch ? categoryMatch[1] : null;
-
-  while (currentUrl) {
-    console.log(`Page ${pageNum}: ${currentUrl}`);
-    const html = await fetchHTML(currentUrl);
-    const powerNames = extractPowerLinks(html);
-    console.log(`  Found ${powerNames.length} powers on this page`);
-
-    powerNames.forEach(name => allPowerNames.add(name));
-
-    // Extract next page link, looking for the specific category pattern
-    let nextUrl = null;
-    if (categoryName) {
-      // For custom categories, look for the specific category in the next link
-      const regex = new RegExp(`<a href="(\\/wiki\\/Category:${categoryName}[^"]*)"[^>]*>next page<\\/a>`, 'i');
-      const match = html.match(regex);
-      if (match) {
-        nextUrl = 'https://metzo.miraheze.org' + match[1];
-      }
-    } else {
-      // Fallback to the standard extraction
-      nextUrl = extractNextPageLink(html, 'powers');
-    }
-
-    if (nextUrl) {
-      currentUrl = nextUrl;
-      pageNum++;
-      await delay(1000);
-    } else {
-      console.log('  No more pages found.');
-      currentUrl = null;
-    }
-  }
-
-  console.log(`\nTotal powers found: ${allPowerNames.size}\n`);
-
-  // Convert to full URLs
-  return Array.from(allPowerNames).sort().map(name => `${BASE_URL}${name}`);
-}
-
-/**
- * Scrape multiple power pages from a list of URLs
+ * Scrape multiple power pages from a list of URLs (fetchHTML spaces the requests)
  */
 async function scrapePowers(urls) {
   const powers = [];
-
   for (const url of urls) {
     const power = await scrapePower(url);
-    if (power) {
-      powers.push(power);
-    }
-
-    // Be nice to the server - wait 1 second between requests
-    await delay(1000);
+    if (power) powers.push(power);
   }
-
   return powers;
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-
-  let urls = [];
-  let categoryUrl = CATEGORY_URL; // Default category URL
-
-  // Parse arguments
-  let i = 0;
-  while (i < args.length) {
-    const arg = args[i];
-
-    if (arg === '--category') {
-      // --category <url> - Use custom base category URL
-      categoryUrl = args[++i];
-      if (!categoryUrl) {
-        console.error('Error: No category URL specified');
-        console.error('Usage: node powers-scraper.mjs --category <category-url>');
-        process.exit(1);
-      }
-      i++;
-    } else if (arg === '--list') {
-      // --list <file> - Read URLs from file
-      const urlFile = args[++i];
-      if (!urlFile) {
-        console.error('Error: No URL list file specified');
-        console.error('Usage: node powers-scraper.mjs --list <url-list-file>');
-        process.exit(1);
-      }
-
-      const urlsText = fs.readFileSync(urlFile, 'utf8');
-      urls = urlsText.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && !line.startsWith('#'));
-      i++;
-    } else if (arg.startsWith('http')) {
-      // Single URL
-      urls.push(arg);
-      i++;
-    } else {
-      // Unknown argument
-      i++;
-    }
-  }
-
-  // If no URLs specified, scrape all from category
-  if (urls.length === 0) {
-    console.log('No URLs specified - scraping all powers from category\n');
-    urls = await extractAllPowerUrls(categoryUrl);
-  }
-
+  const urls = await urlsFromArgs(process.argv.slice(2), CATEGORY_URL);
   console.log(`Scraping ${urls.length} power(s)...\n`);
 
   const powers = await scrapePowers(urls);
 
-  console.log('');
+  console.log("");
   console.log(`Scraped ${powers.length} powers successfully\n`);
 
-  // Write as YAML files to packs-source/powers/ with deduplication
-  const rootDir = join(TOOLS_DIR, '..');
-  const stats = writeItemsWithDeduplication('powers', powers, rootDir, {
+  // Write as YAML files to packs-source/powers/<Discipline>/ with deduplication
+  const rootDir = join(TOOLS_DIR, "..");
+  const stats = writeItemsWithDeduplication("powers", powers, rootDir, {
     getSubdirectoryName: (power) => {
-      const discipline = power.system.discipline || 'athanatism';
-      // Capitalize first letter for display name
+      const discipline = power.system.discipline || "athanatism";
       return discipline.charAt(0).toUpperCase() + discipline.slice(1);
     }
   });
 
-  console.log('');
+  console.log("");
   console.log(`✓ Created ${stats.written} new YAML files`);
   console.log(`✓ Updated ${stats.updated} existing YAML files`);
   if (stats.skipped > 0) {
@@ -790,12 +655,15 @@ async function main() {
       console.log(`  - ${err.item}: ${err.error}`);
     });
   }
-  console.log('\nRun `npm run packs:compile` to build the compendium');
+  console.log("\nRun `npm run packs:compile` to build the compendium");
 }
 
 // Run if called directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch(console.error);
+  main().catch(error => {
+    console.error("Fatal error:", error);
+    process.exit(1);
+  });
 }
 
-export { scrapePower, scrapePowers, parsePowerData };
+export { scrapePower, scrapePowers, parsePowerData, unchainedActivation };

@@ -23,6 +23,8 @@ import { psionicChangeTargets } from "./transparency.mjs";
  * @property {Record<string, any>} manifesters ManifesterModel instances by identifier
  * @property {{maximum: number, raw: number}} powerPoints `raw` is the unclamped sum; `maximum` is `max(0, raw)`
  * @property {{maximum: number, bonus: number}} focus `bonus` is the change total
+ * @property {string} activeEnergy Active energy type key (`pf1.config.psionics.activeEnergyTypes`) or "";
+ *   in roll data as `@psionics.activeEnergy`
  */
 
 const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
@@ -54,6 +56,7 @@ export function onPrepareBaseData(actor) {
     manifesters: {},
     powerPoints: { maximum: 0, raw: 0 },
     focus: { maximum: 0, bonus: 0 },
+    activeEnergy: actor.getFlag(MODULE_ID, "activeEnergy") ?? "",
   };
   buildManifesterMap(actor);
 }

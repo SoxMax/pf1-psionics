@@ -1,4 +1,5 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
+import { cleanupTestDocuments } from "./helpers.mjs";
 import { registerSmokeTests } from "./smoke.test.mjs";
 import { registerPowerModelTests } from "./power-model.test.mjs";
 import { registerManifesterModelTests } from "./manifester-model.test.mjs";
@@ -19,7 +20,12 @@ import { registerMacroTests } from "./macros.test.mjs";
 /**
  * Mocha's default 2 s test timeout is too short in this world: creating a PF1 actor takes about
  * 1 s, and the first one in a session about 10 s (PF1 loads the skill packs). Each batch gets a
- * `beforeEach` giving its tests 15 s; a test that calls `this.timeout()` itself still overrides it.
+ * `beforeEach` raising its tests to at least 15 s. It only raises: Mocha copies a `describe`'s
+ * `this.timeout(n)` onto each test before this hook runs, and a larger one must survive. A test
+ * that calls `this.timeout()` itself still overrides it.
+ *
+ * Each batch also gets an `after` deleting the test actors; deleting a batch's worth takes longer
+ * than 2 s, hence its own timeout.
  * @param {any} quench
  * @returns {any} quench, with `registerBatch` wrapped
  */
@@ -28,9 +34,15 @@ function withTestTimeout(quench) {
     registerBatch(key, fn, options) {
       const wrapped = (/** @type {any} */ context) => {
         context.beforeEach(function () {
-          this.currentTest?.timeout(15000);
+          const test = this.currentTest;
+          if (test && test.timeout() < 15000) test.timeout(15000);
         });
-        return fn(context);
+        const result = fn(context);
+        context.after(async function () {
+          this.timeout(60000);
+          await cleanupTestDocuments();
+        });
+        return result;
       };
       return quench.registerBatch(key, wrapped, options);
     },

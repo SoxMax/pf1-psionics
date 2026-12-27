@@ -1,13 +1,9 @@
 import { MODULE_ID } from "../../scripts/const.mjs";
 import { POINTS_PER_LEVEL } from "../../scripts/data/powerpoints.mjs";
-import { createTestActor, createOwnedItem, cleanupTestDocuments } from "./helpers.mjs";
+import { createPsion, createOwnedItem, waitFor, nextRender, edit } from "./helpers.mjs";
 
-async function psionActor() {
-  const actor = await createTestActor();
-  await actor.update({ "system.abilities.int.value": 16 });
-  await createOwnedItem(actor, { name: "Psion", type: "class", system: { tag: "psion", level: 5 } });
-  return actor;
-}
+/** Psion 5, Int 16, with no manifester: each test adds its own. */
+const psionActor = () => createPsion({ manifester: false });
 
 function manifesterData(system = {}) {
   return {
@@ -17,26 +13,11 @@ function manifesterData(system = {}) {
   };
 }
 
-/** Change an input/select inside the sheet and fire `change` so submitOnChange saves it. */
-async function edit(sheet, name, value) {
-  const input = sheet.element.querySelector(`[name="${name}"]`);
-  if (!input) throw new Error(`No field ${name} in sheet`);
-  input.value = value;
-  input.dispatchEvent(new Event("change", { bubbles: true }));
-  // submit is async, then the sheet re-renders
-  await new Promise((resolve) => globalThis.setTimeout(resolve, 600));
-}
-
 export function registerManifesterSheetTests(quench) {
   quench.registerBatch(
     `${MODULE_ID}.manifester-sheet`,
-    ({ describe, it, after, assert }) => {
-      after(cleanupTestDocuments);
-
-      describe("ManifesterSheet", function () {
-        // First render loads templates over the network
-        this.timeout(15000);
-
+    ({ describe, it, assert }) => {
+      describe("ManifesterSheet", () => {
         it("is the registered sheet class and renders the main fields", async () => {
           const actor = await psionActor();
           const m = await createOwnedItem(actor, manifesterData());
@@ -80,8 +61,9 @@ export function registerManifesterSheetTests(quench) {
           const m = await createOwnedItem(actor, manifesterData());
           try {
             await m.sheet.render({ force: true });
+            const rendered = nextRender(m.sheet);
             await actor.items.get(m.id).update({ "system.progression": "low" });
-            await new Promise((resolve) => globalThis.setTimeout(resolve, 300));
+            await rendered;
             const select = m.sheet.element.querySelector('[name="system.progression"]');
             assert.strictEqual(select.value, "low");
           }
@@ -93,13 +75,13 @@ export function registerManifesterSheetTests(quench) {
           const m = await createOwnedItem(actor, manifesterData());
           try {
             await m.sheet.render({ force: true });
-            await edit(m.sheet, "system.cl.formula", "2");
+            await edit(m.sheet, '[name="system.cl.formula"]', "2");
             const live = actor.items.get(m.id);
             assert.strictEqual(live.system.cl.formula, "2");
             assert.strictEqual(live.system.cl.total, 7);
             assert.strictEqual(m.sheet.element.querySelector('[data-derived="cl"]').textContent.trim(), "7");
 
-            await edit(m.sheet, "system.progression", "low");
+            await edit(m.sheet, '[name="system.progression"]', "low");
             assert.strictEqual(actor.items.get(m.id).system.progression, "low");
             assert.strictEqual(
               Number(m.sheet.element.querySelector('[data-derived="pp"]').textContent.trim()),
@@ -170,8 +152,7 @@ export function registerManifesterSheetTests(quench) {
           assert.strictEqual(item.system.identifier, "psion");
         });
 
-        it("never stores a blank identifier: world item creation and an edit to blank use the name", async function () {
-          this.timeout(15000);
+        it("never stores a blank identifier: world item creation and an edit to blank use the name", async () => {
           const world = /** @type {any} */ (await Item.create(/** @type {any} */ (manifesterData({ identifier: "" }))));
           try {
             assert.strictEqual(world.system.identifier, pf1.utils.createTag("Psion Manifesting"));
@@ -188,18 +169,13 @@ export function registerManifesterSheetTests(quench) {
           assert.hasAllKeys(actor.system.psionics.manifesters, [expected]);
         });
 
-        it("renaming the identifier relinks the actor's powers", async function () {
-          this.timeout(15000);
+        it("renaming the identifier relinks the actor's powers", async () => {
           const actor = await psionActor();
           const m = await createOwnedItem(actor, manifesterData());
           const power = await createOwnedItem(actor, { name: "Linked", type: `${MODULE_ID}.power`, system: { manifester: "psion" } });
           const other = await createOwnedItem(actor, { name: "Elsewhere", type: `${MODULE_ID}.power`, system: { manifester: "wilder" } });
           await m.update({ "system.identifier": "mind" });
-          const start = Date.now();
-          while (actor.items.get(power.id).system.manifester !== "mind" && Date.now() - start < 5000) {
-            await new Promise((resolve) => globalThis.setTimeout(resolve, 50));
-          }
-          assert.strictEqual(actor.items.get(power.id).system.manifester, "mind");
+          await waitFor(() => actor.items.get(power.id).system.manifester === "mind");
           assert.strictEqual(actor.items.get(power.id).system.getManifester(), actor.items.get(m.id).system);
           assert.strictEqual(actor.items.get(other.id).system.manifester, "wilder");
         });

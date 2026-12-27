@@ -195,7 +195,7 @@ function preparePsionicsContext(sheet, context) {
   context.psionics = {
     powerPoints: actor.psionics.powerPoints.toObject(),
     focus: actor.psionics.focus.toObject(),
-    activeEnergy: actor.getFlag(MODULE_ID, "activeEnergy") ?? "",
+    activeEnergy: actor.system.psionics.activeEnergy,
     activeEnergyChoices,
     manifesters,
     unlinked,

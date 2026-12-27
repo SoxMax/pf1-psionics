@@ -87,15 +87,6 @@ export function registerConfig() {
     pf1.config.buffTargets[`${MODULE_ID}.${key}`] = { ...target, category: "psionics", filters: baseActorFilters() };
   }
 
-  // Alias for 0.x items. New content targets `spellResist`; hidden from the selector.
-  pf1.config.buffTargets[`${MODULE_ID}.psionicResistance`] = {
-    label: "PF1-Psionics.PsionicResistance",
-    category: "defense",
-    sort: 190500,
-    internal: true,
-    filters: baseActorFilters(),
-  };
-
   // Discipline DC/CL targets apply to the equivalent spell school (transparency.mjs); a discipline
   // without one (psychoportation) would offer a target that changes nothing, so it gets none.
   for (const discipline of Object.keys(disciplines)) {

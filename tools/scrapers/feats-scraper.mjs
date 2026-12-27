@@ -12,74 +12,31 @@
  *
  * Examples:
  *   node feats-scraper.mjs                                   # Scrape all → packs-source/feats/*.yaml
- *   node feats-scraper.mjs --list tools/data/feat-urls.txt   # Bulk import to YAML
+ *   node feats-scraper.mjs --list my-feats.txt               # Bulk import to YAML
  *   node feats-scraper.mjs "https://metzo.miraheze.org/wiki/Empower_Power"  # Single feat
  *   node feats-scraper.mjs --category "https://metzo.miraheze.org/wiki/Category:Custom_Feats"
  *
  * After scraping, run `npm run packs:compile` to build the LevelDB compendium.
  */
 
-import fs from 'fs';
-import { join } from 'path';
-import yaml from 'js-yaml';
+import { join } from "path";
 import {
   getScraperPaths,
-  decodeHTMLEntities,
   fetchHTML,
   extractInfoboxData,
   extractTitle,
   extractDescription,
-  extractNextPageLink,
-  writeYAMLPack,
   writeItemsWithDeduplication,
-  delay,
-  extractCategoryLinks,
+  urlsFromArgs,
+  isPsionicSource,
   parseSourcebooks,
   parseSourceInfo,
   extractPageCategories,
-  sluggify,
-  generateFoundryId,
-  toV12,
-} from './common.mjs';
+} from "./common.mjs";
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
 
-const CATEGORY_URL = 'https://metzo.miraheze.org/wiki/Category:Dreamscarred_Press_feats';
-const BASE_URL = 'https://metzo.miraheze.org/wiki/';
-
-// Valid psionic source books (not Path of War, Akashic, etc.)
-// Used for both infobox source validation and category source validation
-const PSIONIC_SOURCES = [
-  'Psionics Unleashed',
-  'Psionics Expanded',
-  'Ultimate Psionics',
-  'Psionics Augmented',
-  'Psionic Bestiary',
-  'Psionics Embodied',
-  'Psionic Items of Legend',
-  'Seventh Path',
-  'Psionic Power Cards',
-  'Occult Compilation',
-  'Lords of the Night'
-];
-
-/**
- * Extract feat links from category page
- */
-function extractFeatLinks(html) {
-  // Use common function with default skip prefixes
-  return extractCategoryLinks(html);
-}
-
-/**
- * Check if source book is psionic-related
- */
-function isPsionicSource(sourceText) {
-  if (!sourceText) return false;
-
-  const sourceLower = sourceText.toLowerCase();
-  return PSIONIC_SOURCES.some(src => sourceLower.includes(src.toLowerCase()));
-}
+const CATEGORY_URL = "https://metzo.miraheze.org/wiki/Category:Dreamscarred_Press_feats";
 
 /**
  * Determine feat type from text
@@ -90,16 +47,17 @@ function determineFeatTypes(typeText) {
   const types = [];
   const typeLower = typeText.toLowerCase();
 
-  if (typeLower.includes('psionic')) types.push('psionic');
-  if (typeLower.includes('metapsionic')) types.push('metapsionic');
-  if (typeLower.includes('combat')) types.push('combat');
-  if (typeLower.includes('item creation')) types.push('itemCreation');
-  if (typeLower.includes('metamagic')) types.push('metamagic');
-  if (typeLower.includes('teamwork')) types.push('teamwork');
-  if (typeLower.includes('critical')) types.push('critical');
+  // Word boundary: "metapsionic" is not also "psionic"
+  if (/\bpsionic\b/.test(typeLower)) types.push("psionic");
+  if (typeLower.includes("metapsionic")) types.push("metapsionic");
+  if (typeLower.includes("combat")) types.push("combat");
+  if (typeLower.includes("item creation")) types.push("itemCreation");
+  if (typeLower.includes("metamagic")) types.push("metamagic");
+  if (typeLower.includes("teamwork")) types.push("teamwork");
+  if (typeLower.includes("critical")) types.push("critical");
 
   // Default to feat if no specific type found
-  if (types.length === 0) types.push('feat');
+  if (types.length === 0) types.push("feat");
 
   return types;
 }
@@ -114,12 +72,12 @@ function determineFeatTypes(typeText) {
 function extractSourcesFromCategories(categories) {
   const sources = [];
   const sourceCategories = categories.filter(cat =>
-    cat.name.startsWith('Source:') || cat.slug.startsWith('Source:')
+    cat.name.startsWith("Source:") || cat.slug.startsWith("Source:")
   );
 
   for (const cat of sourceCategories) {
-    const sourceName = (cat.name.startsWith('Source:') ? cat.name : cat.slug)
-      .replace(/^Source:\s*/, '')
+    const sourceName = (cat.name.startsWith("Source:") ? cat.name : cat.slug)
+      .replace(/^Source:\s*/, "")
       .trim();
 
     // No page numbers in categories; parseSourceInfo adds the canonical title and release date
@@ -137,12 +95,7 @@ function extractSourcesFromCategories(categories) {
  * @returns {boolean} - True if feat belongs to psionic source categories
  */
 function isPsionicFeatByCategories(categories) {
-  return categories.some(cat => {
-    const catName = cat.name || cat.slug;
-    return PSIONIC_SOURCES.some(source =>
-      catName.includes(`${source}`)
-    );
-  });
+  return categories.some(cat => isPsionicSource(cat.name || cat.slug));
 }
 
 /**
@@ -153,8 +106,8 @@ function isPsionicFeatByCategories(categories) {
  */
 function hasFeatCategory(categories) {
   return categories.some(cat => {
-    const catName = (cat.name || cat.slug || '').toLowerCase();
-    return catName.includes('feat');
+    const catName = (cat.name || cat.slug || "").toLowerCase();
+    return catName.includes("feat");
   });
 }
 
@@ -169,13 +122,13 @@ function extractFeatTypesFromCategories(categories) {
   const types = [];
 
   const typeMap = {
-    'metapsionic feats': 'metapsionic',
-    'psionic feats': 'psionic',
-    'combat feats': 'combat',
-    'item creation feats': 'itemCreation',
-    'metamagic feats': 'metamagic',
-    'teamwork feats': 'teamwork',
-    'critical feats': 'critical'
+    "metapsionic feats": "metapsionic",
+    "psionic feats": "psionic",
+    "combat feats": "combat",
+    "item creation feats": "itemCreation",
+    "metamagic feats": "metamagic",
+    "teamwork feats": "teamwork",
+    "critical feats": "critical"
   };
 
   for (const cat of categories) {
@@ -191,7 +144,7 @@ function extractFeatTypesFromCategories(categories) {
   }
 
   // Default to feat if no specific type found
-  if (types.length === 0) types.push('feat');
+  if (types.length === 0) types.push("feat");
 
   return types;
 }
@@ -205,86 +158,78 @@ function selectFeatIcon(feat) {
 
   // Check name keywords first for most specific matches
   // Use high-quality webp icons from Foundry base installation (validated against AVAILABLE-ICONS.md)
-  if (name.includes('psicrystal')) return 'icons/commodities/gems/gem-faceted-diamond-blue.webp';
-  if (name.includes('focus') || name.includes('meditation')) return 'icons/magic/perception/third-eye-blue-red.webp';
-  if (name.includes('empower') || name.includes('maximize') || name.includes('augment')) return 'icons/magic/symbols/runes-triangle-orange.webp';
-  if (name.includes('shield') || name.includes('defend') || name.includes('armor')) return 'icons/equipment/shield/heater-crystal-blue.webp';
-  if (name.includes('mental') || name.includes('mind')) return 'icons/magic/perception/eye-ringed-glow-angry-small-teal.webp';
-  if (name.includes('body') || name.includes('physical')) return 'icons/magic/life/heart-glowing-red.webp';
-  if (name.includes('weapon')) return 'icons/weapons/swords/greatsword-crossguard-blue.webp';
-  if (name.includes('power') && name.includes('attack')) return 'icons/magic/fire/projectile-fireball-smoke-large-orange.webp';
-  if (name.includes('manifesting') || name.includes('manifest')) return 'icons/magic/symbols/question-stone-yellow.webp';
-  if (name.includes('throw') || name.includes('shot')) return 'icons/weapons/thrown/bomb-fuse-black.webp';
+  if (name.includes("psicrystal")) return "icons/commodities/gems/gem-faceted-diamond-blue.webp";
+  if (name.includes("focus") || name.includes("meditation")) return "icons/magic/perception/third-eye-blue-red.webp";
+  if (name.includes("empower") || name.includes("maximize") || name.includes("augment")) return "icons/magic/symbols/runes-triangle-orange.webp";
+  if (name.includes("shield") || name.includes("defend") || name.includes("armor")) return "icons/equipment/shield/heater-crystal-blue.webp";
+  if (name.includes("mental") || name.includes("mind")) return "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp";
+  if (name.includes("body") || name.includes("physical")) return "icons/magic/life/heart-glowing-red.webp";
+  if (name.includes("weapon")) return "icons/weapons/swords/greatsword-crossguard-blue.webp";
+  if (name.includes("power") && name.includes("attack")) return "icons/magic/fire/projectile-fireball-smoke-large-orange.webp";
+  if (name.includes("manifesting") || name.includes("manifest")) return "icons/magic/symbols/question-stone-yellow.webp";
+  if (name.includes("throw") || name.includes("shot")) return "icons/weapons/thrown/bomb-fuse-black.webp";
 
   // Check feat type from tags (more general categories)
-  if (tags.includes('metapsionic')) return 'icons/magic/symbols/runes-carved-stone-purple.webp';
-  if (tags.includes('psionic')) return 'icons/magic/symbols/runes-star-magenta.webp';
-  if (tags.includes('combat')) return 'icons/skills/melee/hand-grip-sword-orange.webp';
-  if (tags.includes('itemcreation')) return 'icons/containers/chest/chest-oak-steel-brown.webp';
-  if (tags.includes('metamagic')) return 'icons/magic/symbols/runes-etched-steel-blade.webp';
-  if (tags.includes('teamwork')) return 'icons/skills/social/diplomacy-unity-alliance.webp';
-  if (tags.includes('critical')) return 'icons/skills/melee/hand-grip-sword-strike-orange.webp';
+  if (tags.includes("metapsionic")) return "icons/magic/symbols/runes-carved-stone-purple.webp";
+  if (tags.includes("psionic")) return "icons/magic/symbols/runes-star-magenta.webp";
+  if (tags.includes("combat")) return "icons/skills/melee/hand-grip-sword-orange.webp";
+  if (tags.includes("itemCreation")) return "icons/containers/chest/chest-oak-steel-brown.webp";
+  if (tags.includes("metamagic")) return "icons/magic/symbols/runes-etched-steel-blade.webp";
+  if (tags.includes("teamwork")) return "icons/skills/social/diplomacy-unity-alliance.webp";
+  if (tags.includes("critical")) return "icons/skills/melee/hand-grip-sword-strike-orange.webp";
 
   // Default feat icon
-  return 'icons/sundries/books/book-embossed-blue.webp';
+  return "icons/sundries/books/book-embossed-blue.webp";
 }
 
 
 /**
- * Parse feat data from HTML page
+ * Parse a feat page into a PF1 v12 feat document.
+ *
+ * @param {string} html - Page HTML
+ * @param {string} url - Source URL
+ * @returns {object | null} - v12 feat item, or null when the page is not a psionic feat
  */
-function parseLegacyFeatData(html, url) {
+function parseFeatData(html, url) {
   const feat = {
-    name: '',
-    type: 'feat',
+    name: "",
+    type: "feat",
     system: {
       description: {
-        value: ''
+        value: ""
       },
       tags: [],
       sources: [], // Will be populated from sourcebook field
-      featType: 'feat',
       // Required PF1 feat fields
-      subType: 'feat',
+      subType: "feat",
       acquired: false,
       disabled: false,
       inherited: false,
       showInQuickbar: false,
       simple: false,
       summons: false,
-      changeFlags: {
-        loseDexToAC: false,
-        noHeavyEncumbrance: false,
-        noMediumEncumbrance: false,
-        mediumArmorFullSpeed: false,
-        heavyArmorFullSpeed: false,
-        seeInvisibility: false,
-        seeInDarkness: false,
-        lowLightVision: false,
-        immuneToMorale: false
-      }
     },
-    img: 'icons/svg/mystery-man.svg',
+    img: "icons/svg/mystery-man.svg",
     flags: {
-      'pf1-psionics': {
+      "pf1-psionics": {
         sourceUrl: url
       }
     }
   };
 
   // Extract title using common utility
-  feat.name = extractTitle(html) || '';
+  feat.name = extractTitle(html) || "";
 
   // Strip "(feat)" suffix from name if present
-  feat.name = feat.name.replace(/\s*\(feat\)\s*$/i, '').trim();
+  feat.name = feat.name.replace(/\s*\(feat\)\s*$/i, "").trim();
 
   // Strip book abbreviations like (PA:FaP), (APG), (UC), etc.
   // These are source book abbreviations that shouldn't be in the feat name
-  feat.name = feat.name.replace(/\s*\([A-Z]+:[A-Z]+\)\s*$/i, '').trim();
-  feat.name = feat.name.replace(/\s*\([A-Z]+\)\s*$/i, '').trim();
+  feat.name = feat.name.replace(/\s*\([A-Z]+:[A-Z]+\)\s*$/i, "").trim();
+  feat.name = feat.name.replace(/\s*\([A-Z]+\)\s*$/i, "").trim();
 
   // Exclude Mythic feats entirely (those whose page title itself is Mythic)
-  if (feat.name.includes('(Mythic)')) {
+  if (feat.name.includes("(Mythic)")) {
     return null; // Skip Mythic feats page variants
   }
 
@@ -299,8 +244,8 @@ function parseLegacyFeatData(html, url) {
   // Check if this is a psionic feat based on categories
   if (!isPsionicFeatByCategories(categories)) {
     // Fallback to old method if no categories found
-    const sourceText = extractInfoboxData(html, 'sourcebook');
-    if (!sourceText || !isPsionicSource(sourceText)) {
+    const sourceText = extractInfoboxData(html, "sourcebook");
+    if (!isPsionicSource(sourceText)) {
       return null; // Not a psionic feat
     }
   }
@@ -318,7 +263,7 @@ function parseLegacyFeatData(html, url) {
   }
 
   // Extract feat types from infobox first (preferred), then fall back to categories
-  const typeText = extractInfoboxData(html, 'type');
+  const typeText = extractInfoboxData(html, "type");
   let types = [];
   if (typeText) {
     types = determineFeatTypes(typeText);
@@ -327,8 +272,6 @@ function parseLegacyFeatData(html, url) {
     types = extractFeatTypesFromCategories(categories);
   }
 
-  // Always set featType to "feat" (PF1 system requirement)
-  feat.system.featType = 'feat';
   // Store type subcategories in tags
   feat.system.tags.push(...types);
 
@@ -368,19 +311,8 @@ function parseLegacyFeatData(html, url) {
 }
 
 /**
- * Parse a feat page into a PF1 v12 feat document.
- *
- * @param {string} html - Page HTML
- * @param {string} url - Source URL
- * @returns {object | null} - v12 feat item, or null when the page is not a psionic feat
- */
-function parseFeatData(html, url) {
-  const feat = parseLegacyFeatData(html, url);
-  return feat ? toV12(feat) : null;
-}
-
-/**
  * Scrape a single feat page
+ * @returns {Promise<object | null>} - The feat, or null when the page is not a psionic feat or failed
  */
 async function scrapeFeat(url) {
   console.log(`Scraping: ${url}`);
@@ -390,161 +322,48 @@ async function scrapeFeat(url) {
     console.log(`  Fetched ${html.length} bytes`);
 
     const feat = parseFeatData(html, url);
-
-    if (feat) {
-      console.log(`  ✓ Parsed: ${feat.name} (${feat.system.featType})`);
-      console.log(`  Sources: ${feat.system.sources.length}, Tags: ${feat.system.tags.join(', ')}`);
-      return feat;
-    } else {
-      console.log(`  ⊘ Skipped: Not a psionic feat`);
+    if (!feat) {
+      console.log("  ⊘ Skipped: Not a psionic feat");
       return null;
     }
+    console.log(`  ✓ Parsed: ${feat.name}`);
+    console.log(`  Sources: ${feat.system.sources.length}, Tags: ${feat.system.tags.join(", ")}`);
+    return feat;
   } catch (error) {
     console.error(`  ✗ Error scraping ${url}:`, error.message);
-    console.error(`  Stack:`, error.stack);
+    console.error("  Stack:", error.stack);
     return null;
   }
 }
 
 /**
- * Scrape multiple feat pages from a list of URLs
+ * Scrape multiple feat pages from a list of URLs (fetchHTML spaces the requests)
+ * @returns {Promise<object[]>} - The psionic feats
  */
 async function scrapeFeats(urls) {
   const feats = [];
-
   for (const url of urls) {
     const feat = await scrapeFeat(url);
-    if (feat) {
-      feats.push(feat);
-    }
-
-    // Be nice to the server - wait 1 second between requests
-    await delay(1000);
+    if (feat) feats.push(feat);
   }
-
   return feats;
 }
 
-/**
- * Extract all feat URLs from category pages with pagination
- */
-async function extractAllFeatUrls(categoryUrl = CATEGORY_URL) {
-  console.log('Extracting feat URLs from category pages...\n');
-
-  const allFeatNames = new Set();
-  let currentUrl = categoryUrl;
-  let pageNum = 1;
-
-  // Extract the category name pattern from the provided URL for flexible pagination
-  // Pattern: https://metzo.miraheze.org/wiki/Category:SomeCategory
-  const categoryMatch = categoryUrl.match(/\/Category:([^?&\s]+)/);
-  const categoryName = categoryMatch ? categoryMatch[1] : null;
-
-  while (currentUrl) {
-    console.log(`Page ${pageNum}: ${currentUrl}`);
-    const html = await fetchHTML(currentUrl);
-    const featNames = extractFeatLinks(html);
-    console.log(`  Found ${featNames.length} feats on this page`);
-
-    featNames.forEach(name => allFeatNames.add(name));
-
-    // Extract next page link, looking for the specific category pattern
-    let nextUrl = null;
-    if (categoryName) {
-      // For custom categories, look for the specific category in the next link
-      const regex = new RegExp(`<a href="(\\/wiki\\/Category:${categoryName}[^\"]*)"[^>]*>next page<\\/a>`, 'i');
-      const match = html.match(regex);
-      if (match) {
-        nextUrl = 'https://metzo.miraheze.org' + match[1];
-      }
-    } else {
-      // Fallback to the standard extraction
-      nextUrl = extractNextPageLink(html, 'feats');
-    }
-
-    if (nextUrl) {
-      currentUrl = nextUrl;
-      pageNum++;
-      await delay(1000);
-    } else {
-      console.log('  No more pages found.');
-      currentUrl = null;
-    }
-  }
-
-  console.log(`\nTotal feats found: ${allFeatNames.size}\n`);
-
-  // Convert to full URLs
-  return Array.from(allFeatNames).sort().map(name => `${BASE_URL}${name}`);
-}
-
-
 async function main() {
-  const args = process.argv.slice(2);
-
-  let urls = [];
-  let categoryUrl = CATEGORY_URL; // Default category URL
-
-  // Parse arguments
-  let i = 0;
-  while (i < args.length) {
-    const arg = args[i];
-
-    if (arg === '--category') {
-      // --category <url> - Use custom base category URL
-      categoryUrl = args[++i];
-      if (!categoryUrl) {
-        console.error('Error: No category URL specified');
-        console.error('Usage: node feats-scraper.mjs --category <category-url>');
-        process.exit(1);
-      }
-      i++;
-    } else if (arg === '--list') {
-      // --list <file> - Read URLs from file
-      const urlFile = args[++i];
-      if (!urlFile) {
-        console.error('Error: No URL list file specified');
-        console.error('Usage: node feats-scraper.mjs --list <url-list-file>');
-        process.exit(1);
-      }
-
-      const urlsText = fs.readFileSync(urlFile, 'utf8');
-      urls = urlsText.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && !line.startsWith('#'));
-      i++;
-    } else if (arg.startsWith('http')) {
-      // Single URL
-      urls.push(arg);
-      i++;
-    } else {
-      // Unknown argument
-      i++;
-    }
-  }
-
-  // If no URLs specified, scrape all from category
-  if (urls.length === 0) {
-    console.log('No URLs specified - scraping all feats from category\n');
-    urls = await extractAllFeatUrls(categoryUrl);
-  }
-
-  console.log(`Scraping ${urls.length} feat(s)...\n`);
+  const urls = await urlsFromArgs(process.argv.slice(2), CATEGORY_URL);
+  console.log(`Scraping ${urls.length} page(s)...\n`);
 
   const feats = await scrapeFeats(urls);
 
-  // Filter out nulls (skipped non-psionic feats)
-  const psionicFeats = feats.filter(f => f !== null);
-
-  console.log('');
-  console.log(`Scraped ${psionicFeats.length} psionic feats successfully`);
-  console.log(`Skipped ${feats.length - psionicFeats.length} non-psionic feats\n`);
+  console.log("");
+  console.log(`Scraped ${feats.length} psionic feats successfully`);
+  console.log(`Skipped ${urls.length - feats.length} pages (not psionic feats, or errors above)\n`);
 
   // Write as YAML files to packs-source/feats/ with deduplication
-  const rootDir = join(TOOLS_DIR, '..');
-  const stats = writeItemsWithDeduplication('feats', psionicFeats, rootDir);
+  const rootDir = join(TOOLS_DIR, "..");
+  const stats = writeItemsWithDeduplication("feats", feats, rootDir);
 
-  console.log('');
+  console.log("");
   console.log(`✓ Created ${stats.written} new YAML files`);
   console.log(`✓ Updated ${stats.updated} existing YAML files`);
   if (stats.skipped > 0) {
@@ -553,12 +372,15 @@ async function main() {
       console.log(`  - ${err.item}: ${err.error}`);
     });
   }
-  console.log('\nRun `npm run packs:compile` to build the compendium');
+  console.log("\nRun `npm run packs:compile` to build the compendium");
 }
 
 // Run if called directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch(console.error);
+  main().catch(error => {
+    console.error("Fatal error:", error);
+    process.exit(1);
+  });
 }
 
 export { scrapeFeat, scrapeFeats, parseFeatData };
