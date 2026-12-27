@@ -28,9 +28,10 @@ import {
   getScraperPaths,
   fetchHTML,
   extractInfoboxData,
+  extractInfoboxCell,
   sluggify,
   writeItemsWithDeduplication,
-  parseSourceInfo,
+  parseSourcebooks,
   rewriteWikiLinks,
   cleanWikiHtml,
   decodeHTMLEntities,
@@ -141,23 +142,26 @@ function convertSave(save) {
 }
 
 /**
+ * HTML of the "Class Features" section (up to the next h2), or "" when the page has none.
+ * @param {string} html - Class page HTML
+ * @returns {string}
+ */
+function classFeaturesSection(html) {
+  return html.match(/<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i)?.[1] ?? "";
+}
+
+/**
  * Match table entries to actual class features and determine levels
  * @param {string} html - Class page HTML
  * @param {Map<string, object>} classFeatures - Map of lowercase feature names to feature data
  * @returns {Map<string, number[]>} - Map of feature name to array of levels
  */
-function matchFeaturesToLevels(html, classFeatures) {
+export function matchFeaturesToLevels(html, classFeatures) {
   const featureLevels = new Map();
-
-  // Find Class Features section
-  const classFeaturesRegex = /<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i;
-  const sectionMatch = html.match(classFeaturesRegex);
-
-  if (!sectionMatch) return featureLevels;
 
   // Find table with Special column
   const tableRegex = /<table[^>]*>([\s\S]*?)<\/table>/i;
-  const tableMatch = sectionMatch[1].match(tableRegex);
+  const tableMatch = classFeaturesSection(html).match(tableRegex);
 
   if (!tableMatch) return featureLevels;
 
@@ -229,17 +233,21 @@ function matchFeaturesToLevels(html, classFeatures) {
         }
         featureLevels.get(featureName).push(level);
       } else {
-        // Try partial match (table might abbreviate). Unmatched entries are skipped: they are
-        // parenthetical clarifications or table artifacts, not features ("secondary path
-        // (trance, maneuver)" splits into "trance" and "maneuver)")
-        for (const [key, feature] of classFeatures) {
-          if (key.includes(entryLower) || entryLower.includes(key)) {
-            if (!featureLevels.has(feature.name)) {
-              featureLevels.set(feature.name, []);
-            }
-            featureLevels.get(feature.name).push(level);
-            break;
-          }
+        // Partial match: the table may abbreviate a feature name. Only a single candidate counts;
+        // several candidates or none are reported and skipped (parenthetical clarifications and
+        // table artifacts land here: "secondary path (trance, maneuver)" splits into "trance" and
+        // "maneuver)").
+        const candidates = [...classFeatures.entries()]
+          .filter(([key]) => key.includes(entryLower) || entryLower.includes(key))
+          .map(([, feature]) => feature.name);
+        if (candidates.length === 1) {
+          const featureName = candidates[0];
+          if (!featureLevels.has(featureName)) featureLevels.set(featureName, []);
+          featureLevels.get(featureName).push(level);
+        } else if (candidates.length > 1) {
+          console.warn(`⚠️  Level ${level} table entry "${entry}" matches several features (${candidates.join(", ")}); skipped`);
+        } else {
+          console.warn(`⚠️  Level ${level} table entry "${entry}" matches no feature; skipped`);
         }
       }
     }
@@ -291,23 +299,10 @@ function extractStartingWealth(html) {
 
 /** Wiki page text with tags removed and block ends turned into newlines */
 function pageText(html) {
-  return html
+  const text = html
     .replace(/<\/(p|dt|dl|li|div|tr)>|<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&");
-}
-
-/**
- * Text of an infobox table cell (`<td data-source="bab">`). The header cell shares the
- * data-source attribute, so only `<td>` counts.
- * @param {string} html - Class page HTML
- * @param {string} key - data-source value
- * @returns {string | null}
- */
-function infoboxCell(html, key) {
-  const match = html.match(new RegExp(`<td[^>]*data-source="${key}"[^>]*>([\\s\\S]*?)</td>`, "i"));
-  return match ? match[1].replace(/<[^>]+>/g, "").trim() : null;
+    .replace(/<[^>]+>/g, "");
+  return decodeHTMLEntities(text);
 }
 
 /**
@@ -321,27 +316,21 @@ function infoboxCell(html, key) {
 function parseClassStats(html) {
   const text = pageText(html);
   const hdText = text.match(/Hit Die:\s*d(\d+)/i);
-  const hdInfobox = (infoboxDivValue(html, "hitdie") || "").match(/d(\d+)/i);
+  const hdInfobox = (extractInfoboxData(html, "hitdie") || "").match(/d(\d+)/i);
   const ranksText = text.match(/Skill Ranks (?:at each|per) Level:\s*(\d+)/i);
-  const ranksInfobox = (infoboxDivValue(html, "skilleachlevel") || "").match(/(\d+)/);
+  const ranksInfobox = (extractInfoboxData(html, "skilleachlevel") || "").match(/(\d+)/);
   const hd = hdText?.[1] ?? hdInfobox?.[1];
   const ranks = ranksText?.[1] ?? ranksInfobox?.[1];
   return {
     hd: hd ? `d${hd}` : "d6",
-    bab: infoboxCell(html, "bab") || "1/2",
+    bab: extractInfoboxCell(html, "bab") || "1/2",
     saves: {
-      fort: infoboxCell(html, "savefort"),
-      ref: infoboxCell(html, "saveref"),
-      will: infoboxCell(html, "savewill"),
+      fort: extractInfoboxCell(html, "savefort"),
+      ref: extractInfoboxCell(html, "saveref"),
+      will: extractInfoboxCell(html, "savewill"),
     },
     skillsPerLevel: ranks || "2",
   };
-}
-
-/** Value of an infobox row (`<div class="pi-data-value">`) */
-function infoboxDivValue(html, key) {
-  const match = html.match(new RegExp(`data-source="${key}"[^>]*>[\\s\\S]*?<div class="pi-data-value[^"]*">([\\s\\S]*?)</div>`, "i"));
-  return match ? match[1].replace(/<[^>]+>/g, "").trim() : null;
 }
 
 /**
@@ -430,37 +419,13 @@ function mapSkillsToIds(skillNames) {
 
 
 /**
- * Extract source information from infobox
+ * Sources from the infobox "sourcebook" cell.
  * @param {string} html - Class page HTML
  * @returns {Array} - Array of source objects
  */
 function extractSources(html) {
-  const sources = [];
-
-  // Find sourcebook data-source element
-  const sourceRegex = /data-source="sourcebook"[^>]*>([\s\S]*?)<\/td>/;
-  const match = html.match(sourceRegex);
-
-  if (!match) return sources;
-
-  const sourceHTML = match[1];
-
-  // Extract individual source entries (separated by <br />)
-  const entries = sourceHTML.split(/<br\s*\/?>/i);
-
-  for (const entry of entries) {
-    // Remove HTML tags but keep the text
-    const text = entry.replace(/<\/?i>/g, "").replace(/<a[^>]*>([^<]+)<\/a>/g, "$1").trim();
-
-    if (!text) continue;
-
-    const sourceInfo = parseSourceInfo(text);
-    if (sourceInfo) {
-      sources.push(sourceInfo);
-    }
-  }
-
-  return sources;
+  const cell = html.match(/<td[^>]*data-source="sourcebook"[^>]*>([\s\S]*?)<\/td>/i);
+  return cell ? parseSourcebooks(cell[1]) : [];
 }
 
 /** "club, dagger, and heavy crossbow" -> ["Club", "Dagger", "Heavy Crossbow"] */
@@ -544,8 +509,7 @@ function parseManifesting(html, featureNames) {
  * @returns {number}
  */
 function classTablePowerPoints(html) {
-  const section = html.match(/<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i)?.[1] ?? "";
-  const table = section.match(/<table[^>]*>[\s\S]*?<\/table>/i)?.[0];
+  const table = classFeaturesSection(html).match(/<table[^>]*>[\s\S]*?<\/table>/i)?.[0];
   if (!table) return 0;
   const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)]
     .map(row => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(cell => cell[1].replace(/<[^>]+>/g, "").trim()));
@@ -565,13 +529,8 @@ function classTablePowerPoints(html) {
 function extractClassFeatures(html) {
   const features = new Map();
 
-  // Find Class Features section
-  const classFeaturesRegex = /<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i;
-  const sectionMatch = html.match(classFeaturesRegex);
-
-  if (!sectionMatch) return features;
-
-  const section = sectionMatch[1];
+  const section = classFeaturesSection(html);
+  if (!section) return features;
 
   // Find all feature headings: <b>Feature Name (Ex):</b> or <b>Feature Name:</b>
   const featureRegex = /<b>([^<]+?)(?:\s*\(([^)]*)\))?:<\/b>/g;
@@ -637,14 +596,13 @@ function detectAbilityType(description) {
 /**
  * Build class ability item
  * @param {string} name - Feature name
- * @param {number} level - Level gained
  * @param {string} className - Class name
  * @param {string} description - Feature description HTML
  * @param {Array} sources - Source information array
  * @param {string | null} abilityType - "ex", "su" or "sp" from the feature heading, if it had one
  * @returns {object} - Class ability item
  */
-function buildClassAbility(name, level, className, description, sources = [], abilityType = null) {
+function buildClassAbility(name, className, description, sources = [], abilityType = null) {
   // Stable id from class and feature name (an existing item's id replaces it, see buildClassFromHtml)
   const id = stableId(`${className}-${name}`);
 
@@ -885,7 +843,6 @@ function buildClassFromHtml(html, className, rootDir = null) {
     bab: stats.bab,
     saves: stats.saves,
     skillsPerLevel: stats.skillsPerLevel,
-    alignment: extractInfoboxData(html, "alignment") || "Any",
     description: description,
     wealth: wealth,
     classSkills: classSkills,
@@ -906,7 +863,7 @@ function buildClassFromHtml(html, className, rootDir = null) {
 
   // Build ability items - one per unique feature
   const abilities = [];
-  for (const [featureName, levels] of featureLevels) {
+  for (const featureName of featureLevels.keys()) {
     // Try to get feature data from extracted features
     const featureData = classFeatures.get(featureName.toLowerCase());
 
@@ -914,7 +871,7 @@ function buildClassFromHtml(html, className, rootDir = null) {
       ? featureData.description
       : `<p>${featureName}</p>`; // Fallback if feature only in table
 
-    const ability = buildClassAbility(featureName, levels[0], className, description, sources, featureData?.abilityType ?? null);
+    const ability = buildClassAbility(featureName, className, description, sources, featureData?.abilityType ?? null);
 
     // If this ability already exists, use its existing ID
     if (existingAbilityIds.has(featureName)) {

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 import { createTag } from "../../tools/scrapers/common.mjs";
+import { getAugments } from "../../scripts/action/augments.mjs";
 
 const POWERS = path.join(import.meta.dirname, "../../packs-source/powers");
 
@@ -14,19 +15,20 @@ function* powerFiles(dir) {
   }
 }
 
-/** Augment conditionals of an action with their metadata. */
+/**
+ * The runtime's augments of a pack action: `getAugments` itself, over the source data (conditionals
+ * are a record keyed by id there, a collection of documents with `id` at runtime).
+ */
 function augmentsOf(action) {
-  const stored = action.flags?.["pf1-psionics"]?.augments ?? {};
-  return Object.entries(stored)
-    .filter(([conditionalId]) => action.conditionals?.[conditionalId])
-    .map(([conditionalId, data]) => ({ conditional: action.conditionals[conditionalId], data }));
+  const conditionals = Object.entries(action.conditionals ?? {}).map(([id, conditional]) => ({ ...conditional, id }));
+  return getAugments({ flags: action.flags, conditionals }, createTag);
 }
 
-/** Augment tags as the runtime resolves them (scripts/action/augments.mjs getAugments). */
+/** Augment tags defined on a power, as the runtime resolves them. */
 function definedTags(power) {
   const tags = new Set();
   for (const action of Object.values(power.system?.actions ?? {})) {
-    for (const { conditional } of augmentsOf(action)) tags.add(createTag(conditional.name));
+    for (const augment of augmentsOf(action)) tags.add(augment.tag);
   }
   return tags;
 }
@@ -57,8 +59,7 @@ describe("power augment references", () => {
     for (const power of powers()) {
       for (const action of Object.values(power.system?.actions ?? {})) {
         const seen = new Set();
-        for (const { conditional } of augmentsOf(action)) {
-          const tag = createTag(conditional.name);
+        for (const { tag } of augmentsOf(action)) {
           if (seen.has(tag)) failures.push(`${power.name}: @augments.${tag}`);
           seen.add(tag);
         }
@@ -84,8 +85,9 @@ describe("power augment references", () => {
     const failures = [];
     for (const power of powers()) {
       for (const action of Object.values(power.system?.actions ?? {})) {
-        for (const { conditional, data } of augmentsOf(action)) {
-          if ("tag" in data) failures.push(`${power.name}: ${conditional.name}`);
+        for (const { id, conditional } of augmentsOf(action)) {
+          const stored = action.flags["pf1-psionics"].augments[id];
+          if ("tag" in stored) failures.push(`${power.name}: ${conditional.name}`);
         }
       }
     }

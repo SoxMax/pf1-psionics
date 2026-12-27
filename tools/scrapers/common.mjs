@@ -38,8 +38,13 @@ export function getScraperPaths(scriptUrl) {
   };
 }
 
+const NAMED_ENTITIES = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "\u2014", ndash: "\u2013", hellip: "\u2026",
+};
+
 /**
- * Decode HTML entities to their proper characters
+ * Decode HTML entities, each one once: named ones in NAMED_ENTITIES and numeric ones
+ * (`&#8212;`, `&#x2014;`). `&amp;lt;` stays `&lt;`. Unknown entities are left as they are.
  *
  * @param {string} text - Text containing HTML entities
  * @returns {string} - Decoded text
@@ -47,18 +52,13 @@ export function getScraperPaths(scriptUrl) {
 export function decodeHTMLEntities(text) {
   if (!text) return text;
 
-  return text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&mdash;/g, "—")
-    .replace(/&ndash;/g, "–")
-    .replace(/&hellip;/g, "…");
+  return text.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (entity, code) => {
+    if (code[0] !== "#") return NAMED_ENTITIES[code.toLowerCase()] ?? entity;
+    const isHex = code[1] === "x" || code[1] === "X";
+    const codePoint = isHex ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+    const isValid = codePoint <= 0x10ffff;
+    return isValid ? String.fromCodePoint(codePoint) : entity;
+  });
 }
 
 /**
@@ -113,6 +113,20 @@ export function extractInfoboxData(html, fieldName) {
     return decodeHTMLEntities(text);
   }
   return null;
+}
+
+/**
+ * Text of an infobox table cell (`<td data-source="bab">`), or null. Use it for table-style
+ * infobox rows: their header cell shares the data-source attribute, and `extractInfoboxData` tries
+ * the `<div>` row form first, which can run past the header to another row's value.
+ *
+ * @param {string} html - Page HTML
+ * @param {string} key - data-source value
+ * @returns {string | null}
+ */
+export function extractInfoboxCell(html, key) {
+  const match = html.match(new RegExp(`<td[^>]*data-source="${key}"[^>]*>([\\s\\S]*?)</td>`, "i"));
+  return match ? decodeHTMLEntities(match[1].replace(/<[^>]+>/g, "")).trim() : null;
 }
 
 /**
@@ -195,8 +209,8 @@ export const CORE_VERSION = "14.371";
 const MODULE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /**
- * Find existing YAML file for an item by name (and optionally by class association)
- * @param {object|string} item - Item object or item name string
+ * Find existing YAML file for an item by name (and, for class abilities, by class association)
+ * @param {object} item - Item object
  * @param {string} packsSourceDir - Path to packs-source directory
  * @returns {string|null} - Full path to existing YAML file, or null if not found
  */
@@ -205,9 +219,7 @@ function findExistingItemFile(item, packsSourceDir) {
     return null;
   }
 
-  // Support both item objects and plain strings for backward compatibility
-  const itemName = typeof item === "string" ? item : item.name;
-  const slug = sluggify(itemName);
+  const slug = sluggify(item.name);
   const files = fs.readdirSync(packsSourceDir);
 
   // Look for files matching the pattern: slug.*.(yaml|yml)
@@ -225,7 +237,7 @@ function findExistingItemFile(item, packsSourceDir) {
 
   // Multiple matches found - need to disambiguate for class abilities
   // Check if this item has class associations (class abilities)
-  if (typeof item === "object" && item.system?.associations?.classes) {
+  if (item.system?.associations?.classes) {
     const targetClass = item.system.associations.classes[0];
 
     for (const file of matchingFiles) {
@@ -247,8 +259,7 @@ function findExistingItemFile(item, packsSourceDir) {
     return null;
   }
 
-  // For non-class-ability items with multiple matches, return the first
-  // (This shouldn't happen in practice, but provides a fallback)
+  console.warn(`  ⚠️  ${matchingFiles.length} files match "${item.name}" in ${packsSourceDir}; updating ${matchingFiles[0]}`);
   return join(packsSourceDir, matchingFiles[0]);
 }
 
@@ -402,11 +413,12 @@ export function writeItemsWithDeduplication(packName, items, rootDir, options = 
       } else {
         // Keep an id the scraper chose on purpose (class links and manifester ids derive from it),
         // otherwise generate a new Foundry-compatible ID
-        const presetId = /^[A-Za-z0-9]{16}$/.test(item._id ?? "") && !existingIds.has(item._id);
-        if (item._id && !presetId && /^[A-Za-z0-9]{16}$/.test(item._id)) {
+        const hasValidId = /^[A-Za-z0-9]{16}$/.test(item._id ?? "");
+        const idIsTaken = hasValidId && existingIds.has(item._id);
+        if (idIsTaken) {
           console.warn(`  ⚠️  Preset id ${item._id} for "${item.name}" collides with an existing id; generating a new one`);
         }
-        item._id = presetId ? item._id : generateFoundryId(existingIds);
+        item._id = hasValidId && !idIsTaken ? item._id : generateFoundryId(existingIds);
         existingIds.add(item._id);
         stats.written++;
 
@@ -680,10 +692,7 @@ export function parseSourcebooks(html) {
 
   for (const entry of sourceEntries) {
     // Remove HTML tags but preserve the text
-    const cleanEntry = entry
-      .replace(/<[^>]+>/g, "")
-      .replace(/&amp;/g, "&")
-      .trim();
+    const cleanEntry = decodeHTMLEntities(entry.replace(/<[^>]+>/g, "")).trim();
 
     if (!cleanEntry) continue;
 

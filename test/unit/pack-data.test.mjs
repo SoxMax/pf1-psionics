@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 import { DISCIPLINE_TO_SCHOOL } from "../../scripts/data/disciplines.mjs";
+import { CORE_VERSION } from "../../tools/scrapers/common.mjs";
 
 const PACKS = path.join(import.meta.dirname, "../../packs-source");
 
@@ -134,9 +135,9 @@ describe("pack data is valid PF1 v12 data", () => {
     });
   });
 
-  it("_stats.coreVersion is 14.371", () => {
+  it(`_stats.coreVersion is ${CORE_VERSION}`, () => {
     const problems = docs
-      .filter(({ doc }) => doc?._stats && doc._stats.coreVersion !== "14.371")
+      .filter(({ doc }) => doc?._stats && doc._stats.coreVersion !== CORE_VERSION)
       .map(({ file, doc }) => `${file}: ${doc._stats.coreVersion}`);
     expect(problems, `\n${problems.join("\n")}\n`).toEqual([]);
   });

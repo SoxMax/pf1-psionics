@@ -6,6 +6,7 @@ import yargs from "yargs";
 import { Listr } from "listr2";
 import pc from "picocolors";
 import * as fvtt from "@foundryvtt/foundryvtt-cli";
+import { sluggify } from "./scrapers/common.mjs";
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,17 +39,6 @@ function isWriteLocked(packpath) {
     }
     return true;
   }
-}
-
-/**
- * Sluggify a string for use in filenames
- */
-function sluggify(name) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/gi, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/-+/g, "-");
 }
 
 /**
@@ -107,9 +97,6 @@ function sanitizePackEntry(entry, { childDocument = false } = {}) {
 
   // Delete system migration marker
   if (entry.flags?.pf1?.migration) delete entry.flags.pf1.migration;
-
-  // Delete lingering abundant flag
-  if (entry.flags?.["pf1-psionics"]?.abundant) delete entry.flags["pf1-psionics"].abundant;
 
   // Remove non-system flags
   if (entry.flags) {
@@ -222,6 +209,17 @@ async function extractPacks(packNames = [], options = {}) {
 }
 
 /**
+ * YAML files under a pack source folder (posix paths), [] when the folder does not exist.
+ * @param {string} dir
+ * @returns {string[]}
+ */
+function listYamlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const files = [...fs.globSync(path.join(dir, "**/*.yaml")), ...fs.globSync(path.join(dir, "**/*.yml"))];
+  return files.map(normalizePath);
+}
+
+/**
  * Extract a single pack from LevelDB to YAML
  */
 async function extractPack(packName, options = {}) {
@@ -232,13 +230,7 @@ async function extractPack(packName, options = {}) {
     throw new Error(`${packName} does not exist in ${PACK_DIST}`);
   }
 
-  // Track files before extraction
-  const filesBefore = new Set();
-  if (fs.existsSync(sourcePath)) {
-    const yamlFiles = fs.globSync(path.join(sourcePath, "**/*.yaml"));
-    const ymlFiles = fs.globSync(path.join(sourcePath, "**/*.yml"));
-    [...yamlFiles, ...ymlFiles].forEach((f) => filesBefore.add(normalizePath(f)));
-  }
+  const filesBefore = new Set(listYamlFiles(sourcePath));
 
   // Extract using Foundry CLI with folder structure preserved
   await fvtt.extractPack(distPath, sourcePath, {
@@ -269,13 +261,7 @@ async function extractPack(packName, options = {}) {
     omitVolatile: true,
   });
 
-  // Find files after extraction
-  const filesAfter = [];
-  if (fs.existsSync(sourcePath)) {
-    const yamlFiles = fs.globSync(path.join(sourcePath, "**/*.yaml"));
-    const ymlFiles = fs.globSync(path.join(sourcePath, "**/*.yml"));
-    [...yamlFiles, ...ymlFiles].forEach((f) => filesAfter.push(normalizePath(f)));
-  }
+  const filesAfter = listYamlFiles(sourcePath);
 
   // Determine added and removed files
   const addedFiles = filesAfter.filter((f) => !filesBefore.has(f));
@@ -285,7 +271,8 @@ async function extractPack(packName, options = {}) {
   if (options.reset && removedFiles.length > 0) {
     await Promise.all(
       removedFiles.map((f) => {
-        if (f.endsWith(".yaml") || f.endsWith(".yml")) return fsp.unlink(f).catch(() => {});
+        if (!f.endsWith(".yaml") && !f.endsWith(".yml")) return undefined;
+        return fsp.unlink(f).catch((err) => console.warn(pc.yellow(`Could not remove ${f}: ${err.message}`)));
       })
     );
   }
