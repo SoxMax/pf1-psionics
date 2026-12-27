@@ -14,14 +14,8 @@ command: |-
   <p>Use these examples in your own macros!</p>
 
   <h3>Accessing the API</h3>
-  <pre><code>// Via actor (recommended)
-  const pp = actor.psionics.powerPoints;
+  <pre><code>const pp = actor.psionics.powerPoints;
   const focus = actor.psionics.focus;
-
-  // Via module API (takes an actor or actor id first)
-  const api = game.modules.get("pf1-psionics").api;
-  await api.powerPoints.spend(actor, 3);
-  api.focus.isFocused(actor);
   </code></pre>
 
   <h3>Power Points</h3>

@@ -12,7 +12,6 @@ import { registerActionSheetHooks, preloadActionSheetTemplates } from "./action/
 import { registerPsionicBrowser } from "./browser/psionic-browser.mjs";
 import { registerEnrichers } from "./enrichers.mjs";
 import { registerSkillsPack } from "./skills.mjs";
-import * as api from "./api.mjs";
 
 // Registered at top level: PF1 fires `pf1.register.scriptCalls` during its own
 // init (before this module's init hook), but all scripts are loaded by then.
@@ -51,9 +50,6 @@ Hooks.once("init", () => {
   registerActorPsionicsTab();
   registerPsionicBrowser();
   registerSkillsPack();
-
-  const module = /** @type {any} */ (game.modules.get(MODULE_ID));
-  module.api = { ...module.api, powerPoints: api.powerPoints, focus: api.focus, models: { PowerModel, ManifesterModel } };
 
   // Quench test registration (only when Quench is installed and active)
   if (game.modules.get("quench")?.active) {

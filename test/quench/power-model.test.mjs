@@ -8,7 +8,7 @@ export function registerPowerModelTests(quench) {
       describe("PowerModel", () => {
         it("creates a power with v12 defaults", () => {
           const item = /** @type {any} */ (new Item.implementation(/** @type {any} */ ({ name: "Test Power", type: `${MODULE_ID}.power` })));
-          assert.instanceOf(item.system, /** @type {any} */ (game.modules.get(MODULE_ID)).api.models.PowerModel);
+          assert.instanceOf(item.system, /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`]);
           assert.strictEqual(item.system.level, 1);
           assert.strictEqual(item.system.discipline, "athanatism");
           assert.isTrue(item.system.pr);

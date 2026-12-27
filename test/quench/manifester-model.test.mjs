@@ -18,9 +18,9 @@ export function registerManifesterModelTests(quench) {
     `${MODULE_ID}.manifester-model`,
     ({ describe, it, assert }) => {
       describe("ManifesterModel", () => {
-        it("is exposed on the module api with defaults", () => {
+        it("is the registered data model with defaults", () => {
           const item = /** @type {any} */ (new Item.implementation(/** @type {any} */ ({ name: "M", type: `${MODULE_ID}.manifester` })));
-          assert.instanceOf(item.system, /** @type {any} */ (game.modules.get(MODULE_ID)).api.models.ManifesterModel);
+          assert.instanceOf(item.system, /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.manifester`]);
           assert.strictEqual(item.system.dc.formula, "10 + @sl + @ablMod");
           assert.isTrue(item.system.powerPoints.auto);
           assert.strictEqual(item.system.progression, "high");

@@ -208,25 +208,6 @@ export function registerActorPsionicsTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.maximum, 0);
           assert.strictEqual(actor.psionics.powerPoints.current, 4);
         });
-
-        it("exposes the 0.x API surface and keeps models", () => {
-          const api = /** @type {any} */ (game.modules.get(MODULE_ID)).api;
-          assert.isDefined(api.models.ManifesterModel);
-          for (const name of ["get", "spend", "canSpend", "getAvailable", "getCurrent", "getTemporary", "getMaximum", "add", "addTemporary", "restore", "setCurrent", "setTemporary"]) {
-            assert.isFunction(api.powerPoints[name], `powerPoints.${name}`);
-          }
-          for (const name of ["get", "isFocused", "expend", "gain", "restore", "getCurrent", "getMaximum", "canExpend"]) {
-            assert.isFunction(api.focus[name], `focus.${name}`);
-          }
-        });
-
-        it("api.powerPoints.spend works by actor id", async () => {
-          const actor = await multiclassActor();
-          const api = /** @type {any} */ (game.modules.get(MODULE_ID)).api;
-          await api.powerPoints.setCurrent(actor, 5);
-          assert.isTrue(await api.powerPoints.spend(actor.id, 2));
-          assert.strictEqual(api.powerPoints.getCurrent(actor), 3);
-        });
       });
     },
     { displayName: "PF1 Psionics: Actor" },
