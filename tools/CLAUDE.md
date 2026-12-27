@@ -1,6 +1,6 @@
 # tools/ - CLAUDE.md
 
-Guidance for Claude Code when working on the scrapers, the 0.x -> 1.0 converter and the pack tools.
+Guidance for Claude Code when working on the scrapers and the pack tools.
 User-facing usage is in `tools/README.md`; the step-by-step import workflow in `tools/docs/IMPORT-GUIDE.md`.
 
 ## Prerequisites
@@ -16,15 +16,14 @@ User-facing usage is in `tools/README.md`; the step-by-step import workflow in `
 ```
 tools/
 ├── scrapers/            # metzo.miraheze.org -> packs-source YAML
-│   ├── common.mjs       # fetch, infobox/description parsing, sources, wiki links, YAML writer, toV12()
+│   ├── common.mjs       # fetch, infobox/description parsing, sources, wiki links, YAML writer,
+│   │                    # createTag(), stableId(), CORE_VERSION
 │   ├── powers-scraper.mjs
 │   ├── feats-scraper.mjs
 │   ├── classes-scraper.mjs   # classes, class features, manifester items
 │   └── races-scraper.mjs     # races and racial traits
-├── convert/             # 0.x -> PF1 v12 transforms (pure), used by the scrapers and run.mjs
-│   ├── transforms.mjs
-│   ├── skill-ids.mjs
-│   └── run.mjs          # one-shot conversion of a 0.x packs-source (already done for 1.0)
+├── convert/transforms.mjs    # temporary createTag re-export for two unit tests; delete once they
+│                             # import from scrapers/common.mjs
 ├── data/
 │   └── dsp-publications.json # canonical DSP titles, aliases and release dates for sources
 ├── docs/                # IMPORT-GUIDE.md, PF1-Duration-Units-Reference.md, AVAILABLE-ICONS.md
@@ -38,14 +37,15 @@ the wiki category.
 
 ## Output shape (PF1 v12)
 
-The page parsers build 0.x shaped items, then every document goes through `tools/convert/transforms.mjs`
-(`toV12()` / `toV12Class()` in `scrapers/common.mjs`). Scraped content is therefore v12 data: id-keyed
-`actions`/`changes`/`contextNotes`, `links.supplements`, skill-id arrays, manifester items,
-`_stats.coreVersion` 14.371 (`CORE_VERSION` in transforms.mjs). The exported parsers (`parsePowerData`,
-`parseFeatData`, `parseRaceData`, `buildClassFromHtml`, `parseRange`, `parseDuration`,
+The page parsers build PF1 v12 documents directly (there is no 0.x data and no conversion step):
+id-keyed `actions` (stable ids from `stableId()`, `sort`, `activation.unchained`) and `changes`,
+`pr` (not `sr`), `uses.cost`, descriptors as `spellDescriptors` keys, `learnedAt.class` keyed by class
+tag, class `links.supplements`, `classSkills` as v12 skill ids (`acrobatics`, `knowledge.psionics`),
+manifester items, `_stats.coreVersion` 14.371 (`CORE_VERSION` in common.mjs). The exported parsers
+(`parsePowerData`, `parseFeatData`, `parseRaceData`, `buildClassFromHtml`, `parseRange`, `parseDuration`,
 `extractProficiencies`, `parseManifesting`, `parseSourceInfo`, `rewriteWikiLinks`) take HTML or text, so
 they are tested without network in `test/unit/scrapers.test.mjs` against `test/fixtures/scrapers/`.
-Conversion warnings are printed with a warning sign; review them.
+Things to review (unknown descriptors, sources or class skills) are printed with a warning sign.
 
 `test/unit/pack-data.test.mjs` checks all of `packs-source/` against the PF1 v12 key lists below. Run
 `npm test` after scraping.
@@ -67,8 +67,7 @@ Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists
 - **Activation / manifestTime units** (`abilityActivationTypes`): `nonaction`, `passive`, `free`, `swift`,
   `immediate`, `move`, `standard`, `full`, `attack`, `aoo`, `round`, `minute`, `hour`, `special`.
   `full`, not `fullRound`.
-- **Buff durations** (`effectDurations`): `turn`, `round`, `minute`, `hour`, `combat` (the converter warns
-  on anything else).
+- **Buff durations** (`effectDurations`): `turn`, `round`, `minute`, `hour`, `combat`.
 - **Change targets**: `buffTargets` keys (`fort`/`ref`/`will`, not `fortSave`...), PF1's id targets
   (`skill.<id>`, `dc.school.<id>`, `cl.school.<id>`, ...), or the module's `pf1-psionics.*` targets
   (`scripts/config.mjs`). Energy resistance is the item field `system.eres: [{formula, types}]`, not an
@@ -84,7 +83,7 @@ Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists
 - **Racial trait categories** (`racialTraitCategories`): `defense`, `featSkills`, `magical`, `movement`,
   `senses`, `offense`, `other`, `weakness`, or omitted. "Alternate" is not a category: alternate traits
   live in the race's `Alternate` folder and are not linked from the race.
-- **Tags**: `createTag()` from transforms.mjs (PF1's `pf1.utils.createTag`), never `sluggify`: PF1 strips
+- **Tags**: `createTag()` from common.mjs (PF1's `pf1.utils.createTag`), never `sluggify`: PF1 strips
   hyphens on edit, which breaks links. Feature names carry no "(Ex)/(Su)/(Sp)"; that goes in `abilityType`.
 - **Links**: no relative `/wiki/` links or the private mirror host `172.26.135.170:30000`.
   `rewriteWikiLinks()` turns links to our powers, feats, classes and races into `@UUID[...]{label}` and the
@@ -93,8 +92,12 @@ Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists
 
 ## Scraper notes
 
-- `fetchHTML(url)` shells out to curl (rendered page HTML, not `action=raw`). Rate limit: 1 second
-  between requests (`delay`); keep it.
+- `fetchHTML(url)` runs curl without a shell (rendered page HTML, not `action=raw`) and waits 1 second
+  before every request (`REQUEST_DELAY_MS`); keep it, and do not add delays in the scrapers.
+- `urlsFromArgs(args, defaultCategoryUrl)` is the shared command line (page URLs, `--list`, `--category`);
+  `collectCategoryUrls()` walks a category's pages. `extractCategoryLinks()` drops the site navigation
+  (`/wiki/Power`, `/wiki/Feat`, ...) by exact name, never by prefix: `Power_Leech` is a power.
+- `isPsionicSource()` (common.mjs) holds the one list of psionic books used by the feat and race filters.
 - `writeItemsWithDeduplication(pack, items, rootDir, { getSubdirectoryName })` keeps existing ids (matched
   by slug) and writes `{slug}.{id}.yaml`; `getSubdirectoryName` may return a folder name, a list for nested
   folders (`['Xeph', 'Alternate']`) or nothing for the pack root. Never put helper keys on items to route
@@ -124,5 +127,5 @@ npm run packs:compile           # Foundry stopped
 ## Reminders
 
 - Do not change YAML filenames or ids (they are in links).
-- Keep the 1-second delay between wiki requests.
+- Keep the 1-second delay in `fetchHTML`.
 - New PF1 keys: update the lists in `pack-data.test.mjs` and the rules above together.

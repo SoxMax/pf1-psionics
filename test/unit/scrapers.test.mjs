@@ -1,24 +1,22 @@
 /**
  * Scraper document builders against saved metzo.miraheze.org pages (test/fixtures/scrapers).
- * No network: the builders take HTML. Output must already be PF1 v12 shaped, the same shape
- * `convertPower` / `convertNativeItem` produce.
+ * No network: the builders take HTML. Output must be PF1 v12 shaped.
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { parsePowerData, parseRange, parseDuration } from "../../tools/scrapers/powers-scraper.mjs";
+import { parsePowerData, parseRange, parseDuration, unchainedActivation } from "../../tools/scrapers/powers-scraper.mjs";
 import { parseFeatData } from "../../tools/scrapers/feats-scraper.mjs";
 import { parseRaceData } from "../../tools/scrapers/races-scraper.mjs";
 import {
   buildClassFromHtml,
   parseClassStats,
   extractClassSkills,
-  mapSkillsToCodes,
+  mapSkillsToIds,
   extractProficiencies,
   parseManifesting,
 } from "../../tools/scrapers/classes-scraper.mjs";
-import { parseSourceInfo, rewriteWikiLinks } from "../../tools/scrapers/common.mjs";
-import { getSkillId } from "../../tools/convert/skill-ids.mjs";
+import { parseSourceInfo, rewriteWikiLinks, extractCategoryLinks, createTag, stableId } from "../../tools/scrapers/common.mjs";
 
 const FIXTURES = path.join(import.meta.dirname, "../fixtures/scrapers");
 const html = (name) => fs.readFileSync(path.join(FIXTURES, name), "utf8");
@@ -53,6 +51,11 @@ describe("powers scraper", () => {
     expect(actions[0].name).toBe("Use");
     expect(typeof actions[0].sort).toBe("number");
     expect(actions[0].damage.parts[0].formula).toBe("1d6");
+    expect(actions[0].activation).toEqual({ cost: 1, type: "standard", unchained: { type: "action", cost: 2 } });
+  });
+  it("the action id is stable across rescrapes", () => {
+    const again = parsePowerData(html("power-Energy_ray.html"), "u");
+    expect(Object.keys(again.system.actions)).toEqual(Object.keys(power.system.actions));
   });
   it("uses pr, array subdiscipline and descriptors, no 0.x junk", () => {
     expect(Array.isArray(power.system.subdiscipline)).toBe(true);
@@ -68,6 +71,91 @@ describe("powers scraper", () => {
   it("skips pages that are not powers", () => {
     expect(parsePowerData("<html><body>nothing</body></html>", "u")?.name ?? "").toBe("");
   });
+  it("a power without a save or attack is an 'other' action", () => {
+    const mindlink = parsePowerData(html("power-Mindlink.html"), "u");
+    expect(Object.values(mindlink.system.actions)[0].actionType).toBe("other");
+  });
+  it("descriptors are PF1 spellDescriptors keys", () => {
+    const mindlink = parsePowerData(html("power-Mindlink.html"), "u");
+    expect(mindlink.system.descriptors).toEqual(["mindAffecting"]);
+  });
+});
+
+describe("unchained activation", () => {
+  it.each([
+    [{ type: "standard", cost: 1 }, { type: "action", cost: 2 }],
+    [{ type: "round", cost: 2 }, { type: "action", cost: 6 }],
+    [{ type: "full", cost: 1 }, { type: "action", cost: 3 }],
+    [{ type: "swift", cost: 1 }, { type: "action", cost: 1 }],
+    [{ type: "move", cost: 1 }, { type: "action", cost: 1 }],
+    [{ type: "immediate", cost: 1 }, { type: "reaction", cost: 1 }],
+    [{ type: "free", cost: 1 }, { type: "free", cost: 1 }],
+    [{ type: "minute", cost: 10 }, { type: "minute", cost: 10 }],
+    [{ type: "hour", cost: 8 }, { type: "hour", cost: 8 }],
+    [{ type: "nonaction", cost: 1 }, { type: "nonaction", cost: 1 }],
+  ])("maps %j to %j", (activation, expected) => {
+    expect(unchainedActivation(activation)).toEqual(expected);
+  });
+});
+
+describe("createTag (PF1 v12 pf1.utils.createTag)", () => {
+  it("camel-cases words", () => {
+    expect(createTag("Wizard of Oz 2")).toBe("wizardOfOz2");
+    expect(createTag("Hit Dice")).toBe("hitDice");
+    expect(createTag("psychic warrior")).toBe("psychicWarrior");
+  });
+  it("drops punctuation and leading digits", () => {
+    // PF1's doc comment says "dartagnan", but its code returns this: after the apostrophe is
+    // removed the string already looks like a tag and is returned unchanged
+    expect(createTag("d'Artagnan")).toBe("dArtagnan");
+    expect(createTag("Expansion, Karak's")).toBe("expansionKaraks");
+    // PF1 trims before stripping leading digits, so the leftover space splits off an empty first word
+    expect(createTag("2 Targets")).toBe("Targets");
+  });
+  it("keeps something that already looks like a tag", () => {
+    expect(createTag("damage")).toBe("damage");
+    expect(createTag("hitDice")).toBe("hitDice");
+  });
+});
+
+describe("stableId", () => {
+  it("is deterministic and alphanumeric", () => {
+    expect(stableId("seed")).toBe(stableId("seed"));
+    expect(stableId("seed")).toMatch(/^[A-Za-z0-9]{16}$/);
+    expect(stableId("seed", 8)).toHaveLength(8);
+    expect(stableId("seed")).not.toBe(stableId("other"));
+  });
+  it("manifester ids of the existing classes derive from the class id", () => {
+    // packs-source/classes: Psion 45rDg9TutKCEyvgP -> manifesters/psion-manifesting.GZYif24PN0AXlZWR
+    expect(stableId("45rDg9TutKCEyvgP.manifester")).toBe("GZYif24PN0AXlZWR");
+  });
+});
+
+describe("category links", () => {
+  // Any wiki page carries the site navigation (/wiki/Power, /wiki/Feat, /wiki/Class, ...)
+  const members = [
+    '<a href="/wiki/Power_Leech" title="Power Leech">Power Leech</a>',
+    '<a href="/wiki/Feat_Leech" title="Feat Leech">Feat Leech</a>',
+    '<a href="/wiki/Power_Resistance" title="Power Resistance">Power Resistance</a>',
+    '<a href="/wiki/Class_Feature_Theft" title="x">Class Feature Theft</a>',
+    '<a href="/wiki/Spell_Shard" title="x">Spell Shard</a>',
+  ].join("");
+  const links = extractCategoryLinks(html("power-Mindlink.html") + members);
+
+  it("keeps member pages whose names start like a site section", () => {
+    for (const page of ["Power_Leech", "Feat_Leech", "Power_Resistance", "Class_Feature_Theft", "Spell_Shard"]) {
+      expect(links).toContain(page);
+    }
+  });
+  it("skips the site navigation, namespaces and links with a query", () => {
+    for (const page of ["Power", "Feat", "Class", "Race", "Spell", "Trait", "Veil", "Monster", "Library_of_Metzofitz"]) {
+      expect(links).not.toContain(page);
+    }
+    for (const link of links) {
+      expect(link).not.toMatch(/^(?:Category|Special|File|Talk|Library_of_Metzofitz):/);
+      expect(link).not.toContain("?");
+    }
+  });
 });
 
 describe("feats scraper", () => {
@@ -77,6 +165,26 @@ describe("feats scraper", () => {
     expect(feat.type).toBe("feat");
     expectV12Item(feat);
     expect(feat.system.featType).toBeUndefined();
+  });
+
+  /** Minimal feat page: title, optional infobox type, wiki categories */
+  const featPage = (name, { type, categories }) => [
+    `<span class="mw-page-title-main">${name}</span>`,
+    type ? `<div data-source="type"><h3>Type</h3><div class="pi-data-value pi-font">${type}</div></div>` : "",
+    '<div id="mw-normal-catlinks">',
+    ...categories.map((category) => `<a href="/wiki/Category:${category.replace(/ /g, "_")}">${category}</a>`),
+    "</div>",
+  ].join("");
+
+  it("a metapsionic feat is not also tagged psionic", () => {
+    const page = featPage("Quicken Power", { type: "Metapsionic", categories: ["Ultimate Psionics feats", "Metapsionic feats"] });
+    expect(parseFeatData(page, "u").system.tags).toEqual(["metapsionic"]);
+  });
+  it("item creation feats get the item creation icon", () => {
+    const page = featPage("Craft Cognizance Crystal", { categories: ["Ultimate Psionics feats", "Item creation feats"] });
+    const craft = parseFeatData(page, "u");
+    expect(craft.system.tags).toEqual(["itemCreation"]);
+    expect(craft.img).toBe("icons/containers/chest/chest-oak-steel-brown.webp");
   });
 });
 
@@ -169,8 +277,7 @@ describe("class stats and skills parsing", () => {
   it("maps class skills to v12 skill ids", () => {
     const names = extractClassSkills(psychicWarrior);
     expect(names).toEqual(["Acrobatics", "Autohypnosis", "Knowledge (psionics)", "Swim"]);
-    const codes = Object.keys(mapSkillsToCodes(names));
-    expect(codes.map((code) => getSkillId(code))).toEqual(["acrobatics", "autohypnosis", "knowledge.psionics", "swim"]);
+    expect(mapSkillsToIds(names)).toEqual(["acrobatics", "autohypnosis", "knowledge.psionics", "swim"]);
   });
 
   it("parses the (and the key ability for each skill) wording and entries without abilities", () => {
@@ -184,7 +291,7 @@ describe("class stats and skills parsing", () => {
     const psion = "<p>Class Skills: The psion's class skills are Craft (Int), Knowledge (all skills, taken individually)* (Int), and Spellcraft (Int). In addition, a psion gains access to additional class skills based on his discipline:</p>";
     const names = extractClassSkills(psion);
     expect(names).toEqual(["Craft", "Knowledge (all skills, taken individually)", "Spellcraft"]);
-    const ids = Object.keys(mapSkillsToCodes(names)).map((code) => getSkillId(code));
+    const ids = mapSkillsToIds(names);
     expect(ids).toContain("knowledge.arcana");
     expect(ids).toContain("knowledge.psionics");
     expect(ids.filter((id) => id.startsWith("knowledge."))).toHaveLength(11);
@@ -193,7 +300,7 @@ describe("class stats and skills parsing", () => {
     const cryptic = "<p>The cryptic's class skills are Disable Device (Dex), Knowledge (all) (Int), and Use Magic Device(Cha).</p>";
     const crypticNames = extractClassSkills(cryptic);
     expect(crypticNames).toEqual(["Disable Device", "Knowledge (all)", "Use Magic Device"]);
-    expect(Object.keys(mapSkillsToCodes(crypticNames))).toHaveLength(13);
+    expect(mapSkillsToIds(crypticNames)).toHaveLength(13);
   });
 
   it("gives the built class item the parsed values", () => {

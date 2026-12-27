@@ -36,8 +36,8 @@ extract it with `node tools/extract-pf1-source.mjs`). `test/unit/pack-data.test.
 ## Activation and power manifesting time (`activation.type`, `manifestTime.units`, `pf1.config.abilityActivationTypes`)
 
 `nonaction`, `passive`, `free`, `swift`, `immediate`, `move`, `standard`, `full`, `attack`, `aoo`, `round`,
-`minute`, `hour`, `special`. A full-round action is `full`, not `fullRound`. The converter derives the
-Unchained Action Economy activation (`activation.unchained`) from it.
+`minute`, `hour`, `special`. A full-round action is `full`, not `fullRound`. The powers scraper derives
+the Unchained Action Economy activation (`activation.unchained`) from it (`unchainedActivation`).
 
 ## Buff duration (`system.duration.units` on buffs, `pf1.config.effectDurations`)
 

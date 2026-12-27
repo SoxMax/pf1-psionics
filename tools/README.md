@@ -15,7 +15,6 @@ step-by-step import workflow is in [docs/IMPORT-GUIDE.md](docs/IMPORT-GUIDE.md).
 ```
 tools/
 ├── scrapers/       common.mjs, powers-, feats-, classes-, races-scraper.mjs
-├── convert/        0.x -> PF1 v12 transforms (used by every scraper), one-shot run.mjs
 ├── data/           dsp-publications.json: DSP book titles, aliases and release dates
 ├── docs/           IMPORT-GUIDE.md, PF1-Duration-Units-Reference.md, AVAILABLE-ICONS.md
 ├── packs.mjs       YAML <-> LevelDB
@@ -54,7 +53,7 @@ name, and absolute metzo.miraheze.org links otherwise. Sources get the canonical
 from `data/dsp-publications.json`; a book missing there prints a warning: add it.
 
 Scraping is a first draft. Always review `git diff packs-source/`: action types, damage, areas and augments
-are guesses or missing, and conversion warnings (printed with a warning sign) point at things to check.
+are guesses or missing, and warnings (printed with a warning sign) point at things to check.
 
 ## Packs
 
