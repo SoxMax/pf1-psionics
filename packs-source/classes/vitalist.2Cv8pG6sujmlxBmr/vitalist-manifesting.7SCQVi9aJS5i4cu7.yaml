@@ -1,0 +1,35 @@
+_id: 7SCQVi9aJS5i4cu7
+_key: '!items!7SCQVi9aJS5i4cu7'
+_stats:
+  coreVersion: '14.371'
+folder: 2Cv8pG6sujmlxBmr
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Vitalist Manifesting
+system:
+  ability: wis
+  class: vitalist
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A vitalist's ability to manifest powers is limited by the power points he has available. His base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.TrWsj9UJYx58WSyR]{Table: Vitalist}. In addition, he receives bonus power points per day if he has a high Wisdom score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table: Ability Modifiers and Bonus Power Points}) His race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A vitalist begins play knowing two vitalist powers of your choice. At every odd-numbered class level after 1st, he unlocks the ability to know more powers at any given time.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Vitalist_Power_List">vitalist power list</a>. (Exception: The feat Expanded Knowledge does allow a vitalist to learn powers from the lists of other classes.) A vitalist can manifest any power that has a power point cost equal to or lower than his manifester level.
+      </p><p>The number of times a vitalist can manifest powers in a day is limited only by his daily power points.
+      </p><p>A vitalist never needs to prepare powers ahead of time; he draws them from his mind when needed. When a vitalist recovers his daily power points after resting, he may choose to rotate one or more powers he knows for new ones. These powers must always be chosen from the vitalist power list, and the maximum number of powers the vitalist may know at any one time in this fashion is listed on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.TrWsj9UJYx58WSyR]{Table: Vitalist}. If a vitalist learns a power through other means, such as the Expanded Knowledge feat or psychic chirurgery, this power is known in addition to his normal powers. He may never exchange it for another power from the vitalist list when he chooses his powers known, and it doesn't count against his limit of powers known at any one time.
+      </p><p>The Difficulty Class for saving throws against vitalist powers is 10 + the power's level + the vitalist's Wisdom modifier.
+      </p>
+      <p><b>Maximum Power Level Known:</b> A vitalist begins play with the ability to learn 1st-level powers. As he attains higher levels, he may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a vitalist must have a Wisdom score of at least 10 + the power's level.
+      </p>
+  identifier: vitalist
+  progression: high
+  sources:
+    - pages: 57–61
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 69–72
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  talents: true
+type: pf1-psionics.manifester

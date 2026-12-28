@@ -22,7 +22,7 @@ node tools/scrapers/races-scraper.mjs "https://metzo.miraheze.org/wiki/Xeph"
 ```
 
 Existing items keep their id and file (`{slug}.{id}.yaml`); new items get a new id. Powers go into a folder
-per discipline, class features into a folder per class (plus the manifester item in `Manifesters`), racial
+per discipline, class features into a folder per class (plus the manifester item), racial
 traits into a folder per race with alternates in a nested `Alternate` folder.
 
 ## 2. Review

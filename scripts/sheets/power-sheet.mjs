@@ -1,5 +1,4 @@
 import { MODULE_ID } from "../const.mjs";
-import { classLabel } from "../data/class-labels.mjs";
 
 const TEMPLATE_DIR = `modules/${MODULE_ID}/templates/power`;
 
@@ -119,7 +118,7 @@ export function definePowerSheet() {
       // Learned-at class labels, same as PF1's spell sheet
       const entries = Object.entries(context.system.learnedAt?.class ?? {}).map(([id, level]) => ({
         id,
-        label: classLabel(id),
+        label: pf1.utils.packs.classes[id] || id,
         level,
       }));
       entries.sort((a, b) => pf1.utils.i18n.sortCollator.compare(a.label, b.label));

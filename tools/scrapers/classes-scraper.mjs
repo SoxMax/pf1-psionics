@@ -3,7 +3,7 @@
  *
  * This script scrapes psionic class and class ability data from metzo.miraheze.org
  * and outputs YAML files to packs-source/classes/ (classes at the root, class features in a
- * folder per class, manifester items in the Manifesters folder).
+ * folder per class, each manifester item in its class's folder).
  *
  * Usage:
  *   node classes-scraper.mjs                    # Scrape all classes
@@ -24,6 +24,9 @@
 import fs from "fs";
 import path from "path";
 import yaml from "js-yaml";
+import {
+  extractManifestingHtml, extractClassTable, linkTables, buildTablesJournal, TABLES_JOURNAL_NAME, TABLES_JOURNAL_ID, BONUS_TABLE_NAME,
+} from "./manifesting-docs.mjs";
 import {
   getScraperPaths,
   fetchHTML,
@@ -717,7 +720,8 @@ function buildClassItem(id, classData, abilities, featureLevels) {
 function buildManifester(classItem, manifesting) {
   const tag = classItem.system.tag;
   const id = stableId(`${classItem._id}.manifester`);
-  classItem.system.links.supplements.push({ level: 1, uuid: `Compendium.pf1-psionics.classes.Item.${id}` });
+  // First: PF1 lists the casting feature first, and manifesting is the first thing a class does
+  classItem.system.links.supplements.unshift({ level: 1, uuid: `Compendium.pf1-psionics.classes.Item.${id}` });
   return {
     _id: id,
     _key: `!items!${id}`,
@@ -731,6 +735,8 @@ function buildManifester(classItem, manifesting) {
       ability: manifesting.ability,
       progression: manifesting.progression,
       talents: manifesting.cantrips,
+      description: { value: manifesting.descriptionHtml ?? "" },
+      sources: classItem.system.sources,
     },
   };
 }
@@ -800,7 +806,7 @@ function loadExistingClassId(rootDir, className) {
  * @param {string} url - Class page URL or class name
  * @param {string} className - Class name (optional if URL)
  * @param {string} rootDir - Root directory path (optional, for loading existing IDs)
- * @returns {Promise<{classItem: object, abilities: object[], manifester: object | null}>}
+ * @returns {Promise<{classItem: object, abilities: object[], manifester: object | null, classTable: {className: string, tableHtml: string} | null}>}
  */
 async function scrapeClass(url, className, rootDir = null) {
   console.log(`  Scraping ${className || url}...`);
@@ -854,6 +860,14 @@ function buildClassFromHtml(html, className, rootDir = null) {
   // Extract all class features from descriptions (primary source of truth)
   const classFeatures = extractClassFeatures(html);
   classData.manifesting = parseManifesting(html, [...classFeatures.values()].map(feature => feature.name));
+  if (classData.manifesting) {
+    const section = classFeaturesSection(html);
+    classData.manifesting.descriptionHtml = linkTables(cleanFeatureHtml(extractManifestingHtml(section)), className);
+    classData.manifesting.tableHtml = extractClassTable(section);
+    if (/Table: /.test(classData.manifesting.descriptionHtml.replace(/@UUID\[[^\]]*\]\{[^}]*\}/g, ""))) {
+      console.warn(`  ⚠ ${className}: manifesting text mentions a table that is not linked`);
+    }
+  }
 
   // Match table entries to features and determine levels
   const featureLevels = matchFeaturesToLevels(html, classFeatures);
@@ -886,20 +900,47 @@ function buildClassFromHtml(html, className, rootDir = null) {
   const existingClassId = rootDir ? loadExistingClassId(rootDir, className) : null;
   const classItem = buildClassItem(existingClassId ?? stableId(className), classData, abilities, featureLevels);
   const manifester = classData.manifesting ? buildManifester(classItem, classData.manifesting) : null;
-  return { classItem, abilities, manifester };
+  const classTable = manifester ? { className, tableHtml: classData.manifesting.tableHtml } : null;
+  return { classItem, abilities, manifester, classTable };
 }
 
 /**
- * Write manifester items into the classes pack's Manifesters folder.
+ * Write manifester items into their class's folder (the one the class features use).
  * @param {object[]} manifesters - v12 manifester items
+ * @param {object[]} classItems - the scraped classes, to find a manifester's class name
  * @param {string} rootDir - Module root
  */
-function writeManifesters(manifesters, rootDir) {
+function writeManifesters(manifesters, classItems, rootDir) {
   if (manifesters.length === 0) return;
   const stats = writeItemsWithDeduplication("classes", manifesters, rootDir, {
-    getSubdirectoryName: () => "Manifesters"
+    getSubdirectoryName: (item) => classItems.find((c) => c.system.tag === item.system.class)?.name
   });
   console.log(`Manifesters: written=${stats.written}, updated=${stats.updated}, errors=${stats.errors.length}`);
+}
+
+/**
+ * Write the class tables journal into the rules pack. Tables of classes not scraped in this run
+ * are kept from the existing file.
+ * @param {{className: string, tableHtml: string}[]} classTables
+ * @param {string} rootDir - Module root
+ */
+function writeTablesJournal(classTables, rootDir) {
+  if (classTables.length === 0) return;
+  const dir = path.join(rootDir, "packs-source", "rules");
+  fs.mkdirSync(dir, { recursive: true });
+  const filename = `${sluggify(TABLES_JOURNAL_NAME)}.${TABLES_JOURNAL_ID}.yaml`;
+  const file = path.join(dir, filename);
+
+  const scraped = new Set(classTables.map(table => table.className));
+  const existing = fs.existsSync(file) ? yaml.load(fs.readFileSync(file, "utf8")).pages : [];
+  const kept = existing
+    .filter(page => page.name.startsWith("Table: ") && page.name !== BONUS_TABLE_NAME)
+    .map(page => ({ className: page.name.slice("Table: ".length), tableHtml: page.text.content }))
+    .filter(table => !scraped.has(table.className));
+
+  const journal = buildTablesJournal([...kept, ...classTables]);
+  fs.writeFileSync(file, yaml.dump(journal, { sortKeys: true, lineWidth: -1 }), "utf8");
+  console.log(`Class tables: ${journal.pages.length} pages -> rules/${filename}`);
 }
 
 /**
@@ -918,14 +959,16 @@ async function scrapeAllClasses(systemURL = "https://metzo.miraheze.org/wiki/Psi
   const allClassItems = [];
   const allAbilities = [];
   const allManifesters = [];
+  const allClassTables = [];
 
   for (const classInfo of classes) {
     try {
       const fullURL = `https://metzo.miraheze.org${classInfo.url}`;
-      const { classItem, abilities, manifester } = await scrapeClass(fullURL, classInfo.name, rootDir);
+      const { classItem, abilities, manifester, classTable } = await scrapeClass(fullURL, classInfo.name, rootDir);
 
       allClassItems.push(classItem);
       if (manifester) allManifesters.push(manifester);
+      if (classTable) allClassTables.push(classTable);
       allAbilities.push(...abilities);
     } catch (error) {
       console.error(`  Error scraping ${classInfo.name}:`, error.message);
@@ -937,7 +980,8 @@ async function scrapeAllClasses(systemURL = "https://metzo.miraheze.org/wiki/Psi
   const abilityStats = writeItemsWithDeduplication("classes", allAbilities, rootDir, {
     getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || "unknown"
   });
-  writeManifesters(allManifesters, rootDir);
+  writeManifesters(allManifesters, allClassItems, rootDir);
+  writeTablesJournal(allClassTables, rootDir);
 
   console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}, errors=${classStats.errors.length}`);
   console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}, errors=${abilityStats.errors.length}`);
@@ -963,19 +1007,27 @@ async function main() {
     console.log("Scraping all classes from Psionic (system) page...");
     await scrapeAllClasses();
   } else {
-    // Scrape single class
-    const url = args[0];
-    console.log(`Scraping single class: ${url}`);
-
-    // Write outputs with deduplication
+    // Scrape the classes given as URLs
     const rootDir = path.join(TOOLS_DIR, "..");
-    const { classItem, abilities, manifester } = await scrapeClass(url, null, rootDir);
+    const classItems = [];
+    const allAbilities = [];
+    const manifesters = [];
+    const classTables = [];
+    for (const url of args) {
+      console.log(`Scraping class: ${url}`);
+      const { classItem, abilities, manifester, classTable } = await scrapeClass(url, null, rootDir);
+      classItems.push(classItem);
+      allAbilities.push(...abilities);
+      if (manifester) manifesters.push(manifester);
+      if (classTable) classTables.push(classTable);
+    }
 
-    const classStats = writeItemsWithDeduplication("classes", [classItem], rootDir);
-    const abilityStats = writeItemsWithDeduplication("classes", abilities, rootDir, {
+    const classStats = writeItemsWithDeduplication("classes", classItems, rootDir);
+    const abilityStats = writeItemsWithDeduplication("classes", allAbilities, rootDir, {
       getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || "unknown"
     });
-    writeManifesters(manifester ? [manifester] : [], rootDir);
+    writeManifesters(manifesters, classItems, rootDir);
+    writeTablesJournal(classTables, rootDir);
 
     console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}`);
     console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}`);
@@ -987,7 +1039,7 @@ async function main() {
       console.error("Ability errors:", abilityStats.errors);
     }
 
-    console.log(`\n✓ Scraped ${classItem.name} with ${abilities.length} abilities`);
+    console.log(`\n✓ Scraped ${classItems.length} classes with ${allAbilities.length} abilities`);
   }
 }
 

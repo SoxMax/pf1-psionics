@@ -1,0 +1,33 @@
+_id: GZYif24PN0AXlZWR
+_key: '!items!GZYif24PN0AXlZWR'
+_stats:
+  coreVersion: '14.371'
+folder: pBiB2BsHL0SvoKHh
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Psion Manifesting
+system:
+  ability: int
+  class: psion
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A psion's ability to manifest powers is limited by the power points he has available. His base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.zhYiTnM8Hxye6LDr]{Table 2-3: The Psion}. In addition, he receives bonus power points per day if he has a high Intelligence score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table: Ability Modifiers and Bonus Power Points}). His race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A psion begins play knowing three psion powers of your choice. Each time he achieves a new level, he unlocks the knowledge of new powers.
+      </p><p>Choose the powers known from the psion power list, or from the list of powers of your chosen discipline (if any). You cannot choose powers from disciplines other than your chosen discipline. (Exception: The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a psion to learn powers from the lists of other disciplines or even other classes.) A psion can manifest any power that has a power point cost equal to or lower than his manifester level. The number of times a psion can manifest powers in a day is limited only by his daily power points.
+      </p><p>A psion simply knows his powers; they are ingrained in his mind. He does not need to prepare them (in the way that some spellcasters prepare their spells), though he must get a good night's sleep each day to regain all his spent power points.
+      </p><p>The Difficulty Class for saving throws against psion powers is 10 + the power's level + the psion's Intelligence modifier.
+      </p><p><b>Maximum Power Level Known:</b> A psion begins play with the ability to learn 1st-level powers. As he attains higher levels, a psion may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a psion must have an Intelligence score of at least 10 + the power's level.
+      </p>
+  identifier: psion
+  progression: high
+  sources:
+    - pages: 20–25
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: 49–53
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  talents: true
+type: pf1-psionics.manifester

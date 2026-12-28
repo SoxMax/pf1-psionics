@@ -1,0 +1,34 @@
+_id: MIlSWO8iR5nxzOsF
+_key: '!items!MIlSWO8iR5nxzOsF'
+_stats:
+  coreVersion: '14.371'
+folder: yxB21JRuF0fTjL6O
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Cryptic Manifesting
+system:
+  ability: int
+  class: cryptic
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A cryptic's ability to manifest powers is limited by the power points she has available. Her base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.X9OXjyIfeN52pdta]{Table: The Cryptic}. In addition, she receives bonus power points per day if she has a high Intelligence score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table: Ability Modifiers and Bonus Power Points}). Her race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A cryptic begins play knowing one cryptic power of your choice. Each time she achieves a new level, she unlocks the knowledge of a new power.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Cryptic_Power_List">cryptic power list</a>. (Exception: The feat Expanded Knowledge does allow a cryptic to learn powers from the lists of other classes.) A cryptic can manifest any power that has a power point cost equal to or lower than her manifester level.
+      </p><p>The total number of powers a cryptic can manifest in a day is limited only by her daily power points.
+      </p><p>A cryptic simply knows her powers; they are ingrained in her mind. She does not need to prepare them (in the way that some spellcasters prepare their spells), though she must get a good night's sleep each day to regain all her spent power points.
+      </p><p>The Difficulty Class for saving throws against cryptic powers is 10 + the power's level + the cryptic's Intelligence modifier.
+      </p><p><b>Maximum Power Level Known:</b> A cryptic begins play with the ability to learn 1st-level powers. As she attains higher levels, she may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a cryptic must have an Intelligence score of at least 10 + the power's level.
+      </p>
+  identifier: cryptic
+  progression: med
+  sources:
+    - pages: 36–42
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 34–40
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  talents: true
+type: pf1-psionics.manifester

@@ -1,0 +1,38 @@
+_id: pw6HDd2s1eGoFzaO
+_key: '!items!pw6HDd2s1eGoFzaO'
+_stats:
+  coreVersion: '14.371'
+folder: 1eB0rnnz4sKJdi7L
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Tactician Manifesting
+system:
+  ability: int
+  class: tactician
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A tactician's ability to manifest powers is limited by the power points he has available. His base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.ipsohxueEyrzihfO]{Table: The Tactician}. In addition, he receives bonus power points per day if he has a high Intelligence score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table: Ability Modifiers and Bonus Power Points}). His race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A tactician begins play knowing one tactician power of your choice. Each time he achieves a new level, he unlocks the knowledge of a new power.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Tactician_Power_List">tactician power list</a>. (<i>Exception:</i> The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a tactician to learn powers from the lists of other classes.) A tactician can manifest any power that has a power point cost equal to or lower than his manifester level.
+      </p><p>The total number of powers a tactician can manifest in a day is limited only by his daily power points.
+      </p><p>A tactician simply knows his powers; they are ingrained in his mind. He does not need to prepare them (in the way that some spellcasters prepare their spells), though he must get a good night's sleep each day to regain all his spent power points.
+      </p><p>The Difficulty Class for saving throws against tactician powers is 10 + the power's level + the tactician's Intelligence modifier.
+      </p><p><b>Maximum Power Level Known:</b> A tactician begins play with the ability to learn 1st-level powers. As he attains higher levels, he may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a tactician must have an Intelligence score of at least 10 + the power's level.
+      </p>
+  identifier: tactician
+  progression: high
+  sources:
+    - pages: 2–7
+      publisher: Dreamscarred Press
+      release: '2011-12-27'
+      title: 'Psionics Expanded: Pawns and Powers'
+    - pages: 52–57
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 64–69
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  talents: true
+type: pf1-psionics.manifester

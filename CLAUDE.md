@@ -48,11 +48,11 @@ Entry point `psionics.mjs`: one `init` hook wires everything. The `pf1.register.
 - `models/`: `power-model.mjs` (`PowerModel` on PF1's `ActionItemModel`: discipline, level, learnedAt, descriptors, DC, charges = PP cost; also the `Action#getDC` wrapper and chat-message hook), `manifester-model.mjs` (`ManifesterModel` on `BaseItemModel`: CL, concentration, PP progression, rolls, hooks `pf1.roll.cl|concentration(.configure)`), `power-points.mjs` (pure PP tables/maths). Classes are built inside `init` because PF1 classes exist only after PF1's init.
 - `actor/`: `psionics-actor.mjs` (`actor.psionics`, derived `system.psionics`, rest recharge, change-target wrappers), `power-points.mjs`, `focus.mjs` (helpers over actor flags), `transparency.mjs` (pure mapping of change targets onto manifesters/schools/SR).
 - `action/`: `action-use.mjs` (PP cost and focus at `pf1.action.*` hooks, augment counts into `@augments.<tag>`), `augments.mjs` (augment metadata read from conditionals), `action-dialog.mjs` (counter UI), `action-sheet.mjs` (augment editor on the Conditionals tab).
-- `sheets/`: `actor-psionics-tab.mjs` (Psionics tab and per-manifester sub-tabs), `manifester-sheet.mjs`, `power-sheet.mjs` (AppV2 item sheets).
+- `sheets/`: `actor-psionics-tab.mjs` (Psionics tab and per-manifester sub-tabs), `manifester-sheet.mjs`, `power-sheet.mjs` (AppV2 item sheets), `class-manifesting.mjs` (read-only Manifesting section on PF1's class sheet, from the class's linked manifester items).
 - `browser/`: psionic powers compendium browser and filters.
 - `enrichers.mjs`: `@Apply` augment flags hook and related enrichers. `skills.mjs`: psionic skill presets in `pf1.config.skillPresets` plus a one-time GM notice (never writes `pf1.skills`). `data/`: discipline map, PP tables.
 
-Templates in `templates/{action,actor,manifester,power}`, styles in `styles/`, strings in `lang/en.json` (`PF1-Psionics.*`; all user-facing strings go through `game.i18n`).
+Templates in `templates/{action,actor,class,manifester,power}`, styles in `styles/`, strings in `lang/en.json` (`PF1-Psionics.*`; all user-facing strings go through `game.i18n`).
 
 ### Key concepts
 
@@ -99,6 +99,7 @@ Double quotes, semicolons, ES modules (`.mjs`), unused variables prefixed `_`, J
 ## Gotchas
 
 - The PF1 config must be extended in `init`, not `ready`.
+- PF1 puts a pack in its class cache (`pf1.utils.packs.classes`) only if the pack's first indexed entry is a class, and Foundry indexes in document id order. The `classes` pack mixes classes, features and manifesters, so Aegis has the id `'0000000000000000'` (quoted in YAML, or it loads as the number 0) to sort first (guarded by `pack-data.test.mjs`). Never give another document a lower id.
 - Flag deletion syntax: `"flags.pf1-psionics.-=name": null`.
 - `pf1.action.configure` fires twice per use; act only after the item is marked at `pf1.action.init`.
 - Once the GM picks a psionic skill preset, disabling the module breaks PF1 skill loading until the GM switches preset (PF1 does not skip a missing pack). The Quench test world uses Core Skills + Psionics.

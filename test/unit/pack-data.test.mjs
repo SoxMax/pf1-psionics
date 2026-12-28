@@ -123,6 +123,29 @@ describe("pack data is valid PF1 v12 data", () => {
     expect(itemDocs.length).toBeGreaterThan(500);
   });
 
+  it("every _id is a 16 character string (an unquoted all-digit id loads as a number)", () => {
+    const bad = docs.filter(({ doc }) => doc?._id !== undefined && !/^[A-Za-z0-9]{16}$/.test(String(doc._id)) || typeof doc?._id === "number");
+    expect(bad.map(({ file }) => file)).toEqual([]);
+  });
+
+  it("the classes pack indexes a class first, or PF1 leaves it out of its class name cache", () => {
+    // Foundry indexes a pack in document id order and PF1 checks only the first entry's type.
+    const inPack = itemDocs.filter(({ file }) => file.startsWith("classes/"));
+    const first = inPack.map(({ doc }) => doc).sort((a, b) => (a._id < b._id ? -1 : 1))[0];
+    expect(first.type).toBe("class");
+  });
+
+  it("a class lists its manifester first among its supplements", () => {
+    const manifesterIds = new Set(itemDocs.filter(({ doc }) => doc.type === "pf1-psionics.manifester").map(({ doc }) => String(doc._id)));
+    const classes = itemDocs.filter(({ doc }) => doc.type === "class");
+    const problems = classes.flatMap(({ file, doc }) => {
+      const uuids = (doc.system.links?.supplements ?? []).map((link) => link.uuid);
+      const ownManifester = uuids.find((uuid) => manifesterIds.has(uuid.split(".").at(-1)));
+      return ownManifester && uuids[0] !== ownManifester ? [file] : [];
+    });
+    expect(problems).toEqual([]);
+  });
+
   it("actions, changes and action conditionals are id-keyed records, not arrays (v12 blocks updates otherwise)", () => {
     expectNoProblems((doc) => {
       const problems = [];

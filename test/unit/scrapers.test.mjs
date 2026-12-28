@@ -17,6 +17,10 @@ import {
   parseManifesting,
   matchFeaturesToLevels,
 } from "../../tools/scrapers/classes-scraper.mjs";
+import {
+  extractManifestingHtml, extractClassTable, linkTables, buildTablesJournal, bonusPowerPointsTable,
+  TABLES_JOURNAL_ID, classTablePageId, bonusTablePageId,
+} from "../../tools/scrapers/manifesting-docs.mjs";
 import { parseSourceInfo, rewriteWikiLinks, extractCategoryLinks, createTag, stableId, decodeHTMLEntities, CORE_VERSION } from "../../tools/scrapers/common.mjs";
 
 const FIXTURES = path.join(import.meta.dirname, "../fixtures/scrapers");
@@ -231,6 +235,7 @@ describe("classes scraper", () => {
     expect(manifester.system.class).toBe("psion");
     const uuid = `Compendium.pf1-psionics.classes.Item.${manifester._id}`;
     expect(classItem.system.links.supplements).toContainEqual({ level: 1, uuid });
+    expect(classItem.system.links.supplements[0]).toEqual({ level: 1, uuid });
   });
   it("links class abilities in the classes pack", () => {
     const uuids = built.classItem.system.links.supplements.map((link) => link.uuid);
@@ -563,5 +568,47 @@ describe("class table feature levels", () => {
     } finally {
       warn.mockRestore();
     }
+  });
+});
+
+describe("manifesting docs", () => {
+  const section = html("class-psion.html").match(/<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i)[1];
+
+  it("takes the manifesting paragraphs up to the next class feature", () => {
+    const text = extractManifestingHtml(section);
+    expect(text).toContain("Power Points/Day:");
+    expect(text).toContain("Powers Known:");
+    expect(text).toContain("Maximum Power Level Known:");
+    expect(text).not.toMatch(/<b>Discipline/);
+    expect(text).not.toMatch(/<b>Talents/);
+  });
+
+  it("links the class table and the bonus table to the tables journal", () => {
+    const linked = linkTables("See Table: Psion and Table: Ability Modifiers and Bonus Power Points.", "Psion");
+    expect(linked).toContain(`JournalEntry.${TABLES_JOURNAL_ID}.JournalEntryPage.${classTablePageId("Psion")}]{Table: Psion}`);
+    expect(linked).toContain(`JournalEntryPage.${bonusTablePageId()}]{Table: Ability Modifiers and Bonus Power Points}`);
+    const wikiLinked = linkTables('<a href="/wiki/Table:_X" title="x">Table: Ability Modifiers and Bonus Power Points</a>; Table 2-3: The Psion', "Psion");
+    expect(wikiLinked).not.toContain("<a ");
+    expect(wikiLinked).toContain("]{Table 2-3: The Psion}");
+  });
+
+  it("builds a journal with a page per class table plus the bonus table", () => {
+    const tableHtml = extractClassTable(section);
+    expect(tableHtml.startsWith("<table>")).toBe(true);
+    expect(tableHtml).not.toMatch(/<a\b|class=|style=/);
+    const journal = buildTablesJournal([{ className: "Psion", tableHtml }]);
+    expect(journal.pages.map((page) => page.name)).toEqual(["Table: Ability Modifiers and Bonus Power Points", "Table: Psion"]);
+    expect(journal.pages.every((page) => page._key.startsWith(`!journal.pages!${journal._id}.`))).toBe(true);
+  });
+
+  it("the bonus table is floor(level x modifier / 2)", () => {
+    const row20 = bonusPowerPointsTable().match(/<tr><td>20<\/td>(.*?)<\/tr>/)[1];
+    expect(row20).toBe("<td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td>");
+  });
+
+  it("gives the manifester the class's sources and the manifesting text", () => {
+    const { manifester, classItem } = buildClassFromHtml(html("class-psion.html"), "Psion");
+    expect(manifester.system.sources).toEqual(classItem.system.sources);
+    expect(manifester.system.description.value).toContain("Power Points/Day:");
   });
 });
