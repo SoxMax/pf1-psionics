@@ -56,11 +56,11 @@ export function registerPowerSheetTests(quench) {
 
         it("shows learned-at classes by name, sorted", async () => {
           const actor = await psionActor();
-          const item = await createOwnedItem(actor, powerData({ learnedAt: { class: { psychicWarrior: 2, psion: 3, giftedBlade: 1 } } }));
+          const item = await createOwnedItem(actor, powerData({ learnedAt: { class: { psychicWarrior: 2, psion: 3, wilder: 1 } } }));
           try {
             await item.sheet.render({ force: true });
             const labels = [...item.sheet.element.querySelectorAll(".learned-at .tag label")].map((l) => l.textContent.trim());
-            assert.deepEqual(labels, ["Gifted Blade", "Psion", "Psychic Warrior"]);
+            assert.deepEqual(labels, ["Psion", "Psychic Warrior", "Wilder"]);
           }
           finally { await item.sheet.close(); }
         });

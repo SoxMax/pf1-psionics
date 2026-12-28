@@ -4,7 +4,6 @@ import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessa
 import { defineManifesterModel } from "./models/manifester-model.mjs";
 import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerPowerSheet } from "./sheets/power-sheet.mjs";
-import { registerOtherClassNames } from "./class-names.mjs";
 import { registerClassSheetHooks, preloadClassSheetTemplates } from "./sheets/class-manifesting.mjs";
 import { registerActorPsionicsTab } from "./sheets/actor-psionics-tab.mjs";
 import { registerActorPsionics } from "./actor/psionics-actor.mjs";
@@ -53,10 +52,6 @@ Hooks.once("init", () => {
   registerActorPsionicsTab();
   registerPsionicBrowser();
   registerSkillsPack();
-
-  Hooks.once("ready", () => {
-    registerOtherClassNames().catch((err) => console.error(`${MODULE_ID} | Class names failed`, err));
-  });
 
   // Quench test registration (only when Quench is installed and active)
   if (game.modules.get("quench")?.active) {
