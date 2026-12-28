@@ -1,7 +1,7 @@
 {
   "id": "pf1-psionics",
   "title": "Psionics for PF1e",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "relationships": {
     "systems": [
       {
@@ -9,7 +9,8 @@
         "type": "system",
         "compatibility": {
           "minimum": "11",
-          "verified": "11.8"
+          "verified": "11.8",
+          "maximum": "11.999"
         }
       }
     ],
@@ -23,7 +24,8 @@
   },
   "compatibility": {
     "minimum": "13",
-    "verified": "13"
+    "verified": "13",
+    "maximum": "13"
   },
   "languages": [
     {
