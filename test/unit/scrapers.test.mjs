@@ -235,6 +235,7 @@ describe("classes scraper", () => {
     expect(manifester.system.class).toBe("psion");
     const uuid = `Compendium.pf1-psionics.classes.Item.${manifester._id}`;
     expect(classItem.system.links.supplements).toContainEqual({ level: 1, uuid });
+    expect(classItem.system.links.supplements[0]).toEqual({ level: 1, uuid });
   });
   it("links class abilities in the classes pack", () => {
     const uuids = built.classItem.system.links.supplements.map((link) => link.uuid);

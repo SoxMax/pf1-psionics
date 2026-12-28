@@ -720,7 +720,8 @@ function buildClassItem(id, classData, abilities, featureLevels) {
 function buildManifester(classItem, manifesting) {
   const tag = classItem.system.tag;
   const id = stableId(`${classItem._id}.manifester`);
-  classItem.system.links.supplements.push({ level: 1, uuid: `Compendium.pf1-psionics.classes.Item.${id}` });
+  // First: PF1 lists the casting feature first, and manifesting is the first thing a class does
+  classItem.system.links.supplements.unshift({ level: 1, uuid: `Compendium.pf1-psionics.classes.Item.${id}` });
   return {
     _id: id,
     _key: `!items!${id}`,

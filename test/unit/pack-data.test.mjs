@@ -135,6 +135,17 @@ describe("pack data is valid PF1 v12 data", () => {
     expect(first.type).toBe("class");
   });
 
+  it("a class lists its manifester first among its supplements", () => {
+    const manifesterIds = new Set(itemDocs.filter(({ doc }) => doc.type === "pf1-psionics.manifester").map(({ doc }) => String(doc._id)));
+    const classes = itemDocs.filter(({ doc }) => doc.type === "class");
+    const problems = classes.flatMap(({ file, doc }) => {
+      const uuids = (doc.system.links?.supplements ?? []).map((link) => link.uuid);
+      const ownManifester = uuids.find((uuid) => manifesterIds.has(uuid.split(".").at(-1)));
+      return ownManifester && uuids[0] !== ownManifester ? [file] : [];
+    });
+    expect(problems).toEqual([]);
+  });
+
   it("actions, changes and action conditionals are id-keyed records, not arrays (v12 blocks updates otherwise)", () => {
     expectNoProblems((doc) => {
       const problems = [];
