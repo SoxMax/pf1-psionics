@@ -25,6 +25,8 @@ export function registerClassSheetTests(quench) {
             assert.include(text, "Vitalist Manifesting");
             assert.include(text, "High");
             assert.include(text, pf1.config.abilities.wis);
+            const before = section.previousElementSibling;
+            assert.isTrue(before?.classList.contains("utility-buttons"), "directly under the Spellcasting block");
           }
           finally { await vitalist.sheet.close(); }
         });

@@ -4,7 +4,7 @@ const MANIFESTER_TYPE = `${MODULE_ID}.manifester`;
 const SECTION_TEMPLATE = `modules/${MODULE_ID}/templates/class/manifesting.hbs`;
 
 /**
- * Manifesting summary on PF1's class sheet, where PF1 shows its Spellcasting configuration.
+ * Manifesting summary on PF1's class sheet, directly under its Spellcasting configuration.
  *
  * PF1's casting fields describe spellcasting; a psionic class keeps its manifesting on a
  * manifester item linked from `links.supplements`. This section reads those items and shows
@@ -69,5 +69,8 @@ async function injectManifesting(app, element) {
 
   const context = { manifesters: manifesters.map(manifesterContext) };
   const html = await foundry.applications.handlebars.renderTemplate(SECTION_TEMPLATE, context);
-  tab.insertAdjacentHTML("beforeend", html);
+  // Directly under PF1's Spellcasting block, which ends with its utility buttons
+  const spellcastingEnd = tab.querySelector(".utility-buttons");
+  if (spellcastingEnd) spellcastingEnd.insertAdjacentHTML("afterend", html);
+  else tab.insertAdjacentHTML("beforeend", html);
 }
