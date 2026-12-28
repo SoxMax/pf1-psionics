@@ -4,16 +4,17 @@ Thank you for your interest in contributing to the pf1-psionics module! This doc
 
 ## Getting Started
 
-1. **Fork the repository** and clone your fork locally
+1. **Fork the repository** and clone your fork into your Foundry `Data/modules/` directory
 2. **Install dependencies**: `npm install`
-3. **Extract compendiums to YAML**: `npm run packs:extract`
+3. **Build the compendiums from YAML**: `npm run packs:compile` (`packs/` is gitignored and generated from `packs-source/`)
 
 ## Development Workflow
 
 ### Prerequisites
 
 - Node.js v20 or higher
-- FoundryVTT with the Pathfinder 1e system installed
+- FoundryVTT 14.370+ with the Pathfinder 1e system 12.0+ installed
+- The [lib-wrapper](https://foundryvtt.com/packages/lib-wrapper) module
 - Basic understanding of JavaScript and YAML
 
 ### Module Development
@@ -29,6 +30,19 @@ After making changes to module code:
 2. Refresh FoundryVTT (F5)
 3. Check the browser console (F12) for errors
 
+### Checks
+
+```bash
+npm run lint          # ESLint
+npm run typecheck     # tsc over the JSDoc-typed .mjs files
+npm test              # Vitest unit tests (pure logic, includes pack data checks)
+npm run i18n:audit    # localization keys used vs. lang/en.json
+npm run test:quench   # integration tests inside a running Foundry (see test/README.md)
+```
+
+CI runs lint, typecheck and the unit tests on every pull request. Quench needs a live Foundry, so run
+it locally for changes to sheets, dialogs or item use.
+
 ### Compendium Development
 
 The module uses a **YAML-first workflow** for compendium management.
@@ -38,11 +52,11 @@ The module uses a **YAML-first workflow** for compendium management.
 ```
 pf1-psionics/
 ├── packs-source/           # YAML source (commit to git)
-│   ├── powers/            # 597 power YAML files
-│   └── feats/             # 189 feat YAML files
+│   ├── powers/            # one folder per discipline
+│   ├── feats/
+│   ├── classes/
+│   └── ...                # buffs, macros, races, rules, skills
 └── packs/                 # Compiled LevelDB (gitignored)
-    ├── powers/
-    └── feats/
 ```
 
 #### Editing Existing Items
@@ -53,20 +67,17 @@ pf1-psionics/
 # Find the file
 find packs-source/ -name "*crystal-shard*"
 
-# Edit in your editor
-vim packs-source/powers/crystal-shard.5g5ozwSXLRDNZUFi.yaml
-
-# Recompile
+# Edit in your editor, then recompile (stop Foundry first)
 npm run packs:compile
 
-# Test in Foundry (F5 refresh)
+# Start Foundry and check the item
 ```
 
 **Option 2: Edit in Foundry, then extract**
 
 ```bash
-# 1. Make changes in Foundry UI
-# 2. Close Foundry
+# 1. Make changes in Foundry UI (unlock the compendium first)
+# 2. Stop Foundry
 # 3. Extract back to YAML
 npm run packs:extract powers
 
@@ -80,30 +91,21 @@ git commit -m "Update power descriptions"
 
 #### Adding New Items
 
-**From metzo.miraheze.org** (official source):
+**From metzo.miraheze.org** (official source), with the scrapers:
 
 ```bash
-# 1. Add URL to appropriate file
-echo "https://metzo.miraheze.org/wiki/New_Power" >> tools/data/power-urls.txt
-
-# 2. Run scraper
-cd tools/scrapers
-node powers-scraper.mjs --list ../data/power-urls.txt
-
-# 3. Review scraped YAML
-cd ../..
-git diff packs-source/powers/
-
-# 4. Compile to LevelDB
+node tools/scrapers/powers-scraper.mjs "https://metzo.miraheze.org/wiki/New_Power"
+git diff packs-source/powers/   # scraping is a first draft: review it
 npm run packs:compile
-
-# 5. Test in Foundry
 ```
+
+The scrapers (powers, feats, classes, races), their options and what they write are documented in
+[tools/README.md](tools/README.md).
 
 **Manual creation**:
 
-1. Create the item in Foundry UI
-2. Extract to YAML: `npm run packs:extract`
+1. Create the item in a module compendium in the Foundry UI
+2. Stop Foundry and extract to YAML: `npm run packs:extract`
 3. Review and commit the new YAML file
 
 #### Validation
@@ -111,54 +113,11 @@ npm run packs:compile
 Before committing compendium changes:
 
 ```bash
-# Extract latest from Foundry
-npm run packs:extract
-
-# Review changes
-git diff packs-source/
-
-# Verify YAML syntax
-npm install -g js-yaml
-js-yaml packs-source/powers/*.yaml
-
-# Verify compilation works
-npm run packs:compile
-
-# Test in Foundry
+npm test                 # test/unit/pack-data.test.mjs checks packs-source against PF1 v12 data shapes
+npm run packs:compile    # verify compilation works
 ```
 
-## Scraping Content
-
-The module includes scrapers for importing content from metzo.miraheze.org (OGL-licensed Dreamscarred Press content).
-
-### Power Scraper
-
-```bash
-cd tools/scrapers
-
-# Scrape all powers from URL list
-node powers-scraper.mjs --list ../data/power-urls.txt
-
-# Scrape a single power
-node powers-scraper.mjs "https://metzo.miraheze.org/wiki/Crystal_Shard"
-
-# Legacy JSON format (if needed)
-node powers-scraper.mjs --format json --list ../data/power-urls.txt
-```
-
-### Feat Scraper
-
-```bash
-cd tools/scrapers
-
-# Scrape all feats from URL list
-node feats-scraper.mjs --list ../data/feat-urls.txt
-
-# Scrape a single feat
-node feats-scraper.mjs "https://metzo.miraheze.org/wiki/Empower_Power"
-```
-
-See [tools/README.md](tools/README.md) for detailed scraper documentation.
+Then check the changed items in Foundry.
 
 ## Pull Request Guidelines
 
@@ -167,7 +126,7 @@ See [tools/README.md](tools/README.md) for detailed scraper documentation.
 1. **Test your changes** in FoundryVTT
 2. **Extract compendiums** if you edited items in Foundry: `npm run packs:extract`
 3. **Commit YAML source**, not compiled LevelDB files
-4. **Review your changes**: `git diff packs-source/`
+4. **Run the checks** above
 5. **Check for errors** in the browser console (F12)
 
 ### Commit Messages
@@ -187,13 +146,13 @@ Fix power point calculation for high-level manifesters
 **Do commit:**
 - Module code changes (`scripts/`, `templates/`, `lang/`, etc.)
 - YAML source files (`packs-source/`)
+- `package-lock.json` when dependencies change (CI installs with `npm ci`)
 - Documentation updates
 - Tool updates (`tools/`)
 
 **Do NOT commit:**
 - Compiled LevelDB files (`packs/`)
 - `node_modules/`
-- `package-lock.json` (use `npm install` to regenerate)
 - IDE-specific files (`.vscode/`, `.idea/`, etc.)
 
 ### Pull Request Process
@@ -208,11 +167,11 @@ Fix power point calculation for high-level manifesters
 
 ## Code Style
 
-- Use ES6 modules (`.mjs` extension)
+- ES modules (`.mjs`), double quotes, semicolons; `npm run lint` enforces the rest
 - Follow existing code patterns in the module
 - Use `game.i18n.localize()` for all user-facing strings
 - Add localization keys to `lang/en.json`
-- Document complex functions with JSDoc comments
+- Document functions with JSDoc types (checked by `npm run typecheck`)
 
 ## Troubleshooting
 
@@ -228,18 +187,15 @@ Close Foundry before running `npm run packs:extract` or `npm run packs:compile`.
 
 ### YAML Syntax Errors
 
-Validate YAML files:
-```bash
-npm install -g js-yaml
-js-yaml packs-source/powers/*.yaml
-```
+`npm run packs:compile` names the file that fails to parse; fix its syntax and compile again.
 
 ## Resources
 
 - **Documentation**:
-  - [tools/README.md](tools/README.md) - Tools documentation
+  - [tools/README.md](tools/README.md) - Scrapers and pack tools
   - [tools/docs/IMPORT-GUIDE.md](tools/docs/IMPORT-GUIDE.md) - Import workflow guide
-  - [COMPENDIUM-WORKFLOW.md](COMPENDIUM-WORKFLOW.md) - Architecture documentation
+  - [test/README.md](test/README.md) - Unit and Quench tests
+  - [docs/psionics-api-reference.md](docs/psionics-api-reference.md) - API for macros and other modules
   - [CLAUDE.md](CLAUDE.md) - AI assistant guidance (technical reference)
 
 - **External Resources**:
