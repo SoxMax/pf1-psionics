@@ -10,7 +10,7 @@ Everything hangs off the actor (`ActorPF`):
 |----------|---------|
 | `actor.psionics.powerPoints` | Power point pool helper (below) |
 | `actor.psionics.focus` | Psionic focus helper (below) |
-| `actor.system.psionics.activeEnergy` | Active energy type key (`cold`, `electricity`, `fire`, `sonic`, or `""`), set on the Psionics tab; in roll data as `@psionics.activeEnergy` |
+| `actor.system.psionics.activeEnergy` | Active energy type key (`cold`, `electricity`, `fire`, `sonic`; `cold` by default), set on the Psionics tab; in roll data as `@psionics.activeEnergy` |
 | `actor.psionics.manifesters` | Manifester models by identifier (prepared: `cl.total`, `concentration.total`, ...); the items are in `actor.itemTypes["pf1-psionics.manifester"]` |
 
 Item types are namespaced: `pf1-psionics.power` and `pf1-psionics.manifester`. Their data model

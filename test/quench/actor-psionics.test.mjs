@@ -89,11 +89,11 @@ export function registerActorPsionicsTests(quench) {
           assert.strictEqual(actor.psionics.powerPoints.current, above - 2);
         });
 
-        it("active energy is in roll data as @psionics.activeEnergy", async () => {
+        it("active energy is in roll data as @psionics.activeEnergy, cold by default", async () => {
           const actor = await multiclassActor();
-          assert.strictEqual(actor.getRollData({ refresh: true }).psionics.activeEnergy, "");
-          await actor.update({ [`flags.${MODULE_ID}.activeEnergy`]: "cold" });
           assert.strictEqual(actor.getRollData({ refresh: true }).psionics.activeEnergy, "cold");
+          await actor.update({ [`flags.${MODULE_ID}.activeEnergy`]: "fire" });
+          assert.strictEqual(actor.getRollData({ refresh: true }).psionics.activeEnergy, "fire");
         });
 
         it("focus max is 1 with PP, 0 without; expend clears focus", async () => {

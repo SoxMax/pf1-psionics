@@ -268,7 +268,7 @@ export function registerActorTabTests(quench) {
 
             const select = /** @type {HTMLSelectElement} */ (header.querySelector(`select[name="flags.${MODULE_ID}.activeEnergy"]`));
             assert.strictEqual(select.value, "cold");
-            const options = Array.from(select.options, (o) => o.value).filter(Boolean);
+            const options = Array.from(select.options, (o) => o.value);
             assert.sameMembers(options, Object.keys(pf1.config.psionics.activeEnergyTypes));
 
             assert.isNotNull(header.querySelector(".psionic-focus .active-energy select"));
