@@ -212,13 +212,11 @@ YAML source (`packs-source/`) is committed to git. LevelDB (`packs/`) is gitigno
 
 ### Advanced: Scraping Content
 
-For bulk imports from online sources:
+For bulk imports from metzo.miraheze.org (`--list` takes a file you write, one URL per line):
 
 ```bash
-cd tools/scrapers
-node powers-scraper.mjs --list ../data/power-urls.txt
-node feats-scraper.mjs --list ../data/feat-urls.txt
-cd ../..
+node tools/scrapers/powers-scraper.mjs --list my-powers.txt
+node tools/scrapers/feats-scraper.mjs "https://metzo.miraheze.org/wiki/Psionic_Meditation"
 npm run packs:compile
 ```
 
