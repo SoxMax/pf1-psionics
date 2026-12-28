@@ -45,7 +45,7 @@ What they write (all PF1 v12 data; existing files keep their ids, new ones get `
 | --- | --- |
 | powers | `packs-source/powers/<Discipline>/`: `pf1-psionics.power` items with one action (activation, range, duration, target, save), learnedAt, display, descriptors, sources |
 | feats | `packs-source/feats/`: feats from DSP psionic books only, type tags (`psionic`, `metapsionic`, `combat`, ...), sources |
-| classes | `packs-source/classes/`: the class (HD, BAB, saves, skills, proficiencies), its features in a folder per class, and a `pf1-psionics.manifester` item in the same folder (manifesting classes only), all linked from the class's `links.supplements` |
+| classes | `packs-source/classes/`: the class (HD, BAB, saves, skills, proficiencies), its features in a folder per class, and a `pf1-psionics.manifester` item in the same folder (manifesting classes only), all linked from the class's `links.supplements`. The manifester carries the class's sources and the manifesting rules text (Power Points/Day, Powers Known, Maximum Power Level Known) with `@UUID` links to the class table and the bonus power points table, pages of the `Psionic Class Tables` journal in `packs-source/rules/`. Pass several class page URLs to rebuild a set of classes; the journal keeps the tables of classes not in the run |
 | races | `packs-source/races/`: the race, its standard traits in a folder per race (linked from the race), alternate traits in a nested `Alternate` folder (not linked, so PF1 does not grant them) |
 
 Wiki links in descriptions become `@UUID` links when one of our powers, feats, classes or races has that

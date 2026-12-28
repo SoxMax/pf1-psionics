@@ -1,0 +1,282 @@
+_id: rhnxbyZHhNyOWa9Z
+_key: '!journal!rhnxbyZHhNyOWa9Z'
+_stats:
+  coreVersion: '14.371'
+name: Psionic Class Tables
+pages:
+  - _id: I3bx0fz9tbWBHvmA
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.I3bx0fz9tbWBHvmA'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Ability Modifiers and Bonus Power Points'
+    ownership:
+      default: -1
+    sort: 100000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Class level</th><th>+1</th><th>+2</th><th>+3</th><th>+4</th><th>+5</th><th>+6</th><th>+7</th><th>+8</th><th>+9</th><th>+10</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td></tr><tr><td>2</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>3</td><td>1</td><td>3</td><td>4</td><td>6</td><td>7</td><td>9</td><td>10</td><td>12</td><td>13</td><td>15</td></tr><tr><td>4</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><td>5</td><td>2</td><td>5</td><td>7</td><td>10</td><td>12</td><td>15</td><td>17</td><td>20</td><td>22</td><td>25</td></tr><tr><td>6</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><td>7</td><td>3</td><td>7</td><td>10</td><td>14</td><td>17</td><td>21</td><td>24</td><td>28</td><td>31</td><td>35</td></tr><tr><td>8</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><td>9</td><td>4</td><td>9</td><td>13</td><td>18</td><td>22</td><td>27</td><td>31</td><td>36</td><td>40</td><td>45</td></tr><tr><td>10</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><td>11</td><td>5</td><td>11</td><td>16</td><td>22</td><td>27</td><td>33</td><td>38</td><td>44</td><td>49</td><td>55</td></tr><tr><td>12</td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><td>13</td><td>6</td><td>13</td><td>19</td><td>26</td><td>32</td><td>39</td><td>45</td><td>52</td><td>58</td><td>65</td></tr><tr><td>14</td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><td>15</td><td>7</td><td>15</td><td>22</td><td>30</td><td>37</td><td>45</td><td>52</td><td>60</td><td>67</td><td>75</td></tr><tr><td>16</td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><td>17</td><td>8</td><td>17</td><td>25</td><td>34</td><td>42</td><td>51</td><td>59</td><td>68</td><td>76</td><td>85</td></tr><tr><td>18</td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><td>19</td><td>9</td><td>19</td><td>28</td><td>38</td><td>47</td><td>57</td><td>66</td><td>76</td><td>85</td><td>95</td></tr><tr><td>20</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: a91zEnJyuOLTwaUV
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.a91zEnJyuOLTwaUV'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Aegis'
+    ownership:
+      default: -1
+    sort: 200000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Customization Points</th></tr><tr><td>1st</td><td>+1</td><td>+2</td><td>+0</td><td>+2</td><td>Astral repair, form astral suit</td><td>1</td><td>3</td></tr><tr><td>2nd</td><td>+2</td><td>+3</td><td>+0</td><td>+3</td><td>Craftsman (+1), damage reduction (2/-)</td><td>2</td><td>4</td></tr><tr><td>3rd</td><td>+3</td><td>+3</td><td>+1</td><td>+3</td><td>Invigorating suit, reconfigure (1/day)</td><td>3</td><td>5</td></tr><tr><td>4th</td><td>+4</td><td>+4</td><td>+1</td><td>+4</td><td>Augment suit (1)</td><td>5</td><td>7</td></tr><tr><td>5th</td><td>+5</td><td>+4</td><td>+1</td><td>+4</td><td>Damage reduction (3/-), Master Craftsman, reconfigure (2/day)</td><td>7</td><td>8</td></tr><tr><td>6th</td><td>+6/+1</td><td>+5</td><td>+2</td><td>+5</td><td>Craftsman (+2)</td><td>9</td><td>9</td></tr><tr><td>7th</td><td>+7/+2</td><td>+5</td><td>+2</td><td>+5</td><td>Reconfigure (3/day)</td><td>11</td><td>10</td></tr><tr><td>8th</td><td>+8/+3</td><td>+6</td><td>+2</td><td>+6</td><td>Augment suit (2), damage reduction (4/-)</td><td>14</td><td>11</td></tr><tr><td>9th</td><td>+9/+4</td><td>+6</td><td>+3</td><td>+6</td><td>Reconfigure (4/day)</td><td>17</td><td>13</td></tr><tr><td>10th</td><td>+10/+5</td><td>+7</td><td>+3</td><td>+7</td><td>Craftsman (+3)</td><td>20</td><td>14</td></tr><tr><td>11th</td><td>+11/+6/+1</td><td>+7</td><td>+3</td><td>+7</td><td>Damage reduction (5/-), reconfigure (5/day)</td><td>24</td><td>15</td></tr><tr><td>12th</td><td>+12/+7/+2</td><td>+8</td><td>+4</td><td>+8</td><td>Augment suit (3), cannibalize suit</td><td>28</td><td>16</td></tr><tr><td>13th</td><td>+13/+8/+3</td><td>+8</td><td>+4</td><td>+8</td><td>Reconfigure (6/day)</td><td>32</td><td>17</td></tr><tr><td>14th</td><td>+14/+9/+4</td><td>+9</td><td>+4</td><td>+9</td><td>Craftsman (+4), damage reduction (6/-)</td><td>37</td><td>19</td></tr><tr><td>15th</td><td>+15/+10/+5</td><td>+9</td><td>+5</td><td>+9</td><td>Reconfigure (7/day)</td><td>42</td><td>20</td></tr><tr><td>16th</td><td>+16/+11/+6/+1</td><td>+10</td><td>+5</td><td>+10</td><td>Augment suit (4)</td><td>47</td><td>21</td></tr><tr><td>17th</td><td>+17/+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Damage reduction (7/-), reconfigure (8/day)</td><td>52</td><td>22</td></tr><tr><td>18th</td><td>+18/+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Craftsman (+5)</td><td>58</td><td>23</td></tr><tr><td>19th</td><td>+19/+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Reconfigure (9/day)</td><td>64</td><td>25</td></tr><tr><td>20th</td><td>+20/+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Augment suit (5), damage reduction (8/-), perfect merger</td><td>70</td><td>26</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: X9OXjyIfeN52pdta
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.X9OXjyIfeN52pdta'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Cryptic'
+    ownership:
+      default: -1
+    sort: 300000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+2</td><td>+2</td><td>Altered defense 1, disrupt pattern 1d6, pattern designs, scribe tattoo, trapfinding, trapmaker</td><td>1</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+3</td><td>+3</td><td>Hidden pattern +2, insight</td><td>2</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+3</td><td>+3</td><td>Enhanced disruption+1d6, evasion</td><td>4</td><td>3</td><td>1st</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Insight, rapid defense</td><td>6</td><td>4</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Altered defense 2, enhanced disruption+2d6, hidden pattern +4</td><td>8</td><td>5</td><td>2nd</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+5</td><td>+5</td><td>Insight, swift trapper</td><td>12</td><td>6</td><td>2nd</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+5</td><td>+5</td><td>Enhanced disruption+3d6</td><td>16</td><td>7</td><td>3rd</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+6</td><td>+6</td><td>Hidden pattern +6, insight</td><td>20</td><td>8</td><td>3rd</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+6</td><td>+6</td><td>Altered defense 3, enhanced disruption+4d6</td><td>24</td><td>9</td><td>3rd</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+7</td><td>+7</td><td>Hide in plain sight, insight</td><td>28</td><td>10</td><td>4th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+7</td><td>+7</td><td>Enhanced disruption+5d6</td><td>36</td><td>11</td><td>4th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Insight</td><td>44</td><td>12</td><td>4th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Altered defense 4, enhanced disruption+6d6</td><td>52</td><td>13</td><td>5th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+9</td><td>+9</td><td>Enduring defense, insight</td><td>60</td><td>14</td><td>5th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+9</td><td>+9</td><td>Enhanced disruption+7d6</td><td>68</td><td>15</td><td>5th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Insight</td><td>80</td><td>16</td><td>6th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Altered defense 5, enhanced disruption+8d6</td><td>92</td><td>17</td><td>6th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Insight, unchanging pattern</td><td>104</td><td>18</td><td>6th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Enhanced disruption+9d6</td><td>116</td><td>19</td><td>6th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Supreme insight</td><td>128</td><td>20</td><td>6th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: Y3PDWWHwP63P34xB
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.Y3PDWWHwP63P34xB'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Dread'
+    ownership:
+      default: -1
+    sort: 400000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+2</td><td>+2</td><td>Fearsome insight, devastating touch, talents</td><td>1</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+3</td><td>+3</td><td>Terror</td><td>2</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+3</td><td>+3</td><td>Aura of fear, channel terror</td><td>4</td><td>3</td><td>1st</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Terror</td><td>6</td><td>4</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Bonus feat</td><td>8</td><td>5</td><td>2nd</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+5</td><td>+5</td><td>Terror</td><td>12</td><td>6</td><td>2nd</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+5</td><td>+5</td><td>Immersed in fear</td><td>16</td><td>7</td><td>3rd</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+6</td><td>+6</td><td>Terror</td><td>20</td><td>8</td><td>3rd</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+6</td><td>+6</td><td>Bonus feat</td><td>24</td><td>9</td><td>3rd</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+7</td><td>+7</td><td>Terror</td><td>28</td><td>10</td><td>4th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+7</td><td>+7</td><td>Shadow twin, twin fear</td><td>36</td><td>11</td><td>4th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Terror</td><td>44</td><td>12</td><td>4th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Bonus feat</td><td>52</td><td>13</td><td>5th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+9</td><td>+9</td><td>Terror</td><td>60</td><td>14</td><td>5th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+9</td><td>+9</td><td>Shadow twin (100 ft.), twin fear (form of doom)</td><td>68</td><td>15</td><td>5th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Terror</td><td>80</td><td>16</td><td>6th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Bonus feat</td><td>92</td><td>17</td><td>6th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Terror</td><td>104</td><td>18</td><td>6th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Shadow twin (400 ft.)</td><td>116</td><td>19</td><td>6th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Fear incarnate, terror</td><td>128</td><td>20</td><td>6th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: LRi3QCG4Yjioj6B4
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.LRi3QCG4Yjioj6B4'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Highlord'
+    ownership:
+      default: -1
+    sort: 500000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Lifeblood resonance (1d8), collective, guarded rulership, highlord's tenets, open heart</td><td>1</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Bonus feat, skill affinity</td><td>2</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+3</td><td>Gift of power, telepathy</td><td>4</td><td>3</td><td>1st</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Lifeblood resonance (2d8), Highlord's decree</td><td>6</td><td>4</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+4</td><td>Highlord's mark, tribute</td><td>8</td><td>5</td><td>2nd</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+5</td><td>Gift of power, lifeblood siphon</td><td>12</td><td>6</td><td>2nd</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+5</td><td>Highlord's decree</td><td>16</td><td>7</td><td>3rd</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+6</td><td>Lifeblood resonance (3d8), highlord's mark</td><td>20</td><td>8</td><td>3rd</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+6</td><td>Bonus feat, gift of power</td><td>24</td><td>9</td><td>3rd</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+7</td><td>Highlord's decree, greater decrees</td><td>28</td><td>10</td><td>4th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+7</td><td>Tribute (2)</td><td>36</td><td>11</td><td>4th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Lifeblood resonance (4d8), gift of power</td><td>44</td><td>12</td><td>4th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+8</td><td>Highlord's decree</td><td>52</td><td>13</td><td>5th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+9</td><td>Highlord's mark</td><td>60</td><td>14</td><td>5th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+9</td><td>Collective range (unlimited), gift of power</td><td>68</td><td>15</td><td>5th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Bonus feat, lifeblood resonance (5d8), highlord's decree</td><td>80</td><td>16</td><td>6th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+10</td><td>Tribute (3)</td><td>92</td><td>17</td><td>6th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+11</td><td>Gift of power, highlord's mark</td><td>104</td><td>18</td><td>6th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Collective range (planar), highlord's decree</td><td>116</td><td>19</td><td>6th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Lifeblood resonance (6d8), supremacy</td><td>128</td><td>20</td><td>6th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: G8xOeIBQH2R8feWB
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.G8xOeIBQH2R8feWB'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Marksman'
+    ownership:
+      default: -1
+    sort: 600000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+1</td><td>+0</td><td>+2</td><td>+2</td><td>Combat style, Point-Blank Shot, wind reader</td><td>1</td><td>0</td><td>1st</td></tr><tr><td>2nd</td><td>+2</td><td>+0</td><td>+3</td><td>+3</td><td>Evade arrows (+1), style technique, favored weapon (+1)</td><td>2</td><td>1</td><td>1st</td></tr><tr><td>3rd</td><td>+3</td><td>+1</td><td>+3</td><td>+3</td><td>Style skill (+1), style mantra</td><td>3</td><td>2</td><td>1st</td></tr><tr><td>4th</td><td>+4</td><td>+1</td><td>+4</td><td>+4</td><td>Cover fire, style ability</td><td>5</td><td>2</td><td>1st</td></tr><tr><td>5th</td><td>+5</td><td>+1</td><td>+4</td><td>+4</td><td>Bonus feat</td><td>7</td><td>3</td><td>2nd</td></tr><tr><td>6th</td><td>+6/+1</td><td>+2</td><td>+5</td><td>+5</td><td>Evade arrows (+2), style skill (+2), favored weapon (+2)</td><td>9</td><td>4</td><td>2nd</td></tr><tr><td>7th</td><td>+7/+2</td><td>+2</td><td>+5</td><td>+5</td><td>Disengage</td><td>11</td><td>5</td><td>2nd</td></tr><tr><td>8th</td><td>+8/+3</td><td>+2</td><td>+6</td><td>+6</td><td>Bonus feat, style ability</td><td>14</td><td>5</td><td>2nd</td></tr><tr><td>9th</td><td>+9/+4</td><td>+3</td><td>+6</td><td>+6</td><td>Style skill (+3)</td><td>17</td><td>6</td><td>3rd</td></tr><tr><td>10th</td><td>+10/+5</td><td>+3</td><td>+7</td><td>+7</td><td>Evade arrows (+3), favored weapon (+3)</td><td>20</td><td>7</td><td>3rd</td></tr><tr><td>11th</td><td>+11/+6/+1</td><td>+3</td><td>+7</td><td>+7</td><td>Bonus feat</td><td>24</td><td>8</td><td>3rd</td></tr><tr><td>12th</td><td>+12/+7/+2</td><td>+4</td><td>+8</td><td>+8</td><td>Style ability, style skill (+4)</td><td>28</td><td>8</td><td>3rd</td></tr><tr><td>13th</td><td>+13/+8/+3</td><td>+4</td><td>+8</td><td>+8</td><td>Defensive shot</td><td>32</td><td>9</td><td>4th</td></tr><tr><td>14th</td><td>+14/+9/+4</td><td>+4</td><td>+9</td><td>+9</td><td>Bonus feat, evade arrows (+4), favored weapon (+4)</td><td>37</td><td>9</td><td>4th</td></tr><tr><td>15th</td><td>+15/+10/+5</td><td>+5</td><td>+9</td><td>+9</td><td>Style skill (+5)</td><td>42</td><td>10</td><td>4th</td></tr><tr><td>16th</td><td>+16/+11/+6/+1</td><td>+5</td><td>+10</td><td>+10</td><td>Style ability</td><td>47</td><td>10</td><td>4th</td></tr><tr><td>17th</td><td>+17/+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Bonus feat</td><td>52</td><td>11</td><td>4th</td></tr><tr><td>18th</td><td>+18/+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Evade arrows (+5), style skill (+6), favored weapon (+5)</td><td>58</td><td>11</td><td>4th</td></tr><tr><td>19th</td><td>+19/+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Ranged specialist</td><td>64</td><td>12</td><td>4th</td></tr><tr><td>20th</td><td>+20/+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Bonus feat, style ability</td><td>70</td><td>12</td><td>4th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: zhYiTnM8Hxye6LDr
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.zhYiTnM8Hxye6LDr'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Psion'
+    ownership:
+      default: -1
+    sort: 700000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Bonus feat, discipline, talents</td><td>2</td><td>3</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Discipline ability</td><td>6</td><td>5</td><td>1st</td></tr><tr><td>3rd</td><td>+1</td><td>+1</td><td>+1</td><td>+3</td><td>—</td><td>11</td><td>7</td><td>2nd</td></tr><tr><td>4th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>—</td><td>17</td><td>9</td><td>2nd</td></tr><tr><td>5th</td><td>+2</td><td>+1</td><td>+1</td><td>+4</td><td>Bonus feat</td><td>25</td><td>11</td><td>3rd</td></tr><tr><td>6th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>35</td><td>13</td><td>3rd</td></tr><tr><td>7th</td><td>+3</td><td>+2</td><td>+2</td><td>+5</td><td>—</td><td>46</td><td>15</td><td>4th</td></tr><tr><td>8th</td><td>+4</td><td>+2</td><td>+2</td><td>+6</td><td>Discipline ability</td><td>58</td><td>17</td><td>4th</td></tr><tr><td>9th</td><td>+4</td><td>+3</td><td>+3</td><td>+6</td><td>—</td><td>72</td><td>19</td><td>5th</td></tr><tr><td>10th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>Bonus feat</td><td>88</td><td>21</td><td>5th</td></tr><tr><td>11th</td><td>+5</td><td>+3</td><td>+3</td><td>+7</td><td>—</td><td>106</td><td>22</td><td>6th</td></tr><tr><td>12th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>126</td><td>24</td><td>6th</td></tr><tr><td>13th</td><td>+6/+1</td><td>+4</td><td>+4</td><td>+8</td><td>—</td><td>147</td><td>25</td><td>7th</td></tr><tr><td>14th</td><td>+7/+2</td><td>+4</td><td>+4</td><td>+9</td><td>Discipline ability</td><td>170</td><td>27</td><td>7th</td></tr><tr><td>15th</td><td>+7/+2</td><td>+5</td><td>+5</td><td>+9</td><td>Bonus feat</td><td>195</td><td>28</td><td>8th</td></tr><tr><td>16th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>221</td><td>30</td><td>8th</td></tr><tr><td>17th</td><td>+8/+3</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>250</td><td>31</td><td>9th</td></tr><tr><td>18th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>280</td><td>33</td><td>9th</td></tr><tr><td>19th</td><td>+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>—</td><td>311</td><td>34</td><td>9th</td></tr><tr><td>20th</td><td>+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Bonus feat, discipline ability</td><td>343</td><td>36</td><td>9th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: 1lH9ecSBl6PtJeM2
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.1lH9ecSBl6PtJeM2'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Psychic Warrior'
+    ownership:
+      default: -1
+    sort: 800000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+0</td><td>Bonus feat, psionic proficiency, warrior's path</td><td>1</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+0</td><td>Bonus feat</td><td>2</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+3</td><td>+1</td><td>+1</td><td>Expanded path</td><td>4</td><td>3</td><td>1st</td></tr><tr><td>4th</td><td>+3</td><td>+4</td><td>+1</td><td>+1</td><td>Path skill</td><td>6</td><td>4</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+4</td><td>+1</td><td>+1</td><td>Bonus feat</td><td>8</td><td>5</td><td>2nd</td></tr><tr><td>6th</td><td>+4</td><td>+5</td><td>+2</td><td>+2</td><td>Martial power</td><td>12</td><td>6</td><td>2nd</td></tr><tr><td>7th</td><td>+5</td><td>+5</td><td>+2</td><td>+2</td><td>Path skill</td><td>16</td><td>7</td><td>3rd</td></tr><tr><td>8th</td><td>+6/+1</td><td>+6</td><td>+2</td><td>+2</td><td>Bonus feat</td><td>20</td><td>8</td><td>3rd</td></tr><tr><td>9th</td><td>+6/+1</td><td>+6</td><td>+3</td><td>+3</td><td>Secondary path (powers)</td><td>24</td><td>9</td><td>3rd</td></tr><tr><td>10th</td><td>+7/+2</td><td>+7</td><td>+3</td><td>+3</td><td>Path skill</td><td>28</td><td>10</td><td>4th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+7</td><td>+3</td><td>+3</td><td>Bonus feat, secondary path (trance, maneuver)</td><td>36</td><td>11</td><td>4th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+4</td><td>Twisting paths</td><td>44</td><td>12</td><td>4th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+8</td><td>+4</td><td>+4</td><td>Path skill</td><td>52</td><td>13</td><td>5th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+9</td><td>+4</td><td>+4</td><td>Bonus feat</td><td>60</td><td>14</td><td>5th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+9</td><td>+5</td><td>+5</td><td>Pathweaving (1/day)</td><td>68</td><td>15</td><td>5th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+5</td><td>Path skill</td><td>80</td><td>16</td><td>6th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+10</td><td>+5</td><td>+5</td><td>Bonus feat</td><td>92</td><td>17</td><td>6th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+11</td><td>+6</td><td>+6</td><td>Pathweaving (2/day)</td><td>104</td><td>18</td><td>6th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+11</td><td>+6</td><td>+6</td><td>Path skill</td><td>116</td><td>19</td><td>6th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+12</td><td>+6</td><td>+6</td><td>Bonus feat, eternal warrior</td><td>128</td><td>20</td><td>6th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: ipsohxueEyrzihfO
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.ipsohxueEyrzihfO'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Tactician'
+    ownership:
+      default: -1
+    sort: 900000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Collective, coordinated strike (+1), lesser strategies</td><td>2</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Spirit of many</td><td>6</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+1</td><td>+3</td><td>Telepathy</td><td>11</td><td>3</td><td>2nd</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Strategy</td><td>17</td><td>4</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Coordinated strike (+2), improved share (1)</td><td>25</td><td>5</td><td>3rd</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+2</td><td>+5</td><td>Coordinate, teamwork feat</td><td>35</td><td>6</td><td>3rd</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+2</td><td>+5</td><td>Strategy</td><td>46</td><td>7</td><td>4th</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+2</td><td>+6</td><td>Echo effect</td><td>58</td><td>8</td><td>4th</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+3</td><td>+6</td><td>Coordinated strike (+3)</td><td>72</td><td>9</td><td>5th</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+3</td><td>+7</td><td>Strategy</td><td>88</td><td>10</td><td>5th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+3</td><td>+7</td><td>Improved share (2)</td><td>106</td><td>11</td><td>6th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Teamwork feat</td><td>126</td><td>12</td><td>6th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Coordinated strike (+4), strategy</td><td>147</td><td>13</td><td>7th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+4</td><td>+9</td><td>Pooled knowledge</td><td>170</td><td>14</td><td>7th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+5</td><td>+9</td><td>Collective range (unlimited)</td><td>195</td><td>15</td><td>8th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Strategy</td><td>221</td><td>16</td><td>8th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Coordinated strike (+5) , improved share (3)</td><td>250</td><td>17</td><td>9th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+6</td><td>+11</td><td>Teamwork feat</td><td>280</td><td>18</td><td>9th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Collective range (planar), strategy</td><td>311</td><td>19</td><td>9th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Master strategist</td><td>343</td><td>20</td><td>9th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: TrWsj9UJYx58WSyR
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.TrWsj9UJYx58WSyR'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Vitalist'
+    ownership:
+      default: -1
+    sort: 1000000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+2</td><td>+0</td><td>+2</td><td>Vitalist method, collective, collective healing, medic powers, knacks, transfer wounds (1d6)</td><td>2</td><td>2</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+3</td><td>+0</td><td>+3</td><td>Vitalist's touch, health sense (identify), spirit of many</td><td>6</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+1</td><td>+3</td><td>+1</td><td>+3</td><td>Steal health (touch), telepathy</td><td>11</td><td>3</td><td>2nd</td></tr><tr><td>4th</td><td>+2</td><td>+4</td><td>+1</td><td>+4</td><td>Transfer wounds (2d6)</td><td>17</td><td>3</td><td>2nd</td></tr><tr><td>5th</td><td>+2</td><td>+4</td><td>+1</td><td>+4</td><td>Request aid</td><td>25</td><td>4</td><td>3rd</td></tr><tr><td>6th</td><td>+3</td><td>+5</td><td>+2</td><td>+5</td><td>Pulse</td><td>35</td><td>4</td><td>3rd</td></tr><tr><td>7th</td><td>+3</td><td>+5</td><td>+2</td><td>+5</td><td>Health sense (stabilize), steal health (ranged), transfer wounds (3d6)</td><td>46</td><td>5</td><td>4th</td></tr><tr><td>8th</td><td>+4</td><td>+6</td><td>+2</td><td>+6</td><td>Swift aid</td><td>58</td><td>5</td><td>4th</td></tr><tr><td>9th</td><td>+4</td><td>+6</td><td>+3</td><td>+6</td><td>Expanded Knowledge</td><td>72</td><td>6</td><td>5th</td></tr><tr><td>10th</td><td>+5</td><td>+7</td><td>+3</td><td>+7</td><td>Transfer Wounds (4d6)</td><td>88</td><td>6</td><td>5th</td></tr><tr><td>11th</td><td>+5</td><td>+7</td><td>+3</td><td>+7</td><td>Vitalist expertise</td><td>106</td><td>7</td><td>6th</td></tr><tr><td>12th</td><td>+6/+1</td><td>+8</td><td>+4</td><td>+8</td><td>Health sense (treat poison)</td><td>126</td><td>7</td><td>6th</td></tr><tr><td>13th</td><td>+6/+1</td><td>+8</td><td>+4</td><td>+8</td><td>Transfer wounds (5d6)</td><td>147</td><td>8</td><td>7th</td></tr><tr><td>14th</td><td>+7/+2</td><td>+9</td><td>+4</td><td>+9</td><td>Steal life</td><td>170</td><td>8</td><td>7th</td></tr><tr><td>15th</td><td>+7/+2</td><td>+9</td><td>+5</td><td>+9</td><td>Collective range (unlimited)</td><td>195</td><td>9</td><td>8th</td></tr><tr><td>16th</td><td>+8/+3</td><td>+10</td><td>+5</td><td>+10</td><td>Transfer wounds (6d6)</td><td>221</td><td>9</td><td>8th</td></tr><tr><td>17th</td><td>+8/+3</td><td>+10</td><td>+5</td><td>+10</td><td>Health sense (treat disease)</td><td>250</td><td>10</td><td>9th</td></tr><tr><td>18th</td><td>+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Expanded Knowledge</td><td>280</td><td>10</td><td>9th</td></tr><tr><td>19th</td><td>+9/+4</td><td>+11</td><td>+6</td><td>+11</td><td>Transfer wounds (7d6), collective range (planar)</td><td>311</td><td>11</td><td>9th</td></tr><tr><td>20th</td><td>+10/+5</td><td>+12</td><td>+6</td><td>+12</td><td>Master vitalist</td><td>343</td><td>11</td><td>9th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: MvNHX7fb9aPX8YTw
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.MvNHX7fb9aPX8YTw'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Voyager'
+    ownership:
+      default: -1
+    sort: 1100000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+2</td><td>+2</td><td>Accelerate, momentum, parallel action, parallel initiative (–8), trap foresight</td><td>1</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+3</td><td>+3</td><td>Evasion, manifestation of speed</td><td>2</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+3</td><td>+3</td><td>Accelerate (+10 ft), afterimage, parallel action (–4)</td><td>4</td><td>3</td><td>1st</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Stored power, voyager knowledge</td><td>6</td><td>4</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+4</td><td>+4</td><td>Astral voyager, manifestation of speed, momentous maneuvers</td><td>8</td><td>5</td><td>2nd</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+5</td><td>+5</td><td>Information exchange, uncanny dodge</td><td>12</td><td>6</td><td>2nd</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+5</td><td>+5</td><td>Parallel action (+0), time saver</td><td>16</td><td>7</td><td>3rd</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+6</td><td>+6</td><td>Accelerate (+20 ft), temporal duelist</td><td>20</td><td>8</td><td>3rd</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+6</td><td>+6</td><td>Improved uncanny dodge, multitask</td><td>24</td><td>9</td><td>3rd</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+7</td><td>+7</td><td>Astral voyager, borrowed time</td><td>28</td><td>10</td><td>4th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+7</td><td>+7</td><td>Endless, parallel action (+4)</td><td>36</td><td>11</td><td>4th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Improved evasion</td><td>44</td><td>12</td><td>4th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+8</td><td>+8</td><td>Accelerate (+30 ft), speeding strike</td><td>52</td><td>13</td><td>5th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+9</td><td>+9</td><td>Swapped selves</td><td>60</td><td>14</td><td>5th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+9</td><td>+9</td><td>Astral voyager, parallel action (+8)</td><td>68</td><td>15</td><td>5th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Fate in flux</td><td>80</td><td>16</td><td>6th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+10</td><td>+10</td><td>Greater multitask</td><td>92</td><td>17</td><td>6th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+11</td><td>+11</td><td>Accelerate (+40 ft)</td><td>104</td><td>18</td><td>6th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+11</td><td>+11</td><td>Parallel action (+12)</td><td>116</td><td>19</td><td>6th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+12</td><td>+12</td><td>Eternity awaits</td><td>128</td><td>20</td><td>6th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5
+  - _id: rAdKi52iLDLIedyF
+    _key: '!journal.pages!rhnxbyZHhNyOWa9Z.rAdKi52iLDLIedyF'
+    _stats:
+      coreVersion: '14.371'
+    category: null
+    flags: {}
+    image: {}
+    name: 'Table: Wilder'
+    ownership:
+      default: -1
+    sort: 1200000
+    src: null
+    system: {}
+    text:
+      content: <table><tbody><tr><th>Level</th><th>Base Attack Bonus</th><th>Fort Save</th><th>Ref Save</th><th>Will Save</th><th>Special</th><th>Power Points<br />Per Day</th><th>Powers<br />Known</th><th>Maximum Power<br />Level Known</th></tr><tr><td>1st</td><td>+0</td><td>+0</td><td>+0</td><td>+2</td><td>Wild surge +1, psychic enervation, surge blast, surge bond, talent</td><td>2</td><td>1</td><td>1st</td></tr><tr><td>2nd</td><td>+1</td><td>+0</td><td>+0</td><td>+3</td><td>Elude attack (+1)</td><td>6</td><td>2</td><td>1st</td></tr><tr><td>3rd</td><td>+2</td><td>+1</td><td>+1</td><td>+3</td><td>Wild surge +2</td><td>11</td><td>2</td><td>1st</td></tr><tr><td>4th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Surging euphoria +1</td><td>17</td><td>3</td><td>2nd</td></tr><tr><td>5th</td><td>+3</td><td>+1</td><td>+1</td><td>+4</td><td>Improved surge bond</td><td>25</td><td>3</td><td>2nd</td></tr><tr><td>6th</td><td>+4</td><td>+2</td><td>+2</td><td>+5</td><td>Elude attack (+2)</td><td>35</td><td>4</td><td>3rd</td></tr><tr><td>7th</td><td>+5</td><td>+2</td><td>+2</td><td>+5</td><td>Wild surge +3</td><td>46</td><td>4</td><td>3rd</td></tr><tr><td>8th</td><td>+6/+1</td><td>+2</td><td>+2</td><td>+6</td><td>—</td><td>58</td><td>5</td><td>4th</td></tr><tr><td>9th</td><td>+6/+1</td><td>+3</td><td>+3</td><td>+6</td><td>Improved surge bond</td><td>72</td><td>5</td><td>4th</td></tr><tr><td>10th</td><td>+7/+2</td><td>+3</td><td>+3</td><td>+7</td><td>Elude attack (+3)</td><td>88</td><td>6</td><td>5th</td></tr><tr><td>11th</td><td>+8/+3</td><td>+3</td><td>+3</td><td>+7</td><td>Wild surge +4</td><td>106</td><td>6</td><td>5th</td></tr><tr><td>12th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Surging euphoria +2</td><td>126</td><td>7</td><td>6th</td></tr><tr><td>13th</td><td>+9/+4</td><td>+4</td><td>+4</td><td>+8</td><td>Improved surge bond</td><td>147</td><td>7</td><td>6th</td></tr><tr><td>14th</td><td>+10/+5</td><td>+4</td><td>+4</td><td>+9</td><td>Elude attack (+4)</td><td>170</td><td>8</td><td>7th</td></tr><tr><td>15th</td><td>+11/+6/+1</td><td>+5</td><td>+5</td><td>+9</td><td>Wild surge +5</td><td>195</td><td>8</td><td>7th</td></tr><tr><td>16th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>—</td><td>221</td><td>9</td><td>8th</td></tr><tr><td>17th</td><td>+12/+7/+2</td><td>+5</td><td>+5</td><td>+10</td><td>Improved surge bond</td><td>250</td><td>9</td><td>8th</td></tr><tr><td>18th</td><td>+13/+8/+3</td><td>+6</td><td>+6</td><td>+11</td><td>Elude attack (+5)</td><td>280</td><td>10</td><td>9th</td></tr><tr><td>19th</td><td>+14/+9/+4</td><td>+6</td><td>+6</td><td>+11</td><td>Wild surge +6</td><td>311</td><td>10</td><td>9th</td></tr><tr><td>20th</td><td>+15/+10/+5</td><td>+6</td><td>+6</td><td>+12</td><td>Perfect surge, surging euphoria +3</td><td>343</td><td>11</td><td>9th</td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+    video:
+      controls: true
+      volume: 0.5

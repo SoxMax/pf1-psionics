@@ -99,7 +99,7 @@ Double quotes, semicolons, ES modules (`.mjs`), unused variables prefixed `_`, J
 ## Gotchas
 
 - The PF1 config must be extended in `init`, not `ready`.
-- PF1 puts a pack in its class cache (`pf1.utils.packs.classes`) only if the pack's first indexed entry is a class, and Foundry indexes in document id order. The `classes` pack mixes classes, features and manifesters, so Aegis has the id `0000000000000000` to sort first (guarded by `pack-data.test.mjs`). Never give another document a lower id.
+- PF1 puts a pack in its class cache (`pf1.utils.packs.classes`) only if the pack's first indexed entry is a class, and Foundry indexes in document id order. The `classes` pack mixes classes, features and manifesters, so Aegis has the id `'0000000000000000'` (quoted in YAML, or it loads as the number 0) to sort first (guarded by `pack-data.test.mjs`). Never give another document a lower id.
 - Flag deletion syntax: `"flags.pf1-psionics.-=name": null`.
 - `pf1.action.configure` fires twice per use; act only after the item is marked at `pf1.action.init`.
 - Once the GM picks a psionic skill preset, disabling the module breaks PF1 skill loading until the GM switches preset (PF1 does not skip a missing pack). The Quench test world uses Core Skills + Psionics.

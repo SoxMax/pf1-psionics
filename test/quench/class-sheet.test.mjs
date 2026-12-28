@@ -41,6 +41,31 @@ export function registerClassSheetTests(quench) {
           finally { await soulknife.sheet.close(); }
         });
 
+        it("gives each manifester sources and a description whose table links resolve", async () => {
+          const pack = classesPack();
+          const manifesters = (await pack.getDocuments()).filter((d) => d.type === `${MODULE_ID}.manifester`);
+          assert.isAbove(manifesters.length, 0);
+          for (const manifester of manifesters) {
+            assert.isAbove(manifester.system.sources.length, 0, `${manifester.name} has sources`);
+            const text = manifester.system.description.value;
+            assert.include(text, "Power Points/Day", manifester.name);
+            const uuids = [...text.matchAll(/@UUID\[([^\]]+)\]/g)].map((m) => m[1]);
+            for (const uuid of uuids) assert.exists(await fromUuid(uuid), `${manifester.name} links ${uuid}`);
+          }
+        });
+
+        it("shows the description and table links on the manifester sheet", async () => {
+          const manifester = /** @type {any} */ ((await classesPack().getDocuments()).find((d) => d.name === "Vitalist Manifesting"));
+          try {
+            await manifester.sheet.render(/** @type {any} */ ({ force: true }));
+            const description = await waitFor(() => /** @type {any} */ (manifester.sheet.element)?.querySelector(".tab.description .description-body"));
+            await waitFor(() => description.querySelector("a.content-link"));
+            assert.include(description.textContent, "Power Points/Day");
+            assert.include([...description.querySelectorAll("a.content-link")].map((a) => a.textContent.trim()), "Table: Vitalist");
+          }
+          finally { await manifester.sheet.close(); }
+        });
+
         it("keeps each manifester in its class's folder", async () => {
           const pack = classesPack();
           const index = await pack.getIndex({ fields: ["system.class"] });

@@ -107,6 +107,13 @@ Keys are from PF1 `module/config.mjs`; `pack-data.test.mjs` holds the full lists
   guess: review attack type, damage and area.
 - Feats: type tags from the infobox or the wiki categories (`psionic`, `metapsionic`, `combat`, ...;
   `feat` when only "General feats").
+- Manifester text and tables (`manifesting-docs.mjs`): the description is the Power Points/Day, Powers Known and
+  Maximum Power Level Known blocks (headings can be wrapped in spans and anchors, and other features can sit
+  between them); "Table: <Class>" and the bonus table mention become `@UUID` links to pages of the
+  `Psionic Class Tables` journal (`packs-source/rules/`). The classes list on the wiki's Psionic (system) page
+  no longer parses (0 classes), so pass class URLs: `node tools/scrapers/classes-scraper.mjs <url> <url>...`.
+  A run also rewrites class and feature YAML; review `git diff` and revert what you did not mean to change.
+- YAML ids: an all-digit `_id` must be quoted (`'0000000000000000'`), or YAML loads it as a number.
 - Classes: proficiencies from the "Weapon and Armor Proficiency" text (PF1 keys plus custom strings such as
   `Rapier`, `Buckler`, `Mind Blade`); manifesting from the class table (power points at 20th: 343 high,
   128 med, 70 low; no power points column, no manifester), the key ability from the "score of at least 10

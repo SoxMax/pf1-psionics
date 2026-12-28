@@ -123,6 +123,11 @@ describe("pack data is valid PF1 v12 data", () => {
     expect(itemDocs.length).toBeGreaterThan(500);
   });
 
+  it("every _id is a 16 character string (an unquoted all-digit id loads as a number)", () => {
+    const bad = docs.filter(({ doc }) => doc?._id !== undefined && !/^[A-Za-z0-9]{16}$/.test(String(doc._id)) || typeof doc?._id === "number");
+    expect(bad.map(({ file }) => file)).toEqual([]);
+  });
+
   it("the classes pack indexes a class first, or PF1 leaves it out of its class name cache", () => {
     // Foundry indexes a pack in document id order and PF1 checks only the first entry's type.
     const inPack = itemDocs.filter(({ file }) => file.startsWith("classes/"));

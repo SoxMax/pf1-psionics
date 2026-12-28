@@ -8,7 +8,31 @@ name: Psychic Warrior Manifesting
 system:
   ability: wis
   class: psychicWarrior
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A psychic warrior's ability to manifest powers is limited by the power points he has available. His base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.1lH9ecSBl6PtJeM2]{Table 2-4: The Psychic Warrior}. In addition, he receives bonus power points per day if he has a high Wisdom score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table 2-1: Ability Modifiers and Bonus Power Points}). His race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A psychic warrior begins play knowing one psychic warrior power of your choice. Each time he achieves a new level, he unlocks the knowledge of a new power.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Psychic_Warrior_Power_List">psychic warrior power list</a>. (<i>Exception: </i>The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a psychic warrior to learn powers from the lists of other classes.) A psychic warrior can manifest any power that has a power point cost equal to or lower than his manifester level.
+      </p><p>The total number of powers a psychic warrior can manifest in a day is limited only by his daily power points.
+      </p><p>A psychic warrior simply knows his powers; they are ingrained in his mind. He does not need to prepare them (in the way that some spellcasters prepare their spells), though he must get a good night's sleep each day to regain all his spent power points.
+      </p><p>The Difficulty Class for saving throws against psychic warrior powers is 10 + the power's level + the psychic warrior's Wisdom modifier.
+      </p><p><b>Maximum Power Level Known:</b> A psychic warrior begins play with the ability to learn 1st-level powers. As he attains higher levels, he may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a psychic warrior must have a Wisdom score of at least 10 + the power's level.
+      </p>
   identifier: psychicWarrior
   progression: med
+  sources:
+    - pages: 25–27
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: 29–31
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: 53–55
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
   talents: true
 type: pf1-psionics.manifester

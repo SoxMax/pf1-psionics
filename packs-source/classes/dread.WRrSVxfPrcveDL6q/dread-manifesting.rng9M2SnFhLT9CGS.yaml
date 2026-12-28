@@ -8,7 +8,27 @@ name: Dread Manifesting
 system:
   ability: cha
   class: dread
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A dread's ability to manifest powers is limited by the power points she has available. Her base daily allotment of power points is given on <b>@UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.Y3PDWWHwP63P34xB]{Table: The Dread}</b>. In addition, she receives bonus power points per day if she has a high Charisma score. Her race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A dread begins play knowing one dread power of your choice. At every class level after 1st, she unlocks the knowledge of a new power.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Dread_Power_List">dread power list</a>. (Exception: The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a dread to learn powers from the lists of other classes.) A dread can manifest any power that has a power point cost equal to or lower than her manifester level.
+      </p><p>The total number of powers a dread can manifest in a day is limited only by her daily power points.
+      </p><p>A dread simply knows her powers; they are ingrained in her mind. She does not need to prepare them (in the way that some spellcasters prepare their spells), though she must get a good night's sleep each day to regain all her spent power points.
+      </p><p>The Difficulty Class for saving throws against dread powers is 10 + the power's level + the dread's Charisma modifier.
+      </p><p><b>Maximum Power Level Known:</b> A dread begins play with the ability to learn 1st-level powers. As she attains higher levels, she may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a dread must have a Charisma score of at least 10 + the power's level.
+      </p>
   identifier: dread
   progression: med
+  sources:
+    - pages: 43–47
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 40–44
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
   talents: true
 type: pf1-psionics.manifester

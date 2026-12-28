@@ -8,7 +8,27 @@ name: Marksman Manifesting
 system:
   ability: wis
   class: marksman
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A Marksman's ability to manifest powers is limited by the power points she has available. Her base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.G8xOeIBQH2R8feWB]{Table: The Marksman}.
+      </p><p>In addition, she receives bonus power points per day if she has a high Wisdom score. Her race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A Marksman begins play knowing no Marksman powers (although she can manifest powers from power completion or power trigger items as normal). At each level indicated on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.G8xOeIBQH2R8feWB]{Table: The Marksman}, she unlocks the knowledge of a new power.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Marksman_Power_List">marksman power list</a>. (Exception: The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a Marksman to learn powers from the lists of other classes.) A Marksman can manifest any power that has a power point cost equal to or lower than her manifester level.
+      </p><p>The total number of powers a Marksman can manifest in a day is limited only by her daily power points.
+      </p><p>A Marksman simply knows her powers; they are ingrained in her mind. She does not need to prepare them (in the way that some spellcasters prepare their spells), though she must get a good night's sleep each day to regain all her spent power points.
+      </p><p>The Difficulty Class for saving throws against Marksman powers is 10 + the power's level + the Marksman's Wisdom modifier.
+      </p><p><b>Maximum Power Level Known:</b> A Marksman begins play with the ability to learn 1st-level powers. As she attains higher levels, she may gain the ability to master more complex powers. To learn or manifest a power, a Marksman must have a wisdom score of at least 10 + the power's level.
+      </p>
   identifier: marksman
   progression: low
+  sources:
+    - pages: 47–50
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 44–46
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
   talents: false
 type: pf1-psionics.manifester

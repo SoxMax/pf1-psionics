@@ -8,7 +8,27 @@ name: Wilder Manifesting
 system:
   ability: cha
   class: wilder
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A wilder's ability to manifest powers is limited by the power points she has available. Her base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.rAdKi52iLDLIedyF]{Table: The Wilder}. In addition, she receives bonus power points per day if she has a high Charisma score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table: Ability Modifiers and Bonus Power Points}). Her race may also provide bonus power points per day, as may certain feats and items.
+      </p><p><b>Powers Known:</b> A wilder begins play knowing one wilder power of your choice. At every even-numbered class level after 1st, she unlocks the knowledge of new powers.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Psion_Power_List">Psion</a>/<a href="https://metzo.miraheze.org/wiki/Wilder_Power_List">Wilder</a> power list.  (<i>Exception: </i>The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a wilder to learn powers from the lists of other classes.) A wilder can manifest any power that has a power point cost equal to or lower than her manifester level.
+      </p><p>The total number of powers a wilder can manifest in a day is limited only by her daily power points.
+      </p><p>A wilder simply knows her powers; they are ingrained in her mind. She does not need to prepare them (in the way that some spellcasters prepare their spells), though she must get a good night's sleep each day to regain all her spent power points.
+      </p><p>The Difficulty Class for saving throws against wilder powers is 10 + the power's level + the wilder's Charisma modifier.
+      </p><p><b>Maximum Power Level Known:</b> A wilder begins play with the ability to learn 1st-level powers. As she attains higher levels, she may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a wilder must have a Charisma score of at least 10 + the power's level.
+      </p>
   identifier: wilder
   progression: high
+  sources:
+    - pages: 33–35
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: 38–41
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   talents: true
 type: pf1-psionics.manifester
