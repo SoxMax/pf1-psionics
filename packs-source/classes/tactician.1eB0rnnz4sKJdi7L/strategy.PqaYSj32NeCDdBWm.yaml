@@ -1,12 +1,12 @@
 _id: PqaYSj32NeCDdBWm
 _key: '!items!PqaYSj32NeCDdBWm'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 1eB0rnnz4sKJdi7L
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Strategy
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Tactician
@@ -27,14 +27,17 @@ system:
 
       <dl><dd><div class="va-hatnote-text"><i></p>
   sources:
-    - date: '2012-07-23'
-      pages: 52–57
+    - pages: 52–57
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 64–69
+    - pages: 64–69
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   tag: strategy
+  uses:
+    maxFormula: 3 + @abilities.cha.mod
+    per: day
 type: feat

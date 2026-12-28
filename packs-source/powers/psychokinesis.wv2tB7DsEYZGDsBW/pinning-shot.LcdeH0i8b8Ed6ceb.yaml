@@ -1,7 +1,7 @@
 _id: LcdeH0i8b8Ed6ceb
 _key: '!items!LcdeH0i8b8Ed6ceb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Pinning_Shot
@@ -10,17 +10,36 @@ img: icons/magic/control/debuff-energy-snare-purple-blue.webp
 name: Pinning Shot
 system:
   actions:
-    - _id: PgBqTb5Rcl2Qp630
+    PgBqTb5Rcl2Qp630:
+      _id: PgBqTb5Rcl2Qp630
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Wl9xY5cC1fD8gH3i:
+          _id: Wl9xY5cC1fD8gH3i
+          modifiers:
+            1G7WpnJMLXMlWpDh:
+              _id: 1G7WpnJMLXMlWpDh
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Wl9xY5cC1fD8gH3i:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -28,19 +47,10 @@ system:
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Wl9xY5cC1fD8gH3i
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: DC
-          requiresFocus: false
       save:
+        dc: 1 * @augments.dc
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -84,12 +94,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 2
@@ -97,17 +101,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 13–14
+    - pages: 13–14
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '79'
+    - pages: '79'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

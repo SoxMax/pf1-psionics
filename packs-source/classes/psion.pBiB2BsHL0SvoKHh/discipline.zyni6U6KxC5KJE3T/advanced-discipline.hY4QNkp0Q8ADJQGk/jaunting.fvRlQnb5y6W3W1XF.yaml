@@ -1,0 +1,48 @@
+_id: fvRlQnb5y6W3W1XF
+_key: '!items!fvRlQnb5y6W3W1XF'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Jaunting
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.IM85rowtkf1HOraF]{Psychoportation}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the accelerated activity and rapid movement abilities of
+      the psychoportation discipline.</p>
+
+      <p><strong>Evacuate (Su):</strong> At 14th level, once per day, you can
+      teleport anywhere within line of sight as an immediate action. You can
+      bring along up to your Intelligence modifier in creatures touching
+      you.</p>
+
+      <p><strong>Far Strider (Su):</strong> At 20th level, you can use your
+      nomad's step ability as a free action. You cannot use this ability if you
+      have already taken a 5 ft. step this round, and using this ability counts
+      as using your 5 ft. step.</p>
+  sources:
+    - pages: 7–8
+      publisher: Dreamscarred Press
+      release: '2011-12-27'
+      title: 'Psionics Expanded: Pawns and Powers'
+    - pages: '75'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '272'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: jaunting
+  tags:
+    - Advanced Discipline
+    - Psychoportation
+type: feat

@@ -1,7 +1,7 @@
 _id: 0fKn4rHJyMHmItjx
 _key: '!items!0fKn4rHJyMHmItjx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Cleanse_Body
@@ -10,14 +10,15 @@ img: icons/magic/life/cross-area-circle-green-white.webp
 name: Cleanse Body
 system:
   actions:
-    - _id: xRyIjSM8JFPOdYOq
+    xRyIjSM8JFPOdYOq:
+      _id: xRyIjSM8JFPOdYOq
       actionType: spellsave
       activation:
         cost: 3
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 9
+          type: action
       duration:
         units: inst
       name: Use
@@ -31,6 +32,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Living creature touched
   description:
@@ -49,12 +51,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -64,23 +60,22 @@ system:
   manifestTime:
     units: round
     value: 3
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '86'
+    - pages: '86'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '172'
+    - pages: '172'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '33'
+    - pages: '33'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

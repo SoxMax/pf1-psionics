@@ -1,7 +1,7 @@
 _id: qNUZ8a8aqtKvwUPY
 _key: '!items!qNUZ8a8aqtKvwUPY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Wall_of_Ectoplasm
@@ -10,14 +10,15 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Wall of Ectoplasm
 system:
   actions:
-    - _id: YYoa6RTf6EjBtPl1
+    YYoa6RTf6EjBtPl1:
+      _id: YYoa6RTf6EjBtPl1
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         dismiss: true
         units: minute
@@ -31,6 +32,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: >-
           Wall whose area is up to one 10-ft. square/level or a sphere or
@@ -76,12 +78,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -92,23 +88,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '154'
+    - pages: '154'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 256–257
+    - pages: 256–257
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '59'
+    - pages: '59'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

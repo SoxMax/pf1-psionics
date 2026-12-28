@@ -1,32 +1,20 @@
 _id: zLZeKBylPDf4dBOL
 _key: '!items!zLZeKBylPDf4dBOL'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Endowed_Power
 img: icons/sundries/books/book-embossed-blue.webp
 name: Endowed Power
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Augmenting your powers can increase the ability to overcome power
       resistance.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Endowed_Mind"
-      title="Endowed Mind">Endowed Mind</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.ee9uR772ZSh95R6J]{Endowed Mind}.
 
       </p>
 
@@ -36,14 +24,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '2'
+    - pages: '2'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

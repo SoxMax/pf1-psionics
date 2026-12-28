@@ -1,0 +1,38 @@
+_id: Ip1qjSmeyunhchiW
+_key: '!items!Ip1qjSmeyunhchiW'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Echoing_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Echoing Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You have learned how to release most, but not all, of a power's potential when you manifest it.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. When you manifest an echoing power a portion of it remains in your power point pool, and you can manifest it one additional time during that day. This second manifesting does not expend any additional power points. Using this feat increases the power point cost of the power by 4. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '15'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '111'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '98'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

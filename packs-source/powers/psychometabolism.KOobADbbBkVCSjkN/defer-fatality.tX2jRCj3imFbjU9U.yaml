@@ -1,7 +1,7 @@
 _id: tX2jRCj3imFbjU9U
 _key: '!items!tX2jRCj3imFbjU9U'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Defer_Fatality
@@ -10,14 +10,15 @@ img: icons/magic/life/ankh-shadow-green.webp
 name: Defer Fatality
 system:
   actions:
-    - _id: mLwlJvDBpj6Wgdc4
+    mLwlJvDBpj6Wgdc4:
+      _id: mLwlJvDBpj6Wgdc4
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -66,42 +68,35 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 6
-      psychic warrior: 6
+      psychicWarrior: 6
       vitalist: 6
       voyager: 6
       wilder: 6
   level: 6
   manifestTime:
-    units: standard
+    units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 15–16
+    - pages: 15–16
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: '155'
+    - pages: '155'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '181'
+    - pages: '181'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

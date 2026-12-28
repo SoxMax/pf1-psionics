@@ -1,7 +1,7 @@
 _id: BAwcCCVP4cCprE06
 _key: '!items!BAwcCCVP4cCprE06'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Unearthly_Terror
@@ -10,7 +10,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Unearthly Terror
 system:
   actions:
-    - _id: PGSr1vm0TiIB6mMn
+    PGSr1vm0TiIB6mMn:
+      _id: PGSr1vm0TiIB6mMn
       ability:
         critMult: 2
         critRange: 20
@@ -19,43 +20,65 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: K2rdHMShYXMR1Hat
-          cost: 4
-          effects:
-            dcBonus: 2
-            special: >-
-              @Condition[frightened;duration=@cl] on failed save,
-              @Condition[shaken;duration=@cl] on successful save
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Frighten
-          requiresFocus: false
-        - _id: tSw87pcAsyNTKLoq
-          cost: 8
-          effects:
-            special: >-
-              @Condition[panicked;duration=@cl] on failed save,
-              @Condition[shaken;duration=@cl] on successful save
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Panic
-          requiresFocus: false
-        - _id: 3pvlYUjHL7JdsS0r
-          cost: 2
-          effects:
-            dcBonus: 1
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
+      conditionals:
+        3pvlYUjHL7JdsS0r:
+          _id: 3pvlYUjHL7JdsS0r
+          modifiers:
+            IwqLtHLHCjjYdTn9:
+              _id: IwqLtHLHCjjYdTn9
+              formula: 2 * @augments.dcBonus
+              target: charges
           name: DC Bonus
-          requiresFocus: false
+        K2rdHMShYXMR1Hat:
+          _id: K2rdHMShYXMR1Hat
+          modifiers:
+            8gIVw0zKoCv6JBMq:
+              _id: 8gIVw0zKoCv6JBMq
+              formula: 4 * @augments.frighten
+              target: charges
+          name: Frighten
+        tSw87pcAsyNTKLoq:
+          _id: tSw87pcAsyNTKLoq
+          modifiers:
+            zR7Bnrk8NsJZdevU:
+              _id: zR7Bnrk8NsJZdevU
+              formula: 8 * @augments.panic
+              target: charges
+          name: Panic
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            3pvlYUjHL7JdsS0r:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            K2rdHMShYXMR1Hat:
+              cost: 4
+              effectNotes:
+                - >-
+                  @Condition[frightened;duration=@cl] on failed save,
+                  @Condition[shaken;duration=@cl] on successful save
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+            tSw87pcAsyNTKLoq:
+              cost: 8
+              effectNotes:
+                - >-
+                  @Condition[panicked;duration=@cl] on failed save,
+                  @Condition[shaken;duration=@cl] on successful save
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
@@ -67,9 +90,11 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.dcBonus + 2 * @augments.frighten
         description: Will negates or Will partial (see text);
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -93,7 +118,7 @@ system:
       the save DC by 1.</li></ol>
   descriptors:
     - fear
-    - mind-affecting
+    - mindAffecting
     - network
   discipline: telepathy
   display:
@@ -102,12 +127,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 0
@@ -120,25 +139,24 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '184'
+    - pages: '184'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '255'
+    - pages: '255'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

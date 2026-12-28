@@ -1,7 +1,7 @@
 _id: jLQLgh1O6v9kEojm
 _key: '!items!jLQLgh1O6v9kEojm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Light
@@ -10,25 +10,26 @@ img: icons/magic/light/orbs-hand-gray.webp
 name: Control Light
 system:
   actions:
-    - _id: AHXxMseQ4laYOcof
+    AHXxMseQ4laYOcof:
+      _id: AHXxMseQ4laYOcof
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: Nine 10-ft. cubes + three 10-ft. cubes/level (S)
+      areaTemplate:
+        size: '10'
+        type: rectangle
       duration:
         concentration: true
         units: minute
         value: '@cl'
       img: icons/magic/light/orbs-hand-gray.webp
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -38,6 +39,7 @@ system:
         value: Medium (100 ft. + 10 ft./level)
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>By manipulating the ambient light level, you can decrease or increase
@@ -77,12 +79,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -92,21 +88,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 89–90
+    - pages: 89–90
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

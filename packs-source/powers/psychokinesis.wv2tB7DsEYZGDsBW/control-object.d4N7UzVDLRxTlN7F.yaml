@@ -1,7 +1,7 @@
 _id: d4N7UzVDLRxTlN7F
 _key: '!items!d4N7UzVDLRxTlN7F'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Object
@@ -10,41 +10,55 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Control Object
 system:
   actions:
-    - _id: LwkQiGBbINeqTqXq
+    LwkQiGBbINeqTqXq:
+      _id: LwkQiGBbINeqTqXq
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: byzJTKLhhJG2888a
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.quantity]] objects controlled
-          img: icons/magic/control/orb-web-hold.webp
-          maxUses: null
-          name: Quantity
-          requiresFocus: false
-        - _id: LRjzsVv22KpZkKH0
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[100*@augments.weight]] weight
-          img: icons/magic/control/orb-web-hold.webp
-          maxUses: null
+      conditionals:
+        LRjzsVv22KpZkKH0:
+          _id: LRjzsVv22KpZkKH0
+          modifiers:
+            uTCbDpJ6D3ePpxba:
+              _id: uTCbDpJ6D3ePpxba
+              formula: 2 * @augments.weight
+              target: charges
           name: Weight
-          requiresFocus: false
+        byzJTKLhhJG2888a:
+          _id: byzJTKLhhJG2888a
+          modifiers:
+            y2cdByySDg2buWrq:
+              _id: y2cdByySDg2buWrq
+              formula: 2 * @augments.quantity
+              target: charges
+          name: Quantity
       duration:
         concentration: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            LRjzsVv22KpZkKH0:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[100*@augments.weight]] weight
+              maxUses: null
+              requiresFocus: false
+            byzJTKLhhJG2888a:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.quantity]] objects controlled
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/control/control-influence-puppet.webp
       name: Use
       powerAttack:
@@ -54,6 +68,7 @@ system:
         units: medium
       save:
         description: None
+      sort: 0
       target:
         value: One unattended object weighing up to 100 lb.
   description:
@@ -84,12 +99,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
@@ -98,21 +107,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '90'
+    - pages: '90'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

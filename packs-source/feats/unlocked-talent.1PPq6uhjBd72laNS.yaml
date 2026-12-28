@@ -1,62 +1,17 @@
 _id: 1PPq6uhjBd72laNS
 _key: '!items!1PPq6uhjBd72laNS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Unlocked Talent
 system:
-  abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+  changes:
+    pp1PPq6u:
+      _id: pp1PPq6u
+      formula: '2'
+      target: pf1-psionics.powerPoints
+      type: untyped
   description:
     value: >-
       <p><em>You have discovered your psionic ability, granting you limited

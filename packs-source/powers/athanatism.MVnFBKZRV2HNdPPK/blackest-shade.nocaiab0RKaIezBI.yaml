@@ -1,7 +1,7 @@
 _id: nocaiab0RKaIezBI
 _key: '!items!nocaiab0RKaIezBI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Blackest_Shade
@@ -10,30 +10,39 @@ img: icons/magic/death/undead-ghost-strike-white.webp
 name: Blackest Shade
 system:
   actions:
-    - _id: 2b5fUQLPmkE323Nl
+    2b5fUQLPmkE323Nl:
+      _id: 2b5fUQLPmkE323Nl
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: ThvyBnqZpWJniKGp
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[@cl]] hours'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+      conditionals:
+        ThvyBnqZpWJniKGp:
+          _id: ThvyBnqZpWJniKGp
+          modifiers:
+            YEd0BeYE5e8nmPtp:
+              _id: YEd0BeYE5e8nmPtp
+              formula: 6 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: true
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            ThvyBnqZpWJniKGp:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[@cl]] hours'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -43,6 +52,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One shadow touched
   description:
@@ -71,12 +81,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -86,13 +90,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '24'
+    - pages: '24'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

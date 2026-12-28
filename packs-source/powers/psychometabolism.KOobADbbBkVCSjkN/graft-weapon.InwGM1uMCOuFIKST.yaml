@@ -1,7 +1,7 @@
 _id: InwGM1uMCOuFIKST
 _key: '!items!InwGM1uMCOuFIKST'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Graft_Weapon
@@ -10,7 +10,8 @@ img: icons/magic/nature/hand-weapon-wood-bark-brown.webp
 name: Graft Weapon
 system:
   actions:
-    - _id: TKEmTu4CxZEQ7ysz
+    TKEmTu4CxZEQ7ysz:
+      _id: TKEmTu4CxZEQ7ysz
       ability:
         critMult: 2
         critRange: 20
@@ -19,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         dismiss: true
         units: hour
@@ -34,6 +35,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -87,36 +89,29 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
-      gifted blade: 3
-      psychic warrior: 3
+      giftedBlade: 3
+      psychicWarrior: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '117'
+    - pages: '117'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '208'
+    - pages: '208'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '44'
+    - pages: '44'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

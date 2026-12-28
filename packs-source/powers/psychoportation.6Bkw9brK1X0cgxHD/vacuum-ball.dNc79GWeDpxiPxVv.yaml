@@ -1,7 +1,7 @@
 _id: dNc79GWeDpxiPxVv
 _key: '!items!dNc79GWeDpxiPxVv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Vacuum_Ball
@@ -10,20 +10,24 @@ img: icons/magic/air/air-pressure-shield-blue.webp
 name: Vacuum Ball
 system:
   actions:
-    - _id: fXs7HQNZh1V4jiEc
+    fXs7HQNZh1V4jiEc:
+      _id: fXs7HQNZh1V4jiEc
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       damage:
         parts:
           - formula: 3d6
+            types:
+              - untyped
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -35,6 +39,7 @@ system:
         description: Reflex negates; see text
         harmless: false
         type: ref
+      sort: 0
       target:
         value: One creature
   description:
@@ -88,12 +93,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 3
@@ -105,17 +104,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '17'
+    - pages: '17'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '84'
+    - pages: '84'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: ECmQKPvmuwZnpsNN
 _key: '!items!ECmQKPvmuwZnpsNN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Raise_the_Shroud
@@ -10,60 +10,84 @@ img: icons/magic/unholy/energy-smoke-pink.webp
 name: Raise the Shroud
 system:
   actions:
-    - _id: yekM057k0WkgghfO
+    yekM057k0WkgghfO:
+      _id: yekM057k0WkgghfO
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '20-ft.-radius spread'
-      augments:
-        - _id: Yb2EfXhIkM5pTc8V
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Radius increased by 10 feet'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Radius
-          requiresFocus: false
-        - _id: Zc3FgYiJlN6qUd9W
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 minute/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Minute Duration
-          requiresFocus: false
-        - _id: Ad4GhZjKmO7rVe1X
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 10 minutes/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      area: 20-ft.-radius spread
+      conditionals:
+        Ad4GhZjKmO7rVe1X:
+          _id: Ad4GhZjKmO7rVe1X
+          modifiers:
+            hXvxhnRI0OGlDOVG:
+              _id: hXvxhnRI0OGlDOVG
+              formula: 8 * @augments.tenMinuteDuration
+              target: charges
           name: Ten Minute Duration
-          requiresFocus: false
-        - _id: Be5HiAkLnP8sWf2Y
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Center on a held object so the area moves with the object'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Be5HiAkLnP8sWf2Y:
+          _id: Be5HiAkLnP8sWf2Y
+          modifiers:
+            wanYVRdaXKlzbHAK:
+              _id: wanYVRdaXKlzbHAK
+              formula: 4 * @augments.mobileArea
+              target: charges
           name: Mobile Area
-          requiresFocus: false
+        Yb2EfXhIkM5pTc8V:
+          _id: Yb2EfXhIkM5pTc8V
+          modifiers:
+            Hh6h9DP7hCMS6QuC:
+              _id: Hh6h9DP7hCMS6QuC
+              formula: 4 * @augments.radius
+              target: charges
+          name: Radius
+        Zc3FgYiJlN6qUd9W:
+          _id: Zc3FgYiJlN6qUd9W
+          modifiers:
+            TaUSRreDMP2rkWqY:
+              _id: TaUSRreDMP2rkWqY
+              formula: 4 * @augments.minuteDuration
+              target: charges
+          name: Minute Duration
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ad4GhZjKmO7rVe1X:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 10 minutes/level
+              maxUses: 1
+              requiresFocus: false
+            Be5HiAkLnP8sWf2Y:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Center on a held object so the area moves with the object
+              maxUses: 1
+              requiresFocus: false
+            Yb2EfXhIkM5pTc8V:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Radius increased by 10 feet
+              maxUses: 1
+              requiresFocus: false
+            Zc3FgYiJlN6qUd9W:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 minute/level
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -77,6 +101,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: 20-ft.-radius spread
   description:
@@ -109,12 +134,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -124,13 +143,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '38'
+    - pages: '38'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

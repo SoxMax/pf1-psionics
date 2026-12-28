@@ -1,7 +1,7 @@
 _id: 9LFdwh6JznMHkpqo
 _key: '!items!9LFdwh6JznMHkpqo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Numbed_Mind
@@ -10,17 +10,69 @@ img: icons/magic/control/debuff-energy-snare-purple-blue.webp
 name: Numbed Mind
 system:
   actions:
-    - _id: a1xikuk1CDwmaQFJ
+    a1xikuk1CDwmaQFJ:
+      _id: a1xikuk1CDwmaQFJ
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        S6t7U8v9W0x1Y2z3:
+          _id: S6t7U8v9W0x1Y2z3
+          modifiers:
+            D3Z9T2P6V84KjcOu:
+              _id: D3Z9T2P6V84KjcOu
+              formula: 4 * @augments.extendedDuration
+              target: charges
+          name: Extended Duration
+        T7u8V9w0X1y2Z3a4:
+          _id: T7u8V9w0X1y2Z3a4
+          modifiers:
+            V51TwKEmPUwdtd8o:
+              _id: V51TwKEmPUwdtd8o
+              formula: 1 * @augments.additionalTarget
+              target: charges
+          name: Additional Target
+        U8v9W0x1Y2z3A4b5:
+          _id: U8v9W0x1Y2z3A4b5
+          modifiers:
+            BzgY2Pexk56ZjQpA:
+              _id: BzgY2Pexk56ZjQpA
+              formula: 8 * @augments.permanentDuration
+              target: charges
+          name: Permanent Duration
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            S6t7U8v9W0x1Y2z3:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration increases to 1 minute/level
+              maxUses: 1
+              requiresFocus: false
+            T7u8V9w0X1y2Z3a4:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - Affect one additional target per PP spent
+              maxUses: null
+              requiresFocus: false
+            U8v9W0x1Y2z3A4b5:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration becomes permanent; target may save again (without +4
+                  bonus) after sleeping 8+ hours each day the effect is active
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,39 +84,9 @@ system:
         description: Will (see text)
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: S6t7U8v9W0x1Y2z3
-          name: Extended Duration
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increases to 1 minute/level'
-        - _id: T7u8V9w0X1y2Z3a4
-          name: Additional Target
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affect one additional target per PP spent'
-        - _id: U8v9W0x1Y2z3A4b5
-          name: Permanent Duration
-          cost: 8
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration becomes permanent; target may save again (without +4 bonus) after sleeping 8+ hours each day the effect is active'
   description:
     value: >-
       <p>You numb the mind of the target, making their thoughts unfocused and
@@ -90,7 +112,7 @@ system:
       (without the bonus) after having slept for at least 8 hours for as long as
       the power is in effect.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -98,12 +120,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -114,13 +130,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '12'
+    - pages: '12'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

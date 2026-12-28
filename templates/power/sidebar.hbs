@@ -1,0 +1,38 @@
+<section class="sidebar power-sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+
+    <h4 class="level">{{labels.level}}</h4>
+
+    <h4 class="school">
+      <span>{{labels.discipline}}</span>
+      {{#if system.subdiscipline.total.size}}
+      <span class="subschools">
+        ({{#each system.subdiscipline.names}}{{this}}{{#if (not @last)}}, {{/if}}{{/each}})
+      </span>
+      {{/if}}
+    </h4>
+  </header>
+
+  {{#if system.descriptors.total.size}}
+  <ul class="property-list descriptors tags">
+    <h5>{{localize "PF1.DescriptorPlural"}}</h5>
+    {{#each system.descriptors.names}}
+      <li class="property generic-tag descriptor-{{@key}}">{{this}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if labels.displays}}
+  <ul class="property-list displays tags">
+    <h5>{{localize "PF1-Psionics.Powers.Display.Plural"}}</h5>
+    <li class="property generic-tag">{{labels.displays}}</li>
+  </ul>
+  {{/if}}
+
+  <section class="properties">
+    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+  </section>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

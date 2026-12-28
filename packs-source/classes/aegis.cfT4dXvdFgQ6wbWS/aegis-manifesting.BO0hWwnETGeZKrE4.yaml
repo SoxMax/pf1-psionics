@@ -1,0 +1,23 @@
+_id: BO0hWwnETGeZKrE4
+_key: '!items!BO0hWwnETGeZKrE4'
+_stats:
+  coreVersion: '14.371'
+folder: cfT4dXvdFgQ6wbWS
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Aegis Manifesting
+system:
+  ability: int
+  class: aegis
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> An aegis's ability to manifest some of his abilities is limited by the power points he has available. His base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.a91zEnJyuOLTwaUV]{Table: The Aegis}. In addition, he receives bonus power points per day if he has a high Intelligence score (see @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.I3bx0fz9tbWBHvmA]{Table: Ability Modifiers and Bonus Power Points}), treating his manifester level for the purposes of bonus power points as equal to his class level. His race may also provide bonus power points per day, as may certain feats and items.
+      </p>
+  identifier: aegis
+  progression: low
+  sources:
+    - pages: 27–31
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+  talents: false
+type: pf1-psionics.manifester

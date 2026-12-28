@@ -1,7 +1,7 @@
 _id: 5bAKwNoKNQhRjEzS
 _key: '!items!5bAKwNoKNQhRjEzS'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: L0vW1FntHTBcf2PV
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Warrior's Path
@@ -29,20 +29,22 @@ system:
 
       </p>
 
-      <dl><dd><div class="va-hatnote-text"><i></p>
+      <dl><dd><div class="va-hatnote-text"><i></p><p>Unless otherwise indicated,
+      if you expend psionic focus to activate a maneuver, you still gain the
+      benefit of your trance until the end of your turn.</p>
   sources:
-    - date: '2010-08-01'
-      pages: 25–27
+    - pages: 25–27
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2010-01-01'
-      pages: 29–31
+    - pages: 29–31
       publisher: Dreamscarred Press
+      release: '2015-06-01'
       title: 'Psionics Unleashed: Revised'
-    - date: '2013-12-24'
-      pages: 53–55
+    - pages: 53–55
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: warrior-s-path
+  tag: warriorsPath
 type: feat

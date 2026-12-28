@@ -1,0 +1,36 @@
+_id: KhcYHmBzSK2i4OB2
+_key: '!items!KhcYHmBzSK2i4OB2'
+_stats:
+  coreVersion: '14.371'
+folder: ad7O6zNrSbSyqF15
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Rewind
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager can use her parallel turn to pull herself back to an
+      afterimage of herself, teleporting herself from her current location to
+      her afterimage (even if her afterimage is out of her line of sight). If
+      the space is occupied, she appears at the nearest available space
+      (determined randomly, if needed). This causes her afterimage to disappear,
+      though she can create a new one as normal afterwards.</p><p>The voyager
+      can also expend her psionic focus as her parallel action to mark her
+      current afterimage with her current hit point total until the end of her
+      next parallel turn. If the voyager uses a parallel action to return to an
+      afterimage marked with a hit point total, she can change her current hit
+      point total to the value marked by the afterimage (whether it is higher,
+      lower, or the same as her former hit point total). If this total is
+      somehow higher than the her current maximum hit points, her hit points are
+      instead set to her maximum total.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: rewind
+type: feat

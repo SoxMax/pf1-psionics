@@ -1,48 +1,39 @@
 _id: 9P2mkLOSAh28f3nC
 _key: '!items!9P2mkLOSAh28f3nC'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Mind_Over_Body_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Mind_Over_Body
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Mind Over Body
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>Your body recovers quickly from ability damage.</em></p>
+      <p><em>Your ability damage heals more rapidly.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Mind_Over_Body"
-      title="Mind Over Body">Mind Over Body</a>.
+      <p><strong>Prerequisite:</strong> Con 13.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> You heal ability damage and ability burn
+      damage more quickly than normal. You heal a number of ability points per
+      day equal to 1 + your Constitution bonus.</p>
 
-      <p><strong>Benefit:</strong> When you heal ability damage for the day, you
-      heal all ability damage and ability burn damage.
-
-      </p>
+      <p><strong>Normal:</strong> You heal ability damage and ability burn
+      damage at a rate of 1 point per day.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '19'
+    - pages: '107'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '54'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:

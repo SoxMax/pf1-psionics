@@ -1,0 +1,114 @@
+_id: 8L2kRigyx0qxS9oH
+_key: '!items!8L2kRigyx0qxS9oH'
+_stats:
+  coreVersion: '14.371'
+folder: XtaDSTW5gDTlLsea
+img: icons/svg/book.svg
+name: Volley Style
+system:
+  associations:
+    classes:
+      - Marksman
+  description:
+    value: >-
+      <p><em>Volley marksmen are all about sending out as many projectiles as
+      possible. These marksmen are great at hitting multiple targets, turning an
+      opponent into a pincushion, or drawing a bow with such rapid rate of fire
+      as to seem faster than the eye can see.</em></p>
+
+      <p><strong>Style Technique:</strong> Once a marksman has reached 2nd
+      level, she may expend her psionic focus while making a full attack with a
+      ranged or thrown weapon to gain one additional attack. This extra attack
+      does not stack with other effects that grant additional attacks such as
+      haste, <em>physical acceleration</em>, or the speed weapon special
+      ability. Beginning at 15th level, this technique does stack with
+      additional attacks such as those from <em>haste</em>, <em>physical
+      acceleration</em>, or the speed weapon special ability.</p>
+
+      <p><strong>Style Skill:</strong> At 3rd level, a volley marksman gains a
+      +1 bonus to Perception. This bonus increases by 1 every three marksman
+      levels thereafter.</p>
+
+      <p><strong>Style Mantra:</strong> Beginning at 3rd level, as long as a
+      volley marksman maintains psionic focus, she gains a +1 competence bonus
+      to her Initiative and Reflex saves. At 7th level and every four marksman
+      levels thereafter, the competence bonus improves by
+      1.</p><ul><li><em>Split Shot (Su):</em> A volley marksman is capable of
+      psychokinetically splitting a ranged attack in-flight to hit two targets.
+      When activated, a single ranged attack made by the marksman can strike one
+      additional target within within 15 ft. of the initial target. Use the same
+      attack roll to determine the success against both targets. Roll damage
+      normally and split the damage to each target equally. This ability may be
+      used a number of times per day equal to 3 + the marksman's Wisdom
+      modifier.</li></ul>
+
+      <ul><li><em>Quick Volley (Su):</em> Volley Marksmen of 8th level learn to
+      fire their weapons rapidly while needing to maintain mobility. As long as
+      the marksman maintains psionic focus, she can make a full attack with a
+      ranged or thrown weapon while also moving her full movement, but suffers a
+      -4 penalty to all attacks made during the round and suffers a -2 penalty
+      to her Armor Class until the beginning of her next turn.</li></ul>
+
+      <ul><li><em>Burst Arrows (Su):</em> At 12th level, a volley marksman is
+      capable of charging her ranged attacks with psychokinetic energy to
+      explode and disrupt enemies. Once per day as part of a full attack with a
+      ranged or thrown weapon, the marksman can expend psionic focus and have
+      the space occupied by each target treated as if covered in caltrops for a
+      number of rounds equal to her Wisdom modifier. In addition, all creatures
+      within a 5 ft. radius of the struck target take damage equal to the
+      marksman's Wisdom modifier unless they make a successful Reflex save (DC
+      10 + half marksman level + marksman's Wisdom modifier). This ability can
+      be used an additional time per day every two marksman levels
+      thereafter.</li></ul>
+
+      <ul><li><em>Vicious Volley (Su):</em> Beginning at 16th level, a volley
+      marksman is able to make her arrows more deadly and accurate. When making
+      a full attack with a ranged or thrown weapon, the marksman may make two
+      attack rolls for each attack in the full attack and take the better roll.
+      This ability may be used once every 10 minutes.</li></ul>
+
+      <p><strong>Master Technique:</strong> Upon reaching 20th level, the volley
+      marksman gains the master technique Block the Sun.</p><ul><li><em>Block
+      the Sun:</em> As a full-round action, you can choose two five foot squares
+      per attack roll you would normally make during a full attack. Each
+      targeted square must be adjacent to another targeted square. Make one
+      attack roll at your highest attack bonus and use that against any creature
+      or creatures in each affected square. If the attack is successful, you
+      deal damage normally to each target successfully struck. If your attack
+      threatens a critical, roll to confirm separately for each target struck.
+      In addition, each square affected is treated as difficult terrain due to
+      the volume of shots unleashed. Using this ability expends four units of
+      ammunition (or one thrown weapon) per square affected and cannot be used
+      unless sufficient ammunition is available. Alternately, the marksman may
+      use one unit of ammunition per square affected or a single thrown weapon
+      by expending one use of Split Shot, but does not gain the usual benefit of
+      Split Shot this round. This ability may be combined with the Vicious
+      Volley style ability.</li></ul>
+
+      <p><strong>Style Feats:</strong> <a rel="nofollow" class="external text"
+      href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Crossbow%20Mastery">Crossbow
+      Mastery</a>, <a rel="nofollow" class="external text"
+      href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Manyshot">Manyshot</a>,
+      <a rel="nofollow" class="external text"
+      href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Reload">Rapid
+      Reload</a>, <a rel="nofollow" class="external text"
+      href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Rapid%20Shot">Rapid
+      Shot</a></p>
+  sources:
+    - pages: 6–7
+      publisher: Dreamscarred Press
+      release: '2011-06-27'
+      title: 'Psionics Expanded: Find the Mark'
+    - pages: 51–52
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 48–49
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: volleyStyle
+  tags:
+    - Combat Style
+type: feat

@@ -1,0 +1,58 @@
+_id: jML909UTxKfPGrgw
+_key: '!items!jML909UTxKfPGrgw'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Ascetic Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You have studied with the mystics of the ancient temples, sat
+      silent embracing the solitude and isolation, so as to become more in tune
+      with your body and mind, merging them into a single, dangerous
+      warrior.</em></p>
+
+      <p><strong>Powers</strong>:
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.agc1Qt884akNWDyu]{precognition,
+      defensive}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.txZMPlZKLbWYyPiR]{precognition,
+      offensive}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Autohypnosis, Knowledge
+      (religion)</p>
+
+      <p><strong>Bonus class skill: </strong>Knowledge (religion)</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus and wearing no or light armor, you gain gain a +1 competence
+      bonus to your AC or saves, chosen at the time you gain psionic focus. This
+      bonus increases by 1 every four psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, as an immediate
+      action, you can expend your psionic focus to gain a +2 dodge bonus to your
+      AC until the beginning of your next turn. This bonus increases by +1 for
+      every five psychic warrior levels you have. In addition, if you did this
+      in response to an attack and that attack misses you, you may take a 5-foot
+      step as part of this action.</p>
+  sources:
+    - pages: '27'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '32'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '55'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: asceticPath
+  tags:
+    - Warrior Path
+type: feat

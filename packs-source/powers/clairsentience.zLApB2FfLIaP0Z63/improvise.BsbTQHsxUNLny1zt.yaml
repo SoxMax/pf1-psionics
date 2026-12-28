@@ -1,7 +1,7 @@
 _id: BsbTQHsxUNLny1zt
 _key: '!items!BsbTQHsxUNLny1zt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Improvise
@@ -10,39 +10,49 @@ img: icons/magic/symbols/cog-glowing-green.webp
 name: Improvise
 system:
   actions:
-    - _id: uo2NmUerHnKqvg3J
+    uo2NmUerHnKqvg3J:
+      _id: uo2NmUerHnKqvg3J
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
+      conditionals:
+        Yr3wCnGjKqTpBx7s:
+          _id: Yr3wCnGjKqTpBx7s
+          modifiers:
+            XzQeAmkeNZvqTiZB:
+              _id: XzQeAmkeNZvqTiZB
+              formula: 6 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Yr3wCnGjKqTpBx7s:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Duration: 1 round/level (ends when readied action is taken)'
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Yr3wCnGjKqTpBx7s
-          name: Duration
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: 1 round/level (ends when readied action is taken)'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -67,12 +77,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 2
@@ -82,17 +86,16 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 11–12
+    - pages: 11–12
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: 74–75
+    - pages: 74–75
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

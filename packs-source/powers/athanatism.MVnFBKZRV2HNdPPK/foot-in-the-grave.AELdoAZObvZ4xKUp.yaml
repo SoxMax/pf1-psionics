@@ -1,7 +1,7 @@
 _id: AELdoAZObvZ4xKUp
 _key: '!items!AELdoAZObvZ4xKUp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Foot_in_the_Grave
@@ -10,38 +10,54 @@ img: icons/magic/death/hand-dirt-undead-zombie.webp
 name: Foot in the Grave
 system:
   actions:
-    - _id: Zat5vG1iZjIkgH5E
+    Zat5vG1iZjIkgH5E:
+      _id: Zat5vG1iZjIkgH5E
       actionType: spellsave
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Vt5BpKxMqY8nCe3G
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus while active to take control of different corporal undead body (may do multiple times)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Swap Bodies
-          requiresFocus: false
-        - _id: Qn7JwLrSvA5tDf2H
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 hour/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 3
+          type: action
+      conditionals:
+        Qn7JwLrSvA5tDf2H:
+          _id: Qn7JwLrSvA5tDf2H
+          modifiers:
+            JW7FMKIKcGcGbhrM:
+              _id: JW7FMKIKcGcGbhrM
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+        Vt5BpKxMqY8nCe3G:
+          _id: Vt5BpKxMqY8nCe3G
+          modifiers:
+            q6UYBBji7kxeYv25:
+              _id: q6UYBBji7kxeYv25
+              formula: 6 * @augments.swapBodies
+              target: charges
+          name: Swap Bodies
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Qn7JwLrSvA5tDf2H:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 hour/level
+              maxUses: 1
+              requiresFocus: false
+            Vt5BpKxMqY8nCe3G:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus while active to take control of different
+                  corporal undead body (may do multiple times)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -55,6 +71,7 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: You and one other corporeal undead creature
   description:
@@ -139,12 +156,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 6
@@ -153,13 +164,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 29–30
+    - pages: 29–30
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

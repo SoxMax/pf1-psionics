@@ -1,7 +1,7 @@
 _id: rlgmiCQd0CwGHHJx
 _key: '!items!rlgmiCQd0CwGHHJx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Claw_of_Energy
@@ -10,23 +10,26 @@ img: icons/magic/lightning/claws-unarmed-strike-teal.webp
 name: Claw of Energy
 system:
   actions:
-    - _id: AKsirarGomysLMYm
+    AKsirarGomysLMYm:
+      _id: AKsirarGomysLMYm
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       damage:
         parts:
           - formula: 1d6
+            types:
+              - cold
       duration:
         units: round
         value: '@cl'
-      name: Use
+      name: Cold
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -35,6 +38,69 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
+      target:
+        value: You
+    AvuO9U8IomYGBroh:
+      _id: AvuO9U8IomYGBroh
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        units: round
+        value: '@cl'
+      name: Fire
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: personal
+        value: Personal
+      save:
+        description: None
+      sort: 200000
+      target:
+        value: You
+    UMne7sDyU4HYdWtF:
+      _id: UMne7sDyU4HYdWtF
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - electric
+      duration:
+        units: round
+        value: '@cl'
+      name: Electricity
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: personal
+        value: Personal
+      save:
+        description: None
+      sort: 100000
       target:
         value: You
   description:
@@ -64,7 +130,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, or fire
   discipline: psychokinesis
   display:
     auditory: false
@@ -72,34 +138,27 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 4
+      psychicWarrior: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 84–85
+    - pages: 84–85
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '171'
+    - pages: '171'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

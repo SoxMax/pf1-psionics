@@ -1,7 +1,7 @@
 _id: I8QzyazmLBT9M7hc
 _key: '!items!I8QzyazmLBT9M7hc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Regenerative_Aura
@@ -10,40 +10,51 @@ img: icons/magic/life/cross-embers-glow-yellow-purple.webp
 name: Regenerative Aura
 system:
   actions:
-    - _id: bUk4cWiT61op51GO
+    bUk4cWiT61op51GO:
+      _id: bUk4cWiT61op51GO
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '30 ft. radius sphere centered on you'
-      augments:
-        - _id: An1jJcP9wF5tTd0m
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'You may select which creatures within the aura are healed'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      area: 30 ft. radius sphere centered on you
+      conditionals:
+        An1jJcP9wF5tTd0m:
+          _id: An1jJcP9wF5tTd0m
+          modifiers:
+            oa0POguUHc9vJKP5:
+              _id: oa0POguUHc9vJKP5
+              formula: 0 * @augments.selective
+              target: charges
           name: Selective
-          requiresFocus: true
       duration:
         dismiss: true
         units: round
-        value: '1'
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            An1jJcP9wF5tTd0m:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - You may select which creatures within the aura are healed
+              maxUses: 1
+              requiresFocus: true
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
-        value: 30 ft
+        value: '30'
       save:
         description: Fort negates (harmless)
         harmless: true
+        type: fort
+      sort: 0
       target:
         value: 30 ft. radius sphere centered on you
   description:
@@ -65,12 +76,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 9
@@ -79,27 +84,26 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '239'
+    - pages: '239'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '54'
+    - pages: '54'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

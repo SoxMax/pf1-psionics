@@ -1,7 +1,7 @@
 _id: 8VBdEZrlxWmGFF20
 _key: '!items!8VBdEZrlxWmGFF20'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bring_Forth_the_Soul
@@ -10,59 +10,87 @@ img: icons/magic/death/skeleton-skull-soul-blue.webp
 name: Bring Forth the Soul
 system:
   actions:
-    - _id: Jqkg3sDwm1m0KKZu
+    Jqkg3sDwm1m0KKZu:
+      _id: Jqkg3sDwm1m0KKZu
       actionType: spellsave
       activation:
         cost: 5
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Jm4VbRnXkP7wHc2T
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target may have been dead for [[@augments.extraWeeks]] additional week(s)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
-          name: Extra Weeks
-          requiresFocus: false
-        - _id: Gz8WsDqYeL5tAf9N
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 hour/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Hour Duration
-          requiresFocus: false
-        - _id: Ck6MpJoZhB3rEi1U
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 day/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 5
+          type: minute
+      conditionals:
+        Ck6MpJoZhB3rEi1U:
+          _id: Ck6MpJoZhB3rEi1U
+          modifiers:
+            AaAMA0OLVZoT64EG:
+              _id: AaAMA0OLVZoT64EG
+              formula: 6 * @augments.dayDuration
+              target: charges
           name: Day Duration
-          requiresFocus: false
-        - _id: Sp2LqNtFvR9xKm7Y
-          cost: 10
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Raise the soul from the dead (willing): 2 permanent negative levels; manifester suffers 1 permanent negative level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Gz8WsDqYeL5tAf9N:
+          _id: Gz8WsDqYeL5tAf9N
+          modifiers:
+            eDsIBHrBQZOrIqxm:
+              _id: eDsIBHrBQZOrIqxm
+              formula: 4 * @augments.hourDuration
+              target: charges
+          name: Hour Duration
+        Jm4VbRnXkP7wHc2T:
+          _id: Jm4VbRnXkP7wHc2T
+          modifiers:
+            qRa1i9VUXyTg2ewt:
+              _id: qRa1i9VUXyTg2ewt
+              formula: 2 * @augments.extraWeeks
+              target: charges
+          name: Extra Weeks
+        Sp2LqNtFvR9xKm7Y:
+          _id: Sp2LqNtFvR9xKm7Y
+          modifiers:
+            uDvzjox2LfIsm6Kc:
+              _id: uDvzjox2LfIsm6Kc
+              formula: 10 * @augments.raise
+              target: charges
           name: Raise
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Ck6MpJoZhB3rEi1U:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 day/level
+              maxUses: 1
+              requiresFocus: false
+            Gz8WsDqYeL5tAf9N:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 hour/level
+              maxUses: 1
+              requiresFocus: false
+            Jm4VbRnXkP7wHc2T:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target may have been dead for [[@augments.extraWeeks]]
+                  additional week(s)
+              maxUses: null
+              requiresFocus: false
+            Sp2LqNtFvR9xKm7Y:
+              cost: 10
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Raise the soul from the dead (willing): 2 permanent negative
+                  levels; manifester suffers 1 permanent negative level
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -76,6 +104,7 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One dead creature
   description:
@@ -130,12 +159,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -143,13 +166,12 @@ system:
   manifestTime:
     units: minute
     value: 5
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '25'
+    - pages: '25'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,25 +1,14 @@
 _id: W8bCpynzdEQhCS2d
 _key: '!items!W8bCpynzdEQhCS2d'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Master_of_All_Forms
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Master of All Forms
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>No longer inhibited by a single form, you are able to
@@ -45,22 +34,15 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

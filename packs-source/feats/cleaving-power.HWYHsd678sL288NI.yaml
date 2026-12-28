@@ -1,0 +1,34 @@
+_id: HWYHsd678sL288NI
+_key: '!items!HWYHsd678sL288NI'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Cleaving_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Cleaving Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You know how to enhance your powers with a foe's pain, blowing through them into another target.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. If any creatures are reduced to 0 or fewer hit points (or 0 or fewer points in one of its ability scores) by the affected power, choose one additional creature within 30 feet of your victim; that creature suffers the effects of the affected power (including but not limited to any augmentations or additional metapsionic feats). The second creature must be a legal target for the power, and is still entitled to power resistance and/or a saving throw, as the power allows. Using this feat increases the power point cost of the power by 4. The power's total cost cannot exceed your manifester level. Only powers with one or more specific targets may be modified by this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '10'
+      publisher: Dreamscarred Press
+      release: '2015-02-07'
+      title: 'Psionics Augmented: Wilders'
+    - pages: '38'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

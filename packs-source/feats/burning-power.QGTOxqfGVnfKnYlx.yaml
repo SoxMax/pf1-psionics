@@ -1,0 +1,38 @@
+_id: QGTOxqfGVnfKnYlx
+_key: '!items!QGTOxqfGVnfKnYlx'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Burning_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Burning Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You cause creatures to take extra damage when you affect them with a power that has the acid or fire descriptor.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. The acid or fire effects of the affected power adhere to the creature, causing more damage the next round. When a creature takes acid or fire damage from the affected power, that creature takes damage equal to 2 × the power's level at the start of its next turn. The damage is acid or fire, as determined by the power's descriptor. If a burning power has both the fire and acid descriptor, the manifester chooses what kind of damage is dealt by the burning power effect. Using this feat increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level. Powers that do not deal fire or acid damage cannot be used with this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '14'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '110'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '95'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

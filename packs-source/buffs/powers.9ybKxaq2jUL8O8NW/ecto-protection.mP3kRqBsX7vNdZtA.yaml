@@ -1,35 +1,25 @@
 _id: mP3kRqBsX7vNdZtA
 _key: '!items!mP3kRqBsX7vNdZtA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp
 name: Ecto Protection
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    iPw8NQyg:
+      target: allSavingThrows
       text: >-
-        Astral Construct: +[[1 + @item.dFlags.augmentBonus]] to dispel
-        psionics DC and +[[1 + @item.dFlags.augmentBonus]] on saving throw
-        vs. dismiss ectoplasm (Ecto Protection)
+        +[[1 + @item.dFlags.augmentBonus]] on saving throws to resist dismiss
+        ectoplasm; dispel psionics DC against this construct +[[1 +
+        @item.dFlags.augmentBonus]] (Ecto Protection)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.lOdnhFEca9qwpZpo]{Ecto
-      Protection}</p>
-      <p>Astral Construct gains +[[1 + @item.dFlags.augmentBonus]] to dispel
-      psionics DC and +[[1 + @item.dFlags.augmentBonus]] on saving throw vs.
-      dismiss ectoplasm.</p>
+      Protection}</p> <p>Astral Construct gains +[[1 +
+      @item.dFlags.augmentBonus]] to dispel psionics DC and +[[1 +
+      @item.dFlags.augmentBonus]] on saving throw vs. dismiss ectoplasm.</p>
   duration:
     end: turnStart
     units: minute

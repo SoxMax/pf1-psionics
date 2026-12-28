@@ -1,0 +1,57 @@
+_id: IM85rowtkf1HOraF
+_key: '!items!IM85rowtkf1HOraF'
+_stats:
+  coreVersion: '14.371'
+folder: zyni6U6KxC5KJE3T
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Nomad (Psychoportation)
+system:
+  associations:
+    classes:
+      - Psion
+  classSkills:
+    - climb
+    - fly
+    - survival
+    - swim
+  description:
+    value: >-
+      <p><strong>Class Skills:</strong> Climb (Str), Fly (Dex), Survival (Wis),
+      and Swim (Str).</p>
+
+      <p><em>A psion who relies on psychoportation powers is known as a nomad.
+      Nomads can wield powers that propel or displace objects in space or
+      time.</em></p>
+
+      <p><strong>Nomad's Step (Su):</strong> At 2nd level, as long as you
+      maintain psionic focus, as a standard action you may teleport to a
+      location up to 15 feet away. You must have line of sight to the location
+      and you can bring along possessions that amount to as much as a medium
+      load. The distance increases by 5 feet every psion level thereafter.</p>
+
+      <p><strong>Inconstant Position (Su):</strong> At 8th level, once per day
+      as an immediate action when someone attacks you, you can force them to
+      suffer a 50% miss chance. This ability can be used an additional time per
+      day every two psion levels thereafter.</p>
+
+      <p><strong>Accelerated Activity (Su):</strong> At 14th level, once per day
+      as a swift action, you may gain 1 extra round of actions usable in the
+      same round.</p>
+
+      <p><strong>Rapid Movement (Ex):</strong> At 20th level, you gain an
+      additional move action each round, but it may only be used for either the
+      move, stand up, or mount/dismount a steed move actions.</p>
+  sources:
+    - pages: 28–29
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '52'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: nomadPsychoportation
+  tags:
+    - Discipline
+type: feat

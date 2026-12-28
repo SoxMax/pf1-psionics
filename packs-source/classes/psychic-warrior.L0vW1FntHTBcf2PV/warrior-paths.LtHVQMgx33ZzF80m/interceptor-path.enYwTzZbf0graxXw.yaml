@@ -1,0 +1,57 @@
+_id: enYwTzZbf0graxXw
+_key: '!items!enYwTzZbf0graxXw'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Interceptor Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You are adept at engaging enemies, guarding your allies, and
+      blocking interlopers. Speed and maneuverability are not your only tools;
+      you know how stop a foe in his tracks.</em></p>
+
+      <p><strong>Powers</strong>:
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.eGEBJOwcb4BwlGm4]{burst}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RIya2MLyCheCHfCH]{expansion,
+      karak's}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Intimidate, Perception</p>
+
+      <p><strong>Bonus class skill: </strong>Intimidate</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus on attack and damage rolls
+      made against any opponent that threatens any of your allies. This bonus
+      increases by 1 every four psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, you can expend your
+      psionic focus as an immediate action when an enemy you threaten attacks
+      one of your allies to make a single melee attack or bull rush attempt
+      against that enemy. Your attack or bull rush attempt is resolved before
+      the enemy's attack. If you made a melee attack and it is successful, the
+      struck enemy takes a penalty equal to the competence bonus of the
+      Interceptor trance on the attack and damage rolls of the attack that
+      triggered this maneuver.</p>
+  sources:
+    - pages: '12'
+      publisher: Dreamscarred Press
+      release: '2012-03-20'
+      title: 'Psionics Expanded: Master the Battle'
+    - pages: '79'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '57'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: interceptorPath
+  tags:
+    - Warrior Path
+type: feat

@@ -1,0 +1,32 @@
+_id: BcUUvEPqirlVdTyu
+_key: '!items!BcUUvEPqirlVdTyu'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Improved Damage
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The aegis's melee attacks deal additional damage. If wielding a
+      two-handed weapon, the aegis deals 3 additional points of damage on a
+      successful hit. If wielding a one-handed weapon, the aegis deals 2
+      additional points of damage on a successful hit. If wielding a light
+      weapon, the aegis deals 1 additional point of damage on a successful hit.
+      If dualwielding, each weapon is affected separately.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: improvedDamage
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

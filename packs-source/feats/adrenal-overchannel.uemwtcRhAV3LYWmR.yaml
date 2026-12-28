@@ -1,65 +1,14 @@
 _id: uemwtcRhAV3LYWmR
 _key: '!items!uemwtcRhAV3LYWmR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Adrenal_Overchannel
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Adrenal Overchannel
 system:
-  abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>You are able to channel your very life force into a psychic
@@ -98,17 +47,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInCombat: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

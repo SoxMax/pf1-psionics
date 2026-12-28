@@ -1,7 +1,7 @@
 _id: W2kGH5BEEW0iPQD0
 _key: '!items!W2kGH5BEEW0iPQD0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Corrosive_Aura
@@ -10,7 +10,8 @@ img: icons/magic/unholy/hands-praying-fire-green.webp
 name: Corrosive Aura
 system:
   actions:
-    - _id: lfmg6KPQNCl7SDs2
+    lfmg6KPQNCl7SDs2:
+      _id: lfmg6KPQNCl7SDs2
       ability:
         critMult: 2
         critRange: 20
@@ -19,21 +20,20 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: All squares adjacent to you
-      augments:
-        - _id: oVdMbijBrVAdCKc2
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: null
+      conditionals:
+        oVdMbijBrVAdCKc2:
+          _id: oVdMbijBrVAdCKc2
+          modifiers:
+            gqV6fa5SvKWwyGTZ:
+              _id: gqV6fa5SvKWwyGTZ
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (1+@augments.damage)d6
@@ -42,7 +42,16 @@ system:
       duration:
         dismiss: true
         units: round
-        value: '1'
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            oVdMbijBrVAdCKc2:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/unholy/hands-praying-fire-green.webp
       name: Use
       powerAttack:
@@ -56,6 +65,7 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 0
   description:
     value: >-
       <p>You surround yourself with a corrosive aura, damaging all who come
@@ -78,39 +88,32 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 1
-      psychic warrior: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '24'
+    - pages: '24'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '153'
+    - pages: '153'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '177'
+    - pages: '177'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

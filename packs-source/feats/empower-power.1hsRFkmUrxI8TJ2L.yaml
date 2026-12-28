@@ -1,0 +1,38 @@
+_id: 1hsRFkmUrxI8TJ2L
+_key: '!items!1hsRFkmUrxI8TJ2L'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Empower_Power
+img: icons/magic/symbols/runes-triangle-orange.webp
+name: Empower Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can manifest powers to greater effect.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can empower a power. All variable, numeric effects of an empowered power are increased by one-half. An empowered power deals half again as much damage as normal, cures half again as many hit points, affects half again as many targets, and so forth, as appropriate. Augmented powers can also be empowered (multiply 1-1/2 times the damage total of the augmented power). Saving throws and opposed checks (such as the one you make when you manifest <em>@UUID[Compendium.pf1-psionics.powers.Item.VtCyfby7BYjzVDrL]{dispel psionics}</em>) are not affected, nor are powers without random variables. Using this feat increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: 43–44
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '51'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '98'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

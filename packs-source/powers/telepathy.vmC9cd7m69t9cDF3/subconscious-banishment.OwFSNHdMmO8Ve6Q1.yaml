@@ -1,7 +1,7 @@
 _id: OwFSNHdMmO8Ve6Q1
 _key: '!items!OwFSNHdMmO8Ve6Q1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Subconscious_Banishment
@@ -10,16 +10,56 @@ img: icons/magic/control/silhouette-fall-slip-prone.webp
 name: Subconscious Banishment
 system:
   actions:
-    - _id: jPZKiOQfXF1M94bF
+    jPZKiOQfXF1M94bF:
+      _id: jPZKiOQfXF1M94bF
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        V5w6X7y8Z9a0B1c2:
+          _id: V5w6X7y8Z9a0B1c2
+          modifiers:
+            MG30KRtKf3ESVRU7:
+              _id: MG30KRtKf3ESVRU7
+              formula: 3 * @augments.range
+              target: charges
+          name: Range
+        W6x7Y8z9A0b1C2d3:
+          _id: W6x7Y8z9A0b1C2d3
+          modifiers:
+            R2a5oJmTKr3k6sEi:
+              _id: R2a5oJmTKr3k6sEi
+              formula: 4 * @augments.nauseate
+              target: charges
+          name: Nauseate
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            V5w6X7y8Z9a0B1c2:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Range increases to Medium (100 ft. + 10 ft./level); +1 DC per
+                  2 PP spent
+              maxUses: 1
+              requiresFocus: false
+            W6x7Y8z9A0b1C2d3:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target becomes nauseated instead of sickened; on first
+                  successful Fort save becomes sickened until another successful
+                  Fort save; +1 DC per 2 PP spent
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,29 +72,9 @@ system:
         description: Will negates; then Fortitude negates (seetext)
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One creature with an Intelligence of 3 or more.
-      augments:
-        - _id: V5w6X7y8Z9a0B1c2
-          name: Range
-          cost: 3
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range increases to Medium (100 ft. + 10 ft./level); +1 DC per 2 PP spent'
-        - _id: W6x7Y8z9A0b1C2d3
-          name: Nauseate
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target becomes nauseated instead of sickened; on first successful Fort save becomes sickened until another successful Fort save; +1 DC per 2 PP spent'
   description:
     value: >-
       <p>You tear the subconscious mind away from the target and send it into a
@@ -81,7 +101,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -89,12 +109,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -103,21 +117,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 32–33
+    - pages: 32–33
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '181'
+    - pages: '181'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 247–248
+    - pages: 247–248
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

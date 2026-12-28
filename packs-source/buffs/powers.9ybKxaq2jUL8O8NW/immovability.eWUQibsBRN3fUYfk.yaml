@@ -1,37 +1,30 @@
 _id: eWUQibsBRN3fUYfk
 _key: '!items!eWUQibsBRN3fUYfk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/nature/tree-elm-roots-brown.webp
 name: Immovability
 system:
   active: false
   changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: true
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+    - loseDexToAC
   contextNotes:
-    - target: misc
-      text: >-
-        DR 15/—. +20 bonus on opposed Strength checks vs. being moved.
-        Cannot voluntarily move or make physical attacks. Teleportation and
-        telekinesis automatically fail. Lose Dex bonus to AC.
+    KM5KgDF3:
+      target: strChecks
+      text: +20 on opposed Strength checks to resist being moved (Immovability)
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.eWUQibsBRN3fUYfk]{Immovability}</p><p>DR
       15/—. +20 bonus on Strength checks to resist being moved. Cannot move or
-      make physical attacks. Lose Dex bonus to AC. Concentration required to
-      maintain.</p>
+      make physical attacks. Lose Dex bonus to AC. Teleportation powers and
+      telekinetic effects manifested on you automatically fail. Concentration
+      required to maintain.</p>
+  dr:
+    - formula: '15'
+      types: []
   duration:
     end: turnStart
-    units: conc
   flags:
     dictionary: {}
   hideFromToken: false

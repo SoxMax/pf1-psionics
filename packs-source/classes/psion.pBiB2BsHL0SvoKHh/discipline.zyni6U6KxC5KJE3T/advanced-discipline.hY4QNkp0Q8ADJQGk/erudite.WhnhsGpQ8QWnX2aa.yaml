@@ -1,0 +1,93 @@
+_id: WhnhsGpQ8QWnX2aa
+_key: '!items!WhnhsGpQ8QWnX2aa'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Erudite
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.NFJ7P9CkOZLwk5My]{Generalist}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the discipline talents and bonus feat abilities of the
+      generalist discipline.</p>
+
+      <p><strong>Discipline Talents (Ps):</strong> When you meditate to regain
+      your power points for the day, choose two powers from the following list:
+      call to mind, catfall, create sound, far hand, hammer, and telepathic
+      lash. As long as you maintain psionic focus, you may manifest either of
+      your chosen powers without paying a power point cost, but the power may
+      not be augmented or affected by metapsionic feats. The competence bonus
+      from call to mind is reduced to +2, the effect of catfall only treats your
+      fall as 20 ft. shorter than it is, the duration of create sound is one
+      round per two psion levels (minimum 1 round), and the damage of hammer is
+      reduced to 1d4. This ability replaces the talents normally gained by a
+      psion.</p>
+
+      <p><em><strong>Editor's Note:</strong> According to <a rel="nofollow"
+      class="external text"
+      href="https://web.archive.org/web/20160728051223/https://dreamscarred.com/topic/psionic-prodigy-erudites-and-surge-adept/#post-32879">a
+      dev post on the Dreamscarred website</a>, the Erudite was supposed to be
+      able to pick new level 0 talents each day instead of using the old
+      Discipline Talents feature. As Psions now receive three talents of their
+      choice from the Psion/Wilder list plus </em>detect psionics<em>, as
+      opposed to the previous Discipline Talents feature which granted two
+      talents plus </em>detect psionics<em>, it can be assumed that the Erudite
+      should be able to choose three level 0 talents from the Psion/Wilder list
+      each day. Consult your DM on the matter.</em></p>
+
+      <p><strong>Daily Powers:</strong> At 2nd level, each day, you may choose
+      one power from the Psion/Wilder list that is not on your list of powers
+      known and manifest that power as if it was. You must have manifested the
+      power from a <a href="https://metzo.miraheze.org/wiki/Power_Stone">power
+      stone</a> at some point prior to choosing it as a daily power and the
+      power's level may not exceed your maximum power level. You may decide
+      which power to manifest at the time of manifesting. Once this choice has
+      been made, it cannot be changed until you have meditated to regain your
+      daily power points after resting. At 7th level and every five psion levels
+      thereafter, you may choose one additional power per day to treat as if a
+      power known (2 at 7th level, 3 at 12th level, 4 at 17th level). These
+      powers are in addition to your normal powers known.</p>
+
+      <p>This ability replaces the Bonus Feat normally gained by a generalist
+      psion and the powers known gained at each level a daily power is gained,
+      as displayed on the table
+      below.</p><table><tr><th>Level</th><th>Special</th><th>Powers
+      Known</th></tr><tr><td>1st</td><td>Bonus feat, Detect Psionics,
+      discipline, discipline
+      talents</td><td>3</td></tr><tr><td>2nd</td><td>Daily
+      power</td><td>3</td></tr><tr><td>3rd</td><td>–</td><td>5</td></tr><tr><td>4th</td><td>–</td><td>7</td></tr><tr><td>5th</td><td>Bonus
+      feat</td><td>9</td></tr><tr><td>6th</td><td>–</td><td>11</td></tr><tr><td>7th</td><td>Daily
+      power</td><td>11</td></tr><tr><td>8th</td><td>Discipline
+      ability</td><td>13</td></tr><tr><td>9th</td><td>–</td><td>15</td></tr><tr><td>10th</td><td>Bonus
+      Feat</td><td>17</td></tr><tr><td>11th</td><td>–</td><td>18</td></tr><tr><td>12th</td><td>Daily
+      power</td><td>18</td></tr><tr><td>13th</td><td>–</td><td>19</td></tr><tr><td>14th</td><td>Discipline
+      ability</td><td>21</td></tr><tr><td>15th</td><td>Bonus
+      feat</td><td>22</td></tr><tr><td>16th</td><td>–</td><td>24</td></tr><tr><td>17th</td><td>Daily
+      Power</td><td>24</td></tr><tr><td>18th</td><td>–</td><td>26</td></tr><tr><td>19th</td><td>–</td><td>27</td></tr><tr><td>20th</td><td>Bonus
+      feat, Discipline ability</td><td>29</td></tr></table>
+  sources:
+    - pages: '11'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: 74–75
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '272'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: erudite
+  tags:
+    - Advanced Discipline
+    - Generalist
+type: feat

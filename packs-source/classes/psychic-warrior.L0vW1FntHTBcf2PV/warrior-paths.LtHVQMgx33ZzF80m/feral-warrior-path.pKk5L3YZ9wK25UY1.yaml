@@ -1,0 +1,58 @@
+_id: pKk5L3YZ9wK25UY1
+_key: '!items!pKk5L3YZ9wK25UY1'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Feral Warrior Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You are the beast incarnate. You channel your rage and power into
+      physically transforming yourself into the likeness of a monster.</em></p>
+
+      <p><strong>Powers</strong>: <em><a
+      href="https://metzo.miraheze.org/wiki/Bite_of_the_Wolf">bite of the
+      wolf</a></em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.oFJ6AaeE1UB4anxZ]{claws of
+      the beast}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Perception, Survival</p>
+
+      <p><strong>Bonus class skill: </strong>Survival</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus to your attack rolls on
+      attacks made with natural weapons. This bonus increases by 1 every four
+      psychic warrior levels you gain thereafter.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, you can expend your
+      psionic focus when use the charge action. If you do, you can make one
+      additional attack at the end of your charge instead of making a single
+      melee attack, but each attack suffers a -2 penalty to the attack roll. In
+      addition, you gain a +1 competence bonus to any damage rolls made as part
+      of this action. This competence bonus increases by +1 for every four
+      psychic warrior levels you gain thereafter. At 20th level, when using the
+      charge action, you can instead make a full attack at the end of the
+      charge.</p>
+  sources:
+    - pages: '27'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '32'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '56'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: feralWarriorPath
+  tags:
+    - Warrior Path
+type: feat

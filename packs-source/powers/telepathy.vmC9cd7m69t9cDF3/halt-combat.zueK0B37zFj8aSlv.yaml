@@ -1,7 +1,7 @@
 _id: zueK0B37zFj8aSlv
 _key: '!items!zueK0B37zFj8aSlv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Halt_Combat
@@ -10,15 +10,16 @@ img: icons/magic/control/debuff-energy-hold-pink.webp
 name: Halt Combat
 system:
   actions:
-    - _id: Z9gA9FcgJ5HAuS80
+    Z9gA9FcgJ5HAuS80:
+      _id: Z9gA9FcgJ5HAuS80
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '60 ft. radius burst centered on you'
+          cost: 2
+          type: action
+      area: 60 ft. radius burst centered on you
       duration:
         units: spec
         value: 1 round (see text)
@@ -33,6 +34,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: 60 ft. radius burst centered on you
   description:
@@ -52,7 +54,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -60,12 +62,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       tactician: 8
@@ -73,21 +69,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 209–210
+    - pages: 209–210
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

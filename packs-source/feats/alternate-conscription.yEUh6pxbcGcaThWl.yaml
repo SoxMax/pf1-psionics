@@ -1,25 +1,14 @@
 _id: yEUh6pxbcGcaThWl
 _key: '!items!yEUh6pxbcGcaThWl'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Alternate_Conscription
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Alternate Conscription
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You've broadened your methods of conscripting enemies.</em></p>
@@ -36,14 +25,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
   subType: feat
   summons: false

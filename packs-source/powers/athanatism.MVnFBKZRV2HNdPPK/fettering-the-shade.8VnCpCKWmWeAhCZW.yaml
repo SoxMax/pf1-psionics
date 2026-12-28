@@ -1,7 +1,7 @@
 _id: 8VnCpCKWmWeAhCZW
 _key: '!items!8VnCpCKWmWeAhCZW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Fettering_the_Shade
@@ -10,7 +10,8 @@ img: icons/magic/unholy/hand-weapon-glow-black-green.webp
 name: Fettering the Shade
 system:
   actions:
-    - _id: pQXIMRZv6Vgd508J
+    pQXIMRZv6Vgd508J:
+      _id: pQXIMRZv6Vgd508J
       ability:
         critMult: 2
         critRange: 20
@@ -19,37 +20,52 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Rb5KcNwQtX3vDm9P
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Weapon: gains one +1 weapon special ability or +1 bonus on one combat maneuver type'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Weapon Enhancement
-          requiresFocus: false
-        - _id: Uc7MdOxRuY4wEn1Q
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Armor/shield: gains one +1 armor or shield special ability'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Rb5KcNwQtX3vDm9P:
+          _id: Rb5KcNwQtX3vDm9P
+          modifiers:
+            wJMjwY5pais2Cscv:
+              _id: wJMjwY5pais2Cscv
+              formula: 1 * @augments.weaponEnhancement
+              target: charges
+          name: Weapon Enhancement
+        Uc7MdOxRuY4wEn1Q:
+          _id: Uc7MdOxRuY4wEn1Q
+          modifiers:
+            a2gy5czggLvJXRrK:
+              _id: a2gy5czggLvJXRrK
+              formula: 2 * @augments.armorEnhancement
+              target: charges
           name: Armor Enhancement
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Rb5KcNwQtX3vDm9P:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Weapon: gains one +1 weapon special ability or +1 bonus on one
+                  combat maneuver type
+              maxUses: 1
+              requiresFocus: false
+            Uc7MdOxRuY4wEn1Q:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Armor/shield: gains one +1 armor or shield special ability'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Fettering the Shade;level=@cl]'
+          - '@Apply[Fettering the Shade;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -58,6 +74,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Item touched
   description:
@@ -84,12 +101,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 3
@@ -98,13 +109,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 28–29
+    - pages: 28–29
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

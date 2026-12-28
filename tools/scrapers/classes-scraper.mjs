@@ -2,12 +2,12 @@
  * Psionic Classes Web Scraper
  *
  * This script scrapes psionic class and class ability data from metzo.miraheze.org
- * and outputs YAML files directly to packs-source/classes/ and packs-source/class-abilities/.
+ * and outputs YAML files to packs-source/classes/ (classes at the root, class features in a
+ * folder per class, each manifester item in its class's folder).
  *
  * Usage:
  *   node classes-scraper.mjs                    # Scrape all classes
  *   node classes-scraper.mjs <url>              # Single class
- *   node classes-scraper.mjs --test             # Run tests
  *
  * Features:
  *   - Unified scraper outputs both classes and class ability items
@@ -16,53 +16,34 @@
  *   - Extracts class features from class table "Special" column
  *   - Handles progressive abilities (single item, multiple level associations)
  *   - Creates class ability items as feats with subType: classFeat
- *   - Links abilities to classes via classAssociations with stable UUIDs
+ *   - Links abilities (and the manifester item) from the class via links.supplements
  *
  * After scraping, run `npm run packs:compile` to build the LevelDB compendium.
  */
 
-import fs from 'fs';
-import path from 'path';
-import yaml from 'js-yaml';
+import fs from "fs";
+import path from "path";
+import yaml from "js-yaml";
+import {
+  extractManifestingHtml, extractClassTable, linkTables, buildTablesJournal, TABLES_JOURNAL_NAME, TABLES_JOURNAL_ID, BONUS_TABLE_NAME,
+} from "./manifesting-docs.mjs";
 import {
   getScraperPaths,
   fetchHTML,
   extractInfoboxData,
+  extractInfoboxCell,
   sluggify,
-  generateFoundryId,
-  writeYAMLPack,
   writeItemsWithDeduplication,
-  parseSourceInfo
-} from './common.mjs';
+  parseSourcebooks,
+  rewriteWikiLinks,
+  cleanWikiHtml,
+  decodeHTMLEntities,
+  createTag,
+  stableId,
+  CORE_VERSION,
+} from "./common.mjs";
 
 const { TOOLS_DIR } = getScraperPaths(import.meta.url);
-
-/**
- * Generate a deterministic 16-character ID from a string
- * @param {string} input - Input string to hash
- * @returns {string} - 16-character ID
- */
-function generateDeterministicId(input) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-
-  // Simple hash function
-  let hash = 0;
-  for (let i = 0; i < input.length; i++) {
-    hash = ((hash << 5) - hash) + input.charCodeAt(i);
-    hash = hash & hash; // Convert to 32-bit integer
-  }
-
-  // Generate 16-character ID from hash
-  let id = '';
-  let seed = Math.abs(hash);
-  for (let i = 0; i < 16; i++) {
-    // Use a simple LCG (Linear Congruential Generator) for additional characters
-    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-    id += chars.charAt(seed % chars.length);
-  }
-
-  return id;
-}
 
 /**
  * Extract class list from Psionic (system) page
@@ -83,7 +64,7 @@ function extractClassList(html) {
     const row = rowMatch[1];
 
     // Skip header rows
-    if (row.includes('<th')) continue;
+    if (row.includes("<th")) continue;
 
     // Extract cells
     const cells = [];
@@ -121,7 +102,7 @@ function extractClassList(html) {
 
     // Filter for Ultimate Psionics or Psionics Augmented
     const validSources = sources.filter(s =>
-      s.includes('Ultimate Psionics') || s.includes('Psionics Augmented')
+      s.includes("Ultimate Psionics") || s.includes("Psionics Augmented")
     );
 
     if (validSources.length === 0) continue;
@@ -145,12 +126,12 @@ function extractClassList(html) {
  */
 function convertBAB(bab) {
   const babMap = {
-    '1': 'high',
-    '3/4': 'med',
-    '1/2': 'low'
+    "1": "high",
+    "3/4": "med",
+    "1/2": "low"
   };
 
-  return babMap[bab] || 'low';
+  return babMap[bab] || "low";
 }
 
 /**
@@ -159,8 +140,17 @@ function convertBAB(bab) {
  * @returns {string} - "high" or "low"
  */
 function convertSave(save) {
-  if (!save) return 'low';
-  return save.toLowerCase().includes('good') ? 'high' : 'low';
+  if (!save) return "low";
+  return save.toLowerCase().includes("good") ? "high" : "low";
+}
+
+/**
+ * HTML of the "Class Features" section (up to the next h2), or "" when the page has none.
+ * @param {string} html - Class page HTML
+ * @returns {string}
+ */
+function classFeaturesSection(html) {
+  return html.match(/<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i)?.[1] ?? "";
 }
 
 /**
@@ -169,18 +159,12 @@ function convertSave(save) {
  * @param {Map<string, object>} classFeatures - Map of lowercase feature names to feature data
  * @returns {Map<string, number[]>} - Map of feature name to array of levels
  */
-function matchFeaturesToLevels(html, classFeatures) {
+export function matchFeaturesToLevels(html, classFeatures) {
   const featureLevels = new Map();
-
-  // Find Class Features section
-  const classFeaturesRegex = /<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i;
-  const sectionMatch = html.match(classFeaturesRegex);
-
-  if (!sectionMatch) return featureLevels;
 
   // Find table with Special column
   const tableRegex = /<table[^>]*>([\s\S]*?)<\/table>/i;
-  const tableMatch = sectionMatch[1].match(tableRegex);
+  const tableMatch = classFeaturesSection(html).match(tableRegex);
 
   if (!tableMatch) return featureLevels;
 
@@ -193,7 +177,7 @@ function matchFeaturesToLevels(html, classFeatures) {
     const row = rowMatch[1];
 
     // Find Special column index in header
-    if (row.includes('<th') && specialColumnIndex === -1) {
+    if (row.includes("<th") && specialColumnIndex === -1) {
       const headers = [];
       const headerRegex = /<th[^>]*>([\s\S]*?)<\/th>/gi;
       let headerMatch;
@@ -202,7 +186,7 @@ function matchFeaturesToLevels(html, classFeatures) {
         headers.push(headerMatch[1]);
       }
 
-      specialColumnIndex = headers.findIndex(h => h.includes('Special'));
+      specialColumnIndex = headers.findIndex(h => h.includes("Special"));
       continue;
     }
 
@@ -215,14 +199,14 @@ function matchFeaturesToLevels(html, classFeatures) {
 
     while ((cellMatch = cellRegex.exec(row)) !== null) {
       // Remove HTML tags but keep text
-      const cellText = cellMatch[1].replace(/<[^>]*>/g, '');
+      const cellText = cellMatch[1].replace(/<[^>]*>/g, "");
       cells.push(cellText.trim());
     }
 
     if (cells.length <= specialColumnIndex) continue;
 
     // Extract level (remove "st", "nd", "rd", "th")
-    const levelText = cells[0].replace(/[a-z]+$/i, '');
+    const levelText = cells[0].replace(/[a-z]+$/i, "");
     const level = parseInt(levelText);
 
     if (isNaN(level)) continue;
@@ -230,14 +214,14 @@ function matchFeaturesToLevels(html, classFeatures) {
     // Extract features from Special column
     const specialText = cells[specialColumnIndex];
 
-    if (!specialText || specialText === '—' || specialText === '-') continue;
+    if (!specialText || specialText === "—" || specialText === "-") continue;
 
     // Split on comma/semicolon and normalize
     const tableEntries = specialText
       .split(/[,;]/)
       .map(f => f.trim())
-      .map(f => f.replace(/\s*\([^)]*\)/, '')) // Remove parenthetical like "(Ex)"
-      .map(f => f.replace(/\s*(?:[+\-]?\d+d\d+|[+\-]\d+)$/g, '')) // Remove trailing modifiers
+      .map(f => f.replace(/\s*\([^)]*\)/, "")) // Remove parenthetical like "(Ex)"
+      .map(f => f.replace(/\s*(?:[+-]?\d+d\d+|[+-]\d+)$/g, "")) // Remove trailing modifiers
       .filter(f => f.length > 0);
 
     // Match each table entry to actual feature names
@@ -252,23 +236,22 @@ function matchFeaturesToLevels(html, classFeatures) {
         }
         featureLevels.get(featureName).push(level);
       } else {
-        // Try partial match (table might abbreviate)
-        let matched = false;
-        for (const [key, feature] of classFeatures) {
-          if (key.includes(entryLower) || entryLower.includes(key)) {
-            if (!featureLevels.has(feature.name)) {
-              featureLevels.set(feature.name, []);
-            }
-            featureLevels.get(feature.name).push(level);
-            matched = true;
-            break;
-          }
+        // Partial match: the table may abbreviate a feature name. Only a single candidate counts;
+        // several candidates or none are reported and skipped (parenthetical clarifications and
+        // table artifacts land here: "secondary path (trance, maneuver)" splits into "trance" and
+        // "maneuver)").
+        const candidates = [...classFeatures.entries()]
+          .filter(([key]) => key.includes(entryLower) || entryLower.includes(key))
+          .map(([, feature]) => feature.name);
+        if (candidates.length === 1) {
+          const featureName = candidates[0];
+          if (!featureLevels.has(featureName)) featureLevels.set(featureName, []);
+          featureLevels.get(featureName).push(level);
+        } else if (candidates.length > 1) {
+          console.warn(`⚠️  Level ${level} table entry "${entry}" matches several features (${candidates.join(", ")}); skipped`);
+        } else {
+          console.warn(`⚠️  Level ${level} table entry "${entry}" matches no feature; skipped`);
         }
-
-        // Skip unmatched entries - they're likely parenthetical clarifications
-        // or table formatting artifacts, not actual features
-        // e.g., "secondary path (trance, maneuver)" splits into "trance" and "maneuver)"
-        // which don't correspond to actual class features
       }
     }
   }
@@ -282,71 +265,23 @@ function matchFeaturesToLevels(html, classFeatures) {
  * @returns {string} - Class description HTML
  */
 function extractClassDescription(html) {
-  // Find content between infobox and "Class Features" heading
-  const startRegex = /<\/aside>[\s\S]*?<p[^>]*>/;
-  const endRegex = /<div[^>]*class="mw-heading[^>]*><h2[^>]*>Class Features<\/h2>/i;
+  // Content between the infobox and the "Class Features" heading, without the table of contents
+  const start = html.indexOf("</aside>");
+  const end = html.search(/<div[^>]*class="mw-heading[^>]*><h2[^>]*>Class Features<\/h2>/i);
+  if (start === -1 || end === -1 || end < start) return "";
 
-  const startMatch = html.match(startRegex);
-  const endMatch = html.match(endRegex);
+  let description = html.substring(start + "</aside>".length, end);
+  const toc = description.search(/<div id="toc"/);
+  if (toc !== -1) description = description.substring(0, toc);
 
-  if (!startMatch || !endMatch) return '';
-
-  const startPos = startMatch.index + startMatch[0].length - 3; // Keep the <p>
-  const endPos = endMatch.index;
-
-  let description = html.substring(startPos, endPos);
-
-  // Clean up the description
-  description = description
-    .replace(/<p class="mw-empty-elt"><\/p>/g, '')
-    .replace(/\n/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/'/g, "'")
-    .replace(/×/g, 'x')
+  description = decodeHTMLEntities(cleanWikiHtml(description))
+    .replace(/<p class="mw-empty-elt"><\/p>/g, "")
+    .replace(/×/g, "x")
+    // A fragment that starts inside a paragraph leaves a closing tag first
+    .replace(/^(?:\s*<\/p>)+/, "")
     .trim();
 
-  // Remove trailing incomplete tags at start
-  description = description.replace(/^[^<]*?>/, '');
-
-  return description;
-}
-
-/**
- * Extract saves from infobox horizontal table
- * @param {string} html - Class page HTML
- * @returns {object} - {fort, ref, will} save values
- */
-function extractSaves(html) {
-  const saves = {};
-
-  // Find the horizontal table with save data
-  const tableRegex = /<table class="pi-horizontal-group">[\s\S]*?<\/table>/;
-  const tableMatch = html.match(tableRegex);
-
-  if (!tableMatch) return { fort: undefined, ref: undefined, will: undefined };
-
-  const table = tableMatch[0];
-
-  // Extract each save type from <td> elements (not <th>)
-  const fortMatch = table.match(/<td[^>]+data-source="savefort"[^>]*>([^<]*(?:<[^>]+>[^<]*<\/[^>]+>)*[^<]*)<\/td>/);
-  const refMatch = table.match(/<td[^>]+data-source="saveref"[^>]*>([^<]*(?:<[^>]+>[^<]*<\/[^>]+>)*[^<]*)<\/td>/);
-  const willMatch = table.match(/<td[^>]+data-source="savewill"[^>]*>([^<]*(?:<[^>]+>[^<]*<\/[^>]+>)*[^<]*)<\/td>/);
-
-  if (fortMatch) {
-    const text = fortMatch[1].replace(/<[^>]+>/g, '').trim();
-    saves.fort = text.includes('Good') ? 'Good' : 'Poor';
-  }
-  if (refMatch) {
-    const text = refMatch[1].replace(/<[^>]+>/g, '').trim();
-    saves.ref = text.includes('Good') ? 'Good' : 'Poor';
-  }
-  if (willMatch) {
-    const text = willMatch[1].replace(/<[^>]+>/g, '').trim();
-    saves.will = text.includes('Good') ? 'Good' : 'Poor';
-  }
-
-  return saves;
+  return rewriteWikiLinks(description);
 }
 
 /**
@@ -362,173 +297,229 @@ function extractStartingWealth(html) {
     return `${match[1]} * 10`;
   }
 
-  return '2d6 * 10'; // Default
+  return "2d6 * 10"; // Default
+}
+
+/** Wiki page text with tags removed and block ends turned into newlines */
+function pageText(html) {
+  const text = html
+    .replace(/<\/(p|dt|dl|li|div|tr)>|<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "");
+  return decodeHTMLEntities(text);
 }
 
 /**
- * Extract class skills from page text
+ * Hit die, BAB, saves and skill ranks of a class page.
+ * Hit die and skill ranks come from the body text ("Hit Die: d8."), falling back to the infobox
+ * (the Marksman infobox says d8 and 6 ranks, its text d10 and 4). BAB and saves come from the
+ * infobox table.
  * @param {string} html - Class page HTML
- * @returns {string[]} - Array of skill names
+ * @returns {{hd: string, bab: string, saves: {fort: string, ref: string, will: string}, skillsPerLevel: string}}
+ */
+function parseClassStats(html) {
+  const text = pageText(html);
+  const hdText = text.match(/Hit Die:\s*d(\d+)/i);
+  const hdInfobox = (extractInfoboxData(html, "hitdie") || "").match(/d(\d+)/i);
+  const ranksText = text.match(/Skill Ranks (?:at each|per) Level:\s*(\d+)/i);
+  const ranksInfobox = (extractInfoboxData(html, "skilleachlevel") || "").match(/(\d+)/);
+  const hd = hdText?.[1] ?? hdInfobox?.[1];
+  const ranks = ranksText?.[1] ?? ranksInfobox?.[1];
+  return {
+    hd: hd ? `d${hd}` : "d6",
+    bab: extractInfoboxCell(html, "bab") || "1/2",
+    saves: {
+      fort: extractInfoboxCell(html, "savefort"),
+      ref: extractInfoboxCell(html, "saveref"),
+      will: extractInfoboxCell(html, "savewill"),
+    },
+    skillsPerLevel: ranks || "2",
+  };
+}
+
+/**
+ * Extract the class skill names from the page text ("The X's class skills are A (Dex), B (Int), and C.").
+ * @param {string} html - Class page HTML
+ * @returns {string[]} - Skill names without the key ability, e.g. "Knowledge (psionics)"
  */
 function extractClassSkills(html) {
-  const skillsRegex = /<b>Class Skills:?\s*<\/b>\s*(?:The [^']+?'s class skills are\s+)?([^<]+)/i;
-  const match = html.match(skillsRegex);
-
+  const match = pageText(html).match(/class skills\b[^\n]*?\bare\b[ \t]*([^\n]*)/i);
   if (!match) return [];
 
-  // Parse skill names from the text
-  const skillText = match[1];
-  const skills = skillText
-    .split(/,\s*(?:and\s+)?/)
-    .map(s => s.trim())
-    .map(s => s.replace(/\.$/, ''))
-    .filter(s => s.length > 0);
+  // Text up to the first sentence end ("... (Int). In addition, ...")
+  const list = match[1].split(/\.(?:\s|$)/)[0];
 
-  return skills;
+  // Split on commas outside parentheses: "Knowledge (all skills, taken individually)"
+  const items = list.split(/,(?![^(]*\))/);
+  return items
+    .map(s => s.trim().replace(/^and\s+/i, ""))
+    .map(s => s.replace(/\s*\((?:Str|Dex|Con|Int|Wis|Cha)\)/g, "").replace(/\*/g, "").trim())
+    .filter(s => s.length > 0);
 }
 
 /**
- * Map skill names to PF1 skill codes
- * @param {string[]} skillNames - Array of skill names
- * @returns {object} - Object mapping skill codes to boolean
+ * Lowercase wiki skill name to PF1 v12 skill id. Autohypnosis is the module's skill (skills pack).
  */
-function mapSkillsToCodes(skillNames) {
-  const skillMap = {
-    'Acrobatics': 'acr',
-    'Appraise': 'apr',
-    'Artistry': 'art',
-    'Autohypnosis': 'ahp',
-    'Bluff': 'blf',
-    'Climb': 'clm',
-    'Craft': 'crf',
-    'Diplomacy': 'dip',
-    'Disable Device': 'dev',
-    'Disguise': 'dis',
-    'Escape Artist': 'esc',
-    'Fly': 'fly',
-    'Handle Animal': 'han',
-    'Heal': 'hea',
-    'Intimidate': 'int',
-    'Knowledge (arcana)': 'kar',
-    'Knowledge (dungeoneering)': 'kdu',
-    'Knowledge (engineering)': 'ken',
-    'Knowledge (geography)': 'kge',
-    'Knowledge (history)': 'khi',
-    'Knowledge (local)': 'klo',
-    'Knowledge (nature)': 'kna',
-    'Knowledge (nobility)': 'kno',
-    'Knowledge (planes)': 'kpl',
-    'Knowledge (psionics)': 'kps',
-    'Knowledge (religion)': 'kre',
-    'Linguistics': 'lin',
-    'Lore': 'lor',
-    'Perception': 'per',
-    'Perform': 'prf',
-    'Profession': 'pro',
-    'Ride': 'rid',
-    'Sense Motive': 'sen',
-    'Sleight of Hand': 'slt',
-    'Spellcraft': 'spl',
-    'Stealth': 'ste',
-    'Survival': 'sur',
-    'Swim': 'swm',
-    'Use Magic Device': 'umd'
-  };
+const SKILL_IDS = {
+  "acrobatics": "acrobatics",
+  "appraise": "appraise",
+  "artistry": "artistry",
+  "autohypnosis": "autohypnosis",
+  "bluff": "bluff",
+  "climb": "climb",
+  "craft": "craft",
+  "diplomacy": "diplomacy",
+  "disable device": "disableDevice",
+  "disguise": "disguise",
+  "escape artist": "escapeArtist",
+  "fly": "fly",
+  "handle animal": "handleAnimal",
+  "heal": "heal",
+  "intimidate": "intimidate",
+  "linguistics": "linguistics",
+  "lore": "lore",
+  "perception": "perception",
+  "perform": "perform",
+  "profession": "profession",
+  "ride": "ride",
+  "sense motive": "senseMotive",
+  "sleight of hand": "sleightOfHand",
+  "spellcraft": "spellcraft",
+  "stealth": "stealth",
+  "survival": "survival",
+  "swim": "swim",
+  "use magic device": "useMagicDevice",
+};
 
-  // Initialize all skills to false
-  const result = {};
-  for (const code of Object.values(skillMap)) {
-    result[code] = false;
-  }
+/** Knowledge skills: PF1 v12 ids are `knowledge.<name>` (psionics is the module's) */
+const KNOWLEDGE_NAMES = [
+  "arcana", "dungeoneering", "engineering", "geography", "history", "local", "nature", "nobility",
+  "planes", "psionics", "religion",
+];
 
-  // Set matched skills to true
+/**
+ * Map skill names to PF1 v12 skill ids (`acrobatics`, `knowledge.psionics`).
+ * "Knowledge (all)" and "Knowledge (all skills, taken individually)" expand to every knowledge skill.
+ * @param {string[]} skillNames - Names from extractClassSkills
+ * @returns {string[]} - Skill ids, in page order, without duplicates
+ */
+function mapSkillsToIds(skillNames) {
+  const ids = new Set();
   for (const skillName of skillNames) {
-    const code = skillMap[skillName];
-    if (code) {
-      result[code] = true;
+    const name = skillName.toLowerCase();
+    const knowledge = name.match(/^knowledge \(([^)]+)\)/);
+    if (knowledge && knowledge[1].startsWith("all")) {
+      for (const knowledgeName of KNOWLEDGE_NAMES) ids.add(`knowledge.${knowledgeName}`);
+    } else if (knowledge && KNOWLEDGE_NAMES.includes(knowledge[1])) {
+      ids.add(`knowledge.${knowledge[1]}`);
+    } else if (SKILL_IDS[name]) {
+      ids.add(SKILL_IDS[name]);
     } else {
-      // Try partial matching for Knowledge skills
-      const knowledgeMatch = skillName.match(/Knowledge \(([^)]+)\)/i);
-      if (knowledgeMatch) {
-        const subject = knowledgeMatch[1].toLowerCase();
-        for (const [fullName, skillCode] of Object.entries(skillMap)) {
-          if (fullName.toLowerCase().includes(subject)) {
-            result[skillCode] = true;
-            break;
-          }
-        }
-      }
+      console.warn(`  ⚠ unknown class skill "${skillName}"`);
     }
   }
-
-  return result;
+  return [...ids];
 }
 
+
 /**
- * Extract source information from infobox
+ * Sources from the infobox "sourcebook" cell.
  * @param {string} html - Class page HTML
  * @returns {Array} - Array of source objects
  */
 function extractSources(html) {
-  const sources = [];
+  const cell = html.match(/<td[^>]*data-source="sourcebook"[^>]*>([\s\S]*?)<\/td>/i);
+  return cell ? parseSourcebooks(cell[1]) : [];
+}
 
-  // Find sourcebook data-source element
-  const sourceRegex = /data-source="sourcebook"[^>]*>([\s\S]*?)<\/td>/;
-  const match = html.match(sourceRegex);
-
-  if (!match) return sources;
-
-  const sourceHTML = match[1];
-
-  // Extract individual source entries (separated by <br />)
-  const entries = sourceHTML.split(/<br\s*\/?>/i);
-
-  for (const entry of entries) {
-    // Remove HTML tags but keep the text
-    const text = entry.replace(/<\/?i>/g, '').replace(/<a[^>]*>([^<]+)<\/a>/g, '$1').trim();
-
-    if (!text) continue;
-
-    const sourceInfo = parseSourceInfo(text);
-    if (sourceInfo) {
-      sources.push(sourceInfo);
-    }
-  }
-
-  return sources;
+/** "club, dagger, and heavy crossbow" -> ["Club", "Dagger", "Heavy Crossbow"] */
+function weaponNames(list) {
+  return list
+    .split(/,\s*(?:and\s+)?|\s+and\s+/)
+    .map(name => name.replace(/^(?:the|a|an)\s+/, "").trim())
+    .filter(Boolean)
+    .map(name => name.replace(/\b\w/g, letter => letter.toUpperCase()));
 }
 
 /**
- * Extract weapon and armor proficiencies from page text
- * @param {string} html - Class page HTML
- * @returns {object} - {weapons: string[], armor: string[]}
+ * Weapon and armor proficiencies from the class text ("Weapon and Armor Proficiency: ...").
+ * PF1 keys (config.mjs weaponProficiencies / armorProficiencies) where one fits; anything else,
+ * such as named weapons or bucklers, as custom text, which PF1 keeps alongside the keys.
+ * @param {string} html - Class page HTML (or the proficiency paragraph)
+ * @returns {{weapons: string[], armor: string[]}}
  */
 function extractProficiencies(html) {
-  const profRegex = /<b>Weapon and Armor Proficiencies:<\/b>\s*([^<]+(?:<[^>]+>[^<]+<\/[^>]+>)*[^<]*)/i;
-  const match = html.match(profRegex);
-
-  if (!match) return { weapons: ['simple'], armor: [] };
-
+  const match = pageText(html).match(/Weapon and Armor Proficienc(?:y|ies):\s*([^\n]*)/i);
+  if (!match) return { weapons: [], armor: [] };
   const text = match[1].toLowerCase();
 
   const weapons = [];
+  if (/\ball simple\b/.test(text)) weapons.push("simple");
+  if (/\ball (?:simple and )?martial weapons\b/.test(text)) weapons.push("martial");
+  if (/light, projectile,? and thrown martial weapons/.test(text)) weapons.push("Light, Projectile and Thrown Martial Weapons");
+  if (/\bone martial weapon\b/.test(text)) weapons.push("1 martial weapon");
+  if (/\bmind blade\b/.test(text)) weapons.push("Mind Blade");
+  // Named weapons: "proficient with the club, dagger, ..." / "all simple, plus the rapier and shortbow"
+  const named = text.match(/(?:proficient with the|plus the) ([^.]+?)\./);
+  if (named) weapons.push(...weaponNames(named[1]));
+
   const armor = [];
+  const noArmor = /not proficient with any (?:type of )?armor/.test(text);
+  if (!noArmor) {
+    const allArmor = /all types of armor|heavy armor|light, medium,? and heavy/.test(text);
+    if (allArmor) armor.push("lgt", "med", "hvy");
+    else if (/light and medium armor/.test(text)) armor.push("lgt", "med");
+    else if (/light armor/.test(text)) armor.push("lgt");
+  }
+  const noShields = /not (?:proficient )?with (?:any )?shields?|armor or shield/.test(text);
+  if (/\bshields\b/.test(text) && !noShields) armor.push("shl");
+  if (/tower shields/.test(text) && !/(?:except|but not|not with) tower shields/.test(text)) armor.push("twr");
+  if (/\bbucklers?\b/.test(text)) armor.push("Buckler");
 
-  // Parse weapons
-  if (text.includes('all simple')) weapons.push('simple');
-  if (text.includes('all martial')) weapons.push('martial');
-  if (text.includes('all exotic')) weapons.push('exotic');
+  return { weapons, armor };
+}
 
-  // Parse armor
-  if (text.includes('light armor')) armor.push('lgt');
-  if (text.includes('medium armor')) armor.push('med');
-  if (text.includes('heavy armor')) armor.push('hvy');
-  if (text.includes('all armor')) armor.push('lgt', 'med', 'hvy');
+/**
+ * Manifesting data of a class page, or null when the class has no power points (Soulknife).
+ * - progression from the power points per day at 20th level in the class table: 343 (9th level
+ *   powers) high, 128 medium, 70 low
+ * - ability from "an Intelligence score of at least 10 + the power's level", else from "bonus
+ *   power points ... high Wisdom score"
+ * - talents when the class has a Talents feature or "gains N talents from the ... list"
+ * @param {string} html - Class page HTML
+ * @param {string[]} featureNames - Class feature names
+ * @returns {{ability: string, progression: string, cantrips: boolean} | null}
+ */
+function parseManifesting(html, featureNames) {
+  const pointsAt20 = classTablePowerPoints(html);
+  if (!pointsAt20) return null;
+  const progression = pointsAt20 >= 300 ? "high" : pointsAt20 >= 100 ? "med" : "low";
 
-  return {
-    weapons: weapons.length > 0 ? weapons : ['simple'],
-    armor: armor
-  };
+  const text = pageText(html);
+  const abilityName = text.match(/(Intelligence|Wisdom|Charisma) score of at least 10 \+ the power/)?.[1]
+    ?? text.match(/high (Intelligence|Wisdom|Charisma) score/)?.[1];
+  const ability = { Intelligence: "int", Wisdom: "wis", Charisma: "cha" }[abilityName] ?? "int";
+  if (!abilityName) console.warn("  ⚠ manifesting ability not found in the class text; using int");
+
+  const hasTalentsFeature = featureNames.some(name => /^talents?$/i.test(name));
+  const gainsTalents = /gains? (?:\d+|one|two|three|four) talents? from the/i.test(text);
+  return { ability, progression, cantrips: hasTalentsFeature || gainsTalents };
+}
+
+/**
+ * Power points per day at the last row of the class table, or 0 when the table has no
+ * "Power Points" column.
+ * @param {string} html - Class page HTML
+ * @returns {number}
+ */
+function classTablePowerPoints(html) {
+  const table = classFeaturesSection(html).match(/<table[^>]*>[\s\S]*?<\/table>/i)?.[0];
+  if (!table) return 0;
+  const rows = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map(row => [...row[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(cell => cell[1].replace(/<[^>]+>/g, "").trim()));
+  const header = rows.find(cells => cells.some(cell => /Power\s*Points/i.test(cell)));
+  if (!header) return 0;
+  const column = header.findIndex(cell => /Power\s*Points/i.test(cell));
+  return parseInt(rows.at(-1)?.[column]) || 0;
 }
 
 /**
@@ -541,20 +532,16 @@ function extractProficiencies(html) {
 function extractClassFeatures(html) {
   const features = new Map();
 
-  // Find Class Features section
-  const classFeaturesRegex = /<h2[^>]*>Class Features<\/h2>([\s\S]*?)(?=<h2|$)/i;
-  const sectionMatch = html.match(classFeaturesRegex);
-
-  if (!sectionMatch) return features;
-
-  const section = sectionMatch[1];
+  const section = classFeaturesSection(html);
+  if (!section) return features;
 
   // Find all feature headings: <b>Feature Name (Ex):</b> or <b>Feature Name:</b>
-  const featureRegex = /<b>([^<]+?)(?:\s*\([^)]*\))?:<\/b>/g;
+  const featureRegex = /<b>([^<]+?)(?:\s*\(([^)]*)\))?:<\/b>/g;
   let match;
 
   while ((match = featureRegex.exec(section)) !== null) {
     const featureName = match[1].trim();
+    const typeTag = (match[2] ?? "").toLowerCase();
     const startPos = match.index + match[0].length;
 
     // Find the end - next feature heading or end of section
@@ -568,11 +555,31 @@ function extractClassFeatures(html) {
     // Store the feature with its full description
     features.set(featureName.toLowerCase(), {
       name: featureName,
-      description: `<p>${content}</p>`
+      abilityType: ["ex", "su", "sp"].includes(typeTag) ? typeTag : null,
+      description: cleanFeatureHtml(content)
     });
   }
 
   return features;
+}
+
+/**
+ * Description HTML of a class feature: the text between its bold heading and the next one.
+ * The cut leaves a dangling `<p>` / `</p>` and section headings behind; wiki links are made
+ * absolute or @UUID links.
+ * @param {string} content - HTML between two feature headings
+ * @returns {string}
+ */
+function cleanFeatureHtml(content) {
+  const html = `<p>${content}</p>`
+    .replace(/<div[^>]*class="[^"]*mw-heading[^"]*"[^>]*>[\s\S]*?<\/div>/gi, "")
+    .replace(/<\/?div[^>]*>/gi, "")
+    .replace(/<p[^>]*>/gi, "<p>")
+    .replace(/<p>\s*<\/p>/gi, "")
+    .replace(/<p>\s*<p>/gi, "<p>")
+    .replace(/<\/p>\s*<\/p>/gi, "</p>")
+    .trim();
+  return rewriteWikiLinks(html);
 }
 
 /**
@@ -581,38 +588,38 @@ function extractClassFeatures(html) {
  * @returns {string} - "ex", "su", or "sp"
  */
 function detectAbilityType(description) {
-  if (description.includes('(Ex)')) return 'ex';
-  if (description.includes('(Su)')) return 'su';
-  if (description.includes('(Sp)')) return 'sp';
-  if (description.toLowerCase().includes('supernatural')) return 'su';
-  if (description.toLowerCase().includes('spell-like')) return 'sp';
-  return 'ex'; // Default
+  if (description.includes("(Ex)")) return "ex";
+  if (description.includes("(Su)")) return "su";
+  if (description.includes("(Sp)")) return "sp";
+  if (description.toLowerCase().includes("supernatural")) return "su";
+  if (description.toLowerCase().includes("spell-like")) return "sp";
+  return "ex"; // Default
 }
 
 /**
  * Build class ability item
  * @param {string} name - Feature name
- * @param {number} level - Level gained
  * @param {string} className - Class name
  * @param {string} description - Feature description HTML
  * @param {Array} sources - Source information array
+ * @param {string | null} abilityType - "ex", "su" or "sp" from the feature heading, if it had one
  * @returns {object} - Class ability item
  */
-function buildClassAbility(name, level, className, description, sources = []) {
-  // Generate stable UUID based on class and feature name
-  const id = generateDeterministicId(`${className}-${name}`);
+function buildClassAbility(name, className, description, sources = [], abilityType = null) {
+  // Stable id from class and feature name (an existing item's id replaces it, see buildClassFromHtml)
+  const id = stableId(`${className}-${name}`);
 
   return {
     _id: id,
     _key: `!items!${id}`,
     _stats: {
-      coreVersion: '13.350'
+      coreVersion: CORE_VERSION
     },
-    img: 'icons/magic/symbols/runes-star-magenta.webp',
+    img: "icons/magic/symbols/runes-star-magenta.webp",
     name: name,
-    type: 'feat',
+    type: "feat",
     system: {
-      abilityType: detectAbilityType(description),
+      abilityType: abilityType ?? detectAbilityType(description),
       associations: {
         classes: [className]
       },
@@ -620,24 +627,23 @@ function buildClassAbility(name, level, className, description, sources = []) {
         value: description
       },
       sources: sources,
-      subType: 'classFeat',
-      tag: sluggify(name)
+      subType: "classFeat",
+      tag: createTag(name)
     }
   };
 }
 
 /**
- * Build class item with associations
+ * Build the PF1 v12 class item. Its features are linked from `links.supplements` at the level
+ * they are gained, so PF1 adds them with the class.
+ * @param {string} id - Class item id
  * @param {object} classData - Class data extracted from page
  * @param {Array} abilities - Array of class ability items
  * @param {Map} featureLevels - Map of feature name to array of levels
  * @returns {object} - Class item
  */
-function buildClassItem(classData, abilities, featureLevels) {
-  const id = generateDeterministicId(classData.name);
-
-  // Build classAssociations array
-  const classAssociations = [];
+function buildClassItem(id, classData, abilities, featureLevels) {
+  const supplements = [];
 
   for (const [featureName, levels] of featureLevels) {
     // Find matching ability
@@ -646,9 +652,9 @@ function buildClassItem(classData, abilities, featureLevels) {
       // Only link at the first level (when ability is gained)
       // Following PF1e pattern: descriptions explain scaling, not multiple links
       const firstLevel = Math.min(...levels);
-      classAssociations.push({
+      supplements.push({
         level: firstLevel,
-        uuid: `Compendium.pf1-psionics.class-abilities.Item.${ability._id}`
+        uuid: `Compendium.pf1-psionics.classes.Item.${ability._id}`
       });
     }
   }
@@ -656,16 +662,16 @@ function buildClassItem(classData, abilities, featureLevels) {
   const system = {
     armorProf: classData.armorProf || [],
     bab: convertBAB(classData.bab),
-    classSkills: classData.classSkills || {},
+    classSkills: classData.classSkills,
     description: {
-      summary: '',
-      value: classData.description || ''
+      summary: "",
+      value: classData.description || ""
     },
-    hd: parseInt(classData.hd.replace('d', '')),
-    hp: parseInt(classData.hd.replace('d', '')),
+    hd: parseInt(classData.hd.replace("d", "")),
+    hp: parseInt(classData.hd.replace("d", "")),
     level: 1,
     links: {
-      classAssociations: classAssociations
+      supplements
     },
     savingThrows: {
       fort: {
@@ -680,31 +686,58 @@ function buildClassItem(classData, abilities, featureLevels) {
     },
     skillsPerLevel: parseInt(classData.skillsPerLevel) || 2,
     sources: classData.sources || [],
-    subType: 'base',
-    tag: sluggify(classData.name),
-    wealth: classData.wealth || '2d6 * 10',
-    weaponProf: classData.weaponProf || ['simple']
+    subType: "base",
+    tag: createTag(classData.name),
+    wealth: classData.wealth || "2d6 * 10",
+    weaponProf: classData.weaponProf || []
   };
-
-  // Add manifesting section for psionic classes
-  if (classData.isPsionic) {
-    system.manifesting = {
-      ability: 'wis', // Default, could be parsed from page
-      cantrips: true,
-      progression: 'high' // Default, could be parsed from class table
-    };
-  }
+  if (system.armorProf.length === 0) delete system.armorProf;
+  if (system.weaponProf.length === 0) delete system.weaponProf;
+  if (system.classSkills.length === 0) delete system.classSkills;
 
   return {
     _id: id,
     _key: `!items!${id}`,
     _stats: {
-      coreVersion: '13.350'
+      coreVersion: CORE_VERSION
     },
-    img: 'icons/magic/perception/third-eye-blue-red.webp',
+    img: "icons/magic/perception/third-eye-blue-red.webp",
     name: classData.name,
-    type: 'class',
+    type: "class",
     system: system
+  };
+}
+
+/**
+ * The manifester item of a manifesting class (scripts/models/manifester-model.mjs), linked from
+ * the class with a level 1 supplement so PF1 creates it (with `system.class` set to the class
+ * tag) when the class is added to an actor. The id derives from the class id, so a rescrape
+ * gives the same item. Mutates `classItem` (adds the supplement).
+ * @param {object} classItem - v12 class item
+ * @param {{ability: string, progression: string, cantrips: boolean}} manifesting - From parseManifesting
+ * @returns {object} - Manifester item
+ */
+function buildManifester(classItem, manifesting) {
+  const tag = classItem.system.tag;
+  const id = stableId(`${classItem._id}.manifester`);
+  // First: PF1 lists the casting feature first, and manifesting is the first thing a class does
+  classItem.system.links.supplements.unshift({ level: 1, uuid: `Compendium.pf1-psionics.classes.Item.${id}` });
+  return {
+    _id: id,
+    _key: `!items!${id}`,
+    _stats: { coreVersion: CORE_VERSION },
+    name: `${classItem.name} Manifesting`,
+    type: "pf1-psionics.manifester",
+    img: classItem.img,
+    system: {
+      identifier: tag,
+      class: tag,
+      ability: manifesting.ability,
+      progression: manifesting.progression,
+      talents: manifesting.cantrips,
+      description: { value: manifesting.descriptionHtml ?? "" },
+      sources: classItem.system.sources,
+    },
   };
 }
 
@@ -717,7 +750,7 @@ function buildClassItem(classData, abilities, featureLevels) {
 function loadExistingAbilityIds(rootDir, className) {
   const abilityIdMap = new Map();
   const classSlug = sluggify(className);
-  const baseDir = path.join(rootDir, 'packs-source', 'class-abilities');
+  const baseDir = path.join(rootDir, "packs-source", "classes");
 
   if (!fs.existsSync(baseDir)) {
     return abilityIdMap;
@@ -731,9 +764,9 @@ function loadExistingAbilityIds(rootDir, className) {
       const abilityFiles = fs.readdirSync(classAbilityDir);
 
       for (const file of abilityFiles) {
-        if (file.endsWith('.yaml') && !file.startsWith('_')) {
+        if (file.endsWith(".yaml") && !file.startsWith("_")) {
           try {
-            const content = fs.readFileSync(path.join(classAbilityDir, file), 'utf8');
+            const content = fs.readFileSync(path.join(classAbilityDir, file), "utf8");
             const ability = yaml.load(content);
 
             // Store mapping of ability name to ID
@@ -741,8 +774,7 @@ function loadExistingAbilityIds(rootDir, className) {
               abilityIdMap.set(ability.name, ability._id);
             }
           } catch (error) {
-            // Skip files that can't be read
-            continue;
+            console.warn(`  ⚠ skipping unreadable ${path.join(classAbilityDir, file)}: ${error.message}`);
           }
         }
       }
@@ -753,11 +785,28 @@ function loadExistingAbilityIds(rootDir, className) {
 }
 
 /**
+ * Existing class id from packs-source/classes/<class>.<id>.yaml, so a rescrape keeps the id.
+ * @param {string} rootDir - Root directory path
+ * @param {string} className - Class name
+ * @returns {string | null}
+ */
+function loadExistingClassId(rootDir, className) {
+  const dir = path.join(rootDir, "packs-source", "classes");
+  if (!fs.existsSync(dir)) return null;
+  const pattern = new RegExp(`^${sluggify(className)}\\.([A-Za-z0-9]{16})\\.yaml$`);
+  for (const file of fs.readdirSync(dir)) {
+    const match = file.match(pattern);
+    if (match) return match[1];
+  }
+  return null;
+}
+
+/**
  * Scrape a single class
  * @param {string} url - Class page URL or class name
  * @param {string} className - Class name (optional if URL)
  * @param {string} rootDir - Root directory path (optional, for loading existing IDs)
- * @returns {Promise<{classItem, abilities}>}
+ * @returns {Promise<{classItem: object, abilities: object[], manifester: object | null, classTable: {className: string, tableHtml: string} | null}>}
  */
 async function scrapeClass(url, className, rootDir = null) {
   console.log(`  Scraping ${className || url}...`);
@@ -768,44 +817,57 @@ async function scrapeClass(url, className, rootDir = null) {
   // Extract class name from URL if not provided
   if (!className) {
     const urlMatch = url.match(/\/wiki\/([^/]+)$/);
-    className = urlMatch ? urlMatch[1].replace(/_/g, ' ') : 'Unknown';
+    className = urlMatch ? urlMatch[1].replace(/_/g, " ") : "Unknown";
   }
 
-  // Extract infobox data
-  const infoboxData = extractInfoboxData(html, 'name');
+  return buildClassFromHtml(html, className, rootDir);
+}
+
+/**
+ * Build the PF1 v12 documents for a class page: the class, its class ability feats and its
+ * manifester item.
+ * @param {string} html - Class page HTML
+ * @param {string} className - Class name
+ * @param {string | null} rootDir - Module root, to keep the ids of items that already exist
+ * @returns {{classItem: object, abilities: object[], manifester: object | null}}
+ */
+function buildClassFromHtml(html, className, rootDir = null) {
+  const stats = parseClassStats(html);
 
   // Extract additional data
   const description = extractClassDescription(html);
   const wealth = extractStartingWealth(html);
   const skillNames = extractClassSkills(html);
-  const classSkills = mapSkillsToCodes(skillNames);
+  const classSkills = mapSkillsToIds(skillNames);
   const proficiencies = extractProficiencies(html);
-  const saves = extractSaves(html);
   const sources = extractSources(html);
 
   // Build class data object
   const classData = {
     name: className,
-    hd: infoboxData.hitdie || 'd6',
-    bab: infoboxData.bab || '1/2',
-    saves: {
-      fort: saves.fort || infoboxData.savefort,
-      ref: saves.ref || infoboxData.saveref,
-      will: saves.will || infoboxData.savewill
-    },
-    skillsPerLevel: infoboxData.skilleachlevel || '2',
-    alignment: infoboxData.alignment || 'Any',
+    hd: stats.hd,
+    bab: stats.bab,
+    saves: stats.saves,
+    skillsPerLevel: stats.skillsPerLevel,
     description: description,
     wealth: wealth,
     classSkills: classSkills,
     armorProf: proficiencies.armor,
     weaponProf: proficiencies.weapons,
-    isPsionic: true, // All classes from this scraper are psionic
     sources: sources
   };
 
   // Extract all class features from descriptions (primary source of truth)
   const classFeatures = extractClassFeatures(html);
+  classData.manifesting = parseManifesting(html, [...classFeatures.values()].map(feature => feature.name));
+  if (classData.manifesting) {
+    const section = classFeaturesSection(html);
+    classData.manifesting.descriptionHtml = linkTables(cleanFeatureHtml(extractManifestingHtml(section)), className);
+    classData.manifesting.tableHtml = extractClassTable(section);
+    if (/Table: /.test(classData.manifesting.descriptionHtml.replace(/@UUID\[[^\]]*\]\{[^}]*\}/g, ""))) {
+      console.warn(`  ⚠ ${className}: manifesting text mentions a table that is not linked`);
+    }
+  }
 
   // Match table entries to features and determine levels
   const featureLevels = matchFeaturesToLevels(html, classFeatures);
@@ -815,7 +877,7 @@ async function scrapeClass(url, className, rootDir = null) {
 
   // Build ability items - one per unique feature
   const abilities = [];
-  for (const [featureName, levels] of featureLevels) {
+  for (const featureName of featureLevels.keys()) {
     // Try to get feature data from extracted features
     const featureData = classFeatures.get(featureName.toLowerCase());
 
@@ -823,20 +885,62 @@ async function scrapeClass(url, className, rootDir = null) {
       ? featureData.description
       : `<p>${featureName}</p>`; // Fallback if feature only in table
 
-    const ability = buildClassAbility(featureName, levels[0], className, description, sources);
+    const ability = buildClassAbility(featureName, className, description, sources, featureData?.abilityType ?? null);
 
     // If this ability already exists, use its existing ID
     if (existingAbilityIds.has(featureName)) {
       ability._id = existingAbilityIds.get(featureName);
+      ability._key = `!items!${ability._id}`;
     }
 
     abilities.push(ability);
   }
 
-  // Build class item
-  const classItem = buildClassItem(classData, abilities, featureLevels);
+  // Build class item (keeping the id of an existing class: the manifester id derives from it)
+  const existingClassId = rootDir ? loadExistingClassId(rootDir, className) : null;
+  const classItem = buildClassItem(existingClassId ?? stableId(className), classData, abilities, featureLevels);
+  const manifester = classData.manifesting ? buildManifester(classItem, classData.manifesting) : null;
+  const classTable = manifester ? { className, tableHtml: classData.manifesting.tableHtml } : null;
+  return { classItem, abilities, manifester, classTable };
+}
 
-  return { classItem, abilities };
+/**
+ * Write manifester items into their class's folder (the one the class features use).
+ * @param {object[]} manifesters - v12 manifester items
+ * @param {object[]} classItems - the scraped classes, to find a manifester's class name
+ * @param {string} rootDir - Module root
+ */
+function writeManifesters(manifesters, classItems, rootDir) {
+  if (manifesters.length === 0) return;
+  const stats = writeItemsWithDeduplication("classes", manifesters, rootDir, {
+    getSubdirectoryName: (item) => classItems.find((c) => c.system.tag === item.system.class)?.name
+  });
+  console.log(`Manifesters: written=${stats.written}, updated=${stats.updated}, errors=${stats.errors.length}`);
+}
+
+/**
+ * Write the class tables journal into the rules pack. Tables of classes not scraped in this run
+ * are kept from the existing file.
+ * @param {{className: string, tableHtml: string}[]} classTables
+ * @param {string} rootDir - Module root
+ */
+function writeTablesJournal(classTables, rootDir) {
+  if (classTables.length === 0) return;
+  const dir = path.join(rootDir, "packs-source", "rules");
+  fs.mkdirSync(dir, { recursive: true });
+  const filename = `${sluggify(TABLES_JOURNAL_NAME)}.${TABLES_JOURNAL_ID}.yaml`;
+  const file = path.join(dir, filename);
+
+  const scraped = new Set(classTables.map(table => table.className));
+  const existing = fs.existsSync(file) ? yaml.load(fs.readFileSync(file, "utf8")).pages : [];
+  const kept = existing
+    .filter(page => page.name.startsWith("Table: ") && page.name !== BONUS_TABLE_NAME)
+    .map(page => ({ className: page.name.slice("Table: ".length), tableHtml: page.text.content }))
+    .filter(table => !scraped.has(table.className));
+
+  const journal = buildTablesJournal([...kept, ...classTables]);
+  fs.writeFileSync(file, yaml.dump(journal, { sortKeys: true, lineWidth: -1 }), "utf8");
+  console.log(`Class tables: ${journal.pages.length} pages -> rules/${filename}`);
 }
 
 /**
@@ -844,46 +948,49 @@ async function scrapeClass(url, className, rootDir = null) {
  * @param {string} systemURL - Psionic system page URL
  * @returns {Promise<void>}
  */
-async function scrapeAllClasses(systemURL = 'https://metzo.miraheze.org/wiki/Psionic_(system)') {
-  console.log('Fetching class list...');
+async function scrapeAllClasses(systemURL = "https://metzo.miraheze.org/wiki/Psionic_(system)") {
+  console.log("Fetching class list...");
   const html = await fetchHTML(systemURL);
   const classes = extractClassList(html);
 
   console.log(`Found ${classes.length} classes to scrape`);
 
-  const rootDir = path.join(TOOLS_DIR, '..');
+  const rootDir = path.join(TOOLS_DIR, "..");
   const allClassItems = [];
   const allAbilities = [];
+  const allManifesters = [];
+  const allClassTables = [];
 
   for (const classInfo of classes) {
     try {
       const fullURL = `https://metzo.miraheze.org${classInfo.url}`;
-      const { classItem, abilities } = await scrapeClass(fullURL, classInfo.name, rootDir);
+      const { classItem, abilities, manifester, classTable } = await scrapeClass(fullURL, classInfo.name, rootDir);
 
       allClassItems.push(classItem);
+      if (manifester) allManifesters.push(manifester);
+      if (classTable) allClassTables.push(classTable);
       allAbilities.push(...abilities);
-
-      // Rate limiting
-      await new Promise(resolve => setTimeout(resolve, 1000));
     } catch (error) {
       console.error(`  Error scraping ${classInfo.name}:`, error.message);
     }
   }
 
   // Write outputs with deduplication
-  const classStats = writeItemsWithDeduplication('classes', allClassItems, rootDir);
-  const abilityStats = writeItemsWithDeduplication('class-abilities', allAbilities, rootDir, {
-    getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || 'unknown'
+  const classStats = writeItemsWithDeduplication("classes", allClassItems, rootDir);
+  const abilityStats = writeItemsWithDeduplication("classes", allAbilities, rootDir, {
+    getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || "unknown"
   });
+  writeManifesters(allManifesters, allClassItems, rootDir);
+  writeTablesJournal(allClassTables, rootDir);
 
   console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}, errors=${classStats.errors.length}`);
   console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}, errors=${abilityStats.errors.length}`);
 
   if (classStats.errors.length > 0) {
-    console.error('Class errors:', classStats.errors);
+    console.error("Class errors:", classStats.errors);
   }
   if (abilityStats.errors.length > 0) {
-    console.error('Ability errors:', abilityStats.errors);
+    console.error("Ability errors:", abilityStats.errors);
   }
 
   console.log(`\n✓ Scraped ${allClassItems.length} classes with ${allAbilities.length} total abilities`);
@@ -897,259 +1004,51 @@ async function main() {
 
   if (args.length === 0) {
     // Scrape all classes
-    console.log('Scraping all classes from Psionic (system) page...');
+    console.log("Scraping all classes from Psionic (system) page...");
     await scrapeAllClasses();
   } else {
-    // Scrape single class
-    const url = args[0];
-    console.log(`Scraping single class: ${url}`);
+    // Scrape the classes given as URLs
+    const rootDir = path.join(TOOLS_DIR, "..");
+    const classItems = [];
+    const allAbilities = [];
+    const manifesters = [];
+    const classTables = [];
+    for (const url of args) {
+      console.log(`Scraping class: ${url}`);
+      const { classItem, abilities, manifester, classTable } = await scrapeClass(url, null, rootDir);
+      classItems.push(classItem);
+      allAbilities.push(...abilities);
+      if (manifester) manifesters.push(manifester);
+      if (classTable) classTables.push(classTable);
+    }
 
-    // Write outputs with deduplication
-    const rootDir = path.join(TOOLS_DIR, '..');
-    const { classItem, abilities } = await scrapeClass(url, null, rootDir);
-
-    const classStats = writeItemsWithDeduplication('classes', [classItem], rootDir);
-    const abilityStats = writeItemsWithDeduplication('class-abilities', abilities, rootDir, {
-      getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || 'unknown'
+    const classStats = writeItemsWithDeduplication("classes", classItems, rootDir);
+    const abilityStats = writeItemsWithDeduplication("classes", allAbilities, rootDir, {
+      getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || "unknown"
     });
+    writeManifesters(manifesters, classItems, rootDir);
+    writeTablesJournal(classTables, rootDir);
 
     console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}`);
     console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}`);
 
     if (classStats.errors.length > 0) {
-      console.error('Class errors:', classStats.errors);
+      console.error("Class errors:", classStats.errors);
     }
     if (abilityStats.errors.length > 0) {
-      console.error('Ability errors:', abilityStats.errors);
+      console.error("Ability errors:", abilityStats.errors);
     }
 
-    console.log(`\n✓ Scraped ${classItem.name} with ${abilities.length} abilities`);
+    console.log(`\n✓ Scraped ${classItems.length} classes with ${allAbilities.length} abilities`);
   }
 }
 
-// Tests
-function testBABConversion() {
-  console.log('Testing BAB conversion...');
-
-  const tests = [
-    { input: '1', expected: 'high' },
-    { input: '3/4', expected: 'med' },
-    { input: '1/2', expected: 'low' },
-  ];
-
-  for (const { input, expected } of tests) {
-    const result = convertBAB(input);
-    console.assert(result === expected, `BAB ${input} should be ${expected}, got ${result}`);
-  }
-
-  console.log('✓ BAB conversion tests passed');
-}
-
-function testSaveConversion() {
-  console.log('Testing save conversion...');
-
-  const tests = [
-    { input: 'Good', expected: 'high' },
-    { input: 'Poor', expected: 'low' },
-    { input: '', expected: 'low' },
-  ];
-
-  for (const { input, expected } of tests) {
-    const result = convertSave(input);
-    console.assert(result === expected, `Save ${input} should be ${expected}, got ${result}`);
-  }
-
-  console.log('✓ Save conversion tests passed');
-}
-
-function testExtractClassList() {
-  console.log('Testing class list extraction...');
-
-  const fixtureHTML = fs.readFileSync(
-    path.join(TOOLS_DIR, 'scrapers/test-fixtures/classes/psionic-system-table.html'),
-    'utf-8'
-  );
-
-  const classes = extractClassList(fixtureHTML);
-
-  console.assert(classes.length === 2, `Expected 2 classes, got ${classes.length}`);
-  console.assert(classes[0].name === 'Psion', `Expected Psion, got ${classes[0].name}`);
-  console.assert(classes[0].url === '/wiki/Psion', `Expected /wiki/Psion, got ${classes[0].url}`);
-  console.assert(classes[0].hd === 'd6', `Expected d6, got ${classes[0].hd}`);
-  console.assert(classes[0].bab === '1/2', `Expected 1/2, got ${classes[0].bab}`);
-  console.assert(classes[1].name === 'Wilder', `Expected Wilder for second class`);
-
-  console.log('✓ Class list extraction tests passed');
-}
-
-function testParseClassTable() {
-  console.log('Testing class table parsing...');
-
-  const psionHTML = fs.readFileSync(
-    path.join(TOOLS_DIR, 'scrapers/test-fixtures/classes/psion-page.html'),
-    'utf-8'
-  );
-
-  const features = parseClassTable(psionHTML);
-
-  console.assert(features.size === 2, `Expected 2 levels, got ${features.size}`);
-  console.assert(features.has(1), 'Should have level 1');
-  console.assert(features.has(2), 'Should have level 2');
-
-  const level1 = features.get(1);
-  console.assert(level1.length === 2, `Level 1 should have 2 features, got ${level1.length}`);
-  console.assert(level1.includes('Discipline'), 'Level 1 should include Discipline');
-  console.assert(level1.includes('bonus feat'), 'Level 1 should include bonus feat');
-
-  const level2 = features.get(2);
-  console.assert(level2.length === 1, `Level 2 should have 1 feature, got ${level2.length}`);
-  console.assert(level2.includes('Discipline ability'), 'Level 2 should include Discipline ability');
-
-  console.log('✓ Class table parsing tests passed');
-}
-
-function testParseClassTableProgressive() {
-  console.log('Testing progressive abilities...');
-
-  const wilderHTML = fs.readFileSync(
-    path.join(TOOLS_DIR, 'scrapers/test-fixtures/classes/wilder-page.html'),
-    'utf-8'
-  );
-
-  const features = parseClassTable(wilderHTML);
-
-  const level1 = features.get(1);
-  console.assert(level1.includes('Wild surge'), 'Level 1 should include Wild surge');
-  console.assert(level1.includes('psychic enervation'), 'Level 1 should include psychic enervation');
-
-  const level3 = features.get(3);
-  console.assert(level3.includes('Wild surge'), 'Level 3 should include Wild surge (progressive)');
-
-  console.log('✓ Progressive abilities tests passed');
-}
-
-function testParseClassFeatures() {
-  console.log('Testing class feature descriptions...');
-
-  const psionHTML = fs.readFileSync(
-    path.join(TOOLS_DIR, 'scrapers/test-fixtures/classes/psion-page.html'),
-    'utf-8'
-  );
-
-  const featureNames = ['Discipline', 'Bonus feat', 'Discipline ability'];
-  const descriptions = parseClassFeatures(psionHTML, featureNames);
-
-  console.assert(descriptions.size === 3, `Expected 3 descriptions, got ${descriptions.size}`);
-  console.assert(descriptions.has('Discipline'), 'Should have Discipline description');
-  console.assert(descriptions.has('Bonus feat'), 'Should have Bonus feat description');
-
-  const disciplineDesc = descriptions.get('Discipline');
-  console.assert(disciplineDesc.includes('Every psion must decide'), 'Discipline description should contain expected text');
-
-  console.log('✓ Class feature description parsing tests passed');
-}
-
-function testBuildClassAbility() {
-  console.log('Testing class ability building...');
-
-  const ability = buildClassAbility(
-    'Discipline',
-    1,
-    'Psion',
-    '<p><b>Discipline:</b> Every psion must decide at 1st level which psionic discipline he will specialize in.</p>'
-  );
-
-  console.assert(ability.name === 'Discipline', 'Name should be Discipline');
-  console.assert(ability.type === 'feat', 'Type should be feat');
-  console.assert(ability.system.subType === 'classFeat', 'SubType should be classFeat');
-  console.assert(ability.system.associations.classes.includes('Psion'), 'Should associate with Psion');
-  console.assert(ability.system.description.value.includes('Every psion'), 'Should have description');
-  console.assert(ability._id.length === 16, 'Should have valid ID');
-  console.assert(ability.system.abilityType === 'ex', 'Should default to ex');
-
-  console.log('✓ Class ability building tests passed');
-}
-
-function testDetectAbilityType() {
-  console.log('Testing ability type detection...');
-
-  const exAbility = buildClassAbility('Test', 1, 'Psion', '<p>Test (Ex): Description</p>');
-  console.assert(exAbility.system.abilityType === 'ex', 'Should detect Ex');
-
-  const suAbility = buildClassAbility('Test', 1, 'Psion', '<p>Test (Su): Description</p>');
-  console.assert(suAbility.system.abilityType === 'su', 'Should detect Su');
-
-  const spAbility = buildClassAbility('Test', 1, 'Psion', '<p>Test (Sp): Description</p>');
-  console.assert(spAbility.system.abilityType === 'sp', 'Should detect Sp');
-
-  console.log('✓ Ability type detection tests passed');
-}
-
-function testBuildClassItem() {
-  console.log('Testing class item building...');
-
-  const classData = {
-    name: 'Psion',
-    hd: 'd6',
-    bab: '1/2',
-    saves: {
-      fort: 'Poor',
-      ref: 'Poor',
-      will: 'Good'
-    },
-    skillsPerLevel: '2',
-    alignment: 'Any',
-    description: '<p>The psion learns and masters psionic powers.</p>',
-    sources: [{ title: 'Ultimate Psionics', pages: '49-53' }]
-  };
-
-  const abilities = [
-    { _id: 'abc123', name: 'Discipline', level: 1 },
-    { _id: 'def456', name: 'Bonus feat', level: 1 },
-    { _id: 'ghi789', name: 'Discipline ability', level: 2 }
-  ];
-
-  const featuresByLevel = new Map([
-    [1, ['Discipline', 'Bonus feat']],
-    [2, ['Discipline ability']]
-  ]);
-
-  const classItem = buildClassItem(classData, abilities, featuresByLevel);
-
-  console.assert(classItem.name === 'Psion', 'Name should be Psion');
-  console.assert(classItem.type === 'class', 'Type should be class');
-  console.assert(classItem.system.hd === 6, 'HD should be 6');
-  console.assert(classItem.system.bab === 'low', 'BAB should be low');
-  console.assert(classItem.system.savingThrows.will.value === 'high', 'Will save should be high');
-  console.assert(classItem.system.skillsPerLevel === 2, 'Skills should be 2');
-  console.assert(classItem.system.links.classAssociations.length === 3, 'Should have 3 associations');
-  console.assert(classItem.system.links.classAssociations[0].level === 1, 'First association level should be 1');
-  console.assert(classItem.system.links.classAssociations[0].uuid.includes('abc123'), 'Should link to correct ability');
-
-  console.log('✓ Class item building tests passed');
-}
-
-// Main execution
+// Run if called directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  // Check if running tests or scraper
-  const args = process.argv.slice(2);
-
-  if (args.includes('--test')) {
-    // Run tests
-    testBABConversion();
-    testSaveConversion();
-    testExtractClassList();
-    testParseClassTable();
-    testParseClassTableProgressive();
-    testParseClassFeatures();
-    testBuildClassAbility();
-    testDetectAbilityType();
-    testBuildClassItem();
-  } else {
-    // Run scraper
-    main().catch(error => {
-      console.error('Fatal error:', error);
-      process.exit(1);
-    });
-  }
+  main().catch(error => {
+    console.error("Fatal error:", error);
+    process.exit(1);
+  });
 }
+
+export { buildClassFromHtml, parseClassStats, extractClassSkills, mapSkillsToIds, extractProficiencies, parseManifesting };

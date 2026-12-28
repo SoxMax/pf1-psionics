@@ -1,0 +1,60 @@
+_id: Acf3HyXFvsuEGXe7
+_key: '!items!Acf3HyXFvsuEGXe7'
+_stats:
+  coreVersion: '14.371'
+folder: zyni6U6KxC5KJE3T
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Egoist (Psychometabolism)
+system:
+  associations:
+    classes:
+      - Psion
+  classSkills:
+    - acrobatics
+    - heal
+  description:
+    value: >-
+      <p><strong>Class Skills:</strong> Acrobatics (Dex) and Heal (Wis).</p>
+
+      <p><em>A psion who specializes in psychometabolism is known as an egoist.
+      This discipline consists of powers that alter the psion's psychobiology,
+      or that of creatures near him. An egoist can both heal and transform
+      himself into a fearsome fighter.</em></p>
+
+      <p><strong>Metabolic Healing (Su):</strong> At 2nd level, as long as you
+      maintain psionic focus, you gain fast healing 1 when you manifest any
+      psychometabolism power on yourself. This fast healing lasts for a number
+      of rounds equal to the level of the power manifested. The fast healing
+      increases by 1 for every four psion levels thereafter.</p>
+
+      <p><strong>Shared Effect (Su):</strong> At 8th level, any time you
+      manifest a psychometabolism power with a range of personal, you may pay an
+      additional 4 power points to have it affect two additional creatures
+      touched. These additional power points count as an augment for the power
+      and the manifestation is still limited by the normal manifester level cap.
+      A power augmented in this fashion can affect an additional creature every
+      four psion levels thereafter. The fission power may not be shared in this
+      fashion.</p>
+
+      <p><strong>Resilient Body (Su):</strong> At 14th level, once per day as an
+      immediate action, you may negate a critical hit that would have hit you,
+      and instead receive normal damage.</p>
+
+      <p><strong>Infused Form (Su):</strong> At 20th level, you gain DR 5/- and
+      are treated as always under the effect of
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.qCC6EA3qn72ssEKu]{adapt
+      body}</em>.</p>
+  sources:
+    - pages: '28'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '52'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: egoistPsychometabolism
+  tags:
+    - Discipline
+type: feat

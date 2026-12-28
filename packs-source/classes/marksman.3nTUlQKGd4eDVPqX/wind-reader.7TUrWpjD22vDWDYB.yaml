@@ -1,12 +1,12 @@
 _id: 7TUrWpjD22vDWDYB
 _key: '!items!7TUrWpjD22vDWDYB'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 3nTUlQKGd4eDVPqX
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Wind Reader
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Marksman
@@ -21,14 +21,17 @@ system:
 
       </p>
   sources:
-    - date: '2012-07-23'
-      pages: 47–50
+    - pages: 47–50
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 44–46
+    - pages: 44–46
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
-  tag: wind-reader
+  tag: windReader
+  uses:
+    maxFormula: 3 + @class.level
+    per: day
 type: feat

@@ -1,7 +1,7 @@
 _id: YkMMvXScXi4rXEVC
 _key: '!items!YkMMvXScXi4rXEVC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Disruption
@@ -10,17 +10,67 @@ img: icons/magic/symbols/symbol-lightning-bolt.webp
 name: Mental Disruption
 system:
   actions:
-    - _id: NsUtxt7eo5fl2FM4
+    NsUtxt7eo5fl2FM4:
+      _id: NsUtxt7eo5fl2FM4
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '10-ft.-radius spread centered on you'
+          cost: 2
+          type: action
+      area: 10-ft.-radius spread centered on you
+      conditionals:
+        U2v3W4x5Y6z7A8b9:
+          _id: U2v3W4x5Y6z7A8b9
+          modifiers:
+            j2a6fQNYMyW49BmF:
+              _id: j2a6fQNYMyW49BmF
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
+        V3w4X5y6Z7a8B9c0:
+          _id: V3w4X5y6Z7a8B9c0
+          modifiers:
+            ltNhnOiLwdAFS9Xo:
+              _id: ltNhnOiLwdAFS9Xo
+              formula: 2 * @augments.increasedRangeAndArea
+              target: charges
+          name: Increased Range and Area
+        W4x5Y6z7A8b9C0d1:
+          _id: W4x5Y6z7A8b9C0d1
+          modifiers:
+            c4cLJWPuLn0tvdck:
+              _id: c4cLJWPuLn0tvdck
+              formula: 4 * @augments.extendedDaze
+              target: charges
+          name: Extended Daze
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            U2v3W4x5Y6z7A8b9:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+            V3w4X5y6Z7a8B9c0:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Range and area radius increase by 5 ft. per 2 PP spent
+              maxUses: null
+              requiresFocus: false
+            W4x5Y6z7A8b9C0d1:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Dazed condition lasts one additional round per 4 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -33,39 +83,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: 10-ft.-radius spread centered on you
-      augments:
-        - _id: U2v3W4x5Y6z7A8b9
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1 DC per 2 PP spent'
-        - _id: V3w4X5y6Z7a8B9c0
-          name: Increased Range and Area
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range and area radius increase by 5 ft. per 2 PP spent'
-        - _id: W4x5Y6z7A8b9C0d1
-          name: Extended Daze
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dazed condition lasts one additional round per 4 PP spent'
   description:
     value: >-
       <p>You generate a mental wave of confusion that instantly sweeps out from
@@ -85,7 +105,7 @@ system:
       feet.</li><li>For every 4 additional power points you spend, any creature
       who fails their save is dazed for an additional round.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -93,12 +113,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -110,21 +124,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '122'
+    - pages: '122'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '217'
+    - pages: '217'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '46'
+    - pages: '46'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

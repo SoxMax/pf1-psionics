@@ -1,7 +1,7 @@
 _id: N2jdqTc6zi3H8AlC
 _key: '!items!N2jdqTc6zi3H8AlC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Zealous_Fury,_Zelladariath's
@@ -10,52 +10,73 @@ img: icons/creatures/abilities/bear-roar-bite-brown.webp
 name: Zealous Fury, Zelladariath's
 system:
   actions:
-    - _id: 9YPuKld7DTv66LJa
+    9YPuKld7DTv66LJa:
+      _id: 9YPuKld7DTv66LJa
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Cp9lLeR3yH7vVf4o
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Attack penalty reduced by 10 instead of 5'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Cp9lLeR3yH7vVf4o:
+          _id: Cp9lLeR3yH7vVf4o
+          modifiers:
+            BjcCPiqrDED6zx6O:
+              _id: BjcCPiqrDED6zx6O
+              formula: 5 * @augments.greaterReduction
+              target: charges
           name: Greater Reduction
-          requiresFocus: false
-        - _id: Dq0mMfS4zI8wWg5p
-          cost: 10
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Attack penalty reduced by 15 instead of 5'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Dq0mMfS4zI8wWg5p:
+          _id: Dq0mMfS4zI8wWg5p
+          modifiers:
+            fMcfOD7YgaU6C2HW:
+              _id: fMcfOD7YgaU6C2HW
+              formula: 10 * @augments.superiorReduction
+              target: charges
           name: Superior Reduction
-          requiresFocus: false
-        - _id: Er1nNgT5aJ9xXh6q
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased by 1 round per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Er1nNgT5aJ9xXh6q:
+          _id: Er1nNgT5aJ9xXh6q
+          modifiers:
+            v677dY0sT0FY4ML6:
+              _id: v677dY0sT0FY4ML6
+              formula: 4 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Cp9lLeR3yH7vVf4o:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - Attack penalty reduced by 10 instead of 5
+              maxUses: 1
+              requiresFocus: false
+            Dq0mMfS4zI8wWg5p:
+              cost: 10
+              effectNotes: []
+              footerNotes:
+                - Attack penalty reduced by 15 instead of 5
+              maxUses: 1
+              requiresFocus: false
+            Er1nNgT5aJ9xXh6q:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration increased by 1 round per augment
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Zealous Fury, Zelladariath''s;level=@cl;dFlags.augmentBonus=@augments.greaterReduction+2*@augments.superiorReduction;dFlags.augmentDuration=@augments.duration]'
+          - >-
+            @Apply[Zealous Fury,
+            Zelladariath's;level=@cl;dFlags.augmentBonus=@augments.greaterReduction+2*@augments.superiorReduction;dFlags.augmentDuration=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -64,6 +85,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -89,36 +111,29 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       thug: 4
   level: 4
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '23'
+    - pages: '23'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '258'
+    - pages: '258'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

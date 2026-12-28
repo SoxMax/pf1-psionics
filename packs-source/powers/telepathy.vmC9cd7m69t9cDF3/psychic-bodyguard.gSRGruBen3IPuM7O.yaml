@@ -1,7 +1,7 @@
 _id: gSRGruBen3IPuM7O
 _key: '!items!gSRGruBen3IPuM7O'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychic_Bodyguard
@@ -10,7 +10,8 @@ img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Psychic Bodyguard
 system:
   actions:
-    - _id: cavnET1sEth2RjjY
+    cavnET1sEth2RjjY:
+      _id: cavnET1sEth2RjjY
       ability:
         critMult: 2
         critRange: 20
@@ -19,12 +20,48 @@ system:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
+      conditionals:
+        G0h1I2j3K4l5M6n7:
+          _id: G0h1I2j3K4l5M6n7
+          modifiers:
+            uoBkLOnXZvtrARHc:
+              _id: uoBkLOnXZvtrARHc
+              formula: 2 * @augments.additionalSaves
+              target: charges
+          name: Additional Saves
+        H1i2J3k4L5m6N7o8:
+          _id: H1i2J3k4L5m6N7o8
+          modifiers:
+            0315uOK3SHIJQA13:
+              _id: 0315uOK3SHIJQA13
+              formula: 8 * @augments.permanentConnection
+              target: charges
+          name: Permanent Connection
       duration:
         dismiss: true
         units: spec
         value: One hour/level (D) or until discharged; see text
+      flags:
+        pf1-psionics:
+          augments:
+            G0h1I2j3K4l5M6n7:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Power lasts for one additional successful Will save per 2 PP
+                  spent before discharging
+              maxUses: null
+              requiresFocus: false
+            H1i2J3k4L5m6N7o8:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - Power is never discharged after making a successful Will save
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -35,29 +72,9 @@ system:
       save:
         description: Yes (harmless)
         harmless: true
+      sort: 0
       target:
         value: One willing creature
-      augments:
-        - _id: G0h1I2j3K4l5M6n7
-          name: Additional Saves
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Power lasts for one additional successful Will save per 2 PP spent before discharging'
-        - _id: H1i2J3k4L5m6N7o8
-          name: Permanent Connection
-          cost: 8
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Power is never discharged after making a successful Will save'
   description:
     value: >-
       <p>You forge a specialized telepathic connection between yourself and one
@@ -83,7 +100,7 @@ system:
       power points, the power is not discharged after making a successful Will
       save.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -91,12 +108,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -108,29 +119,28 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '20'
+    - pages: '20'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: 174–175
+    - pages: 174–175
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '233'
+    - pages: '233'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

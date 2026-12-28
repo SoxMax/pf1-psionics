@@ -1,66 +1,16 @@
 _id: CnPQj9qNh6IzgXiy
 _key: '!items!CnPQj9qNh6IzgXiy'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: fOWWJNYTr1fLJwLE
 img: icons/svg/book.svg
-name: Enhance Tattoo (Ex)
+name: Enhance Tattoo
 system:
-  abilityType: na
+  abilityType: ex
   acquired: false
   associations:
     classes:
       - Cryptic
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>A number of times per day equal to her Intelligence modifier, the
@@ -72,12 +22,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2013-12-24'
-      pages: 37–40
+    - pages: 37–40
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
+  tag: enhanceTattoo
   tags:
     - Insights
 type: feat

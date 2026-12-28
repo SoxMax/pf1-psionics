@@ -52,6 +52,12 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
       - name: Compile compendiums
         run: npm run packs:compile
 
@@ -69,23 +75,9 @@ jobs:
           # Create clean module directory
           mkdir -p release-temp/pf1-psionics
 
-          # Copy files respecting .gitignore
-          rsync -av \
-            --exclude='.git' \
-            --exclude='node_modules' \
-            --exclude='packs-source' \
-            --exclude='test' \
-            --exclude='tools' \
-            --exclude='.github' \
-            --exclude='.worktrees' \
-            --exclude='.idea' \
-            --exclude='.vscode' \
-            --exclude='release-temp' \
-            --exclude='*.log' \
-            --exclude='.env' \
-            --exclude='.eslintcache' \
-            --exclude='docs/plans' \
-            ./ release-temp/pf1-psionics/
+          # Only what Foundry needs at runtime (packs/ was just compiled from packs-source/)
+          cp -r scripts templates styles lang packs release-temp/pf1-psionics/
+          cp module.json README.md LICENSE release-temp/pf1-psionics/
 
           # Create zip
           cd release-temp

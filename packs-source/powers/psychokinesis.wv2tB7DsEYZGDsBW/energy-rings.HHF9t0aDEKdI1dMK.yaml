@@ -1,7 +1,7 @@
 _id: HHF9t0aDEKdI1dMK
 _key: '!items!HHF9t0aDEKdI1dMK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Rings
@@ -10,7 +10,8 @@ img: icons/magic/light/projectile-halo-teal.webp
 name: Energy Rings
 system:
   actions:
-    - _id: FZF8gAWdb2acXm9j
+    ElecRings001:
+      _id: ElecRings001
       ability:
         critMult: 2
         critRange: 20
@@ -19,72 +20,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AugColdRings001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        bFjy54TadnyAWGbH:
+          _id: bFjy54TadnyAWGbH
+          modifiers:
+            UATgYO1i2w2suZ6E:
+              _id: UATgYO1i2w2suZ6E
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: (5+@augments.damage)d6+(5+@augments.damage)
-            types:
-              - cold
-      description: >-
-        <p>A set of rings of this energy type deals +1 point of damage per die.
-        The saving throw to reduce damage from cold rings is a Fortitude save
-        instead of a Reflex save.</p>
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      img: icons/magic/water/projectile-ice-snowball.webp
-      name: Cold
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-        value: Close (25 ft. + 5 ft./level)
-      save:
-        dc: floor(@augments.damage / 2)
-        description: Fortitude half
-        harmless: false
-        type: fort
-      tag: cold
-      target:
-        value: One Medium or smaller creature
-    - _id: ElecRings001
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: spellsave
-      activation:
-        cost: 1
-        type: standard
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      augments:
-        - _id: AugElecRings001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6
@@ -98,6 +46,15 @@ system:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            bFjy54TadnyAWGbH:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/lightning/orb-ball-blue.webp
       name: Electricity
       notes:
@@ -114,10 +71,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 100000
       tag: electricity
       target:
         value: One Medium or smaller creature
-    - _id: FireRings001
+    FZF8gAWdb2acXm9j:
+      _id: FZF8gAWdb2acXm9j
       ability:
         critMult: 2
         critRange: 20
@@ -126,20 +85,81 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AugFireRings001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        LxkuaohAMJses4IL:
+          _id: LxkuaohAMJses4IL
+          modifiers:
+            hcGaD2ccuKeQv2Jl:
+              _id: hcGaD2ccuKeQv2Jl
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
+      damage:
+        parts:
+          - formula: (5+@augments.damage)d6+(5+@augments.damage)
+            types:
+              - cold
+      description: >-
+        <p>A set of rings of this energy type deals +1 point of damage per die.
+        The saving throw to reduce damage from cold rings is a Fortitude save
+        instead of a Reflex save.</p>
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            LxkuaohAMJses4IL:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+      img: icons/magic/water/projectile-ice-snowball.webp
+      name: Cold
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+        value: Close (25 ft. + 5 ft./level)
+      save:
+        dc: floor(@augments.damage / 2)
+        description: Fortitude half
+        harmless: false
+        type: fort
+      sort: 0
+      tag: cold
+      target:
+        value: One Medium or smaller creature
+    FireRings001:
+      _id: FireRings001
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: spellsave
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      conditionals:
+        kaDvMpEyPlakmeXq:
+          _id: kaDvMpEyPlakmeXq
+          modifiers:
+            diB2Zs9hUCieX7HE:
+              _id: diB2Zs9hUCieX7HE
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: (5+@augments.damage)d6+(5+@augments.damage)
@@ -152,6 +172,15 @@ system:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            kaDvMpEyPlakmeXq:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/fire/projectile-fireball-orange-yellow.webp
       name: Fire
       powerAttack:
@@ -165,10 +194,12 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 200000
       tag: fire
       target:
         value: One Medium or smaller creature
-    - _id: SonicRings001
+    SonicRings001:
+      _id: SonicRings001
       ability:
         critMult: 2
         critRange: 20
@@ -177,20 +208,19 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AugSonicRings001
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
+      conditionals:
+        AugSonicRings001:
+          _id: AugSonicRings001
+          modifiers:
+            lyxAlYF8IUkdgiZx:
+              _id: lyxAlYF8IUkdgiZx
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       damage:
         parts:
           - formula: (5+@augments.damage)d6-(5+@augments.damage)
@@ -203,6 +233,15 @@ system:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            AugSonicRings001:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/sonic/explosion-shock-wave-teal.webp
       name: Sonic
       notes:
@@ -219,6 +258,7 @@ system:
         description: Fortitude half
         harmless: false
         type: fort
+      sort: 300000
       tag: sonic
       target:
         value: One Medium or smaller creature
@@ -275,7 +315,7 @@ system:
 
       </p>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: true
@@ -283,12 +323,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 3
@@ -297,17 +331,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 10–11
+    - pages: 10–11
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: 71–72
+    - pages: 71–72
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

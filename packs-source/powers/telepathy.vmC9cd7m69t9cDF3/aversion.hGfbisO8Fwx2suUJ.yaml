@@ -1,7 +1,7 @@
 _id: hGfbisO8Fwx2suUJ
 _key: '!items!hGfbisO8Fwx2suUJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Aversion
@@ -10,7 +10,8 @@ img: icons/magic/control/fear-fright-mask-yellow.webp
 name: Aversion
 system:
   actions:
-    - _id: ihQHNTc4D0RmHgfR
+    ihQHNTc4D0RmHgfR:
+      _id: ihQHNTc4D0RmHgfR
       ability:
         critMult: 2
         critRange: 20
@@ -19,23 +20,31 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: Da09JHMyEdifzCEF
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/fear-fright-mask-yellow.webp
-          maxUses: null
+      conditionals:
+        Da09JHMyEdifzCEF:
+          _id: Da09JHMyEdifzCEF
+          modifiers:
+            M13P8dBh7AhmUiUD:
+              _id: M13P8dBh7AhmUiUD
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: hour
         value: '@cl + @augments.duration'
+      flags:
+        pf1-psionics:
+          augments:
+            Da09JHMyEdifzCEF:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/control/fear-fright-mask-yellow.webp
       name: Use
       powerAttack:
@@ -49,6 +58,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -75,7 +85,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -83,12 +93,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 2
@@ -97,23 +101,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '79'
+    - pages: '79'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '164'
+    - pages: '164'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,0 +1,49 @@
+_id: zsuLiplHFX2RTz1u
+_key: '!items!zsuLiplHFX2RTz1u'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Blaze
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.4mnAAlcg9xhZWsQx]{Psychokinesis}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the telekinetic hurl and energetic recharge abilities of
+      the psychokinesis discipline.</p>
+
+      <p><strong>Stop Drop and Roll (Su):</strong> Starting at 2nd level, you
+      gain fire resistance equal to your manifester level. Additionally, when
+      fire damage is dealt to you, you may choose to give up your resistance to
+      fire damage for one round to spread it to your foes. All enemies within 10
+      feet of you take one-fourth as much fire damage as you do, in addition to
+      any they would've already taken.</p>
+
+      <p><strong>Pyromniac (Su):</strong> Starting at 14th level, you may expend
+      psionic focus when you use a power that deals fire damage to reduce all
+      fire resistance possessed by the target against this one power by an
+      amount equal to your manifester level. If this would reduce the target's
+      fire resistance to less than zero, all creatures within 10 feet of the
+      target take fire damage equal to your manifester level. Creatures without
+      fire resistance gain vulnerability to fire against this one power.</p>
+  sources:
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '6'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: blaze
+  tags:
+    - Advanced Discipline
+    - Psychokinesis
+type: feat

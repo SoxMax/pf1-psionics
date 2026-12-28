@@ -1,7 +1,7 @@
 _id: VRV0TTkRSUOrlggT
 _key: '!items!VRV0TTkRSUOrlggT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Spiritual_Contingency
@@ -10,17 +10,18 @@ img: icons/magic/unholy/orb-rays-blue.webp
 name: Spiritual Contingency
 system:
   actions:
-    - _id: Sz11vz1rdm0AUblZ
+    Sz11vz1rdm0AUblZ:
+      _id: Sz11vz1rdm0AUblZ
       actionType: other
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 10
+          type: minute
       duration:
         dismiss: true
-        units: day
+        units: spec
         value: One day/level (D) or until discharged
       name: Use
       powerAttack:
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -69,12 +71,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 7
@@ -82,13 +78,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '43'
+    - pages: '43'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

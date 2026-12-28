@@ -1,7 +1,7 @@
 _id: VsadsCyyUJuZ8qjO
 _key: '!items!VsadsCyyUJuZ8qjO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Memories_of_Flesh
@@ -10,7 +10,8 @@ img: icons/magic/holy/chalice-glowing-gold.webp
 name: Memories of Flesh
 system:
   actions:
-    - _id: AoWKmsS7szLCKcgd
+    AoWKmsS7szLCKcgd:
+      _id: AoWKmsS7szLCKcgd
       ability:
         critMult: 2
         critRange: 20
@@ -19,27 +20,35 @@ system:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: AXgVkCOH8YP6xWfW
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - >-
-              Target loses any immunity to pain and morale effects that you
-              create
-            - Not Harmless
-          img: icons/magic/holy/chalice-glowing-gold.webp
-          maxUses: 1
+      conditionals:
+        AXgVkCOH8YP6xWfW:
+          _id: AXgVkCOH8YP6xWfW
+          modifiers:
+            lCAqvmEXpXXAELBP:
+              _id: lCAqvmEXpXXAELBP
+              formula: 6 * @augments.stripImmunity
+              target: charges
           name: Strip Immunity
-          requiresFocus: false
       duration:
         units: hour
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            AXgVkCOH8YP6xWfW:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target loses any immunity to pain and morale effects that you
+                  create
+                - Not Harmless
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/holy/chalice-glowing-gold.webp
       name: Use
       powerAttack:
@@ -52,6 +61,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: One incorporeal creature
   description:
@@ -78,12 +88,6 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -93,13 +97,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '36'
+    - pages: '36'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

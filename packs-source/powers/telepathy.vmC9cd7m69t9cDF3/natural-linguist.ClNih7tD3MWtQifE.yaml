@@ -1,7 +1,7 @@
 _id: ClNih7tD3MWtQifE
 _key: '!items!ClNih7tD3MWtQifE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Natural_Linguist
@@ -10,17 +10,39 @@ img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Natural Linguist
 system:
   actions:
-    - _id: K8ggmC8QGHUpSGnj
+    K8ggmC8QGHUpSGnj:
+      _id: K8ggmC8QGHUpSGnj
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        R5s6T7u8V9w0X1y2:
+          _id: R5s6T7u8V9w0X1y2
+          modifiers:
+            VEOgLcSgZYBUNWJr:
+              _id: VEOgLcSgZYBUNWJr
+              formula: 1 * @augments.additionalLanguage
+              target: charges
+          name: Additional Language
       duration:
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            R5s6T7u8V9w0X1y2:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Understand and be understood in one additional language per PP
+                  spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,19 +52,9 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
-      augments:
-        - _id: R5s6T7u8V9w0X1y2
-          name: Additional Language
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Understand and be understood in one additional language per PP spent'
   description:
     value: >-
       <p>You telepathically charge your speech and hearing, allowing you to
@@ -65,7 +77,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -73,12 +85,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -90,21 +96,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '131'
+    - pages: '131'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 226–227
+    - pages: 226–227
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '49'
+    - pages: '49'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: x5VPtEcp5pNKWZOw
 _key: '!items!x5VPtEcp5pNKWZOw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Form_of_Doom,_Zikopathik's
@@ -10,36 +10,44 @@ img: icons/magic/control/fear-fright-monster-red.webp
 name: Form of Doom, Zikopathik's
 system:
   actions:
-    - _id: cXJCukSWnFipClTE
+    cXJCukSWnFipClTE:
+      _id: cXJCukSWnFipClTE
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      damage:
-        parts:
-          - formula: 2d8
-      augments:
-        - _id: Uh4dDwI2qZ7nNx3g
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration extended by 2 rounds per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+          cost: 2
+          type: action
+      conditionals:
+        Uh4dDwI2qZ7nNx3g:
+          _id: Uh4dDwI2qZ7nNx3g
+          modifiers:
+            XhVy1pUClCX0hSQQ:
+              _id: XhVy1pUClCX0hSQQ
+              formula: 1 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Uh4dDwI2qZ7nNx3g:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - Duration extended by 2 rounds per augment
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Form of Doom, Zikopathik''s;level=@cl;dFlags.augmentBonus=@augments.duration]'
+          - >-
+            @Apply[Form of Doom,
+            Zikopathik's;level=@cl;dFlags.augmentBonus=@augments.duration]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -48,6 +56,7 @@ system:
         value: Personal; see text
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -111,35 +120,28 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 6
-      psychic warrior: 6
+      psychicWarrior: 6
   level: 6
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 114–115
+    - pages: 114–115
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 205–206
+    - pages: 205–206
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '43'
+    - pages: '43'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

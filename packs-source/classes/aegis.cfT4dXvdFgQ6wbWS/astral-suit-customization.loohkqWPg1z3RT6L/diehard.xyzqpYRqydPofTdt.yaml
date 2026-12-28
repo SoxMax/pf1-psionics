@@ -1,0 +1,38 @@
+_id: xyzqpYRqydPofTdt
+_key: '!items!xyzqpYRqydPofTdt'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Diehard
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 3 customization points.</p>
+
+      <p>When the aegis's hit point total is below 0, but he is not dead, he
+      automatically stabilizes. He does not need to make a Constitution check
+      each round to avoid losing additional hit points. He may choose to act as
+      if disabled, rather than dying. He must make this decision as soon as he
+      is reduced to negative hit points (even if it isn't his turn). If he does
+      not choose to act as if disabled, he immediately falls unconscious. When
+      under this effect, the aegis is staggered. He can take a move action
+      without further injuring himself, but if he performs any standard action
+      (or any other action deemed as strenuous, including some swift actions,
+      such as manifesting a quickened power) he takes 1 point of damage after
+      completing the act. If his negative hit points are equal to or greater
+      than his Constitution score, he immediately dies.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: diehard
+  tags:
+    - Astral Suit Customization
+    - 3 Point Customization
+type: feat

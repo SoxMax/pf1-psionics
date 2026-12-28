@@ -1,7 +1,7 @@
 _id: ZScUII6x6G7iNzzB
 _key: '!items!ZScUII6x6G7iNzzB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Vascular_Disruption,_Kyria's
@@ -10,40 +10,57 @@ img: icons/skills/wounds/blood-cells-vessel-red.webp
 name: Vascular Disruption, Kyria's
 system:
   actions:
-    - _id: ZnLIFVOIYJ3YvBkF
+    ZnLIFVOIYJ3YvBkF:
+      _id: ZnLIFVOIYJ3YvBkF
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        An7jJcP0wF5tTd2m:
+          _id: An7jJcP0wF5tTd2m
+          modifiers:
+            C3DAMJS9zAHZKhTQ:
+              _id: C3DAMJS9zAHZKhTQ
+              formula: 4 * @augments.guaranteedEruption
+              target: charges
+          name: Guaranteed Eruption
+        Zm6iIbO9vE4sSc1l:
+          _id: Zm6iIbO9vE4sSc1l
+          modifiers:
+            Rle4of85l0PKInJB:
+              _id: Rle4of85l0PKInJB
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
-          - formula: 9d6
-      augments:
-        - _id: Zm6iIbO9vE4sSc1l
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: An7jJcP0wF5tTd2m
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Blood eruption occurs even if target succeeds at their saving throw'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
-          name: Guaranteed Eruption
-          requiresFocus: false
+          - formula: 9d6 + (@augments.damage)d6
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            An7jJcP0wF5tTd2m:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Blood eruption occurs even if target succeeds at their saving
+                  throw
+              maxUses: 1
+              requiresFocus: false
+            Zm6iIbO9vE4sSc1l:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -56,6 +73,7 @@ system:
         description: Fortitude partial
         harmless: false
         type: fort
+      sort: 0
       target:
         value: 1 creature
   description:
@@ -94,12 +112,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
@@ -110,17 +122,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-05-05'
       title: Lords of the Night
-    - date: '2010-01-01'
-      pages: '76'
+    - pages: '76'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

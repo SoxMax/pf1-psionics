@@ -1,0 +1,33 @@
+_id: 2HQ69tvVsXvwHG6f
+_key: '!items!2HQ69tvVsXvwHG6f'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Improved Ranged Attack
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The damage of the aegis's ranged attack ability increases by an
+      additional 1d8 points of piercing damage for every five class levels the
+      aegis has. If the aegis is using the energy blast customization, the
+      additional damage is instead 1d6 points of damage of your active energy
+      type for every five class levels. The aegis must be at least 5th level and
+      have the ranged attack customization before selecting this
+      customization.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: improvedRangedAttack
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

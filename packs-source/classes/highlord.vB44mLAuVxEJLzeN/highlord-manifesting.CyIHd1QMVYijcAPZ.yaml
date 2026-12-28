@@ -1,0 +1,30 @@
+_id: CyIHd1QMVYijcAPZ
+_key: '!items!CyIHd1QMVYijcAPZ'
+_stats:
+  coreVersion: '14.371'
+folder: vB44mLAuVxEJLzeN
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Highlord Manifesting
+system:
+  ability: cha
+  class: highlord
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A highlord's ability to manifest powers is limited by the power points he has available. His base daily allotment of power points is given on @UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.LRi3QCG4Yjioj6B4]{Table 1-1: Highlord}. In addition, he receives bonus power points per day if he has a high Charisma score.
+      </p><p><b>Powers Known:</b> A highlord begins play knowing one highlord power of his choice. Each time he achieves a new level, he unlocks knowledge of a new power.
+      </p><p>Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Highlord_Power_List">highlord power list</a>, which consists of the <a href="https://metzo.miraheze.org/wiki/Psychic_Warrior_Power_List">psychic warrior power list</a> and all <a href="https://metzo.miraheze.org/wiki/Tactician_Power_List">tactician powers</a> of up to 6th level. (<i>Exception</i>: The feat @UUID[Compendium.pf1-psionics.feats.Item.c0UEsI7FACYLayaw]{Expanded Knowledge} does allow a highlord to learn powers from the lists of other classes.) A highlord can manifest any power that has a power point cost equal to or lower than his manifester level.
+      </p><p>The total number of powers a highlord can manifest in a day is limited only by his daily power points.
+      A highlord simply knows his powers; they are ingrained in his mind. He does not need to prepare them (in the way that some spellcasters prepare their spells), though he must get a good night's sleep each day to regain all his spent powers.
+      </p><p>The Difficulty Class for saving throws against the highlord's powers is 10 + the power's level + the highlord's Charisma modifier.
+      </p><p><b>Maximum Power Level Known:</b> A highlord begins play with the ability to learn 1st level powers. As he attains higher levels, he may gain the ability to master more complex powers.
+      </p><p>To learn or manifest a power, a highlord must have a Charisma score of at least 10 + the power's level.
+      </p>
+  identifier: highlord
+  progression: med
+  sources:
+    - pages: 2–6
+      publisher: Dreamscarred Press
+      release: '2017-08-28'
+      title: 'Psionics Augmented: Highlord'
+  talents: true
+type: pf1-psionics.manifester

@@ -1,0 +1,40 @@
+_id: 2q2mIt8onBTYQS2d
+_key: '!items!2q2mIt8onBTYQS2d'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Twin_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Twin Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can manifest a power simultaneously with another power just like it.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can twin a power. Manifesting a power altered by this feat causes the power to take effect twice on the area or target, as if you were simultaneously manifesting the same power two times on the same location or target. Any variables in the power (such as duration, number of targets, and so on) are the same for both of the resulting powers. The target experiences all the effects of both powers individually and receives a saving throw (if applicable) for each. In some cases, such as a twinned psionic charm, failing both saving throws results in redundant effects (although, in this example, any ally of the target would have to succeed on two dispel attempts to free the target from the charm effect).
+      </p>
+      <p>Using this feat increases the power point cost of the power by 6. The power's total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '53'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '59'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '118'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

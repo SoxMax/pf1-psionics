@@ -1,25 +1,14 @@
 _id: MxG5lSorwCygSfSh
 _key: '!items!MxG5lSorwCygSfSh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extended_Crystalline_Bond
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extended Crystalline Bond
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your psicrystal and phantom can remain merged for much longer than
@@ -39,18 +28,16 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
       title: 'Psionics Augmented: Mind and Soul'
-    - date: '2010-01-01'
-      pages: '80'
+    - pages: '80'
       publisher: Dreamscarred Press
+      release: '2017-07-18'
       title: 'Psionics Augmented: Occult Compilation'
   subType: feat
   summons: false

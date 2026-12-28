@@ -1,7 +1,7 @@
 _id: H8oMAxKONqROMc6O
 _key: '!items!H8oMAxKONqROMc6O'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sidestep
@@ -10,14 +10,15 @@ img: icons/magic/light/beam-impact-deflect-teal.webp
 name: Sidestep
 system:
   actions:
-    - _id: TG3Hck0WXdhhT2OX
+    TG3Hck0WXdhhT2OX:
+      _id: TG3Hck0WXdhhT2OX
       actionType: other
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: Self
   description:
@@ -45,39 +47,32 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
       empath: 2
       marksman: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       voyager: 2
   level: 2
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 179–180
+    - pages: 179–180
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '245'
+    - pages: '245'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

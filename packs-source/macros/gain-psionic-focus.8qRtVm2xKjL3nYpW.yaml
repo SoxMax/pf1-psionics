@@ -1,7 +1,7 @@
 _id: 8qRtVm2xKjL3nYpW
 _key: '!macros!8qRtVm2xKjL3nYpW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 author: N8Qq94zyfscJUwL4
 command: |-
   // Gain Psionic Focus Script Call for PF1-Psionics
@@ -36,17 +36,14 @@ command: |-
   }
 
   // Gain psionic focus using the helper
-  try {
-    await focus.gain();
-    
-    // Success notification
-    ui.notifications.info(`${actor.name} became psionically focused.`);
-  } catch (error) {
-    console.error("Failed to gain psionic focus:", error);
+  const gained = await focus.gain();
+  if (!gained) {
     ui.notifications.error(`Failed to gain psionic focus for ${item.name}.`);
     shared.reject = true;
     return;
   }
+
+  ui.notifications.info(`${actor.name} became psionically focused.`);
 img: systems/pf1/icons/feats/combat-casting.jpg
 name: Gain Psionic Focus
 scope: global

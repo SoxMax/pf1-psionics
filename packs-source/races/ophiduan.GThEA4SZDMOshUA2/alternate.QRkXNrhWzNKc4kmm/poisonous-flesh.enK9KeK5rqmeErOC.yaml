@@ -1,7 +1,7 @@
 _id: enK9KeK5rqmeErOC
 _key: '!items!enK9KeK5rqmeErOC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Ophiduan
@@ -11,65 +11,17 @@ name: Poisonous Flesh
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>While most ophiduans are resistant to poison, some are capable of
       excreting a poison from their skin. Ophiduans with this racial trait can
-      use <em><a href="/wiki/Prevenom" title="Prevenom">prevenom</a></em> or
-      <em><a href="/wiki/Prevenom_Weapon" title="Prevenom Weapon">prevenom
-      weapon</a></em> as a psi-like ability once per day with a manifester level
+      use
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.Ujmjif24y8yGLX1g]{prevenom}</em>
+      or
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RyAOsFmIWgp16Byj]{prevenom
+      weapon}</em> as a psi-like ability once per day with a manifester level
       equal to character level.</p><p><em>This trait replaces the serpent’s bite
-      racial trait.</em></p><p></li></p>
+      racial trait.</em></p><p></p>
   disabled: false
   inherited: false
   showInQuickbar: false

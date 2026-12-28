@@ -1,0 +1,42 @@
+_id: pZeGs3Ue1eEpqDRo
+_key: '!items!pZeGs3Ue1eEpqDRo'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Hustle_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Hustle Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can hasten the manifesting time of some powers.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You may manifest a power with a manifesting time of one standard action as a move action instead. Powers with manifesting times other than one standard action may not be affected by this feat. You can perform another action, even manifest another power, in the same round that you manifest a hustled power. Using this feat increases the power point cost of the power by 4. The power's total cost cannot exceed your manifester level.
+      </p>
+      <p>Manifesting a hustled power still provokes attacks of opportunity.
+      </p>
+      <p><strong>Special:</strong> This feat cannot be used on powers that cannot be quickened.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '17'
+      publisher: Dreamscarred Press
+      release: '2012-03-20'
+      title: 'Psionics Expanded: Master the Battle'
+    - pages: '115'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '103'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

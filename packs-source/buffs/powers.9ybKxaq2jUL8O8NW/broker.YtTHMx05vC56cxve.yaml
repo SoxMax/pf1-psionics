@@ -1,28 +1,19 @@
 _id: YtTHMx05vC56cxve
 _key: '!items!YtTHMx05vC56cxve'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/skills/social/diplomacy-handshake-yellow.webp
 name: Broker
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: hw19qoAk
+    hw19qoAk:
+      _id: hw19qoAk
       formula: 2 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
-      target: skill.dip
+      target: skill.diplomacy
       type: insight
   description:
     value: >-
@@ -39,7 +30,4 @@ system:
   level: 1
   showInQuickbar: false
   subType: spell
-  uses:
-    maxFormula: '1'
-    value: 1
 type: buff

@@ -1,0 +1,59 @@
+_id: b5i4ZpPQCbSIeoj5
+_key: '!items!b5i4ZpPQCbSIeoj5'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Gladiator Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>Your tactic is not to simply attack, but to maneuver your enemies
+      into the most optimal position, forcibly if necessary.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.pVIeBu98MhMpCngt]{grip of
+      iron}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.Cp94Tz5BGWfDPEWy]{precognition,
+      tactical}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Bluff, Perception</p>
+
+      <p><strong>Bonus Skill: </strong>Bluff</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus to your CMB and a +2
+      competence bonus to your CMD. These bonuses increase by 1 every four
+      psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, you can expend your
+      psionic focus when using a combat maneuver to not provoke an attack of
+      opportunity for using that combat maneuver. If you have a feat that
+      already does this, such as <a rel="nofollow" class="external text"
+      href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Improved%20Bull%20Rush">Improved
+      Bull Rush</a>, your trance competence bonus on this specific maneuver
+      check increases by 2 or you gain a +2 competence bonus on this check if
+      you do not have the Gladiator trance active. Additionally at 8th level and
+      every four psychic warrior levels thereafter, the bonus you gain on this
+      specific maneuver check increases by 1.</p>
+  sources:
+    - pages: '8'
+      publisher: Dreamscarred Press
+      release: '2011-12-27'
+      title: 'Psionics Expanded: Pawns and Powers'
+    - pages: '78'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '56'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: gladiatorPath
+  tags:
+    - Warrior Path
+type: feat

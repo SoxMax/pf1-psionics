@@ -1,7 +1,7 @@
 _id: YpNCVRFl7ZuH9mu9
 _key: '!items!YpNCVRFl7ZuH9mu9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Steal_Animus
@@ -10,7 +10,8 @@ img: icons/magic/life/heart-shadow-red.webp
 name: Steal Animus
 system:
   actions:
-    - _id: 45fKU4TTkXAnXFlf
+    45fKU4TTkXAnXFlf:
+      _id: 45fKU4TTkXAnXFlf
       ability:
         critMult: 2
         critRange: 20
@@ -19,31 +20,46 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Na4wWpC7jS2gGq9z
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range becomes close (25 ft. + 5 ft./2 ML); make ranged touch attack'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Na4wWpC7jS2gGq9z:
+          _id: Na4wWpC7jS2gGq9z
+          modifiers:
+            uaSyTOZA2XLo8p2i:
+              _id: uaSyTOZA2XLo8p2i
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
-        - _id: Ob5xXqD8kT3hHr0a
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Steal [[@augments.dice]]d4 additional animus per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+        Ob5xXqD8kT3hHr0a:
+          _id: Ob5xXqD8kT3hHr0a
+          modifiers:
+            IdaPE7lZXgylLWE4:
+              _id: IdaPE7lZXgylLWE4
+              formula: 2 * @augments.animus
+              target: charges
           name: Animus
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Na4wWpC7jS2gGq9z:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Range becomes close (25 ft. + 5 ft./2 ML); make ranged touch
+                  attack
+              maxUses: 1
+              requiresFocus: false
+            Ob5xXqD8kT3hHr0a:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Steal [[@augments.animus]]d4 additional animus per augment
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -55,6 +71,7 @@ system:
         description: Will half
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>Manifesting this power allows the manifester to steal the unstable
@@ -83,35 +100,28 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 2
+      giftedBlade: 2
       highlord: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       tactician: 2
       wilder: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2017-03-01'
       title: 'Psionics Augmented: Psychic Warrior'
-    - date: '2010-01-01'
-      pages: '80'
+    - pages: '80'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

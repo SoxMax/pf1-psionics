@@ -1,88 +1,36 @@
 _id: 9F6BZmUXxfcJvApj
 _key: '!items!9F6BZmUXxfcJvApj'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Extra_Blade_Skill
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Extra Blade Skill
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
-    value: >-
+    value: |-
       <p>Your training with a mind blade allows you to perform
-
       additional abilities.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Blade skill class feature, base attack
-
       bonus +2.
-
       </p>
-
       <p><strong>Benefit: </strong>You gain an additional blade skill.
-
       </p>
-
       <p><strong>Special: </strong>You may take this feat multiple times. Each
-
       time, you gain a new blade skill.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>You can meditate to gain a blade skill.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Extra Blade Skill.
-
-      </p>
-
-      <p><strong>Benefit:</strong> Each day, you can take 1 hour of meditation
-      to decide how to focus your mythic energies. At the end of this time,
-      select 1 blade skill for which you meet all the prerequisites. You retain
-      this blade skill until you next meditate on your mythic blade skill. 
-
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

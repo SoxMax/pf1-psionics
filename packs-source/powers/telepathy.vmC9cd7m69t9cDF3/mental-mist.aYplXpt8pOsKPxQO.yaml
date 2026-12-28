@@ -1,7 +1,7 @@
 _id: aYplXpt8pOsKPxQO
 _key: '!items!aYplXpt8pOsKPxQO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mental_Mist
@@ -10,21 +10,96 @@ img: icons/magic/unholy/orb-swirling-pink.webp
 name: Mental Mist
 system:
   actions:
-    - _id: olyx6Bdox3CcZ6E9
+    olyx6Bdox3CcZ6E9:
+      _id: olyx6Bdox3CcZ6E9
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '20 ft radius'
+          cost: 2
+          type: action
+      area: 20 ft radius
+      conditionals:
+        A8b9C0d1E2f3G4h5:
+          _id: A8b9C0d1E2f3G4h5
+          modifiers:
+            aNDQhjNCa2hd0uGx:
+              _id: aNDQhjNCa2hd0uGx
+              formula: 0 * @augments.selfexclusion
+              target: charges
+          name: Self-Exclusion
+        X5y6Z7a8B9c0D1e2:
+          _id: X5y6Z7a8B9c0D1e2
+          modifiers:
+            uKAatCRgaddE6b8T:
+              _id: uKAatCRgaddE6b8T
+              formula: 4 * @augments.mentalDrain
+              target: charges
+          name: Mental Drain
+        Y6z7A8b9C0d1E2f3:
+          _id: Y6z7A8b9C0d1E2f3
+          modifiers:
+            5ADzVz9l6ORLeLFi:
+              _id: 5ADzVz9l6ORLeLFi
+              formula: 4 * @augments.mistDamage
+              target: charges
+          name: Mist Damage
+        Z7a8B9c0D1e2F3g4:
+          _id: Z7a8B9c0D1e2F3g4
+          modifiers:
+            sJqg43YlGl56y11O:
+              _id: sJqg43YlGl56y11O
+              formula: 6 * @augments.wisdomDamage
+              target: charges
+          name: Wisdom Damage
       damage:
         parts:
-          - formula: 1d6
+          - formula: (@augments.mistDamage)d6
+            types:
+              - untyped
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            A8b9C0d1E2f3G4h5:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus: you are excluded from all effects while
+                  inside the area
+              maxUses: 1
+              requiresFocus: true
+            X5y6Z7a8B9c0D1e2:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Targets that fail save move at half speed and take -2 on
+                  attack and melee damage rolls; cannot take 5-ft.-step
+              maxUses: 1
+              requiresFocus: false
+            Y6z7A8b9C0d1E2f3:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Targets that fail save take 1d6 damage at start of your turn
+                  each round
+              maxUses: 1
+              requiresFocus: false
+            Z7a8B9c0D1e2F3g4:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Targets must Fort save each turn or take 1d4 Wis damage (half
+                  on success)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -36,49 +111,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: 20 ft radius
-      augments:
-        - _id: X5y6Z7a8B9c0D1e2
-          name: Mental Drain
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Targets that fail save move at half speed and take -2 on attack and melee damage rolls; cannot take 5-ft.-step'
-        - _id: Y6z7A8b9C0d1E2f3
-          name: Mist Damage
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Targets that fail save take 1d6 damage at start of your turn each round'
-        - _id: Z7a8B9c0D1e2F3g4
-          name: Wisdom Damage
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Targets must Fort save each turn or take 1d4 Wis damage (half on success)'
-        - _id: A8b9C0d1E2f3G4h5
-          name: Self-Exclusion
-          cost: 0
-          maxUses: 1
-          requiresFocus: true
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus: you are excluded from all effects while inside the area'
   description:
     value: >-
       <p>You reach into the minds of your targets and cloud them, making them
@@ -107,7 +142,7 @@ system:
       you expend your psionic focus, you can exclude yourself from all effects
       while inside the area.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -115,12 +150,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -133,13 +162,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '77'
+    - pages: '77'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

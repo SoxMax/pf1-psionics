@@ -1,7 +1,7 @@
 _id: UWwih4a9wRemGvLZ
 _key: '!items!UWwih4a9wRemGvLZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Induce_Nightmare
@@ -10,19 +10,40 @@ img: icons/magic/control/fear-fright-shadow-monster-purple.webp
 name: Induce Nightmare
 system:
   actions:
-    - _id: nr7wreJmUe9CdG0w
+    nr7wreJmUe9CdG0w:
+      _id: nr7wreJmUe9CdG0w
       actionType: spellsave
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 10
+          type: minute
+      conditionals:
+        Q8r9S0t1U2v3W4x5:
+          _id: Q8r9S0t1U2v3W4x5
+          modifiers:
+            3EWRnbhk2PHg3EkY:
+              _id: 3EWRnbhk2PHg3EkY
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
-          - formula: 1d10
+          - formula: 1d10 + (@augments.damage)d10
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Q8r9S0t1U2v3W4x5:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -34,19 +55,9 @@ system:
         description: Will negates; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One living creature
-      augments:
-        - _id: Q8r9S0t1U2v3W4x5
-          name: Damage
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            damageBonus: 1d10
-          footerNotes: []
   description:
     value: >-
       <p>You send a hideous and unsettling phantasmal vision to a specific
@@ -145,7 +156,7 @@ system:
       </p>
   descriptors:
     - evil
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -153,12 +164,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 5
@@ -169,25 +174,24 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 29–30
+    - pages: 29–30
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: 167–168
+    - pages: 167–168
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '213'
+    - pages: '213'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '45'
+    - pages: '45'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

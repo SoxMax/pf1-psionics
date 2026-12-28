@@ -1,7 +1,7 @@
 _id: M2ppfygjCg7k5gaP
 _key: '!items!M2ppfygjCg7k5gaP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bite_of_the_Wolf,_Karak's
@@ -10,35 +10,44 @@ img: icons/creatures/mammals/wolf-shadow-black.webp
 name: Bite of the Wolf, Karak's
 system:
   actions:
-    - _id: BdCYSjrkcYb9QorY
+    BdCYSjrkcYb9QorY:
+      _id: BdCYSjrkcYb9QorY
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: J4yP7NXTfW3RHPyz
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/creatures/mammals/wolf-shadow-black.webp
-          maxUses: null
+      conditionals:
+        J4yP7NXTfW3RHPyz:
+          _id: J4yP7NXTfW3RHPyz
+          modifiers:
+            dqh5Tt5gCiLJPu2Q:
+              _id: dqh5Tt5gCiLJPu2Q
+              formula: 5 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            J4yP7NXTfW3RHPyz:
+              cost: 5
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/creatures/mammals/wolf-shadow-black.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Bite of the Wolf,
+            @Apply[Bite of the Wolf,
             Karak's;level=@cl;dFlags.augmentBonus=@augments.damage]
       powerAttack:
         critMultiplier: 1
@@ -48,6 +57,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -86,34 +96,27 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '166'
+    - pages: '166'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

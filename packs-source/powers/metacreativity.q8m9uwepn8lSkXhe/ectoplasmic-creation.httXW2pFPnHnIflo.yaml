@@ -1,7 +1,7 @@
 _id: httXW2pFPnHnIflo
 _key: '!items!httXW2pFPnHnIflo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Creation
@@ -10,14 +10,15 @@ img: icons/magic/symbols/cog-glowing-green.webp
 name: Ectoplasmic Creation
 system:
   actions:
-    - _id: ZeQ6dHe2NSrdffIL
+    ZeQ6dHe2NSrdffIL:
+      _id: ZeQ6dHe2NSrdffIL
       actionType: other
       activation:
         cost: 1
         type: minute
         unchained:
           cost: 1
-          type: nonaction
+          type: minute
       ammo:
         type: none
       duration:
@@ -37,6 +38,7 @@ system:
         value: '0'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You shape raw ectoplasm into a nonmagical, unattended object of
@@ -57,12 +59,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
@@ -71,23 +67,22 @@ system:
   manifestTime:
     units: minute
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '100'
+    - pages: '100'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '188'
+    - pages: '188'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

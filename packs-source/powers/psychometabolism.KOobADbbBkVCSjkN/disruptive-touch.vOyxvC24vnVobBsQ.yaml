@@ -1,7 +1,7 @@
 _id: vOyxvC24vnVobBsQ
 _key: '!items!vOyxvC24vnVobBsQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Disruptive_Touch
@@ -10,7 +10,8 @@ img: icons/magic/death/hand-withered-gray.webp
 name: Disruptive Touch
 system:
   actions:
-    - _id: GyC2WZx6whpzaS3m
+    GyC2WZx6whpzaS3m:
+      _id: GyC2WZx6whpzaS3m
       ability:
         critMult: 2
         critRange: 20
@@ -19,8 +20,8 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       duration:
@@ -46,6 +47,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature touched
   description:
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 0
@@ -75,21 +71,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '157'
+    - pages: '157'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

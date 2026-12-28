@@ -1,0 +1,58 @@
+_id: hEzV7KTBcyRxKP2M
+_key: '!items!hEzV7KTBcyRxKP2M'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Mind Knight Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You have sworn an oath to your order, and in exchange you have been
+      trained in mystic techniques that allow you to summon a weapon from beyond
+      time and space, while protecting yourself with the power of your
+      mind.</em></p>
+
+      <p><strong>Powers</strong>:
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.RPc01WyC5oim4XEX]{call
+      weaponry}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.AkIkCPxAhCDACwb6]{inertial
+      armor}</em></p>
+
+      <p><strong>Skills: </strong>Autohypnosis, Diplomacy, Ride</p>
+
+      <p><strong>Bonus class skill: </strong>Diplomacy</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus to your initiative. In
+      addition, when wielding a weapon you gain through <em>call weaponry,
+      </em>you gain a +1 bonus to attack and damage rolls with that weapon. All
+      of these bonuses increase by 1 for every four psychic warrior levels you
+      gain thereafter.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, you can expend your
+      psionic focus as a standard action to make a melee attack against two
+      creatures adjacent to you. For every five psychic warrior levels you gain
+      thereafter, you can make one additional attack against another enemy
+      adjacent to you.</p>
+  sources:
+    - pages: '28'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '32'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '57'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: mindKnightPath
+  tags:
+    - Warrior Path
+type: feat

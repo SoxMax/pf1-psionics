@@ -1,28 +1,19 @@
 _id: UL9RR52U5YytYdxM
 _key: '!items!UL9RR52U5YytYdxM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/creatures/reptiles/chameleon-camouflage-green-brown.webp
 name: Chameleon
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   changes:
-    - _id: 1Dxoyx1W
+    1Dxoyx1W:
+      _id: 1Dxoyx1W
       formula: 10 + @item.dFlags.augmentBonus
       operator: add
       priority: 0
-      target: skill.ste
+      target: skill.stealth
       type: enh
   description:
     value: >-

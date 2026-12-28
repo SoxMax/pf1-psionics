@@ -1,0 +1,55 @@
+_id: 0hHKrEXwraWAhgMp
+_key: '!items!0hHKrEXwraWAhgMp'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Spark
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.4mnAAlcg9xhZWsQx]{Psychokinesis}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the telekinetic hurl and kinetic aura abilities of the
+      psychokinesis discipline.</p>
+
+      <p><strong>Invigorating Volt (Su):</strong> Starting at 2nd level, you may
+      expend your psionic focus as a free action when you manifest a power that
+      deals electricity damage. For every 5 points of damage you deal, before
+      factoring in resistance or immunity, you gain a cumulative +1 insight
+      bonus to one of the following: attack rolls, damage rolls, AC, Fortitude
+      saves, Reflex saves, Will saves, or skill checks.</p>
+
+      <p>The maximum bonus this ability can provide is equal to your
+      Intelligence modifier. This bonus lasts for one round, and you can only
+      benefit from one instance of this ability at a time. This bonus lasts for
+      one more round at 5th level and every 3 levels thereafter, to a maximum of
+      seven rounds at 20th level (two rounds at 5th level, three rounds at 8th
+      level, and so on). If you benefit from this ability while it's already
+      active, the duration increases by one round.</p>
+
+      <p><strong>Spark of Inspiration (Su):</strong> Starting at 8th level, once
+      per day when you use your invigorating volt ability, you may reduce its
+      duration by two rounds to provide its benefits to all allies within 20
+      feet of you, including yourself. You may use this ability twice per day at
+      13th level and three times per day at 18th level.</p>
+  sources:
+    - pages: '5'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '6'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: spark
+  tags:
+    - Advanced Discipline
+    - Psychokinesis
+type: feat

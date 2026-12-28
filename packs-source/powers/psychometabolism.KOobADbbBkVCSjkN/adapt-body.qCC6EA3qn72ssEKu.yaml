@@ -1,7 +1,7 @@
 _id: qCC6EA3qn72ssEKu
 _key: '!items!qCC6EA3qn72ssEKu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Adapt_Body
@@ -10,14 +10,15 @@ img: icons/magic/nature/leaf-armor-scale-green.webp
 name: Adapt Body
 system:
   actions:
-    - _id: tuoXc9SXYHrP4QYw
+    tuoXc9SXYHrP4QYw:
+      _id: tuoXc9SXYHrP4QYw
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         dismiss: true
         units: hour
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -60,18 +62,12 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 5
       empath: 5
       psion: 5
-      psychic warrior: 5
+      psychicWarrior: 5
       tactician: 5
       vitalist: 5
       wilder: 5
@@ -79,21 +75,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '75'
+    - pages: '75'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '159'
+    - pages: '159'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

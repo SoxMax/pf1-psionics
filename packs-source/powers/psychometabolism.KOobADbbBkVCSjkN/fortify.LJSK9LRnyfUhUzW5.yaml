@@ -1,7 +1,7 @@
 _id: LJSK9LRnyfUhUzW5
 _key: '!items!LJSK9LRnyfUhUzW5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Fortify
@@ -10,35 +10,43 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
 name: Fortify
 system:
   actions:
-    - _id: nkrG2IWxFnStxPlh
+    nkrG2IWxFnStxPlh:
+      _id: nkrG2IWxFnStxPlh
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: rpdmlQAQbjouvDDp
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
-          maxUses: null
+      conditionals:
+        rpdmlQAQbjouvDDp:
+          _id: rpdmlQAQbjouvDDp
+          modifiers:
+            l6CKn38hCYgu8cg8:
+              _id: l6CKn38hCYgu8cg8
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            rpdmlQAQbjouvDDp:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
       name: Use
       notes:
         footer:
-          - >-
-            @PsionicApply[Fortify;level=@cl;dFlags.augmentBonus=@augments.amplify]
+          - '@Apply[Fortify;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -47,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -67,41 +76,34 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       empath: 1
       gambler: 1
-      gifted blade: 1
+      giftedBlade: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       thug: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '115'
+    - pages: '115'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '206'
+    - pages: '206'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '43'
+    - pages: '43'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

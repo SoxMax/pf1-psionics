@@ -1,31 +1,19 @@
 _id: ZyBB1omdce8UqTFP
 _key: '!items!ZyBB1omdce8UqTFP'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Reflected_Redirection
 img: icons/sundries/books/book-embossed-blue.webp
 name: Reflected Redirection
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your redirections can be redirected.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Redirect_Power"
-      title="Redirect Power">Redirect Power</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.32d1OzZ1wKgozR8r]{Redirect Power}.
 
       </p>
 
@@ -35,14 +23,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

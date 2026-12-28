@@ -1,7 +1,7 @@
 _id: Niw6EwlvCoczvwEC
 _key: '!items!Niw6EwlvCoczvwEC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Vim
@@ -10,7 +10,8 @@ img: icons/magic/life/heart-glowing-red.webp
 name: Vim
 system:
   actions:
-    - _id: mRuJyJ1vzN958eMn
+    mRuJyJ1vzN958eMn:
+      _id: mRuJyJ1vzN958eMn
       ability:
         critMult: 2
         critRange: 20
@@ -19,13 +20,15 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       damage:
         parts:
           - formula: '1'
+            types:
+              - untyped
       duration:
         units: minute
         value: '@cl'
@@ -38,6 +41,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -54,12 +58,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
@@ -67,7 +65,7 @@ system:
       empath: 0
       gambler: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       thug: 0
       vitalist: 0
       wilder: 0
@@ -75,29 +73,28 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2010-01-01'
-      pages: '26'
+    - pages: '26'
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '185'
+    - pages: '185'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '256'
+    - pages: '256'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

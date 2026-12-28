@@ -1,0 +1,49 @@
+_id: 99Z799mHM9qelKLH
+_key: '!items!99Z799mHM9qelKLH'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Bypass
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.IM85rowtkf1HOraF]{Psychoportation}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the inconstant position and accelerated activity
+      abilities of the psychoportation discipline.</p>
+
+      <p><strong>Pass Through (Su):</strong> Starting at 8th level, at-will, you
+      can expend your psionic focus as a move action to teleport 20 feet in any
+      direction. This teleportation must occur in a straight line, and you need
+      to know how far you'll be teleporting, but don't need line of sight or
+      line of effect. If this would cause you to occupy an occupied space, the
+      use fails. At 10th level and every even level thereafter, you may do this
+      once more per day and you can choose to teleport an additional 10 feet at
+      a time.</p>
+
+      <p><strong>Disappearing (Su):</strong> Starting at 14th level, once per
+      day while psionically focused, you may gain an insight on a single Stealth
+      check to hide equal to your class level. This is done as part of the
+      action required for the Stealth check. You may do this once more per day
+      at 15th level and every level thereafter.</p>
+  sources:
+    - pages: '6'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: bypass
+  tags:
+    - Advanced Discipline
+    - Psychoportation
+type: feat

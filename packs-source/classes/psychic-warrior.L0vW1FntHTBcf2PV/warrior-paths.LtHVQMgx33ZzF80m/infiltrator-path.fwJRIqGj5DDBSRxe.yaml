@@ -1,0 +1,58 @@
+_id: fwJRIqGj5DDBSRxe
+_key: '!items!fwJRIqGj5DDBSRxe'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Infiltrator Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You are adept at changing your form and altering your physiology to
+      meet any situation and strike fear into your enemies.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.ZKyjK8EyW1LH18ry]{chameleon}</em>,
+      <em><a href="https://metzo.miraheze.org/wiki/Minor_Metamorphosis">minor
+      metamorphosis</a></em></p>
+
+      <p><strong>Skills: </strong>Disguise, Escape Artist, Intimidate</p>
+
+      <p><strong>Bonus Class Skill: </strong>Disguise</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +2 competence bonus on Disguise checks and a +1
+      competence bonus on damage rolls made with natural weapons. These bonuses
+      increase by 1 every four psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, you can expend your
+      psionic focus when manifesting <em>minor metamorphosis,
+      metamorphosis</em>, or <em>major metamorphosis</em>to gain an intimidating
+      visage. For the duration of the manifestation, you may make a free
+      Intimidate check against any creature that comes within 30 ft. of you. You
+      must have line of sight to the creature and you may only make one such
+      check against that creature per manifestation of <em>minor
+      metamorphosis</em>, <em>metamorphosis</em>, or <em>major
+      metamorphosis</em>. At 7th level and every four psychic warrior levels
+      thereafter, you gain a +1 competence bonus to this Intimidate check.</p>
+  sources:
+    - pages: '8'
+      publisher: Dreamscarred Press
+      release: '2011-05-16'
+      title: 'Psionics Expanded: Mind Over Body'
+    - pages: 78–79
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 56–57
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: infiltratorPath
+  tags:
+    - Warrior Path
+type: feat

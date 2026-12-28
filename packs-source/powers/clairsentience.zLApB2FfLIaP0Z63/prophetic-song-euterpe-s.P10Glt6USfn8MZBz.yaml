@@ -1,7 +1,7 @@
 _id: P10Glt6USfn8MZBz
 _key: '!items!P10Glt6USfn8MZBz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Prophetic_Song,_Euterpe's
@@ -10,72 +10,98 @@ img: icons/magic/sonic/projectile-sound-rings-wave.webp
 name: Prophetic Song, Euterpe's
 system:
   actions:
-    - _id: 0IMeYpiAwiReuATL
+    0IMeYpiAwiReuATL:
+      _id: 0IMeYpiAwiReuATL
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: 60 ft. radius sphere centered on you
-      augments:
-        - _id: U9JwrCZAti1AM0Fn
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Insight bonus also applies to skill checks
-          img: icons/magic/sonic/projectile-sound-rings-wave.webp
-          maxUses: 1
-          name: Stanza1
-          requiresFocus: false
-        - _id: VFx5ricpOIzDyJC8
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Insight bonus also applies to skill checks
-            - Insight bonus also applies to weapon damage rolls
-          img: icons/magic/sonic/projectile-sound-rings-wave.webp
-          maxUses: 1
-          name: Stanza2
-          requiresFocus: false
-        - _id: D7Bhk4Wssk9lrJXG
-          cost: 12
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Insight bonus also applies to skill checks
-            - Insight bonus also applies to weapon damage rolls
-            - Insight bonus also applies to AC
-          img: icons/magic/sonic/projectile-sound-rings-wave.webp
-          maxUses: 1
+      conditionals:
+        D7Bhk4Wssk9lrJXG:
+          _id: D7Bhk4Wssk9lrJXG
+          modifiers:
+            imGpzA1Qj8fl4Yfp:
+              _id: imGpzA1Qj8fl4Yfp
+              formula: 12 * @augments.stanza3
+              target: charges
           name: Stanza3
-          requiresFocus: false
-        - _id: Ej3XsVZPQPgUutWS
-          cost: 16
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Insight bonus also applies to skill checks
-            - Insight bonus also applies to weapon damage rolls
-            - Insight bonus also applies to AC
-            - Insight bonus also applies to saving throws
-          img: icons/magic/sonic/projectile-sound-rings-wave.webp
-          maxUses: 1
+        Ej3XsVZPQPgUutWS:
+          _id: Ej3XsVZPQPgUutWS
+          modifiers:
+            ZDm3BzLo1K2ebaxR:
+              _id: ZDm3BzLo1K2ebaxR
+              formula: 16 * @augments.stanza4
+              target: charges
           name: Stanza4
-          requiresFocus: false
+        U9JwrCZAti1AM0Fn:
+          _id: U9JwrCZAti1AM0Fn
+          modifiers:
+            KN6m6oyBvNVbycZk:
+              _id: KN6m6oyBvNVbycZk
+              formula: 4 * @augments.stanza1
+              target: charges
+          name: Stanza1
+        VFx5ricpOIzDyJC8:
+          _id: VFx5ricpOIzDyJC8
+          modifiers:
+            Nb7wV1bolv3zPl00:
+              _id: Nb7wV1bolv3zPl00
+              formula: 8 * @augments.stanza2
+              target: charges
+          name: Stanza2
       duration:
         concentration: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            D7Bhk4Wssk9lrJXG:
+              cost: 12
+              effectNotes: []
+              footerNotes:
+                - Insight bonus also applies to skill checks
+                - Insight bonus also applies to weapon damage rolls
+                - Insight bonus also applies to AC
+              maxUses: 1
+              requiresFocus: false
+            Ej3XsVZPQPgUutWS:
+              cost: 16
+              effectNotes: []
+              footerNotes:
+                - Insight bonus also applies to skill checks
+                - Insight bonus also applies to weapon damage rolls
+                - Insight bonus also applies to AC
+                - Insight bonus also applies to saving throws
+              maxUses: 1
+              requiresFocus: false
+            U9JwrCZAti1AM0Fn:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Insight bonus also applies to skill checks
+              maxUses: 1
+              requiresFocus: false
+            VFx5ricpOIzDyJC8:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - Insight bonus also applies to skill checks
+                - Insight bonus also applies to weapon damage rolls
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Prophetic Song, Euterpe''s;level=@cl;dFlags.augmentBonus=@augments.stanza4]'
+          - >-
+            @Apply[Prophetic Song,
+            Euterpe's;level=@cl;dFlags.augmentBonus=@augments.stanza4]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -84,6 +110,7 @@ system:
         value: '60'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You weave your prophetic power into song, using it to bolster your
@@ -108,7 +135,7 @@ system:
       wild surge while manifesting this power, change its duration to
       'concentration plus 3 rounds'.</p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - sonic
   discipline: clairsentience
   display:
@@ -117,12 +144,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -132,17 +153,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2015-02-07'
       title: 'Psionics Augmented: Wilders'
-    - date: '2010-01-01'
-      pages: '72'
+    - pages: '72'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

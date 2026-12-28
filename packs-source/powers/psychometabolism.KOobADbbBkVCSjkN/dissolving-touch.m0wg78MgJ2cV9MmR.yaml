@@ -1,7 +1,7 @@
 _id: m0wg78MgJ2cV9MmR
 _key: '!items!m0wg78MgJ2cV9MmR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dissolving_Touch
@@ -10,7 +10,8 @@ img: icons/magic/unholy/projectile-missile-green.webp
 name: Dissolving Touch
 system:
   actions:
-    - _id: JC2fVSXhOOXuHpfP
+    JC2fVSXhOOXuHpfP:
+      _id: JC2fVSXhOOXuHpfP
       ability:
         critMult: 2
         critRange: 20
@@ -19,24 +20,33 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Er8nNgS6aJ1xXh7q:
+          _id: Er8nNgS6aJ1xXh7q
+          modifiers:
+            SydUofYP66z89Eep:
+              _id: SydUofYP66z89Eep
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
-          - formula: 4d6
-      augments:
-        - _id: Er8nNgS6aJ1xXh7q
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
+          - formula: 4d6 + (@augments.damage)d6
+            types:
+              - acid
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Er8nNgS6aJ1xXh7q:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -46,6 +56,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Creature or object touched
   description:
@@ -71,34 +82,27 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '98'
+    - pages: '98'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,0 +1,30 @@
+_id: YEr2suXERnmjNXay
+_key: '!items!YEr2suXERnmjNXay'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Improved Damage Reduction
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The aegis's damage reduction from his astral suit increases by 1. This
+      customization can be taken once for every five levels the aegis possesses
+      Its effects stack. The aegis must be at least 5th level before selecting
+      this customization.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: improvedDamageReduction
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

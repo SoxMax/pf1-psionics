@@ -1,7 +1,7 @@
 _id: 97dSt5Q2clORQ8kZ
 _key: '!items!97dSt5Q2clORQ8kZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Telekinetic_Bola
@@ -10,45 +10,60 @@ img: icons/magic/control/orb-web-hold.webp
 name: Telekinetic Bola
 system:
   actions:
-    - _id: ri71f2i0khfj1hZX
+    ri71f2i0khfj1hZX:
+      _id: ri71f2i0khfj1hZX
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Jy2kL8pP4sQ1tU6v:
+          _id: Jy2kL8pP4sQ1tU6v
+          modifiers:
+            fQZ2Tm4bcBu8dQW8:
+              _id: fQZ2Tm4bcBu8dQW8
+              formula: 4 * @augments.amplify
+              target: charges
+          name: Amplify
       damage:
         parts:
           - formula: 1d3
+            types:
+              - bludgeoning
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Jy2kL8pP4sQ1tU6v:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.amplify]] shield bonus (defensive) or
+                  +[[@augments.amplify]]d3 damage (offensive) per purchase
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Telekinetic
+            Bola;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
-        value: 5 feet
-      augments:
-        - _id: Jy2kL8pP4sQ1tU6v
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] shield bonus (defensive) or +[[@augments.amplify]]d3 damage (offensive) per purchase'
-          img: icons/magic/unholy/projectile-fireball-green.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Telekinetic Bola;level=@cl;dFlags.augmentBonus=@augments.amplify]
+        value: '5'
       save:
         description: None
+      sort: 0
       target:
         value: Up to three objects weighing no more than 5 pounds each
   description:
@@ -102,32 +117,25 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       highlord: 2
       kineticist: 2
-      psychic warrior: 2
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '83'
+    - pages: '83'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

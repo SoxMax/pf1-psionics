@@ -1,7 +1,7 @@
 _id: ZUCaubQjdcOyDD5m
 _key: '!items!ZUCaubQjdcOyDD5m'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bore
@@ -10,27 +10,40 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Bore
 system:
   actions:
-    - _id: eU4c5WMR3AJ7Jbbr
+    eU4c5WMR3AJ7Jbbr:
+      _id: eU4c5WMR3AJ7Jbbr
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: ofu2ILMoQ5nsuJsY
-          cost: 5
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '[[1+@augments.amplify]]x thickness'
-          img: icons/magic/perception/orb-eye-scrying.webp
-          maxUses: null
+      conditionals:
+        ofu2ILMoQ5nsuJsY:
+          _id: ofu2ILMoQ5nsuJsY
+          modifiers:
+            8tpq1zsjukk0yLsh:
+              _id: 8tpq1zsjukk0yLsh
+              formula: 5 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
+      duration:
+        concentration: true
+        units: round
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            ofu2ILMoQ5nsuJsY:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - '[[1+@augments.amplify]]x thickness'
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/perception/orb-eye-scrying.webp
       name: Use
       powerAttack:
@@ -41,6 +54,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One touched solid surface
   description:
@@ -81,12 +95,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -96,17 +104,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '7'
+    - pages: '7'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '64'
+    - pages: '64'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

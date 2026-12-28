@@ -1,0 +1,28 @@
+_id: NmytJE1VuIuB3BtZ
+_key: '!items!NmytJE1VuIuB3BtZ'
+_stats:
+  coreVersion: '14.371'
+folder: KVUbyKkP0VUqNZwt
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Reversal of Fortune
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's companions guide her towards the most favorable outcome.
+      For one round, she can reroll a single d20 that she rolls, and take the
+      higher of the two rolls. The choice to make this reroll is taken after
+      learning what the results of the roll would be. A voyager can also
+      activate this ability as an immediate action to reroll a single d20 she
+      just rolled. If she does, she must skip her next parallel action.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: reversalOfFortune
+type: feat

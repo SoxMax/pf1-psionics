@@ -1,7 +1,7 @@
 _id: Wk5jsVvctyvxaUrS
 _key: '!items!Wk5jsVvctyvxaUrS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Recall_Death
@@ -10,25 +10,34 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Recall Death
 system:
   actions:
-    - _id: v0MTqANTojhGw33a
+    v0MTqANTojhGw33a:
+      _id: v0MTqANTojhGw33a
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       damage:
         parts:
           - formula: 5d6
+            types:
+              - untyped
+      duration:
+        units: inst
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
+      range:
+        units: medium
+        value: Medium (100 ft. + 10 ft./level)
       save:
         description: Will partial; see text
         harmless: false
         type: will
+      sort: 0
   description:
     value: >-
       <p>As @UUID[Compendium.pf1-psionics.powers.Item.etyZoJsoZ2ucfZja]{Recall
@@ -39,7 +48,7 @@ system:
       </p>
   descriptors:
     - death
-    - mind-affecting
+    - mindAffecting
   discipline: clairsentience
   display:
     auditory: false
@@ -47,12 +56,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 8
@@ -61,21 +64,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '141'
+    - pages: '141'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '239'
+    - pages: '239'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '54'
+    - pages: '54'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

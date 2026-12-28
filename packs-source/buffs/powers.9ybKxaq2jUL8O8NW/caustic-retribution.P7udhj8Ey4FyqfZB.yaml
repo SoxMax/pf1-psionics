@@ -1,44 +1,27 @@
 _id: P7udhj8Ey4FyqfZB
 _key: '!items!P7udhj8Ey4FyqfZB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/unholy/projectile-missile-green.webp
 name: Caustic Retribution
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  changes:
-    - _id: kwBzPmRq
-      formula: '10'
-      target: eres.acid
-      type: untyped
-  contextNotes:
-    - target: misc
-      text: >-
-        When struck by a melee attack, the attacker must succeed at a Reflex
-        save or take [[3 + @item.dFlags.augmentBonus]]d6 acid damage (-4 save
-        penalty for natural weapons). On bleed damage, adjacent creatures must
-        Reflex save or take the same.
+  changes: {}
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.P7udhj8Ey4FyqfZB]{Caustic
       Retribution}</p><p>Acid resistance 10. Melee attackers take [[3 +
-      @item.dFlags.augmentBonus]]d6 acid (Reflex negates; -4 if natural
-      weapon). Bleed damage triggers same on adjacent creatures.</p>
+      @item.dFlags.augmentBonus]]d6 acid (Reflex negates; -4 if natural weapon).
+      Bleed damage triggers same on adjacent creatures.</p>
   duration:
     end: turnStart
     units: round
     value: '@item.level'
+  eres:
+    - formula: '10'
+      types:
+        - acid
   flags:
     dictionary:
       augmentBonus: '0'

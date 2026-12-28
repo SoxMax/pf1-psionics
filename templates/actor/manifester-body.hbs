@@ -1,0 +1,87 @@
+<header class="summary">
+  {{! Concentration }}
+  <div class="info-box manifester-concentration" {{#if @root.play}}data-action="rollManifesterConcentration"{{/if}}>
+    <h5 class="{{#if @root.play}}rollable{{/if}}">{{localize "PF1.Concentration.Label"}}</h5>
+    <span class="value">{{numberFormat concentration.total sign=true decimals=0}}</span>
+  </div>
+
+  {{! Manifester level }}
+  <div class="info-box manifester-cl" {{#if @root.play}}data-action="rollManifesterCasterLevel"{{/if}}>
+    <h5 class="{{#if @root.play}}rollable{{/if}}">{{localize "PF1-Psionics.ManifesterLevel"}}</h5>
+    <span class="value">{{numberFormat cl.total sign=true decimals=0}}</span>
+  </div>
+
+  {{! This manifester's share of the PP pool }}
+  <div class="info-box manifester-power-points">
+    <h5>{{localize "PF1-Psionics.Manifester.PowerPointsMax"}}</h5>
+    <span class="value">{{powerPoints.max}}</span>
+  </div>
+
+  {{! Ranges }}
+  <div class="info-box-joined ranges">
+    <div class="info-box range close">
+      <h5>{{localize "PF1.Distance.close"}}</h5>
+      <span class="value">{{range.close}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
+    </div>
+    <div class="info-box range medium">
+      <h5>{{localize "PF1.Distance.medium"}}</h5>
+      <span class="value">{{range.medium}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
+    </div>
+    <div class="info-box range long">
+      <h5>{{localize "PF1.Distance.long"}}</h5>
+      <span class="value">{{range.long}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
+    </div>
+  </div>
+
+  {{#if @root.edit}}
+  <div class="controls">
+    <a data-action="editItem" data-item-id="{{itemId}}" data-tooltip="PF1.Edit.Verb">
+      <i class="fa-solid fa-edit fa-fw" inert></i>
+    </a>
+  </div>
+  {{/if}}
+</header>
+
+{{! Search and level filters }}
+{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=category sections=sections}}
+
+{{! Powers by level }}
+<ol class="item-groups-list">
+  {{#each sections}}
+  {{#unless _hidden}}
+  <ol class="item-list{{#unless valid}} invalid{{/unless}}" data-list="power-{{../id}}-{{level}}" data-type="pf1-psionics.power" data-level="{{level}}">
+    <li class="flexrow item-list-header level-header" data-level="{{level}}">
+      <div class="item-name">
+        <h3>{{label}}</h3>
+        {{#unless valid}}
+        <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1-Psionics.Powers.Levels.Mismatch"></i>
+        {{/unless}}
+      </div>
+
+      <div class="item-detail power-cost"><i class="pf-icon pf-battery-pack" data-tooltip="PF1-Psionics.PowerPoints.Cost"></i></div>
+
+      <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
+
+      <div class="item-detail power-activation"><i class="pf-icon pf-hourglass" data-tooltip="PF1-Psionics.Powers.ManifestTime"></i></div>
+
+      <div class="item-detail power-discipline"><i class="pf-icon pf-spell-book" data-tooltip="PF1-Psionics.Discipline.Singular"></i></div>
+
+      {{#if @root.edit}}
+      <div class="item-controls">
+        {{#if valid}}
+        <a class="item-control item-create" data-action="createPower" data-level="{{level}}" data-tooltip="PF1.Create.Item.Verb">
+          <i class="fa-solid fa-plus" inert></i>
+        </a>
+        {{/if}}
+        <a data-action="browse" data-source="psionics.power" data-category="psionicPowers" data-filters="level={{level}}{{#if ../classId}};class={{../classId}}{{/if}}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-search" inert></i></a>
+      </div>
+      {{/if}}
+    </li>
+
+    {{#each items}}
+    {{> "modules/pf1-psionics/templates/actor/power-row.hbs" valid=../valid}}
+    {{/each}}
+  </ol>
+  {{/unless}}
+  {{/each}}
+</ol>

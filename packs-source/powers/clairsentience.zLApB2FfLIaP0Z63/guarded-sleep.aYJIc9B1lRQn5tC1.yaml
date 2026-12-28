@@ -1,7 +1,7 @@
 _id: aYJIc9B1lRQn5tC1
 _key: '!items!aYJIc9B1lRQn5tC1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Guarded_Sleep
@@ -10,14 +10,15 @@ img: icons/magic/control/sleep-bubble-purple.webp
 name: Guarded Sleep
 system:
   actions:
-    - _id: 06U7IqvAk9zzSKT0
+    06U7IqvAk9zzSKT0:
+      _id: 06U7IqvAk9zzSKT0
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: spec
         value: Until the target wakes
@@ -30,6 +31,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One sleeping creature
   description:
@@ -62,17 +64,11 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
       psion: 3
-      sighted seeker: 3
+      sightedSeeker: 3
       thug: 3
       vitalist: 3
       wilder: 3
@@ -80,21 +76,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '165'
+    - pages: '165'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '209'
+    - pages: '209'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

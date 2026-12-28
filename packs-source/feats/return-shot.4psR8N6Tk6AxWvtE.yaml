@@ -1,54 +1,53 @@
 _id: 4psR8N6Tk6AxWvtE
 _key: '!items!4psR8N6Tk6AxWvtE'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Return_Shot_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Return_Shot
 img: icons/weapons/thrown/bomb-fuse-black.webp
 name: Return Shot
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>Enemies find it incredibly difficult to strike you with ranged
-      attacks.</em></p>
+      <p><em>You can return incoming arrows, as well as crossbow bolts, spears,
+      and other projectile or thrown weapons.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Return_Shot" title="Return
-      Shot">Return Shot</a>.
+      <p><strong>Prerequisites:</strong>
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot},
+      @UUID[Compendium.pf1-psionics.feats.Item.SvxneaewYQNywU6M]{Psionic Shot},
+      @UUID[Compendium.pf1-psionics.feats.Item.KHClRIXvJhVeh175]{Fell Shot},
+      base attack bonus +6.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your
+      psionic focus and have at least one hand free. Once per round when you
+      would normally be hit by a projectile or a thrown weapon no more than one
+      size category larger than your size, you can deflect the attack so that
+      you take no damage from it. The attack is deflected back at your attacker,
+      using the attack bonus of the original attack on you. You must be aware of
+      the attack and not flat-footed. Attempting to return a shot is a free
+      action.</p>
 
-      <p><strong>Benefit:</strong> You can use Return Shot once per round
-      without having to expend your psionic focus. In addition, you can expend a
-      use of mythic power when using Return Shot to redirect the attack at
-      another enemy within one range increment of you instead of at the
-      attacker.
-
-      </p>
+      <p><strong>Special:</strong> If you also have the
+      @UUID[Compendium.pf1.feats.Item.ACEQfonKVqh0fwkK]{Deflect Arrows} feat,
+      the deflected attack is made with the original attack bonus plus your
+      Dexterity bonus.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '22'
+    - pages: '115'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '58'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

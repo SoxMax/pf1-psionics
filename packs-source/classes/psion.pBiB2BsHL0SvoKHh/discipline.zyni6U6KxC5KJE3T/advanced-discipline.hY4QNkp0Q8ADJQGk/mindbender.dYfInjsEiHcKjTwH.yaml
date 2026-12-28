@@ -1,0 +1,55 @@
+_id: dYfInjsEiHcKjTwH
+_key: '!items!dYfInjsEiHcKjTwH'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Mindbender
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.BbjcmhZJn9AM9Ol5]{Telepathy}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the mental intrusion and last respite abilities of the
+      telepathy discipline.</p>
+
+      <p><strong>Impose Will:</strong> At 2nd level, as long as you maintain
+      psionic focus you treat your psion level as 1 higher when manifesting
+      Charm or Compulsion powers. In addition, you are treated as if affected by
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.3yLkMbSVKFsES3c3]{mindlink}</em>
+      with any creature currently charmed or dominated by you for the duration
+      of the charm or domination effect.</p>
+
+      <p><strong>Enthrall (Su):</strong> At 14th level, once per day, you can
+      make one creature your thrall. A Will save (DC 10 + 1/2 psion level + key
+      ability modifier) negates the effect. The affected creature will follow
+      any instruction you give, including harming itself, although obviously
+      self-destructive orders give the target an additional save each round it
+      is under those orders. You may only have one thrall at any given time and
+      the thrall gains a new save to negate the effect every 24 hours from the
+      time it became your thrall. This is considered a mind-affecting,
+      compulsion effect.</p>
+  sources:
+    - pages: '9'
+      publisher: Dreamscarred Press
+      release: '2012-05-21'
+      title: 'Psionics Expanded: Hidden Intentions'
+    - pages: '75'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 272–273
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: mindbender
+  tags:
+    - Advanced Discipline
+    - Telepathy
+type: feat

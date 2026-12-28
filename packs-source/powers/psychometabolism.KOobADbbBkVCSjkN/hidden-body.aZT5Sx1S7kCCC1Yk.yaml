@@ -1,7 +1,7 @@
 _id: aZT5Sx1S7kCCC1Yk
 _key: '!items!aZT5Sx1S7kCCC1Yk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Hidden_Body
@@ -10,7 +10,8 @@ img: icons/magic/nature/stealth-hide-beast-eyes-green.webp
 name: Hidden Body
 system:
   actions:
-    - _id: nLeTFBBfl9zEswTw
+    nLeTFBBfl9zEswTw:
+      _id: nLeTFBBfl9zEswTw
       ability:
         critMult: 2
         critRange: 20
@@ -19,33 +20,50 @@ system:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: An0jJcP8wF4tTd9m
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Passenger is aware of everything the host is aware of, but cannot act'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          cost: 3
+          type: action
+      conditionals:
+        An0jJcP8wF4tTd9m:
+          _id: An0jJcP8wF4tTd9m
+          modifiers:
+            q0kYvNgt35XQSxOS:
+              _id: q0kYvNgt35XQSxOS
+              formula: 4 * @augments.awareness
+              target: charges
           name: Awareness
-          requiresFocus: false
-        - _id: Bo1kKdQ9xG5uUe0n
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Passenger is aware and can take mental actions (manifest powers); duration becomes 1 round/level (D)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Bo1kKdQ9xG5uUe0n:
+          _id: Bo1kKdQ9xG5uUe0n
+          modifiers:
+            A6fGjm7wF01E0FUp:
+              _id: A6fGjm7wF01E0FUp
+              formula: 8 * @augments.mentalActions
+              target: charges
           name: Mental Actions
-          requiresFocus: false
       duration:
         dismiss: true
         units: hour
-        value: '1'
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            An0jJcP8wF4tTd9m:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Passenger is aware of everything the host is aware of, but
+                  cannot act
+              maxUses: 1
+              requiresFocus: false
+            Bo1kKdQ9xG5uUe0n:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Passenger is aware and can take mental actions (manifest
+                  powers); duration becomes 1 round/level (D)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -56,6 +74,7 @@ system:
       save:
         description: None (harmless)
         harmless: true
+      sort: 0
       target:
         value: Willing living creature touched
   description:
@@ -92,12 +111,6 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
@@ -107,21 +120,20 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 36–37
+    - pages: 36–37
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '166'
+    - pages: '166'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '210'
+    - pages: '210'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

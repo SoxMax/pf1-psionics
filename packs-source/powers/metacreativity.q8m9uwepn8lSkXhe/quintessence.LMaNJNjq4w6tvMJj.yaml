@@ -1,7 +1,7 @@
 _id: LMaNJNjq4w6tvMJj
 _key: '!items!LMaNJNjq4w6tvMJj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Quintessence
@@ -10,14 +10,15 @@ img: icons/commodities/gems/gem-faceted-diamond-silver-.webp
 name: Quintessence
 system:
   actions:
-    - _id: bOErX0OsQqCruqtx
+    bOErX0OsQqCruqtx:
+      _id: bOErX0OsQqCruqtx
       actionType: other
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: 0
       save:
         description: None
+      sort: 0
       target:
         value: 1-inch-diameter dollop of quintessence; see text
   description:
@@ -78,12 +80,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -92,23 +88,22 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '140'
+    - pages: '140'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 237–238
+    - pages: 237–238
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '53'
+    - pages: '53'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

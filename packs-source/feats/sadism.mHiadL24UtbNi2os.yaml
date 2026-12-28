@@ -1,25 +1,14 @@
 _id: mHiadL24UtbNi2os
 _key: '!items!mHiadL24UtbNi2os'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sadism
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Sadism
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>The pain of your collective reinvigorates you.</em></p>
@@ -39,18 +28,17 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '16'
+    - pages: '16'
       publisher: Dreamscarred Press
+      release: '2017-08-28'
       title: 'Psionics Augmented: Highlord'
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

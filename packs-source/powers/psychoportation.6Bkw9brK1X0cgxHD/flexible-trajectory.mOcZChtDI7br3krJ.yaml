@@ -1,7 +1,7 @@
 _id: mOcZChtDI7br3krJ
 _key: '!items!mOcZChtDI7br3krJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Flexible_Trajectory
@@ -10,7 +10,8 @@ img: icons/magic/light/beam-deflect-path-yellow.webp
 name: Flexible Trajectory
 system:
   actions:
-    - _id: d9ACSF5BLKOGHtBt
+    d9ACSF5BLKOGHtBt:
+      _id: d9ACSF5BLKOGHtBt
       ability:
         critMult: 2
         critRange: 20
@@ -19,47 +20,72 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Nn4oOp5pPq6qQr7s
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Ignore concealment (but not total concealment) with ranged attacks'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Nn4oOp5pPq6qQr7s:
+          _id: Nn4oOp5pPq6qQr7s
+          modifiers:
+            jy4tohCLR0j7Lhzs:
+              _id: jy4tohCLR0j7Lhzs
+              formula: 3 * @augments.ignoreConcealment
+              target: charges
           name: Ignore Concealment
-          requiresFocus: false
-        - _id: Oo5pPq6qQr7rRs8t
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Ignore all miss chances (including total concealment and effects such as mirror image)'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+        Oo5pPq6qQr7rRs8t:
+          _id: Oo5pPq6qQr7rRs8t
+          modifiers:
+            Ab1MPWC5aAG5fCyR:
+              _id: Ab1MPWC5aAG5fCyR
+              formula: 6 * @augments.ignoreAllMissChances
+              target: charges
           name: Ignore All Miss Chances
-          requiresFocus: false
-        - _id: Pp6qQr7rRs8sSt9u
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.range * 10]] ft. to range increment, maximum range, and ranged touch attack range'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+        Pp6qQr7rRs8sSt9u:
+          _id: Pp6qQr7rRs8sSt9u
+          modifiers:
+            YTlXA1cuSLCs62gK:
+              _id: YTlXA1cuSLCs62gK
+              formula: 3 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Nn4oOp5pPq6qQr7s:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Ignore concealment (but not total concealment) with ranged
+                  attacks
+              maxUses: 1
+              requiresFocus: false
+            Oo5pPq6qQr7rRs8t:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Ignore all miss chances (including total concealment and
+                  effects such as mirror image)
+              maxUses: 1
+              requiresFocus: false
+            Pp6qQr7rRs8sSt9u:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.range * 10]] ft. to range increment, maximum
+                  range, and ranged touch attack range
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Flexible Trajectory;level=@cl;dFlags.augmentBonus=@augments.range]
+            @Apply[Flexible
+            Trajectory;level=@cl;dFlags.augmentBonus=@augments.range]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -68,6 +94,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -98,36 +125,29 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 3
-      psychic warrior: 4
+      psychicWarrior: 4
       voyager: 3
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '18'
+    - pages: '18'
       publisher: Dreamscarred Press
+      release: '2011-06-27'
       title: 'Psionics Expanded: Find the Mark'
-    - date: '2012-07-23'
-      pages: '163'
+    - pages: '163'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '204'
+    - pages: '204'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

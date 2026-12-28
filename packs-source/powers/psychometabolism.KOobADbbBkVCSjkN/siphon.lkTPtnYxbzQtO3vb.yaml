@@ -1,7 +1,7 @@
 _id: lkTPtnYxbzQtO3vb
 _key: '!items!lkTPtnYxbzQtO3vb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Siphon
@@ -10,7 +10,8 @@ img: icons/magic/life/heart-glowing-red.webp
 name: Siphon
 system:
   actions:
-    - _id: 84SHhFcblszRCTKB
+    84SHhFcblszRCTKB:
+      _id: 84SHhFcblszRCTKB
       ability:
         critMult: 2
         critRange: 20
@@ -19,13 +20,15 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       damage:
         parts:
           - formula: 1d3
+            types:
+              - untyped
       duration:
         units: inst
       name: Use
@@ -41,6 +44,7 @@ system:
         value: '30'
       save:
         description: none
+      sort: 0
       target:
         value: One living creature
   description:
@@ -57,12 +61,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       soulthief: 0
@@ -70,21 +68,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '180'
+    - pages: '180'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '245'
+    - pages: '245'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

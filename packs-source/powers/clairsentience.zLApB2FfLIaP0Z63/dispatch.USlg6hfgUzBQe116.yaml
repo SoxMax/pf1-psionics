@@ -1,7 +1,7 @@
 _id: USlg6hfgUzBQe116
 _key: '!items!USlg6hfgUzBQe116'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dispatch
@@ -10,70 +10,104 @@ img: icons/magic/light/beam-strike-orange-gold.webp
 name: Dispatch
 system:
   actions:
-    - _id: TVejopvnEt10kAZK
+    TVejopvnEt10kAZK:
+      _id: TVejopvnEt10kAZK
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
+      conditionals:
+        Cy4bWnRqFkXzOj7t:
+          _id: Cy4bWnRqFkXzOj7t
+          modifiers:
+            QK7JaXlmO6YT2ZLf:
+              _id: QK7JaXlmO6YT2ZLf
+              formula: 4 * @augments.duration
+              target: charges
+          name: Duration
+        Js6vGxDtPmZeLo2u:
+          _id: Js6vGxDtPmZeLo2u
+          modifiers:
+            Ctyh223mWh5TakYu:
+              _id: Ctyh223mWh5TakYu
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
+        Nf3cKwYrHqAbMd8p:
+          _id: Nf3cKwYrHqAbMd8p
+          modifiers:
+            xlOs0oK0MPDWFqRq:
+              _id: xlOs0oK0MPDWFqRq
+              formula: 5 * @augments.critical
+              target: charges
+          name: Critical
+        Ph8mLsVwBrEuQa5n:
+          _id: Ph8mLsVwBrEuQa5n
+          modifiers:
+            6vpyMIDZ8mueWfiR:
+              _id: 6vpyMIDZ8mueWfiR
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Cy4bWnRqFkXzOj7t:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration increases by +[[@augments.duration]] round(s) (total
+                  [[1+@augments.duration]] rounds)
+              maxUses: null
+              requiresFocus: false
+            Js6vGxDtPmZeLo2u:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Insight bonus on disarm/trip attempts increases by
+                  +[[@augments.amplify]] (total +[[4+@augments.amplify]])
+              maxUses: null
+              requiresFocus: false
+            Nf3cKwYrHqAbMd8p:
+              cost: 5
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Critical threat range doubled on attacks of opportunity
+                  (stacks with Improved Critical/keen)
+              maxUses: 1
+              requiresFocus: false
+            Ph8mLsVwBrEuQa5n:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.damage]] insight bonus on damage rolls on attacks
+                  of opportunity
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Dispatch;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=@augments.duration;dFlags.augmentDamage=@augments.damage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Nf3cKwYrHqAbMd8p
-          name: Critical
-          cost: 5
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Critical threat range doubled on attacks of opportunity (stacks with Improved Critical/keen)'
-        - _id: Js6vGxDtPmZeLo2u
-          name: Amplify
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Insight bonus on disarm/trip attempts increases by +[[@augments.amplify]] (total +[[4+@augments.amplify]])'
-        - _id: Cy4bWnRqFkXzOj7t
-          name: Duration
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increases by +[[@augments.duration]] round(s) (total [[1+@augments.duration]] rounds)'
-        - _id: Ph8mLsVwBrEuQa5n
-          name: Damage
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.damage]] insight bonus on damage rolls on attacks of opportunity'
-      notes:
-        footer:
-          - '@PsionicApply[Dispatch;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=@augments.duration;dFlags.augmentDamage=@augments.damage]'
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -116,37 +150,30 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 3
       voyager: 3
   level: 3
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '26'
+    - pages: '26'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '156'
+    - pages: '156'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 184–185
+    - pages: 184–185
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

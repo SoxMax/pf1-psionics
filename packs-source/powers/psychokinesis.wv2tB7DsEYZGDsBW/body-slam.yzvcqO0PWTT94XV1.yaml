@@ -1,7 +1,7 @@
 _id: yzvcqO0PWTT94XV1
 _key: '!items!yzvcqO0PWTT94XV1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Body_Slam
@@ -10,7 +10,8 @@ img: icons/skills/movement/arrow-upward-yellow.webp
 name: Body Slam
 system:
   actions:
-    - _id: ei43prnj4kjDUZMD
+    ei43prnj4kjDUZMD:
+      _id: ei43prnj4kjDUZMD
       ability:
         critMult: 2
         critRange: 20
@@ -19,35 +20,50 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: GALpmXD46l3fBdR6
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/skills/movement/arrow-upward-yellow.webp
-          maxUses: null
+      conditionals:
+        GALpmXD46l3fBdR6:
+          _id: GALpmXD46l3fBdR6
+          modifiers:
+            A0oVrqbAeYAyRweI:
+              _id: A0oVrqbAeYAyRweI
+              formula: 1 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
-        - _id: fXRQQ17cDhdWHsrn
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '@Condition[prone]'
-          img: icons/skills/movement/arrow-upward-yellow.webp
-          maxUses: null
+        fXRQQ17cDhdWHsrn:
+          _id: fXRQQ17cDhdWHsrn
+          modifiers:
+            Hb6bhJhG5Ss35Qld:
+              _id: Hb6bhJhG5Ss35Qld
+              formula: 2 * @augments.prone
+              target: charges
           name: Prone
-          requiresFocus: true
       damage:
         parts:
           - formula: (1+@augments.damage)d6
+            types:
+              - bludgeoning
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            GALpmXD46l3fBdR6:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            fXRQQ17cDhdWHsrn:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - '@Condition[prone]'
+              maxUses: 1
+              requiresFocus: false
       img: icons/skills/movement/arrow-upward-yellow.webp
       name: Use
       powerAttack:
@@ -61,6 +77,7 @@ system:
         description: Reflex half
         harmless: false
         type: ref
+      sort: 0
       target:
         value: Two creatures adjacent to one another
   description:
@@ -89,12 +106,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -105,17 +116,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 6–7
+    - pages: 6–7
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '64'
+    - pages: '64'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

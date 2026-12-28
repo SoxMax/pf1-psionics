@@ -1,7 +1,7 @@
 _id: vIpKxjbbnmKvXkrj
 _key: '!items!vIpKxjbbnmKvXkrj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Captivity_Bond
@@ -10,17 +10,18 @@ img: icons/magic/control/debuff-chains-purple.webp
 name: Captivity Bond
 system:
   actions:
-    - _id: UcejSSwNofm2MnVK
+    UcejSSwNofm2MnVK:
+      _id: UcejSSwNofm2MnVK
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: round
-        value: One round/level
+        value: '@cl'
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,6 +33,7 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
   description:
@@ -52,12 +54,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -73,17 +69,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 7–8
+    - pages: 7–8
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '66'
+    - pages: '66'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

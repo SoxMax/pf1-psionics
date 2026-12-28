@@ -1,7 +1,7 @@
 _id: MuhbvdYrZuJ5Vo5Z
 _key: '!items!MuhbvdYrZuJ5Vo5Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Hustle
@@ -10,14 +10,15 @@ img: icons/creatures/abilities/cougar-pounce-stalk-black.webp
 name: Hustle
 system:
   actions:
-    - _id: EjDkFTNszhit2dAl
+    EjDkFTNszhit2dAl:
+      _id: EjDkFTNszhit2dAl
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -45,20 +47,14 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 3
       empath: 2
       gambler: 3
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 3
       vitalist: 3
       voyager: 3
@@ -66,21 +62,20 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '118'
+    - pages: '118'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '211'
+    - pages: '211'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '44'
+    - pages: '44'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: COqkkFio6vD75C2x
 _key: '!items!COqkkFio6vD75C2x'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Bind_Flesh_to_Soul
@@ -10,40 +10,55 @@ img: icons/magic/unholy/strike-body-life-soul-purple.webp
 name: Bind Flesh to Soul
 system:
   actions:
-    - _id: UaHCSaIadKEr1NqH
+    UaHCSaIadKEr1NqH:
+      _id: UaHCSaIadKEr1NqH
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Rp5NwKqJtY8mLv2A
           cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - '+[[@augments.targets]] additional target(s)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
-          name: Targets
-          requiresFocus: false
-        - _id: Cs7BxMoZhE4dFr6G
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Max level of shared effects increased by [[@augments.levelIncrease]] (base 3 + this value)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Cs7BxMoZhE4dFr6G:
+          _id: Cs7BxMoZhE4dFr6G
+          modifiers:
+            XrrryESGQt2PuLai:
+              _id: XrrryESGQt2PuLai
+              formula: 4 * @augments.levelIncrease
+              target: charges
           name: Level Increase
-          requiresFocus: false
+        Rp5NwKqJtY8mLv2A:
+          _id: Rp5NwKqJtY8mLv2A
+          modifiers:
+            UFOFNonkKKiABdGQ:
+              _id: UFOFNonkKKiABdGQ
+              formula: 2 * @augments.targets
+              target: charges
+          name: Targets
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Cs7BxMoZhE4dFr6G:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Max level of shared effects increased by
+                  [[@augments.levelIncrease]] (base 3 + this value)
+              maxUses: null
+              requiresFocus: false
+            Rp5NwKqJtY8mLv2A:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.targets]] additional target(s)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -54,9 +69,11 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.targets
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -89,12 +106,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 6
@@ -103,13 +114,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 23–24
+    - pages: 23–24
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

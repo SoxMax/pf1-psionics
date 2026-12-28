@@ -1,0 +1,77 @@
+_id: 4hp3qlBgQeWDidzU
+_key: '!items!4hp3qlBgQeWDidzU'
+_stats:
+  coreVersion: '14.371'
+folder: zyni6U6KxC5KJE3T
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Conduit (Athanatism)
+system:
+  associations:
+    classes:
+      - Psion
+  classSkills:
+    - bluff
+    - perception
+    - senseMotive
+  description:
+    value: >-
+      <p><strong>Class Skills:</strong> Bluff, Perception, and Sense Motive.</p>
+
+      <p><em>A psion who specializes in athanatism is known as a conduit. Where
+      most psions interact with the world by manipulating raw forces, the
+      conduit has learned to interact with the energy of the dead. She
+      understands that spiritual energy is simply another type of energy that
+      can be used just as a kineticist manipulates fire or electricity, or can
+      be shaped like ectoplasm.</em></p>
+
+      <p><strong>Spirit Affinity:</strong> At 2nd level, the conduit gains the
+      @UUID[Compendium.pf1-psionics.feats.Item.Zs83ZXkrFjorUCu0]{Negative Energy
+      Affinity} feat as a bonus feat. In addition, once per day when meditating
+      for power points, you can commune with your ancestral spirits to exchange
+      one of your powers known from the anathatism discipline for another power
+      from the athanatism discipline of an equal level.</p>
+
+      <p><strong>Poltergeist Aura (Su):</strong> Beginning at 8th level, you
+      gain an aura that emanates in a 30-foot radius from you. You can emanate
+      this aura for a number of rounds per day equal to your conduit level and
+      the aura can be activated or deactivated as a free action on your turn.
+      All enemies inside this aura are battered by angry spirits. The affected
+      creatures treat the area within the aura as difficult terrain, can't make
+      attacks of opportunity while in the aura, and take a penalty to attacks
+      equal to half your Intelligence modifier (minimum -1 penalty). You can
+      expend your psionic focus as a swift action to have the spirits
+      concentrate on one enemy in the aura, making that creature gain the
+      staggered condition in addition to the other penalties unless the target
+      creature succeeds on a Fortitude save (DC 13 plus your Intelligence
+      modifier).</p>
+
+      <p><strong>Hand of the Grave (Su):</strong> Once per day beginning at 14th
+      level, you can make a melee touch attack against a creature. You are
+      treated as incorporeal for the purposes of this attack, ignoring natural
+      armor, armor, and shield bonuses to armor class, but are affected by
+      deflection bonuses and force effects. If the attack is successful, the
+      creature dies and its soul becomes a shadow spirit (as the
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.nocaiab0RKaIezBI]{blackest
+      shade}</em> power) for 1 minute per level. This is considered a death
+      effect. At the end of the duration, the soul returns to the body, which is
+      at -1 hit points but stabilized.</p>
+
+      <p><strong>Straddling Both Worlds (Su):</strong> The conduit's armor (if
+      any) and weapons (if any) are always treated as if they have the <a
+      rel="nofollow" class="external text"
+      href="https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Ghost%20Touch"><em>ghost
+      touch</em></a> special ability. By expending psionic focus, the conduit
+      can become incorporeal for a number of minutes equal to his Intelligence
+      modifier. In addition, the conduit can choose to affect any incorporeal
+      creature as if they were corporeal, for the purpose of his powers or
+      abilities.</p>
+  sources:
+    - pages: '3'
+      publisher: Dreamscarred Press
+      release: '2015-06-23'
+      title: 'Psionics Augmented: Seventh Path'
+  subType: classFeat
+  tag: conduitAthanatism
+  tags:
+    - Discipline
+type: feat

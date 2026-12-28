@@ -1,7 +1,7 @@
 _id: S0SnZCJZZFrlBeCk
 _key: '!items!S0SnZCJZZFrlBeCk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Modify_Matter
@@ -10,14 +10,15 @@ img: icons/magic/symbols/squares-3d-green.webp
 name: Modify Matter
 system:
   actions:
-    - _id: iRVhKkO6sA083mKK
+    iRVhKkO6sA083mKK:
+      _id: iRVhKkO6sA083mKK
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: Up to 10 cu. ft./level; see power text
   description:
@@ -58,12 +60,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 4
@@ -71,23 +67,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '130'
+    - pages: '130'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '226'
+    - pages: '226'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '49'
+    - pages: '49'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

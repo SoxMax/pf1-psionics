@@ -1,7 +1,7 @@
 _id: jPXWdZ5l8Tmp287E
 _key: '!items!jPXWdZ5l8Tmp287E'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Metamorphosis,_Minor
@@ -10,38 +10,46 @@ img: icons/magic/control/silhouette-hold-change-blue.webp
 name: Metamorphosis, Minor
 system:
   actions:
-    - _id: 1Ayu13Xs7Jm6AdCz
+    1Ayu13Xs7Jm6AdCz:
+      _id: 1Ayu13Xs7Jm6AdCz
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: tNTM1CxLqa456e58
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/silhouette-hold-change-blue.webp
-          maxUses: null
+      conditionals:
+        tNTM1CxLqa456e58:
+          _id: tNTM1CxLqa456e58
+          modifiers:
+            TgvOURHXE6ZMpX1t:
+              _id: TgvOURHXE6ZMpX1t
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-      damage:
-        parts:
-          - formula: 1d8
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            tNTM1CxLqa456e58:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/control/silhouette-hold-change-blue.webp
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Metamorphosis, Minor;level=@cl;dFlags.augmentBonus=@augments.amplify]'
+          - >-
+            @Apply[Metamorphosis,
+            Minor;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -50,6 +58,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -104,12 +113,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
@@ -124,21 +127,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 123–124
+    - pages: 123–124
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '219'
+    - pages: '219'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '47'
+    - pages: '47'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

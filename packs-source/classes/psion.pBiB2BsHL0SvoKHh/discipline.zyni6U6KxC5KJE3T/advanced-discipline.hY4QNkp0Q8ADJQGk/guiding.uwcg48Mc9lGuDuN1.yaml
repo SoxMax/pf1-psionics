@@ -1,0 +1,45 @@
+_id: uwcg48Mc9lGuDuN1
+_key: '!items!uwcg48Mc9lGuDuN1'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Guiding
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.luVIhY3IdL2oPEJ5]{Metacreativity}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the summoner's call and maestro of ectoplasm abilities
+      of the metacreativity discipline.</p>
+
+      <p><strong>Guide the Blade (Su):</strong> Starting at 2nd level, so long
+      as you maintain psionic focus, all attack rolls made&#160;against hostile
+      creatures within 25 feet of you gain a +1 insight bonus. This does not
+      apply while you are flat-footed. At 6th level and every 4 levels
+      thereafter, this bonus increases by +1.</p>
+
+      <p><strong>Direct the Flow (Su):</strong> Starting at 14th level, you may
+      expend psionic focus as an immediate action to give a single attack roll
+      made within 30 feet of you a bonus equal to twice the bonus provided by
+      your guide the blade ability.</p>
+  sources:
+    - pages: 3–4
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '5'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: guiding
+  tags:
+    - Advanced Discipline
+    - Metacreativity
+type: feat

@@ -1,0 +1,38 @@
+_id: U266hknVmRmEQO7D
+_key: '!items!U266hknVmRmEQO7D'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Network_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Network Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can temporarily alter the nature of certain powers to allow use over a mental link.</em></p>
+      <p><strong>Prerequisites:</strong> Collective class feature, manifester level 3rd.
+      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can treat a power as if it had the <a href="https://metzo.miraheze.org/wiki/Network_power">network</a> descriptor. You may only use this feat on powers with a range of personal and a target of you.
+      </p>
+      <p>Using this feat increases the power point cost of the power by 4. The power’s total cost cannot exceed your manifester level.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '11'
+      publisher: Dreamscarred Press
+      release: '2011-12-27'
+      title: 'Psionics Expanded: Pawns and Powers'
+    - pages: '117'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

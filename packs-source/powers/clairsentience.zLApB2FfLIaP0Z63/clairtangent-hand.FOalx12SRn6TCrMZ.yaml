@@ -1,7 +1,7 @@
 _id: FOalx12SRn6TCrMZ
 _key: '!items!FOalx12SRn6TCrMZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Clairtangent_Hand
@@ -10,43 +10,55 @@ img: icons/magic/light/orb-hand-green.webp
 name: Clairtangent Hand
 system:
   actions:
-    - _id: 6EIauOAnjfMooN7P
+    6EIauOAnjfMooN7P:
+      _id: 6EIauOAnjfMooN7P
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: See text
+      conditionals:
+        Ld8vNbKmYfWcQo5s:
+          _id: Ld8vNbKmYfWcQo5s
+          modifiers:
+            bfQMbLu5EcO0ZuzC:
+              _id: bfQMbLu5EcO0ZuzC
+              formula: 8 * @augments.telekinetic
+              target: charges
+          name: Telekinetic
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Ld8vNbKmYfWcQo5s:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can emulate Telekinetic Force or Telekinetic Maneuver
+                  (duration ends when telekinetic power deals damage)
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: seeText
         value: See text
-      augments:
-        - _id: Ld8vNbKmYfWcQo5s
-          name: Telekinetic
-          cost: 8
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can emulate Telekinetic Force or Telekinetic Maneuver (duration ends when telekinetic power deals damage)'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You can emulate a
@@ -70,12 +82,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 5
@@ -85,23 +91,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '84'
+    - pages: '84'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '170'
+    - pages: '170'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - scrying
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

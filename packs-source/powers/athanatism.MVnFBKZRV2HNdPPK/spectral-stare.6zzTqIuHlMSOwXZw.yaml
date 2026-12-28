@@ -1,7 +1,7 @@
 _id: 6zzTqIuHlMSOwXZw
 _key: '!items!6zzTqIuHlMSOwXZw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Spectral_Stare
@@ -10,52 +10,73 @@ img: icons/magic/death/skeleton-eye-skull-glow-orange.webp
 name: Spectral Stare
 system:
   actions:
-    - _id: rY1k6sRI83wR8YrA
+    rY1k6sRI83wR8YrA:
+      _id: rY1k6sRI83wR8YrA
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Tw5BbDdEeF8kNx3R
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Expend psionic focus when directing gaze: target suffers 1d4 negative levels (Fort save negates; death effect)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
-          name: Negative Levels
-          requiresFocus: true
-        - _id: Ux6CcEeFfG9lOy4S
-          cost: 4
-          effectNotes: []
-          effects:
-            damageBonus: '1d10'
-          footerNotes:
-            - '+[[@augments.damage]] Cha damage on failed save'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: Vy7DdFfGgH0mPz5T
           cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Tw5BbDdEeF8kNx3R:
+          _id: Tw5BbDdEeF8kNx3R
+          modifiers:
+            6nUn6AQ1PHWkOu2J:
+              _id: 6nUn6AQ1PHWkOu2J
+              formula: 4 * @augments.negativeLevels
+              target: charges
+          name: Negative Levels
+        Ux6CcEeFfG9lOy4S:
+          _id: Ux6CcEeFfG9lOy4S
+          modifiers:
+            JVPiKyu7burhu5zC:
+              _id: JVPiKyu7burhu5zC
+              formula: 4 * @augments.damage
+              target: charges
+          name: Damage
+        Vy7DdFfGgH0mPz5T:
+          _id: Vy7DdFfGgH0mPz5T
+          modifiers:
+            Th1V7mRgeJYIFdSz:
+              _id: Th1V7mRgeJYIFdSz
+              formula: 2 * @augments.dc
+              target: charges
           name: DC
-          requiresFocus: false
       damage:
         parts:
-          - formula: 2d10
+          - formula: 2d10 + (@augments.damage)d10
+            types:
+              - untyped
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Tw5BbDdEeF8kNx3R:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Expend psionic focus when directing gaze: target suffers 1d4
+                  negative levels (Fort save negates; death effect)
+              maxUses: 1
+              requiresFocus: true
+            Ux6CcEeFfG9lOy4S:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.damage]] Cha damage on failed save
+              maxUses: null
+              requiresFocus: false
+            Vy7DdFfGgH0mPz5T:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -66,9 +87,11 @@ system:
         units: personal
         value: Personal
       save:
+        dc: 1 * @augments.dc
         description: Fortitude partial
         harmless: false
         type: fort
+      sort: 0
       target:
         value: You
   description:
@@ -104,12 +127,6 @@ system:
     mental: false
     olfactory: true
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -118,13 +135,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '42'
+    - pages: '42'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

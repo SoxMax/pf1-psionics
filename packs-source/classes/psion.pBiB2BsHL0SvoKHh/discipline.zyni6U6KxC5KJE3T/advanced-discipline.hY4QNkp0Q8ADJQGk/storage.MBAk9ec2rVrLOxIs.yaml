@@ -1,0 +1,49 @@
+_id: MBAk9ec2rVrLOxIs
+_key: '!items!MBAk9ec2rVrLOxIs'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Storage
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.Acf3HyXFvsuEGXe7]{Psychometabolism}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the metabolic healing and resilient body abilities of
+      the psychometabolism discipline.</p>
+
+      <p><strong>Secret Pocket (Ex):</strong> Starting at 2nd level, you begin
+      to access a secret pocket within your very skin. You can store up to one
+      cubic foot of material in your secret pocket, and it does not count
+      against your encumbrance. Magical items within this secret pocket have no
+      effect. At 4th level and every two levels thereafter, the volume of your
+      secret pocket increases by one cubic foot. You add your class level to
+      Sleight of Hand checks to hide items within this pocket.</p>
+
+      <p><strong>Expulsion (Su):</strong> Starting at 14th level, you can launch
+      items from your secret pocket with ease. As a standard action, you may
+      expend your psionic focus to completely empty your secret pocket. This
+      deals 2d6 bludgeoning, piercing, and slashing damage per cubic foot that
+      was filled to all creatures in a 15 foot cone, and all items stored in
+      your secret pocket are flung to the end of this cone.</p>
+  sources:
+    - pages: 5–6
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: storage
+  tags:
+    - Advanced Discipline
+    - Psychometabolism
+type: feat

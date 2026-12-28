@@ -1,0 +1,56 @@
+_id: 22zbD6OAKQSQRFWb
+_key: '!items!22zbD6OAKQSQRFWb'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Weaponmaster Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>You become one with your weapon and wield it with vicious strokes,
+      cleaving enemies as if wheat before a scythe. Your weapon is an extension
+      of your will and thus it is deadly.</em></p>
+
+      <p><strong>Powers</strong>:
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.JbsytK5t4zYK0lUU]{empty
+      mind}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.I3UWxbrN7d4d4Ayt]{metaphysical
+      weapon}</em></p>
+
+      <p><strong>Skills: </strong>Acrobatics, Craft, Knowledge (nobility)</p>
+
+      <p><strong>Bonus class skill: </strong>Knowledge (nobility)</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus on attack rolls made with a
+      weapon (natural weapons do not count for this benefit). This bonus
+      increases by 1 every four psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver</strong>: Beginning at 3rd level, you can expend your
+      psionic focus as an immediate action when an enemy attacks you to make a
+      single melee attack against that enemy and then take a 5-foot step. The
+      enemy's attack is resolved before you take your action. At 8th level and
+      every five psychic warrior levels thereafter, you gain a +1 competence
+      bonus on the attack and damage rolls made for this attack.</p>
+  sources:
+    - pages: '28'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: 32–33
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '57'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: weaponmasterPath
+  tags:
+    - Warrior Path
+type: feat

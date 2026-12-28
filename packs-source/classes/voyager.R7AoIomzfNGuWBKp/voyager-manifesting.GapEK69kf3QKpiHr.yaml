@@ -1,0 +1,25 @@
+_id: GapEK69kf3QKpiHr
+_key: '!items!GapEK69kf3QKpiHr'
+_stats:
+  coreVersion: '14.371'
+folder: R7AoIomzfNGuWBKp
+img: icons/magic/perception/third-eye-blue-red.webp
+name: Voyager Manifesting
+system:
+  ability: int
+  class: voyager
+  description:
+    value: |-
+      <p><b>Power Points/Day:</b> A voyager's ability to manifest powers is limited by the power points she has available. Her base daily allotment of power points is given on <i><b>@UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.MvNHX7fb9aPX8YTw]{Table: Voyager}</b></i>. In addition, she receives bonus power points per day if she has a high Intelligence score.
+      </p><p><b>Powers Known:</b> A voyager begins play knowing one voyager power of her choice. Each time she achieves a new level, she unlocks knowledge of a new power. Choose the powers known from the <a href="https://metzo.miraheze.org/wiki/Voyager_Power_List">voyager power list</a>. (Exception: The feat Expanded Knowledge does allow a voyager to learn powers from the lists of other classes.) A voyager can manifest any power that has a power point cost equal to or lower than her manifester level. The total number of powers a voyager can manifest in a day is limited only by her daily power points. A voyager simply knows her powers; they are ingrained in her mind. She does not need to prepare them (in the way that some spellcasters prepare their spells), though she must get a good night's sleep each day to regain all her spent powers. The Difficulty Class for saving throws against the voyager's powers is 10 + the power's level + the voyager's Intelligence modifier.
+      </p><p><b>Maximum Power Level Known:</b> A voyager begins play with the ability to learn 1st level powers. As she attains higher levels, she may gain the ability to master more complex powers, as shown on <i><b>@UUID[Compendium.pf1-psionics.rules.JournalEntry.rhnxbyZHhNyOWa9Z.JournalEntryPage.MvNHX7fb9aPX8YTw]{Table: Voyager}</b></i>. To learn or manifest a power, a voyager must have an Intelligence score of at least 10 + the power's level.
+      </p>
+  identifier: voyager
+  progression: med
+  sources:
+    - pages: 2–8
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  talents: true
+type: pf1-psionics.manifester

@@ -1,7 +1,7 @@
 _id: rk9pqnZCiiG1I1LR
 _key: '!items!rk9pqnZCiiG1I1LR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Object_Possession
@@ -10,39 +10,55 @@ img: icons/magic/unholy/silhouette-robe-evil-glow.webp
 name: Object Possession
 system:
   actions:
-    - _id: TCvGuOarHCy6pRDl
+    TCvGuOarHCy6pRDl:
+      _id: TCvGuOarHCy6pRDl
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Sv5YzRbCeF8jNw2P
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 10 min./level; object is not animated, you can only observe surroundings and dismiss'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Sv5YzRbCeF8jNw2P:
+          _id: Sv5YzRbCeF8jNw2P
+          modifiers:
+            UBL3BUGPCrAgHOf8:
+              _id: UBL3BUGPCrAgHOf8
+              formula: 4 * @augments.longDuration
+              target: charges
           name: Long Duration
-          requiresFocus: false
-        - _id: Tw6ZaScDfG9kOx3Q
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Max size of object animated increased by one step (up to Huge)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Tw6ZaScDfG9kOx3Q:
+          _id: Tw6ZaScDfG9kOx3Q
+          modifiers:
+            EsgSg3xb4Xa3lxc0:
+              _id: EsgSg3xb4Xa3lxc0
+              formula: 3 * @augments.largerObject
+              target: charges
           name: Larger Object
-          requiresFocus: false
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Sv5YzRbCeF8jNw2P:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Duration increased to 10 min./level; object is not animated,
+                  you can only observe surroundings and dismiss
+              maxUses: 1
+              requiresFocus: false
+            Tw6ZaScDfG9kOx3Q:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Max size of object animated increased by one step (up to Huge)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer: []
@@ -54,6 +70,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -86,12 +103,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 2
@@ -99,13 +110,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

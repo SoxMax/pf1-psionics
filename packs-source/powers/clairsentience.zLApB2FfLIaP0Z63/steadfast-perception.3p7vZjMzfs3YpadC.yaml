@@ -1,7 +1,7 @@
 _id: 3p7vZjMzfs3YpadC
 _key: '!items!3p7vZjMzfs3YpadC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Steadfast_Perception
@@ -10,14 +10,15 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Steadfast Perception
 system:
   actions:
-    - _id: j7ue0S7WBS0O9qxM
+    j7ue0S7WBS0O9qxM:
+      _id: j7ue0S7WBS0O9qxM
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         dismiss: true
         units: minute
@@ -31,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -51,41 +53,34 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 4
       empath: 5
-      gifted blade: 4
+      giftedBlade: 4
       marksman: 4
-      psychic warrior: 4
-      sighted seeker: 4
+      psychicWarrior: 4
+      sightedSeeker: 4
       thug: 4
       voyager: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '146'
+    - pages: '146'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '247'
+    - pages: '247'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '56'
+    - pages: '56'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

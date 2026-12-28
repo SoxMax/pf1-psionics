@@ -1,0 +1,47 @@
+_id: GOxpCUsJMu7rcXct
+_key: '!items!GOxpCUsJMu7rcXct'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Falsehood
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.sjAquihypYf3dURG]{Clairsentience}.</p>
+
+      <p><strong>Replacement Ability:</strong> The following discipline
+      abilities replace the recovered information and alter the waves abilities
+      of the clairsentience discipline.</p>
+
+      <p><strong>False Notion (Su):</strong> Starting at 2nd level, you may
+      expend psionic focus as a swift action to implant a false thought in the
+      mind of an enemy you can see within 30 feet. This enemy takes a -1 penalty
+      to their next two d20 rolls. At 6th level and every 4 levels thereafter,
+      this penalty increases by -1, to a maximum of -5 at 18th level. This is a
+      mind-affecting effect.</p>
+
+      <p><strong>Lies and Slander (Su):</strong> Starting at 8th level, you may
+      expend psionic focus once per day to cause all enemies within 20 feet to
+      take a -1 penalty to the next d20 roll each of them makes. This penalty
+      increases by -1 at 10th level and every even level thereafter, and you can
+      use it once more per day at each of those levels.</p>
+  sources:
+    - pages: 2–3
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: falsehood
+  tags:
+    - Advanced Discipline
+    - Clairsentience
+type: feat

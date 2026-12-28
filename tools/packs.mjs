@@ -6,6 +6,7 @@ import yargs from "yargs";
 import { Listr } from "listr2";
 import pc from "picocolors";
 import * as fvtt from "@foundryvtt/foundryvtt-cli";
+import { sluggify } from "./scrapers/common.mjs";
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,25 +39,6 @@ function isWriteLocked(packpath) {
     }
     return true;
   }
-}
-
-/**
- * Sluggify a string for use in filenames
- */
-function sluggify(name) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/gi, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/-+/g, "-");
-}
-
-/**
- * Sanitize HTML - replace unicode non-breaking spaces
- */
-function sanitizeHTML(text) {
-  if (typeof text !== "string") return text;
-  return text;
 }
 
 /**
@@ -95,7 +77,7 @@ function pruneObject(obj) {
 /**
  * Sanitize a compendium entry for export
  */
-function sanitizePackEntry(entry, documentType = "", { childDocument = false } = {}) {
+function sanitizePackEntry(entry, { childDocument = false } = {}) {
   // Delete unwanted fields
   delete entry.ownership;
   delete entry.sort;
@@ -116,9 +98,6 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
   // Delete system migration marker
   if (entry.flags?.pf1?.migration) delete entry.flags.pf1.migration;
 
-  // Delete lingering abundant flag
-  if (entry.flags?.["pf1-psionics"]?.abundant) delete entry.flags["pf1-psionics"].abundant;
-
   // Remove non-system flags
   if (entry.flags) {
     for (const key of Object.keys(entry.flags)) {
@@ -128,52 +107,33 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false } =
     if (Object.keys(entry.flags).length === 0) delete entry.flags;
   }
 
-  // Sanitize HTML fields based on document type
-  const htmlFields = {
-    class: ["system.description.value", "system.description.summary"],
-    feat: ["system.description.value"],
-    default: ["system.description.value", "system.description.augment"],
-  };
-
-  const fieldsToSanitize = htmlFields[entry.type] || htmlFields.default;
-  for (const fieldPath of fieldsToSanitize) {
-    const parts = fieldPath.split(".");
-    let obj = entry;
-    for (let i = 0; i < parts.length - 1; i++) {
-      if (!obj[parts[i]]) break;
-      obj = obj[parts[i]];
-    }
-    const lastPart = parts[parts.length - 1];
-    if (obj && obj[lastPart]) {
-      obj[lastPart] = sanitizeHTML(obj[lastPart]);
-    }
+  // PF1 v12 marks data it could not migrate safely in system._pending and then blocks updates
+  // on that document. Never write it to source; fix the data shape instead.
+  if (entry.system?._pending !== undefined) {
+    console.warn(pc.yellow(`Stripped system._pending from ${entry.name} (${entry._id}): ${Object.keys(entry.system._pending).join(", ")}`));
+    delete entry.system._pending;
   }
 
-  // Sanitize actions
-  if (entry.system?.actions && Array.isArray(entry.system.actions)) {
-    for (const action of entry.system.actions) {
-      // Clean up empty ability objects
-      if (action.ability && Object.keys(action.ability).length === 0) {
-        delete action.ability;
-      }
-      // Clean up activation cost nulls
-      if (action.activation?.cost === null) {
-        delete action.activation.cost;
-      }
-      // Clean up unchained activation cost nulls
-      if (action.activation?.unchained?.cost === null) {
-        delete action.activation.unchained.cost;
-      }
-      pruneObject(action);
+  // Sanitize actions (PF1 v12: record keyed by action id)
+  for (const action of Object.values(entry.system?.actions ?? {})) {
+    // Clean up empty ability objects
+    if (action.ability && Object.keys(action.ability).length === 0) {
+      delete action.ability;
     }
+    // Clean up activation cost nulls
+    if (action.activation?.cost === null) {
+      delete action.activation.cost;
+    }
+    // Clean up unchained activation cost nulls
+    if (action.activation?.unchained?.cost === null) {
+      delete action.activation.unchained.cost;
+    }
+    pruneObject(action);
   }
 
-  // For class items, sanitize the classAssociations links
-  if (entry.type === "class" && entry.system?.links?.classAssociations) {
-    // Ensure each association has level and uuid
-    entry.system.links.classAssociations = entry.system.links.classAssociations.filter(
-      assoc => assoc.level !== null && assoc.uuid
-    );
+  // Drop supplement links without a target (PF1 v12 links.supplements replaced classAssociations)
+  if (Array.isArray(entry.system?.links?.supplements)) {
+    entry.system.links.supplements = entry.system.links.supplements.filter((link) => link?.uuid);
   }
 
   // Remove folder if null or is child document
@@ -249,6 +209,17 @@ async function extractPacks(packNames = [], options = {}) {
 }
 
 /**
+ * YAML files under a pack source folder (posix paths), [] when the folder does not exist.
+ * @param {string} dir
+ * @returns {string[]}
+ */
+function listYamlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const files = [...fs.globSync(path.join(dir, "**/*.yaml")), ...fs.globSync(path.join(dir, "**/*.yml"))];
+  return files.map(normalizePath);
+}
+
+/**
  * Extract a single pack from LevelDB to YAML
  */
 async function extractPack(packName, options = {}) {
@@ -259,22 +230,16 @@ async function extractPack(packName, options = {}) {
     throw new Error(`${packName} does not exist in ${PACK_DIST}`);
   }
 
-  // Track files before extraction
-  const filesBefore = new Set();
-  if (fs.existsSync(sourcePath)) {
-    const yamlFiles = fs.globSync(path.join(sourcePath, "**/*.yaml"));
-    const ymlFiles = fs.globSync(path.join(sourcePath, "**/*.yml"));
-    [...yamlFiles, ...ymlFiles].forEach((f) => filesBefore.add(normalizePath(f)));
-  }
+  const filesBefore = new Set(listYamlFiles(sourcePath));
 
   // Extract using Foundry CLI with folder structure preserved
   await fvtt.extractPack(distPath, sourcePath, {
     transformEntry: (entry) => {
-      return sanitizePackEntry(entry, "Item");
+      return sanitizePackEntry(entry);
     },
     transformName: (entry, { folder }) => {
       // Check if this is a folder document itself
-      if (entry._key?.startsWith('!folders!')) {
+      if (entry._key?.startsWith("!folders!")) {
         // Place folder metadata inside the folder as _Folder.yaml
         const folderName = `${sluggify(entry.name)}.${entry._id}`;
         // If this folder has a parent folder, place it inside the parent
@@ -296,13 +261,7 @@ async function extractPack(packName, options = {}) {
     omitVolatile: true,
   });
 
-  // Find files after extraction
-  const filesAfter = [];
-  if (fs.existsSync(sourcePath)) {
-    const yamlFiles = fs.globSync(path.join(sourcePath, "**/*.yaml"));
-    const ymlFiles = fs.globSync(path.join(sourcePath, "**/*.yml"));
-    [...yamlFiles, ...ymlFiles].forEach((f) => filesAfter.push(normalizePath(f)));
-  }
+  const filesAfter = listYamlFiles(sourcePath);
 
   // Determine added and removed files
   const addedFiles = filesAfter.filter((f) => !filesBefore.has(f));
@@ -312,7 +271,8 @@ async function extractPack(packName, options = {}) {
   if (options.reset && removedFiles.length > 0) {
     await Promise.all(
       removedFiles.map((f) => {
-        if (f.endsWith(".yaml") || f.endsWith(".yml")) return fsp.unlink(f).catch(() => {});
+        if (!f.endsWith(".yaml") && !f.endsWith(".yml")) return undefined;
+        return fsp.unlink(f).catch((err) => console.warn(pc.yellow(`Could not remove ${f}: ${err.message}`)));
       })
     );
   }
@@ -375,6 +335,12 @@ async function compilePack(name) {
   await fvtt.compilePack(sourcePath, distPath, {
     recursive: true,
     yaml: true,
+    transformEntry: (entry) => {
+      if (entry.system?._pending !== undefined) {
+        console.warn(pc.yellow(`  ${name}: stripped system._pending from ${entry.name} (${entry._id}); fix the source shape`));
+        delete entry.system._pending;
+      }
+    },
   });
 }
 

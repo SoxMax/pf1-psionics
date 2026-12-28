@@ -1,0 +1,104 @@
+_id: ncEl9KNhL7euHFbO
+_key: '!items!ncEl9KNhL7euHFbO'
+_stats:
+  coreVersion: '14.371'
+folder: XtaDSTW5gDTlLsea
+img: icons/svg/book.svg
+name: Adaptive Gunner Style
+system:
+  associations:
+    classes:
+      - Marksman
+  description:
+    value: >-
+      <p><em>Adaptive gunners learn to adjust their tactics on the fly, cycling
+      through the elemental potential of their hand cannons to target an enemy's
+      weakness.</em></p>
+
+      <p><strong>Style Technique:</strong> Once an adaptive gunner has reached
+      2nd level, each time he expends or regains his psionic focus he may change
+      the damage type of his Hand Cannon veil from bludgeoning and piercing to
+      acid, cold, electricity, fire, or sonic damage for a number of rounds
+      equal to his Wisdom modifier. This damage stacks with that from weapon
+      properties like flaming, frost, shocking, etc.</p>
+
+      <p><strong>Style Skill:</strong> At 3rd level, the adaptive gunner adds
+      one of the following skills to his class skill list: Knowledge (arcana),
+      Knowledge (dungeoneering), Knowledge (nature), Knowledge (planes), or
+      Knowledge (religion). At 6th level and every three adaptive gunner levels
+      thereafter, he gains a +1 bonus to this skill.</p>
+
+      <p><strong>Style Mantra:</strong> Starting at 3rd level, as long as the
+      adaptive gunner maintains psionic focus, he gains an amount of temporary
+      essence equal to ½ his class level (rounded down) that can only be
+      invested in his Hand Cannon veil. This essence may exceed the normal
+      capacity of his Hand Cannon, and does not stack with essence gained
+      through the gunner's contemplation ability or other
+      abilities.</p><ul><li><em>Charged Shot, Lesser (Su):</em> An adaptive
+      gunner of 4th level gains the ability to charge energy into his Hand
+      Cannon veil to make a single, devastating attack when psionically focused.
+      As a standard action, the gunner may spend 1 power point and make a single
+      attack, rolling the Hand Cannon's damage dice for the attack twice and
+      adding the results together before adding bonuses from weapon abilities
+      (such as flaming), precision based damage, and other damage bonuses. These
+      extra weapon damage dice are not multiplied on a critical hit, but are
+      added to the total. At 6th level and every 5 levels thereafter, the gunner
+      may pay 1 additional power point to roll his damage dice one additional
+      time and add the total to his damage dealt. The gunner's psionic focus is
+      expended as soon as he completes an attack with this ability.</li></ul>
+
+      <ul><li><em>Charged Shot, Improved (Su):</em> At 8th level, the adaptive
+      gunner learns to control the energy of his charged shot more efficiently,
+      and his psionic focus is no longer expended after using the ability. In
+      addition, the adaptive gunner treats all 1s on his charged shot damage
+      dice as 2s.</li></ul>
+
+      <ul><li><em>Charged Shot, Greater (Su):</em> From 12th level on, whenever
+      the adaptive gunner would be entitled to an additional attack during a
+      full attack sequence, such as from the Rapid Shot feat, haste, or a
+      similar effect, he may roll his damage dice for a charged shot one
+      additional time per effect, adding the results to his total damage dealt.
+      In addition, the adaptive gunner may augment his charged shot in the
+      following ways:</li></ul>
+
+      <ul><li>If the gunner spends 3 power points as part of the action used to
+      activate his charged shot, he may add his Wisdom bonus to the total damage
+      dealt.</li><li>If the gunner spends 7 power points as part of the action
+      used to activate his charged shot, he adds twice his Wisdom bonus to the
+      total damage dealt and regains 1 use of his wind reader ability.</li></ul>
+
+      <ul><li><em>Penetrating Shot (Su):</em> From 16th level on, whenever the
+      adaptive gunner uses his charged shot ability, the attack pierces the
+      target and can strike additional creatures in line behind it. The gunner
+      must be able to trace a line starting at his space and passing through all
+      targets to make these additional attacks. Each additional attack is made
+      at a stacking –5 penalty, in addition to any modifiers for added range. If
+      any of the attacks fail to hit their target, the attack ends and no
+      enemies behind the missed opponent are affected. The adaptive gunner rolls
+      his damage for the charged shot once and applies the damage dealt to each
+      affected target.</li></ul>
+
+      <p><strong>Master Technique:</strong> Upon reaching 20th level, the
+      adaptive gunner gains the master technique Mobile
+      Devastation.</p><ul><li><em>Mobile Devastation (Su):</em> The first
+      opponent hit by the adaptive gunner's charged shot each round must succeed
+      at a Fortitude save or die. The DC of this save is equal to 10 + ½ the
+      adaptive gunner's class level + the gunner's Wisdom modifier. A creature
+      who saves against this ability cannot be affected again for 24 hours
+      (though they can still be damaged by charged shot as normal).</li></ul>
+
+      <p><strong>Style Feats:</strong> <a
+      href="https://metzo.miraheze.org/wiki/Chakra_Targeting">Chakra
+      Targeting</a>, <a
+      href="https://metzo.miraheze.org/wiki/Essence_Focus">Essence Focus</a>, <a
+      href="https://metzo.miraheze.org/wiki/Shape_Veil">Shape Veil</a></p>
+  sources:
+    - pages: 23–24
+      publisher: Dreamscarred Press
+      release: '2016-08-11'
+      title: Akashic Mysteries
+  subType: classFeat
+  tag: adaptiveGunnerStyle
+  tags:
+    - Combat Style
+type: feat

@@ -1,7 +1,7 @@
 _id: eK5SQFqhejGgYPkb
 _key: '!items!eK5SQFqhejGgYPkb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Half-giant
@@ -11,65 +11,16 @@ name: Powerful Build
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   contextNotes:
-    - target: cmd
+    FC50dhbq:
+      target: cmd
       text: >-
         For size modifiers to CMD, count as one size larger when advantageous.
         Also count as one size larger when determining whether a size-based
         special attack such as grab or swallow whole can affect you.
-    - target: cmb
-      text: >-
-        For size modifiers to CMB, count as one size larger when advantageous.
+    yq4bP16y:
+      target: cmb
+      text: For size modifiers to CMB, count as one size larger when advantageous.
   description:
     value: >-
       <p>The physical stature of half-giants lets them function in many ways as

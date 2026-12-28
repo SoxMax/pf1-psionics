@@ -1,7 +1,7 @@
 _id: NWqxoUSoMCOyXFWw
 _key: '!items!NWqxoUSoMCOyXFWw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Cold_of_the_Grave
@@ -10,53 +10,74 @@ img: icons/magic/death/skull-sand-white-yellow.webp
 name: Cold of the Grave
 system:
   actions:
-    - _id: N8EUC0MdtMF3u09T
+    N8EUC0MdtMF3u09T:
+      _id: N8EUC0MdtMF3u09T
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Xe3FnKpMqT7wBj5D
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Mental ability damage reduction increased by 1 (now reduces by 3)'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Xe3FnKpMqT7wBj5D:
+          _id: Xe3FnKpMqT7wBj5D
+          modifiers:
+            pbgUGhR3e0DqfloS:
+              _id: pbgUGhR3e0DqfloS
+              formula: 4 * @augments.mentalReduction
+              target: charges
           name: Mental Reduction
-          requiresFocus: false
-        - _id: Yv6GsLrNuA2cPh8E
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Physical damage you take reduced by 2'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Yv6GsLrNuA2cPh8E:
+          _id: Yv6GsLrNuA2cPh8E
+          modifiers:
+            okMR5iVusCt8A7sc:
+              _id: okMR5iVusCt8A7sc
+              formula: 4 * @augments.physicalReduction
+              target: charges
           name: Physical Reduction
-          requiresFocus: false
-        - _id: Zw9HtMsOvB4dQi1F
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 hour/level'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+        Zw9HtMsOvB4dQi1F:
+          _id: Zw9HtMsOvB4dQi1F
+          modifiers:
+            9Q3TMHGqpXn0UzVx:
+              _id: 9Q3TMHGqpXn0UzVx
+              formula: 6 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Xe3FnKpMqT7wBj5D:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Mental ability damage reduction increased by 1 (now reduces by
+                  3)
+              maxUses: 1
+              requiresFocus: false
+            Yv6GsLrNuA2cPh8E:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Physical damage you take reduced by 2
+              maxUses: 1
+              requiresFocus: false
+            Zw9HtMsOvB4dQi1F:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 hour/level
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Cold of the Grave;level=@cl]'
+          - '@Apply[Cold of the Grave;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -65,6 +86,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -96,29 +118,22 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 3
+      giftedBlade: 3
       psion: 4
-      psychic warrior: 3
+      psychicWarrior: 3
       wilder: 4
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '26'
+    - pages: '26'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

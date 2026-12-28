@@ -1,7 +1,7 @@
 _id: hEjFxgmnwgMx0GWE
 _key: '!items!hEjFxgmnwgMx0GWE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Swarm_of_Crystals
@@ -10,7 +10,8 @@ img: icons/commodities/gems/gem-fragments-blue.webp
 name: Swarm of Crystals
 system:
   actions:
-    - _id: 4TgJKDWEG61ZoDOw
+    4TgJKDWEG61ZoDOw:
+      _id: 4TgJKDWEG61ZoDOw
       ability:
         critMult: 2
         critRange: 20
@@ -19,32 +20,45 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Lk7mJpT4nBwXv6rQ:
+          _id: Lk7mJpT4nBwXv6rQ
+          modifiers:
+            KyBfRgTGCfQOXdLL:
+              _id: KyBfRgTGCfQOXdLL
+              formula: 1 * @augments.damage
+              target: charges
+          name: Damage
+      damage:
+        parts:
+          - formula: 3d4 + (@augments.damage)d4
+            types:
+              - slashing
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Lk7mJpT4nBwXv6rQ:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: 15
-      augments:
-        - _id: Lk7mJpT4nBwXv6rQ
-          cost: 1
-          effectNotes: []
-          effects:
-            damageBonus: 1d4
-          footerNotes: []
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: Cone-shaped spread
   description:
@@ -66,12 +80,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 2
@@ -81,23 +89,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '147'
+    - pages: '147'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '249'
+    - pages: '249'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 56–57
+    - pages: 56–57
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

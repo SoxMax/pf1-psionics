@@ -1,0 +1,67 @@
+_id: 4mnAAlcg9xhZWsQx
+_key: '!items!4mnAAlcg9xhZWsQx'
+_stats:
+  coreVersion: '14.371'
+folder: zyni6U6KxC5KJE3T
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Kineticist (Psychokinesis)
+system:
+  associations:
+    classes:
+      - Psion
+  classSkills:
+    - disableDevice
+    - intimidate
+  description:
+    value: >-
+      <p><strong>Class Skills:</strong> Disable Device (Dex) and Intimidate
+      (Cha).</p>
+
+      <p><em>Psions who specialize in psychokinesis are known as kineticists.
+      They are the masters of powers that manipulate and transform matter and
+      energy. Kineticists can attack with devastating blasts of energy. Unlike
+      other psions, when a kineticist selects any power that specifies the
+      character must select from cold, electricity, fire, or sonic damage, he
+      gains the option to choose the type of damage at the time the power is
+      manifested.</em></p>
+
+      <p><strong>Telekinetic Hurl (Su):</strong> At 2nd level, as long as you
+      maintain psionic focus, you gain the ability to telekinetically hurl
+      objects of up to 5 lbs. as a ranged attack at an enemy within 30 ft. Such
+      attacks deal 1d4 points of damage due to the force exerted. This damage
+      increases by 1d4 points of damage for every four psion levels
+      thereafter.</p>
+
+      <p><strong>Kinetic Aura (Su):</strong> At 8th level, you gain a +1
+      deflection bonus to AC. This bonus increases by +1 every three levels
+      thereafter.</p>
+
+      <p><strong>Energetic Recharge (Su):</strong> At 14th level, once per day,
+      you can expend psionic focus as an immediate action when you would take
+      damage from cold, electricity, fire, force, or sonic damage to convert the
+      damage into power points, at a rate of 1 power point per 5 damage. You
+      suffer none of the converted damage, but may not gain more than your
+      manifester level in power points. For example, if a 14th level kineticist
+      suffers 80 points of cold damage, he may expend his psionic focus to
+      convert up to 70 points of that damage into 14 power points. He takes the
+      remaining 10 points of cold damage as normal.</p>
+
+      <p><strong>Energy Immunity (Su):</strong> At 20th level, when you gain
+      psionic focus, you gain immunity to either cold, electricity, fire, force,
+      or sonic, at your choice. You may change this immunity by gaining psionic
+      focus again, and need not maintain psionic focus to maintain the
+      immunity.</p>
+  sources:
+    - pages: '28'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: 51–52
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: kineticistPsychokinesis
+  tags:
+    - Discipline
+type: feat

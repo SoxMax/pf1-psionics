@@ -1,7 +1,7 @@
 _id: ZKyjK8EyW1LH18ry
 _key: '!items!ZKyjK8EyW1LH18ry'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Chameleon
@@ -10,36 +10,44 @@ img: icons/creatures/reptiles/chameleon-camouflage-green-brown.webp
 name: Chameleon
 system:
   actions:
-    - _id: yn9F0ToGtbJg9l0r
+    yn9F0ToGtbJg9l0r:
+      _id: yn9F0ToGtbJg9l0r
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: adLSqDIdPCFrPR71
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/creatures/reptiles/chameleon-camouflage-green-brown.webp
-          maxUses: null
+      conditionals:
+        adLSqDIdPCFrPR71:
+          _id: adLSqDIdPCFrPR71
+          modifiers:
+            v6PWd427uMahZn6C:
+              _id: v6PWd427uMahZn6C
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            adLSqDIdPCFrPR71:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/creatures/reptiles/chameleon-camouflage-green-brown.webp
       name: Use
       notes:
         footer:
-          - >-
-            @PsionicApply[Chameleon;level=@cl;dFlags.augmentBonus=@augments.amplify]
+          - '@Apply[Chameleon;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -48,6 +56,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -69,41 +78,34 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 1
       egoist: 2
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
       thug: 1
       voyager: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '84'
+    - pages: '84'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '170'
+    - pages: '170'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

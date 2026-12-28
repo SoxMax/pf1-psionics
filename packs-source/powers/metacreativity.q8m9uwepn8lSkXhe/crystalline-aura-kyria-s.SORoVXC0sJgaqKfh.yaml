@@ -1,7 +1,7 @@
 _id: SORoVXC0sJgaqKfh
 _key: '!items!SORoVXC0sJgaqKfh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Crystalline_Aura,_Kyria's
@@ -10,52 +10,69 @@ img: icons/magic/defensive/shield-barrier-flaming-diamond-teal.webp
 name: Crystalline Aura, Kyria's
 system:
   actions:
-    - _id: tKx4g2torhNcyRlA
+    tKx4g2torhNcyRlA:
+      _id: tKx4g2torhNcyRlA
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Bv6nKpT4wLqXm9aR:
+          _id: Bv6nKpT4wLqXm9aR
+          modifiers:
+            zuhlU8bLCOAdbvl0:
+              _id: zuhlU8bLCOAdbvl0
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
+        Hs3cJpV7nDxWk5mQ:
+          _id: Hs3cJpV7nDxWk5mQ
+          modifiers:
+            y7ZHeXQsUagXb27h:
+              _id: y7ZHeXQsUagXb27h
+              formula: 2 * @augments.area
+              target: charges
+          name: Area
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Bv6nKpT4wLqXm9aR:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.amplify]] to defensive AC/Reflex bonuses and
+                  offensive damage dice
+              maxUses: null
+              requiresFocus: false
+            Hs3cJpV7nDxWk5mQ:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Offensive mode area increases by [[5 * @augments.area]] ft.
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Crystalline Aura,
+            Kyria's;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
-      augments:
-        - _id: Bv6nKpT4wLqXm9aR
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] to defensive AC/Reflex bonuses and offensive damage dice'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Amplify
-          requiresFocus: false
-        - _id: Hs3cJpV7nDxWk5mQ
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Offensive mode area increases by [[5 * @augments.area]] ft.'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Area
-          requiresFocus: false
-      notes:
-        footer:
-          - >-
-            @PsionicApply[Crystalline Aura,
-            Kyria's;level=@cl;dFlags.augmentBonus=@augments.amplify]
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -99,32 +116,25 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       wilder: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '14'
+    - pages: '14'
       publisher: Dreamscarred Press
+      release: '2015-02-07'
       title: 'Psionics Augmented: Wilders'
-    - date: '2010-01-01'
-      pages: 75–76
+    - pages: 75–76
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

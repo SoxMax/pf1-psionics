@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [ main, release-flow ]
+    branches: [ main, v1.0 ]
   push:
-    branches: [ main, release-flow ]
+    branches: [ main, v1.0 ]
 
 jobs:
   lint:
@@ -25,6 +25,9 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
   test:
     runs-on: ubuntu-latest

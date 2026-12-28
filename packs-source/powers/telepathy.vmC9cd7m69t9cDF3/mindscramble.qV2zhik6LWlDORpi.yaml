@@ -1,7 +1,7 @@
 _id: qV2zhik6LWlDORpi
 _key: '!items!qV2zhik6LWlDORpi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mindscramble
@@ -10,41 +10,53 @@ img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
 name: Mindscramble
 system:
   actions:
-    - _id: rKXpF0kFiE8A5sCQ
+    rKXpF0kFiE8A5sCQ:
+      _id: rKXpF0kFiE8A5sCQ
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        M0n1O2p3Q4r5S6t7:
+          _id: M0n1O2p3Q4r5S6t7
+          modifiers:
+            XPkGhBa3JkJfGVgC:
+              _id: XPkGhBa3JkJfGVgC
+              formula: 2 * @augments.increasedDamageAndDuration
+              target: charges
+          name: Increased Damage and Duration
       duration:
         units: spec
         value: One round, see text.
+      flags:
+        pf1-psionics:
+          augments:
+            M0n1O2p3Q4r5S6t7:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +1d6 damage and +1 round stun duration per 2 PP spent; +1 DC
+                  per 4 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: spec
         value: Melee or ranged attack (see text)
       save:
         description: Will (see text)
         harmless: false
         type: will
+      sort: 0
       target:
         value: Your mind blade (or equivalent)
-      augments:
-        - _id: M0n1O2p3Q4r5S6t7
-          name: Increased Damage and Duration
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1d6 damage and +1 round stun duration per 2 PP spent; +1 DC per 4 PP spent'
   description:
     value: >-
       <p>When manifesting this power, you create a subtle psionic field around
@@ -68,30 +80,23 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 2
+      giftedBlade: 2
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: '78'
+    - pages: '78'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

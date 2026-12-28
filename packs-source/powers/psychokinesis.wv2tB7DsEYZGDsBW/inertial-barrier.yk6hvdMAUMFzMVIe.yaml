@@ -1,7 +1,7 @@
 _id: yk6hvdMAUMFzMVIe
 _key: '!items!yk6hvdMAUMFzMVIe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Inertial_Barrier
@@ -10,14 +10,15 @@ img: icons/magic/earth/strike-body-stone-crumble.webp
 name: Inertial Barrier
 system:
   actions:
-    - _id: ThkmxAUkZRibbBGg
+    ThkmxAUkZRibbBGg:
+      _id: ThkmxAUkZRibbBGg
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: minute
         value: 10 * @cl
@@ -30,6 +31,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -47,38 +49,31 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 4
+      giftedBlade: 4
       kineticist: 4
       marksman: 4
-      psychic warrior: 4
+      psychicWarrior: 4
       vitalist: 4
   level: 4
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '119'
+    - pages: '119'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '213'
+    - pages: '213'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '45'
+    - pages: '45'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

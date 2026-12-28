@@ -1,0 +1,30 @@
+_id: WcUCHFiZfaCIMupt
+_key: '!items!WcUCHFiZfaCIMupt'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Quickened Attacks
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 3 customization points.</p>
+
+      <p>When the aegis makes a full attack, he gains one additional attack at
+      his highest attack bonus. This customization does not stack with other
+      sources of extra attacks, such as haste. The aegis must be at least 10th
+      level before selecting this customization.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: quickenedAttacks
+  tags:
+    - Astral Suit Customization
+    - 3 Point Customization
+type: feat

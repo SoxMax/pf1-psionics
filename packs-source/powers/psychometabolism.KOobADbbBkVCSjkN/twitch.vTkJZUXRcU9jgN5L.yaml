@@ -1,7 +1,7 @@
 _id: vTkJZUXRcU9jgN5L
 _key: '!items!vTkJZUXRcU9jgN5L'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Twitch
@@ -10,37 +10,55 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Twitch
 system:
   actions:
-    - _id: 5rQVSjIVWn9mLl9R
+    5rQVSjIVWn9mLl9R:
+      _id: 5rQVSjIVWn9mLl9R
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Vi2eExK5sB0oOy7h
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affects [[@augments.targets]] additional target(s) per augment; +1 DC per 2 PP spent on augments'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Vi2eExK5sB0oOy7h:
+          _id: Vi2eExK5sB0oOy7h
+          modifiers:
+            vOVrnMpBhqng9EwA:
+              _id: vOVrnMpBhqng9EwA
+              formula: 2 * @augments.targets
+              target: charges
           name: Targets
-          requiresFocus: false
-        - _id: Wj3fFyL6tC1pPz8i
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range becomes Medium (100 ft. + 10 ft./level); +1 DC per 2 PP spent on augments'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+        Wj3fFyL6tC1pPz8i:
+          _id: Wj3fFyL6tC1pPz8i
+          modifiers:
+            TBk5UUXKzXHzboDh:
+              _id: TBk5UUXKzXHzboDh
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Vi2eExK5sB0oOy7h:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Affects [[@augments.targets]] additional target(s) per
+                  augment; +1 DC per 2 PP spent on augments
+              maxUses: null
+              requiresFocus: false
+            Wj3fFyL6tC1pPz8i:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Range becomes Medium (100 ft. + 10 ft./level); +1 DC per 2 PP
+                  spent on augments
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -52,6 +70,7 @@ system:
         description: Fortitude OR Will (see text)
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living creature
   description:
@@ -82,7 +101,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: psychometabolism
   display:
     auditory: false
@@ -90,12 +109,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -107,13 +120,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

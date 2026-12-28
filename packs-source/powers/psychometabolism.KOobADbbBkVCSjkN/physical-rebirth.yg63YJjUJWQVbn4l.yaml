@@ -1,7 +1,7 @@
 _id: yg63YJjUJWQVbn4l
 _key: '!items!yg63YJjUJWQVbn4l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Physical_Rebirth
@@ -10,37 +10,56 @@ img: icons/magic/life/cross-flared-green.webp
 name: Physical Rebirth
 system:
   actions:
-    - _id: PRqjeBwvMcJtyoNE
+    PRqjeBwvMcJtyoNE:
+      _id: PRqjeBwvMcJtyoNE
       actionType: other
       activation:
         cost: 10
         type: minute
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Tg9cCvI2qZ7nNx4g
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Target takes 1 fewer permanent negative level per augment (additional 1000 gp material cost per augment)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+          cost: 10
+          type: minute
+      conditionals:
+        Tg9cCvI2qZ7nNx4g:
+          _id: Tg9cCvI2qZ7nNx4g
+          modifiers:
+            ktdyXU8I3tFfxvY0:
+              _id: ktdyXU8I3tFfxvY0
+              formula: 2 * @augments.reduceNegativeLevels
+              target: charges
           name: Reduce Negative Levels
-          requiresFocus: false
-        - _id: Uh0dDwJ3rA8oOy5h
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can target a creature that died in the last week, bringing them back to life at their youngest state (additional 5000 gp material cost)'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+        Uh0dDwJ3rA8oOy5h:
+          _id: Uh0dDwJ3rA8oOy5h
+          modifiers:
+            hQc4c1DhKiIzf50p:
+              _id: hQc4c1DhKiIzf50p
+              formula: 4 * @augments.resurrection
+              target: charges
           name: Resurrection
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Tg9cCvI2qZ7nNx4g:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target takes 1 fewer permanent negative level per augment
+                  (additional 1000 gp material cost per augment)
+              maxUses: null
+              requiresFocus: false
+            Uh0dDwJ3rA8oOy5h:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Can target a creature that died in the last week, bringing
+                  them back to life at their youngest state (additional 5000 gp
+                  material cost)
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -50,6 +69,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: One living creature
   description:
@@ -78,12 +98,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -93,13 +107,12 @@ system:
   manifestTime:
     units: minute
     value: 10
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

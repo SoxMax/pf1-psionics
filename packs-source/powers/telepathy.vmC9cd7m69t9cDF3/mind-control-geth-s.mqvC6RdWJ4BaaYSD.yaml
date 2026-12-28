@@ -1,7 +1,7 @@
 _id: mqvC6RdWJ4BaaYSD
 _key: '!items!mqvC6RdWJ4BaaYSD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Mind_Control,_Geth's
@@ -10,17 +10,71 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Mind Control, Geth's
 system:
   actions:
-    - _id: z3G8uN90RCMzxd75
+    z3G8uN90RCMzxd75:
+      _id: z3G8uN90RCMzxd75
       actionType: spellsave
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
+      conditionals:
+        E2f3G4h5I6j7K8l9:
+          _id: E2f3G4h5I6j7K8l9
+          modifiers:
+            U61HEglEkmCGXX0c:
+              _id: U61HEglEkmCGXX0c
+              formula: 2 * @augments.broaderCreatureTypesI
+              target: charges
+          name: Broader Creature Types I
+        F3g4H5i6J7k8L9m0:
+          _id: F3g4H5i6J7k8L9m0
+          modifiers:
+            G4ZTZplw2ozFjbao:
+              _id: G4ZTZplw2ozFjbao
+              formula: 4 * @augments.broaderCreatureTypesIi
+              target: charges
+          name: Broader Creature Types II
+        G4h5I6j7K8l9M0n1:
+          _id: G4h5I6j7K8l9M0n1
+          modifiers:
+            Ol5Igz5fZcYOTmA8:
+              _id: Ol5Igz5fZcYOTmA8
+              formula: 2 * @augments.targets
+              target: charges
+          name: Targets
       duration:
         units: spec
         value: 1 day/ level; see text
+      flags:
+        pf1-psionics:
+          augments:
+            E2f3G4h5I6j7K8l9:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Also affects animals, fey, magical beasts, and monstrous
+                  humanoids
+              maxUses: 1
+              requiresFocus: false
+            F3g4H5i6J7k8L9m0:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Also affects aberrations, dragons, elementals, and outsiders
+              maxUses: 1
+              requiresFocus: false
+            G4h5I6j7K8l9M0n1:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.targets]] additional target(s); targets must be
+                  within 15 ft. of another target
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -29,45 +83,15 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level); see text
       save:
+        dc: >-
+          1 * @augments.broaderCreatureTypesI + 2 *
+          @augments.broaderCreatureTypesIi + 1 * @augments.targets
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One humanoid
-      augments:
-        - _id: E2f3G4h5I6j7K8l9
-          name: Broader Creature Types I
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Also affects animals, fey, magical beasts, and monstrous humanoids'
-        - _id: F3g4H5i6J7k8L9m0
-          name: Broader Creature Types II
-          cost: 4
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 2
-          footerNotes:
-            - 'Also affects aberrations, dragons, elementals, and outsiders'
-        - _id: G4h5I6j7K8l9M0n1
-          name: Targets
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - '+[[@augments.targets]] additional target(s); targets must be within 15 ft. of another target'
   description:
     value: >-
       <p>You can control the actions of any humanoid creature through a
@@ -144,7 +168,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -152,12 +176,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       telepath: 4
@@ -165,23 +183,22 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 126–127
+    - pages: 126–127
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 221–222
+    - pages: 221–222
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '48'
+    - pages: '48'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

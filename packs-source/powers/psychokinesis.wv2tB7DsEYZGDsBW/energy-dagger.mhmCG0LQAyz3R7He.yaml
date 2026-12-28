@@ -1,7 +1,7 @@
 _id: mhmCG0LQAyz3R7He
 _key: '!items!mhmCG0LQAyz3R7He'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Energy_Dagger
@@ -10,22 +10,75 @@ img: icons/weapons/daggers/dagger-glowing-white.webp
 name: Energy Dagger
 system:
   actions:
-    - _id: bD44vs21BmUhNlXO
+    bD44vs21BmUhNlXO:
+      _id: bD44vs21BmUhNlXO
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
+      conditionals:
+        Fu2gH8jK4oL1pQ6r:
+          _id: Fu2gH8jK4oL1pQ6r
+          modifiers:
+            lyZvwqPqaOWP4Eoc:
+              _id: lyZvwqPqaOWP4Eoc
+              formula: 2 * @augments.enhancement
+              target: charges
+          name: Enhancement
+        Gv3hI9kL5pM2qR7s:
+          _id: Gv3hI9kL5pM2qR7s
+          modifiers:
+            ONHG1lcIvG9e0rt3:
+              _id: ONHG1lcIvG9e0rt3
+              formula: 4 * @augments.energyEnhancement
+              target: charges
+          name: Energy Enhancement
+        Hw4iJ0lM6qN3rS8t:
+          _id: Hw4iJ0lM6qN3rS8t
+          modifiers:
+            eEPWaeFVSuoug3aL:
+              _id: eEPWaeFVSuoug3aL
+              formula: 6 * @augments.greaterEnhancement
+              target: charges
+          name: Greater Enhancement
       damage:
         parts:
           - formula: 1d4
+            types:
+              - piercing
+              - slashing
       duration:
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Fu2gH8jK4oL1pQ6r:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Dagger becomes a +1 weapon
+              maxUses: 1
+              requiresFocus: false
+            Gv3hI9kL5pM2qR7s:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Dagger becomes +1 with corresponding energy enhancement
+              maxUses: 1
+              requiresFocus: false
+            Hw4iJ0lM6qN3rS8t:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Dagger becomes +1 with greater energy enhancement
+              maxUses: 1
+              requiresFocus: false
       img: icons/weapons/daggers/dagger-glowing-white.webp
       name: Use
       powerAttack:
@@ -34,39 +87,9 @@ system:
       range:
         units: ft
         value: '0'
-      augments:
-        - _id: Fu2gH8jK4oL1pQ6r
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dagger becomes a +1 weapon'
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Enhancement
-          requiresFocus: false
-        - _id: Gv3hI9kL5pM2qR7s
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dagger becomes +1 with corresponding energy enhancement'
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Energy Enhancement
-          requiresFocus: false
-        - _id: Hw4iJ0lM6qN3rS8t
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Dagger becomes +1 with greater energy enhancement'
-          img: icons/weapons/daggers/dagger-glowing-white.webp
-          maxUses: 1
-          name: Greater Enhancement
-          requiresFocus: false
       save:
         description: None
+      sort: 0
       target:
         value: One dagger
   description:
@@ -77,29 +100,32 @@ system:
       the dagger leaves your hand, it disappears at the end of the
       round.</p><ul><li><em>Cold:</em> +1 point of cold damage and anyone
       damaged by this takes a -1 penalty to saves against cold
-      effects.</li></ul><ul><li><em>Fire:</em> +1d4 fire
-      damage.</li></ul><ul><li><em>Electricity:</em> +1 point of electricity
-      damage and a +3 bonus to attacks against enemies in metal
-      armor.</li></ul><ul><li><em>Sonic</em>: –1 point of damage and ignores an
-      object's hardness.</li></ul><p>This power's subtype is the same as the
-      type of energy you manifest.</p><p><strong>Augment:</strong> You can
-      augment this power in one or more of the following ways.</p><ol><li>If you
-      spend 2 additional power points, the dagger becomes a +1
-      weapon.</li><li>If you spend 4 additional power points, it becomes a +1
-      weapon with the corresponding energy enhancement
-      (@UUID[Compendium.pf-content.pf-special-qualities.Item.bcWTxWA8Yi0V3FGZ],
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.jycc5bhVFUophNhQ],
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.X6cBlnXiNHfqbp7b],
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.oeONR56hlllcddEm])
+      effects.</li><li><em>Fire:</em> +1d4 fire
+      damage.</li><li><em>Electricity:</em> +1 point of electricity damage and a
+      +3 bonus to attacks against enemies in metal
+      armor.</li><li><em>Sonic</em>: –1 point of damage and ignores an object's
+      hardness.</li></ul><p>This power's subtype is the same as the type of
+      energy you manifest.</p><p><strong>Augment:</strong> You can augment this
+      power in one or more of the following ways.</p><ol><li>If you spend 2
+      additional power points, the dagger becomes a +1 weapon.</li><li>If you
+      spend 4 additional power points, it becomes a +1 weapon with the
+      corresponding energy enhancement
+      (@UUID[Compendium.pf-content.pf-special-qualities.Item.bcWTxWA8Yi0V3FGZ]{flaming},
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.jycc5bhVFUophNhQ]{frost},
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.X6cBlnXiNHfqbp7b]{shock},
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.oeONR56hlllcddEm]{thundering})
       in addition to its energy bonus.</li><li>If you spend 6 additional power
       points, it becomes a +1 weapon with the corresponding energy enhancement
-      (@UUID[Compendium.pf-content.pf-special-qualities.Item.QSn6WS37jNRlWYZp],
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.hVuDaZIyPNXZskrW],
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.gqAzRouD9E15M3X0],
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.cif1888zADQza8QS]<em>,
-      @UUID[Compendium.pf-content.pf-special-qualities.Item.oeONR56hlllcddEm]</em>).</li></ol>
+      (@UUID[Compendium.pf-content.pf-special-qualities.Item.QSn6WS37jNRlWYZp]{flaming
+      burst},
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.hVuDaZIyPNXZskrW]{icy
+      burst},
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.gqAzRouD9E15M3X0]{shocking
+      burst},
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.cif1888zADQza8QS]{keen}
+      @UUID[Compendium.pf-content.pf-special-qualities.Item.oeONR56hlllcddEm]{thundering}).</li></ol>
   descriptors:
-    - see text
+    - cold, electricity, fire, or sonic
   discipline: psychokinesis
   display:
     auditory: false
@@ -107,28 +133,21 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '71'
+    - pages: '71'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

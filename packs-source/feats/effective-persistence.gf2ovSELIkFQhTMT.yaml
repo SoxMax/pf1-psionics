@@ -1,32 +1,20 @@
 _id: gf2ovSELIkFQhTMT
 _key: '!items!gf2ovSELIkFQhTMT'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Effective_Persistence
 img: icons/sundries/books/book-embossed-blue.webp
 name: Effective Persistence
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your persistent powers are more effective when used
       offensively.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Persistent_Power"
-      title="Persistent Power">Persistent Power</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.u62rLB3On1gspVlM]{Persistent Power}.
 
       </p>
 
@@ -35,14 +23,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '2'
+    - pages: '2'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

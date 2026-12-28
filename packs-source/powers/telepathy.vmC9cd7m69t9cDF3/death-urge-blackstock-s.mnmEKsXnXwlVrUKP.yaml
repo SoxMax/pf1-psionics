@@ -1,7 +1,7 @@
 _id: mnmEKsXnXwlVrUKP
 _key: '!items!mnmEKsXnXwlVrUKP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Death_Urge,_Blackstock's
@@ -10,17 +10,37 @@ img: icons/magic/unholy/strike-body-life-soul-purple.webp
 name: Death Urge, Blackstock's
 system:
   actions:
-    - _id: hR056v3fapVRSWDc
+    hR056v3fapVRSWDc:
+      _id: hR056v3fapVRSWDc
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        A2b3C4d5E6f7G8h9:
+          _id: A2b3C4d5E6f7G8h9
+          modifiers:
+            IjThlRifyDuH2uoJ:
+              _id: IjThlRifyDuH2uoJ
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       duration:
         units: round
-        value: '1 + @augments.dc'
+        value: 1 + @augments.dc
+      flags:
+        pf1-psionics:
+          augments:
+            A2b3C4d5E6f7G8h9:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[1 + @augments.dc]] rounds (+1 round per +1 DC)'
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -29,23 +49,13 @@ system:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
       save:
+        dc: 1 * @augments.dc
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One living creature
-      augments:
-        - _id: A2b3C4d5E6f7G8h9
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Duration: [[1 + @augments.dc]] rounds (+1 round per +1 DC)'
   description:
     value: >-
       <p>You plant a hidden death-urge impulse in the subject's unconscious. On
@@ -76,7 +86,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -84,12 +94,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -100,23 +104,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 92–93
+    - pages: 92–93
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '180'
+    - pages: '180'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

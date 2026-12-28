@@ -1,7 +1,7 @@
 _id: 2fnVaDO4VtF2kuDT
 _key: '!items!2fnVaDO4VtF2kuDT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Sense_Poison
@@ -10,14 +10,15 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sense Poison
 system:
   actions:
-    - _id: JCXjqiyRyVWuLZPz
+    JCXjqiyRyVWuLZPz:
+      _id: JCXjqiyRyVWuLZPz
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: One creature, one object, or a 5-ft. cube
@@ -33,6 +34,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One creature, one object, or a 5-ft. cube
   description:
@@ -53,38 +55,31 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 0
       psion: 0
-      psychic warrior: 0
+      psychicWarrior: 0
       vitalist: 0
       wilder: 0
   level: 0
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '40'
+    - pages: '40'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '178'
+    - pages: '178'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '243'
+    - pages: '243'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

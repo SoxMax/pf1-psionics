@@ -1,0 +1,52 @@
+_id: wOTMimDo81wTNoZ3
+_key: '!items!wOTMimDo81wTNoZ3'
+_stats:
+  coreVersion: '14.371'
+folder: vB44mLAuVxEJLzeN
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Highlord Tenets
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p>Many of a highlord's abilities draw power from his mere presence. How
+      these abilities develop, however, are based on the tenets that he follows.
+      At 1st level, a highlord chooses a set of tenets to follow. This decision
+      is made when a character takes their first level in highlord, and cannot
+      be changed afterwards. A highlord's choice of tenet grants him the
+      following class features at the specified levels:</p><p><b>Tenet Power
+      (Su)</b>: At 1st level, the highlord gains a unique psionic power based on
+      his chosen tenet. Each power is only available to highlords of that tenet,
+      and gains additional functions once the highlord grows powerful enough to
+      augment it with more power points.</p><p><b>Lifeblood Resonance (Su)</b>:
+      A highlord's tenet grants him a means of punishing those who oppose him,
+      assaulting their minds and bodies with his force of will. The exact
+      details of a tenet's lifeblood resonance are detailed in the tenet's
+      description, below, but in each case, this ability deals 1d8 points of
+      damage plus an additional 1d8 points of damage per four class levels the
+      highlord possesses (up to a maximum of 6d8 at 20th
+      level).</p><p><b>Conscription (Su)</b>: At 1st level, a highlord gains a
+      unique way to force others into his collective. Regardless of the method,
+      these abilities only function on creatures within the range of the
+      highlord's collective, and this otherwise functions like the
+      @UUID[Compendium.pf1-psionics.feats.Item.7XE0My1J5CQNd32B]{Unwilling
+      Participant} feat. A highlord can take Ability Focus (conscription), which
+      increases both the save DC of this ability and the save DC of his
+      Unwilling Participant feat.</p><p><b>First Command (Su)</b>: At 1st level,
+      a highlord gains a decree based on his chosen tenet. He later gains other
+      decrees of his choice (see below), and the individual decrees are detailed
+      in their section below.</p><p><b>Skill Affinity (Su)</b>: At 2nd level, a
+      highlord's choice of tenets enhances his own mind, granting him a bonus on
+      checks with a single skill equal to 1/2 his class level, as well as an
+      additional ability related to it.</p>
+  sources:
+    - pages: 2–6
+      publisher: Dreamscarred Press
+      release: '2017-08-28'
+      title: 'Psionics Augmented: Highlord'
+  subType: classFeat
+  tag: highlordTenets
+type: feat

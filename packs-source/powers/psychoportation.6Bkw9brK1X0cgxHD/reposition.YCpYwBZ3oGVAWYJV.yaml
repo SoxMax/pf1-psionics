@@ -1,7 +1,7 @@
 _id: YCpYwBZ3oGVAWYJV
 _key: '!items!YCpYwBZ3oGVAWYJV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Reposition
@@ -10,37 +10,51 @@ img: icons/magic/air/wind-swirl-pink-purple.webp
 name: Reposition
 system:
   actions:
-    - _id: 97VPvD21L9Z0zgVz
+    97VPvD21L9Z0zgVz:
+      _id: 97VPvD21L9Z0zgVz
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Ff2gGh3hHi4iIj5k
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Can target unwilling creatures'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Ff2gGh3hHi4iIj5k:
+          _id: Ff2gGh3hHi4iIj5k
+          modifiers:
+            KOerIXeO63FIIzce:
+              _id: KOerIXeO63FIIzce
+              formula: 6 * @augments.unwillingTargets
+              target: charges
           name: Unwilling Targets
-          requiresFocus: false
-        - _id: Gg3hHi4iIj5jJk6l
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: 1
+        Gg3hHi4iIj5jJk6l:
+          _id: Gg3hHi4iIj5jJk6l
+          modifiers:
+            wEOPBwTHM18MPuJ2:
+              _id: wEOPBwTHM18MPuJ2
+              formula: 8 * @augments.immediate
+              target: charges
           name: Immediate
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Ff2gGh3hHi4iIj5k:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Can target unwilling creatures
+              maxUses: 1
+              requiresFocus: false
+            Gg3hHi4iIj5jJk6l:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -52,6 +66,7 @@ system:
         description: Will negates (harmless); see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 willing creature / 2 levels
   description:
@@ -97,12 +112,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       nomad: 6
@@ -112,23 +121,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '21'
+    - pages: '21'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '240'
+    - pages: '240'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

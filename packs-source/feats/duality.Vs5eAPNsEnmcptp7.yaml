@@ -1,32 +1,20 @@
 _id: Vs5eAPNsEnmcptp7
 _key: '!items!Vs5eAPNsEnmcptp7'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Duality
 img: icons/sundries/books/book-embossed-blue.webp
 name: Duality
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your twinned powers are twice as likely to affect the
       target.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Twin_Power" title="Twin
-      Power">Twin Power</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.2q2mIt8onBTYQS2d]{Twin Power}.
 
       </p>
 
@@ -36,14 +24,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '2'
+    - pages: '2'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

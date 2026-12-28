@@ -1,7 +1,7 @@
 _id: zsD9aJ40EtUXZZGv
 _key: '!items!zsD9aJ40EtUXZZGv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psychic_Crush
@@ -10,19 +10,41 @@ img: icons/magic/unholy/strike-body-explode-disintegrate.webp
 name: Psychic Crush
 system:
   actions:
-    - _id: VdyzMS9PU6xMFrtU
+    VdyzMS9PU6xMFrtU:
+      _id: VdyzMS9PU6xMFrtU
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        I2j3K4l5M6n7O8p9:
+          _id: I2j3K4l5M6n7O8p9
+          modifiers:
+            QKtYYqjgxUWboCag:
+              _id: QKtYYqjgxUWboCag
+              formula: 2 * @augments.dc
+              target: charges
+          name: DC
       damage:
         parts:
           - formula: (3 + @augments.dc)d6
+            types:
+              - untyped
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            I2j3K4l5M6n7O8p9:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +1d6 damage on successful save and +1 DC per 2 PP spent
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -35,19 +57,9 @@ system:
         description: Will partial; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: One creature
-      augments:
-        - _id: I2j3K4l5M6n7O8p9
-          name: DC
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+1d6 damage on successful save and +1 DC per 2 PP spent'
   description:
     value: >-
       <p>Your will abruptly and brutally crushes the mental essence of any one
@@ -63,7 +75,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -71,12 +83,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 5
@@ -88,21 +94,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 136–137
+    - pages: 136–137
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '234'
+    - pages: '234'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

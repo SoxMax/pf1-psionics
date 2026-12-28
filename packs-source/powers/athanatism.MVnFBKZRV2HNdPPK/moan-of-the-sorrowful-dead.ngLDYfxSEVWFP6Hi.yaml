@@ -1,7 +1,7 @@
 _id: ngLDYfxSEVWFP6Hi
 _key: '!items!ngLDYfxSEVWFP6Hi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Moan_of_the_Sorrowful_Dead
@@ -10,53 +10,72 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Moan of the Sorrowful Dead
 system:
   actions:
-    - _id: fHQqLNrFFckhXJMn
+    fHQqLNrFFckhXJMn:
+      _id: fHQqLNrFFckhXJMn
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: '10-ft.-radius spread'
-      augments:
-        - _id: Ps2VwOyZcD5gKt8M
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Failed save: panicked instead of frightened'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Panicked
-          requiresFocus: false
-        - _id: Qt3WxPzAd6hLu9N
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Successful save: shaken for an additional round'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Extra Shaken
-          requiresFocus: false
-        - _id: Ru4XyQaB7iMv1O
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Radius increased by +[[@augments.radiusBonus * 5]] ft.'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
+          cost: 2
+          type: action
+      area: 10-ft.-radius spread
+      conditionals:
+        3b3n1arnhgEIIBP2:
+          _id: 3b3n1arnhgEIIBP2
+          modifiers:
+            JbWBzzLrPX0IAF3Q:
+              _id: JbWBzzLrPX0IAF3Q
+              formula: 4 * @augments.radius
+              target: charges
           name: Radius
-          requiresFocus: false
+        Ps2VwOyZcD5gKt8M:
+          _id: Ps2VwOyZcD5gKt8M
+          modifiers:
+            XVAUD6TJaqvWeMXD:
+              _id: XVAUD6TJaqvWeMXD
+              formula: 4 * @augments.panicked
+              target: charges
+          name: Panicked
+        dNqopAKGbyTfNb1P:
+          _id: dNqopAKGbyTfNb1P
+          modifiers:
+            bhef9ujjaxKyYyFO:
+              _id: bhef9ujjaxKyYyFO
+              formula: 4 * @augments.extraShaken
+              target: charges
+          name: Extra Shaken
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            3b3n1arnhgEIIBP2:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Radius increased by +[[@augments.radius * 5]] ft.
+              maxUses: null
+              requiresFocus: false
+            Ps2VwOyZcD5gKt8M:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Failed save: panicked instead of frightened'
+              maxUses: 1
+              requiresFocus: false
+            dNqopAKGbyTfNb1P:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - 'Successful save: shaken for an additional round'
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - 'For every 2 pp spent augmenting, save DC +1'
+          - For every 2 pp spent augmenting, save DC +1
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -67,6 +86,7 @@ system:
         description: Will partial
         harmless: false
         type: will
+      sort: 0
       target:
         value: 10-ft.-radius spread
   description:
@@ -94,7 +114,7 @@ system:
   descriptors:
     - emotion
     - fear
-    - mind-affecting
+    - mindAffecting
   discipline: athanatism
   display:
     auditory: true
@@ -102,30 +122,23 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
       psion: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 2
       wilder: 3
   level: 2
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 36–37
+    - pages: 36–37
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

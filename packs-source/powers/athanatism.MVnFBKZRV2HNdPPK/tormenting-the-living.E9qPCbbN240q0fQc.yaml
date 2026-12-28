@@ -1,7 +1,7 @@
 _id: E9qPCbbN240q0fQc
 _key: '!items!E9qPCbbN240q0fQc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Tormenting_the_Living
@@ -10,52 +10,73 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Tormenting the Living
 system:
   actions:
-    - _id: FnHLyjyS1ckT7azt
+    FnHLyjyS1ckT7azt:
+      _id: FnHLyjyS1ckT7azt
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Cf5KkMnNoP9tWg3A
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Incorporeal creatures attacking target gain +2 on attack rolls, damage rolls, and save DCs of their powers/effects'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
-          name: Incorporeal Boost
-          requiresFocus: false
-        - _id: Dg6LlNoPqQ1uXh4B
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 day/level'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Cf5KkMnNoP9tWg3A:
+          _id: Cf5KkMnNoP9tWg3A
+          modifiers:
+            9eY5fZYak2a3XxtK:
+              _id: 9eY5fZYak2a3XxtK
+              formula: 4 * @augments.incorporealBoost
+              target: charges
+          name: Incorporeal Boost
+        Dg6LlNoPqQ1uXh4B:
+          _id: Dg6LlNoPqQ1uXh4B
+          modifiers:
+            GdEbLGohBkroej8n:
+              _id: GdEbLGohBkroej8n
+              formula: 2 * @augments.dayDuration
+              target: charges
           name: Day Duration
-          requiresFocus: false
-        - _id: Eh7MmOpRrS2vYi5C
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration increased to 1 week/level'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+        Eh7MmOpRrS2vYi5C:
+          _id: Eh7MmOpRrS2vYi5C
+          modifiers:
+            RNsVdQ7DGCjSAYjr:
+              _id: RNsVdQ7DGCjSAYjr
+              formula: 4 * @augments.weekDuration
+              target: charges
           name: Week Duration
-          requiresFocus: false
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Cf5KkMnNoP9tWg3A:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Incorporeal creatures attacking target gain +2 on attack
+                  rolls, damage rolls, and save DCs of their powers/effects
+              maxUses: 1
+              requiresFocus: false
+            Dg6LlNoPqQ1uXh4B:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 day/level
+              maxUses: 1
+              requiresFocus: false
+            Eh7MmOpRrS2vYi5C:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Duration increased to 1 week/level
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Tormenting the Living;level=@cl]'
+          - '@Apply[Tormenting the Living;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -66,6 +87,7 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One living creature touched
   description:
@@ -90,7 +112,7 @@ system:
       power points, increase the duration of this power to 1
       week/level.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - fear
   discipline: athanatism
   display:
@@ -99,12 +121,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 2
@@ -114,13 +130,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '44'
+    - pages: '44'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

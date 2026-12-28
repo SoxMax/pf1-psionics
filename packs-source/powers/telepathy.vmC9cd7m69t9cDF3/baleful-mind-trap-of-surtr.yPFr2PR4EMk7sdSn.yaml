@@ -1,7 +1,7 @@
 _id: yPFr2PR4EMk7sdSn
 _key: '!items!yPFr2PR4EMk7sdSn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Baleful_Mind_Trap_of_Surtr
@@ -10,17 +10,37 @@ img: icons/magic/control/orb-web-hold.webp
 name: Baleful Mind Trap of Surtr
 system:
   actions:
-    - _id: Wzck3kSPK39efD1M
+    Wzck3kSPK39efD1M:
+      _id: Wzck3kSPK39efD1M
       actionType: other
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
+      conditionals:
+        G7h8I9j0K1l2M3n4:
+          _id: G7h8I9j0K1l2M3n4
+          modifiers:
+            Vv1WHuRcqwmckQBK:
+              _id: Vv1WHuRcqwmckQBK
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
       duration:
         units: round
-        value: '1 + @augments.duration'
+        value: 1 + @augments.duration
+      flags:
+        pf1-psionics:
+          augments:
+            G7h8I9j0K1l2M3n4:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[1 + @augments.duration]] rounds'
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,19 +50,9 @@ system:
         value: Personal
       save:
         description: None; see text
+      sort: 0
       target:
         value: You
-      augments:
-        - _id: G7h8I9j0K1l2M3n4
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[1 + @augments.duration]] rounds'
   description:
     value: >-
       <p>You set up a trap in your mind against mental intruders. Anyone who
@@ -61,7 +71,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -69,12 +79,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 3
@@ -83,21 +87,20 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '129'
+    - pages: '129'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '164'
+    - pages: '164'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

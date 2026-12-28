@@ -1,66 +1,15 @@
 _id: pFMIVq3xo22hOPqh
 _key: '!items!pFMIVq3xo22hOPqh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 2Cv8pG6sujmlxBmr
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Health Sense
 system:
-  abilityType: ex
   acquired: false
   associations:
     classes:
       - Vitalist
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>Beginning at 2nd level, a vitalist may take a swift action to gauge the
@@ -89,13 +38,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-07-23'
-      pages: 57–61
+    - pages: 57–61
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 69–72
+    - pages: 69–72
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false

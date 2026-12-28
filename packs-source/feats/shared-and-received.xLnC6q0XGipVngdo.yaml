@@ -1,31 +1,19 @@
 _id: xLnC6q0XGipVngdo
 _key: '!items!xLnC6q0XGipVngdo'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Shared_and_Received
 img: icons/sundries/books/book-embossed-blue.webp
 name: Shared and Received
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>The range to share powers increases.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Shared_Power"
-      title="Shared Power">Shared Power</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.JxvZE1ESASNE3hcP]{Shared Power}.
 
       </p>
 
@@ -34,14 +22,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

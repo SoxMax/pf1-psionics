@@ -1,0 +1,32 @@
+_id: bfEql81AYgB1ptBG
+_key: '!items!bfEql81AYgB1ptBG'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Crystallized Weapon
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The aegis's astral suit envelopes his melee weapon. The weapon is
+      treated as if made from deep crystal. This treats the weapon as a
+      masterwork weapon if it was not already and the aegis can pay two power
+      points to charge the weapon with psionic energy which deals 2d6 additional
+      points of damage on its next hit. The weapon stays charged for 1 minute or
+      until it successfully hits, whichever comes first.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: crystallizedWeapon
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

@@ -1,7 +1,7 @@
 _id: OJ2UZjFkYn8eUgZq
 _key: '!items!OJ2UZjFkYn8eUgZq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Last_Stand
@@ -10,17 +10,18 @@ img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Last Stand
 system:
   actions:
-    - _id: pgBpmsxAQHjuif9s
+    pgBpmsxAQHjuif9s:
+      _id: pgBpmsxAQHjuif9s
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: round
-        value: '1'
+        value: '@cl'
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,6 +33,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 creature / level
   description:
@@ -52,7 +54,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
   discipline: telepathy
   display:
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       tactician: 9
@@ -74,21 +70,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '19'
+    - pages: '19'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '169'
+    - pages: '169'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '215'
+    - pages: '215'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

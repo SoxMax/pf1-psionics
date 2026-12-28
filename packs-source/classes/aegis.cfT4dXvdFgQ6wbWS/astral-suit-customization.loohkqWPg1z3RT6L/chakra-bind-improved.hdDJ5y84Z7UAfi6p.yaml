@@ -1,0 +1,34 @@
+_id: hdDJ5y84Z7UAfi6p
+_key: '!items!hdDJ5y84Z7UAfi6p'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Chakra Bind, Improved
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 3 customization points.</p>
+
+      <p>An aegis with this customization gains the <a
+      href="https://metzo.miraheze.org/wiki/Access_Middle_Chakra_Slot">Access
+      Middle Chakra Slot</a> feat as a bonus feat as long as his astral suit is
+      formed. The aegis chooses which slot to apply this feat to the first time
+      he forms his astral suit for the day and cannot select a different slot
+      for 24 hours, regardless of whether he reforms or reconfigures his suit.
+      The aegis must be at least 9th level and have the Lesser Chakra Bind
+      customization before selecting this customization.</p>
+  sources:
+    - pages: 17–18
+      publisher: Dreamscarred Press
+      release: '2016-08-11'
+      title: Akashic Mysteries
+  subType: classFeat
+  tag: chakraBindImproved
+  tags:
+    - Astral Suit Customization
+    - 3 Point Customization
+type: feat

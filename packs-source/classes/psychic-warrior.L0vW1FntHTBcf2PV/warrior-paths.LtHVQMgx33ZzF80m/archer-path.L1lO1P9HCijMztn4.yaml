@@ -1,0 +1,55 @@
+_id: L1lO1P9HCijMztn4
+_key: '!items!L1lO1P9HCijMztn4'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Archer Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>Your focus is on ranged combat rather than wading into the thick of
+      things.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.ntzTyBYvrtZSHdv2]{force
+      screen}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.iD2pymBm6IwOPJxT]{psychokinetic
+      cannon}</em></p>
+
+      <p><strong>Skills: </strong>Perception, Ride, Stealth</p>
+
+      <p><strong>Bonus Class Skill: </strong>Stealth</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 competence bonus on attack rolls made with a
+      ranged or thrown weapon (natural weapons do not count for this benefit).
+      This bonus increases by 1 every four psychic warrior levels
+      thereafter.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, you can expend your
+      psionic focus and make a ranged trip attack as a standard action. If your
+      target is flying, they are instead staggered for one round. At 7th level
+      and every four psychic warrior levels thereafter, you gain a +1 bonus to
+      your CMB when using this maneuver.</p>
+  sources:
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2011-06-27'
+      title: 'Psionics Expanded: Find the Mark'
+    - pages: '77'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '55'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: archerPath
+  tags:
+    - Warrior Path
+type: feat

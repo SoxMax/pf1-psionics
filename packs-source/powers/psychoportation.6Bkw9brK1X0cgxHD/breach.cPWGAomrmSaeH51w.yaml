@@ -1,7 +1,7 @@
 _id: cPWGAomrmSaeH51w
 _key: '!items!cPWGAomrmSaeH51w'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Breach
@@ -10,14 +10,15 @@ img: icons/magic/symbols/runes-carved-stone-yellow.webp
 name: Breach
 system:
   actions:
-    - _id: AtGuVE3N8ySfrqtP
+    AtGuVE3N8ySfrqtP:
+      _id: AtGuVE3N8ySfrqtP
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         units: inst
       name: Use
@@ -29,6 +30,7 @@ system:
         value: Medium (100 ft. + 10 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: One door, box, or chest with an area of up to 10 sq. ft./level
   description:
@@ -55,12 +57,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -73,21 +69,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 82–83
+    - pages: 82–83
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '168'
+    - pages: '168'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

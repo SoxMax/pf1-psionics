@@ -1,7 +1,7 @@
 _id: JAvXlXPHq5fjblyr
 _key: '!items!JAvXlXPHq5fjblyr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Half-giant
@@ -9,74 +9,29 @@ img: systems/pf1/icons/skills/blue_34.jpg
 name: Half-giant
 system:
   changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: true
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
+    - lowLightVision
   changes:
-    - _id: xA9OvGBj
-      formula: '2'
-      operator: add
-      priority: 0
-      target: wis
-      type: racial
-    - _id: GoC0FOQt
+    GoC0FOQt:
+      _id: GoC0FOQt
       formula: '2'
       operator: add
       priority: 0
       target: str
       type: racial
-    - _id: vYAiPOTe
+    vYAiPOTe:
+      _id: vYAiPOTe
       formula: '-2'
       operator: add
       priority: 0
       target: dex
       type: racial
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+    xA9OvGBj:
+      _id: xA9OvGBj
+      formula: '2'
+      operator: add
+      priority: 0
+      target: wis
+      type: racial
   creatureSubtypes:
     - giant
     - human

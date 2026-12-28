@@ -1,7 +1,7 @@
 _id: UB2LUQEgBRc7EVOM
 _key: '!items!UB2LUQEgBRc7EVOM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ex_Nihilo
@@ -10,7 +10,8 @@ img: icons/magic/unholy/orb-glowing-purple.webp
 name: Ex Nihilo
 system:
   actions:
-    - _id: zAblMx9Orunhc9s1
+    zAblMx9Orunhc9s1:
+      _id: zAblMx9Orunhc9s1
       ability:
         critMult: 2
         critRange: 20
@@ -19,33 +20,44 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Gt7SrPqYnB5wMf2H
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Body temporarily vanishes: immune to all damage and effects until power ends, then reappears'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Gt7SrPqYnB5wMf2H:
+          _id: Gt7SrPqYnB5wMf2H
+          modifiers:
+            AUbNXpjHlO7O8RWZ:
+              _id: AUbNXpjHlO7O8RWZ
+              formula: 4 * @augments.vanishBody
+              target: charges
           name: Vanish Body
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Gt7SrPqYnB5wMf2H:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Body temporarily vanishes: immune to all damage and effects
+                  until power ends, then reappears
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Ex Nihilo;level=@cl]'
+          - '@Apply[Ex Nihilo;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: personal
         value: Personal
+      sort: 0
       target:
         value: You
   description:
@@ -76,12 +88,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 6
@@ -90,13 +96,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: xa76EtWcvLKioa5X
 _key: '!items!xa76EtWcvLKioa5X'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Lingering_Touch
@@ -10,7 +10,8 @@ img: icons/magic/light/hand-sparks-smoke-teal.webp
 name: Lingering Touch
 system:
   actions:
-    - _id: mR24dKyhbHEze8Kn
+    mR24dKyhbHEze8Kn:
+      _id: mR24dKyhbHEze8Kn
       ability:
         critMult: 2
         critRange: 20
@@ -20,22 +21,30 @@ system:
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: iMh2vgYZ6x0hq9wH
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+      conditionals:
+        iMh2vgYZ6x0hq9wH:
+          _id: iMh2vgYZ6x0hq9wH
+          modifiers:
+            ghmETsPGDhTzeyfy:
+              _id: ghmETsPGDhTzeyfy
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
       duration:
         units: round
         value: 1 + @augments.duration
+      flags:
+        pf1-psionics:
+          augments:
+            iMh2vgYZ6x0hq9wH:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       held: 1h
       img: icons/magic/light/hand-sparks-smoke-teal.webp
       name: Use
@@ -51,6 +60,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -74,12 +84,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 1
@@ -87,21 +91,20 @@ system:
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '169'
+    - pages: '169'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '215'
+    - pages: '215'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

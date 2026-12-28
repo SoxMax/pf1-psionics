@@ -1,98 +1,38 @@
 _id: 2eXWo6ehzl716iQK
 _key: '!items!2eXWo6ehzl716iQK'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Improved_Psi-Like_Ability
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Improved Psi-Like Ability
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
-    value: >-
+    value: |-
       <p>You can manifest your racial psionic abilities more
-
       often.
-
       </p>
-
       <p><strong>Prerequisite: </strong>Racial psi-like ability.
-
       </p>
-
       <p><strong>Benefit: </strong>Choose one psi-like ability gained from your
-
       race. You can use that racial psi-like ability an additional
-
       two times per day.
-
       </p>
-
       <p><strong>Special: </strong>You can take this feat multiple times, either
-
       choosing an additional psi-like ability or to gain an
-
       additional two uses per day of the same psi-like ability.
-
-      </p>
-
-      <p><br /></p>
-
-      <p>Your psi-like abilities grow with your experience.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Improved Psi-Like Ability.
-
-      </p>
-
-      <p><strong>Benefit:</strong> Your racial psi-like ability has a manifester
-      level equal to your character level plus your mythic tier. In addition,
-      you can use your racial psi-like ability a number of times per day equal
-      to your mythic tier. 
-
-      </p>
-
-      <p><strong>Special:</strong> You can take this feat multiple times, each
-      time choosing another racial psi-like ability that has been improved by
-      Improve Psi-Like Ability 
-
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
       title: 'Psionics Expanded: Advanced Psionics Guide'
   subType: feat
   summons: false

@@ -1,0 +1,31 @@
+_id: oVaH5Jh1xNT8a4c5
+_key: '!items!oVaH5Jh1xNT8a4c5'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Power Resistance
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The aegis gains power resistance 13. This customization may be selected
+      up to 3 times. Each subsequent time increases the power resistance gained
+      by 3. This ability can be selected again starting at 8th level and at 12th
+      level, increasing the power resistance by 3 for every additional time it
+      is taken.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: powerResistance
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

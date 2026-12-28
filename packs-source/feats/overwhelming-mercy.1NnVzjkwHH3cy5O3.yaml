@@ -1,31 +1,19 @@
 _id: 1NnVzjkwHH3cy5O3
 _key: '!items!1NnVzjkwHH3cy5O3'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Overwhelming_Mercy
 img: icons/sundries/books/book-embossed-blue.webp
 name: Overwhelming Mercy
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your powers that deal nonlethal damage are more potent.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Merciful_Power"
-      title="Merciful Power">Merciful Power</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.8VFLoNNuwbATfuTa]{Merciful Power}.
 
       </p>
 
@@ -34,14 +22,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '5'
+    - pages: '5'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

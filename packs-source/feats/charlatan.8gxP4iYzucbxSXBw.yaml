@@ -1,25 +1,14 @@
 _id: 8gxP4iYzucbxSXBw
 _key: '!items!8gxP4iYzucbxSXBw'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Charlatan
 img: icons/sundries/books/book-embossed-blue.webp
 name: Charlatan
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You can fake out practitioners of magic when using your own
@@ -47,24 +36,23 @@ system:
       </p>
 
       <p><strong>Special:</strong> If your campaign uses <em><a
-      href="/wiki/Path_of_War" title="Path of War">Path of War</a></em>, you may
-      use this feat to obfuscate a supernatural martial maneuver, or to disguise
-      one of the listed effects as a martial maneuver. If you do, you may make a
-      Knowledge (martial) check in place of your Bluff or Spellcraft check, and
-      viewers may attempt a Knowledge (martial) check in place of their Sense
-      Motive or Spellcraft check. A maneuver does not have obvious components
-      for the purposes of this feat.
+      href="https://metzo.miraheze.org/wiki/Path_of_War">Path of War</a></em>,
+      you may use this feat to obfuscate a supernatural martial maneuver, or to
+      disguise one of the listed effects as a martial maneuver. If you do, you
+      may make a Knowledge (martial) check in place of your Bluff or Spellcraft
+      check, and viewers may attempt a Knowledge (martial) check in place of
+      their Sense Motive or Spellcraft check. A maneuver does not have obvious
+      components for the purposes of this feat.
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: 78–79
+    - pages: 78–79
       publisher: Dreamscarred Press
+      release: '2017-07-18'
       title: 'Psionics Augmented: Occult Compilation'
   subType: feat
   summons: false

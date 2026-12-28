@@ -1,7 +1,7 @@
 _id: qTMsqCxw9sGT0uL7
 _key: '!macros!qTMsqCxw9sGT0uL7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 author: N8Qq94zyfscJUwL4
 command: |-
   // Spend Power Points Script Call for PF1-Psionics
@@ -65,17 +65,14 @@ command: |-
 
   // Spend power points using the helper
   // This automatically drains temporary points first, then current
-  try {
-    await pp.spend(cost);
-    
-    // Success notification
-    ui.notifications.info(`${actor.name} spent ${cost} power point${cost !== 1 ? 's' : ''} to use ${item.name}. (${pp.available} / ${pp.maximum} remaining)`);
-  } catch (error) {
-    console.error("Failed to spend power points:", error);
+  const spent = await pp.spend(cost);
+  if (!spent) {
     ui.notifications.error(`Failed to spend power points for ${item.name}.`);
     shared.reject = true;
     return;
   }
+
+  ui.notifications.info(`${actor.name} spent ${cost} power point${cost !== 1 ? 's' : ''} to use ${item.name}. (${pp.available} / ${pp.maximum} remaining)`);
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Spend Power Points
 scope: global

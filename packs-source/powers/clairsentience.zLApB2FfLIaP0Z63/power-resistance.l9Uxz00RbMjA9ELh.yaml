@@ -1,7 +1,7 @@
 _id: l9Uxz00RbMjA9ELh
 _key: '!items!l9Uxz00RbMjA9ELh'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Power_Resistance
@@ -10,10 +10,15 @@ img: icons/magic/symbols/cog-shield-white-blue.webp
 name: Power Resistance
 system:
   actions:
-    - actionType: save
+    aCOe1WRuOlpmElXY:
+      _id: aCOe1WRuOlpmElXY
+      actionType: save
       activation:
         cost: 1
         type: standard
+        unchained:
+          cost: 2
+          type: action
       duration:
         units: minute
         value: '@cl'
@@ -25,12 +30,15 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Creature touched
   description:
     instructions: ''
-    value: |-
-      <p>The creature gains power resistance equal to 12 + your manifester level.
+    value: >-
+      <p>The creature gains power resistance equal to 12 + your manifester
+      level.
+
       </p>
   descriptors: []
   discipline: clairsentience
@@ -40,7 +48,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  known: false
   learnedAt:
     class:
       psion: 5
@@ -51,24 +58,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  manifester: ''
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-12-16'
-      pages: '133'
+    - pages: '133'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '229'
+    - pages: '229'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2015-04-30'
-      pages: '50'
+    - pages: '50'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline: []
   tags: []
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

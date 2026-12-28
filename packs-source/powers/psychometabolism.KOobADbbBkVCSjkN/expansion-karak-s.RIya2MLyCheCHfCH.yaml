@@ -1,7 +1,7 @@
 _id: RIya2MLyCheCHfCH
 _key: '!items!RIya2MLyCheCHfCH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Expansion,_Karak's
@@ -10,55 +10,74 @@ img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: Expansion, Karak's
 system:
   actions:
-    - _id: W9tDSg7grnPwWL9D
+    W9tDSg7grnPwWL9D:
+      _id: W9tDSg7grnPwWL9D
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: JAhy9HOrboKaN9UT
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/silhouette-grow-shrink-tan.webp
-          maxUses: 1
+      conditionals:
+        JAhy9HOrboKaN9UT:
+          _id: JAhy9HOrboKaN9UT
+          modifiers:
+            aLKgQdQ3IKVWddZO:
+              _id: aLKgQdQ3IKVWddZO
+              formula: 6 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: lOBIk4Tp5ooX8Eda
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/control/silhouette-grow-shrink-tan.webp
-          maxUses: 1
-          name: Swift
-          requiresFocus: false
-        - _id: LFTDGIduMGCBxiyr
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/silhouette-grow-shrink-tan.webp
-          maxUses: 1
+        LFTDGIduMGCBxiyr:
+          _id: LFTDGIduMGCBxiyr
+          modifiers:
+            whAEQQWv0R72nRSc:
+              _id: whAEQQWv0R72nRSc
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+        lOBIk4Tp5ooX8Eda:
+          _id: lOBIk4Tp5ooX8Eda
+          modifiers:
+            mw8JvVtixMBk4IFw:
+              _id: mw8JvVtixMBk4IFw
+              formula: 6 * @augments.swift
+              target: charges
+          name: Swift
       duration:
         dismiss: true
         units: minute
         value: '@cl * ifelse(@augments.duration, 10, 1)'
+      flags:
+        pf1-psionics:
+          augments:
+            JAhy9HOrboKaN9UT:
+              cost: 6
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+            LFTDGIduMGCBxiyr:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+            lOBIk4Tp5ooX8Eda:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/control/silhouette-grow-shrink-tan.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Expansion,
+            @Apply[Expansion,
             Karak's;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
       powerAttack:
@@ -69,6 +88,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -129,36 +149,29 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
-      gifted blade: 1
-      psychic warrior: 1
+      giftedBlade: 1
+      psychicWarrior: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 110–111
+    - pages: 110–111
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '201'
+    - pages: '201'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '42'
+    - pages: '42'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

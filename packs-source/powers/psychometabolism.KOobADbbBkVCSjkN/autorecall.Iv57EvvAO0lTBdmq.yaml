@@ -1,7 +1,7 @@
 _id: Iv57EvvAO0lTBdmq
 _key: '!items!Iv57EvvAO0lTBdmq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Autorecall
@@ -10,30 +10,39 @@ img: icons/magic/movement/abstract-ribbons-red-orange.webp
 name: Autorecall
 system:
   actions:
-    - _id: lPpjHAMEpSse04gO
+    lPpjHAMEpSse04gO:
+      _id: lPpjHAMEpSse04gO
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: XXZlrUeeGjAWeK63
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Psicrystal can trigger the recall as an immediate action
-          img: icons/magic/movement/abstract-ribbons-red-orange.webp
-          maxUses: 1
+      conditionals:
+        XXZlrUeeGjAWeK63:
+          _id: XXZlrUeeGjAWeK63
+          modifiers:
+            6KHNp56aJJtwbt7L:
+              _id: 6KHNp56aJJtwbt7L
+              formula: 0 * @augments.psicrystal
+              target: charges
           name: Psicrystal
-          requiresFocus: true
       duration:
         units: hour
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            XXZlrUeeGjAWeK63:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - Psicrystal can trigger the recall as an immediate action
+              maxUses: 1
+              requiresFocus: true
       img: icons/magic/movement/abstract-ribbons-red-orange.webp
       name: Use
       powerAttack:
@@ -44,6 +53,7 @@ system:
         value: Long (400 ft. + 40 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: Your psicrystal
   description:
@@ -67,12 +77,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
@@ -81,13 +85,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '11'
+    - pages: '11'
       publisher: Dreamscarred Press
+      release: '2016-11-29'
       title: 'Psionics Augmented: Psicrystals'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,0 +1,31 @@
+_id: 9XVwJQzqEZiuo6In
+_key: '!items!9XVwJQzqEZiuo6In'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Ranged Attack
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 1 customization point.</p>
+
+      <p>The aegis gains the ability to propel a non-psionic crystal, formed
+      from the astral suit, at a target as a ranged attack that deals 1d8 points
+      of piercing damage and has a range increment of 30 ft. This attack can be
+      used as part of a full attack, including using this attack for each attack
+      in the full attack.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: rangedAttack
+  tags:
+    - Astral Suit Customization
+    - 1 Point Customization
+type: feat

@@ -1,0 +1,23 @@
+<div class="psionics-manifesting">
+  <h3 class="form-header">{{localize "PF1-Psionics.Class.Manifesting"}}</h3>
+  {{#each manifesters}}
+  <div class="form-group">
+    <label>{{localize "TYPES.Item.pf1-psionics.manifester"}}</label>
+    <div class="form-fields">
+      {{{link}}}
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PF1-Psionics.Manifester.Progression"}}</label>
+    <div class="form-fields"><span>{{progression}}</span></div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PF1-Psionics.Manifester.Ability"}}</label>
+    <div class="form-fields"><span>{{ability}}</span></div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PF1-Psionics.Manifester.Talents"}}</label>
+    <div class="form-fields"><span>{{talents}}</span></div>
+  </div>
+  {{/each}}
+</div>

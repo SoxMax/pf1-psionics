@@ -1,0 +1,38 @@
+_id: kMJpNUTEX2sL0CLz
+_key: '!items!kMJpNUTEX2sL0CLz'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Sickening_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Sickening Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can sicken creatures with your powers.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can modify a power to sicken a creature damaged by the power. When a creature takes damage from this power, they become sickened for a number of rounds equal to the level of the power. If the power allows a saving throw, a successful save negates the sickening effect. If the power does not allow a save, the target can make a Fortitude save to negate the sickening effect. If the power effect also causes the creature to become sickened, the duration of this metapsionic effect is added on to the duration of the power. Using this feat increases the power point cost of the power by 2. The power's total cost cannot exceed your manifester level. Powers that do not inflict damage cannot be used with this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '17'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '121'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '116'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

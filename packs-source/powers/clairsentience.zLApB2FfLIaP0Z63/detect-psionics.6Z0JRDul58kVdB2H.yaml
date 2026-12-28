@@ -1,7 +1,7 @@
 _id: 6Z0JRDul58kVdB2H
 _key: '!items!6Z0JRDul58kVdB2H'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Detect_Psionics
@@ -10,36 +10,46 @@ img: icons/magic/perception/hand-eye-fire-blue.webp
 name: Detect Psionics
 system:
   actions:
-    - _id: FeUusDWIkEAflgnq
+    FeUusDWIkEAflgnq:
+      _id: FeUusDWIkEAflgnq
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       area: Cone-shaped emanation centered on you
-      augments:
-        - _id: 8jtlTjv0Q2lj5YDq
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration: [[3 * @cl]] rounds (D)'
-            - >-
-              +10 enhancement bonus on Spellcraft checks made to identify the
-              properties and command words of magic items in your possession
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+      conditionals:
+        8jtlTjv0Q2lj5YDq:
+          _id: 8jtlTjv0Q2lj5YDq
+          modifiers:
+            8TcLbCVOKt9kzdNY:
+              _id: 8TcLbCVOKt9kzdNY
+              formula: 2 * @augments.identify
+              target: charges
           name: Identify
-          requiresFocus: false
       duration:
         concentration: true
         dismiss: true
         units: minute
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            8jtlTjv0Q2lj5YDq:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - 'Duration: [[3 * @cl]] rounds (D)'
+                - >-
+                  +10 enhancement bonus on Spellcraft checks made to identify
+                  the properties and command words of magic items in your
+                  possession
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/perception/hand-eye-fire-blue.webp
       name: Use
       powerAttack:
@@ -50,6 +60,7 @@ system:
         value: '60'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You detect psionic auras. A psionic aura is given off by any active or
@@ -113,23 +124,17 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 0
       dread: 0
       empath: 0
       gambler: 0
-      gifted blade: 1
+      giftedBlade: 1
       marksman: 0
       psion: 0
-      psychic warrior: 0
-      sighted seeker: 1
+      psychicWarrior: 0
+      sightedSeeker: 1
       tactician: 0
       thug: 0
       vitalist: 0
@@ -139,21 +144,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 94–95
+    - pages: 94–95
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2012-07-23'
-      pages: '156'
+    - pages: '156'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 182–183
+    - pages: 182–183
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

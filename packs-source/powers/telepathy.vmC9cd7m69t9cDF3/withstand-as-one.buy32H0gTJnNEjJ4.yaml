@@ -1,7 +1,7 @@
 _id: buy32H0gTJnNEjJ4
 _key: '!items!buy32H0gTJnNEjJ4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Withstand_as_One
@@ -10,67 +10,89 @@ img: icons/magic/symbols/cog-shield-white-blue.webp
 name: Withstand as One
 system:
   actions:
-    - _id: 2yYWWUHv3bwUMs2e
+    2yYWWUHv3bwUMs2e:
+      _id: 2yYWWUHv3bwUMs2e
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        L1m2N3o4P5q6R7s8:
+          _id: L1m2N3o4P5q6R7s8
+          modifiers:
+            lQCoZlhlUjVl3ySR:
+              _id: lQCoZlhlUjVl3ySR
+              formula: 2 * @augments.additionalSaveType
+              target: charges
+          name: Additional Save Type
+        M2n3O4p5Q6r7S8t9:
+          _id: M2n3O4p5Q6r7S8t9
+          modifiers:
+            9JHBjdbNS2w0EV0n:
+              _id: 9JHBjdbNS2w0EV0n
+              formula: 4 * @augments.shareSavemodifyingFeature
+              target: charges
+          name: Share Save-Modifying Feature
+        Wn4tQp7vMr2sZk8b:
+          _id: Wn4tQp7vMr2sZk8b
+          modifiers:
+            hYfFEO7XPpoiYwyr:
+              _id: hYfFEO7XPpoiYwyr
+              formula: 6 * @augments.allSaveTypes
+              target: charges
+          name: All Save Types
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            L1m2N3o4P5q6R7s8:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Choose a second save type to share
+              maxUses: 1
+              requiresFocus: false
+            M2n3O4p5Q6r7S8t9:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Select one class feature that directly modifies the shared
+                  save(s) and grant it to willing targets
+              maxUses: null
+              requiresFocus: false
+            Wn4tQp7vMr2sZk8b:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Share all three save types with all targets
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - '@Apply[Withstand as One;level=@cl]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: close
         value: Close (25 ft. + 5 ft/2 levels)
-      notes:
-        footer:
-          - '@PsionicApply[Withstand as One;level=@cl]'
       save:
+        dc: >-
+          1 * @augments.additionalSaveType + 2 *
+          @augments.shareSavemodifyingFeature + 3 * @augments.allSaveTypes
         description: Will negates (harmless, see text)
         harmless: true
         type: will
+      sort: 0
       target:
         value: You plus one other creature
-      augments:
-        - _id: L1m2N3o4P5q6R7s8
-          name: Additional Save Type
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Choose a second save type to share'
-        - _id: Wn4tQp7vMr2sZk8b
-          name: All Save Types
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 3
-          footerNotes:
-            - 'Share all three save types with all targets'
-        - _id: M2n3O4p5Q6r7S8t9
-          name: Share Save-Modifying Feature
-          cost: 4
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 2
-          footerNotes:
-            - 'Select one class feature that directly modifies the shared save(s) and grant it to willing targets'
   description:
     value: >-
       <p>When manifesting this power, you must choose one kind of saving throw:
@@ -117,7 +139,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
     - shared
   discipline: telepathy
@@ -127,12 +149,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
@@ -141,21 +157,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 23–24
+    - pages: 23–24
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: '186'
+    - pages: '186'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 257–258
+    - pages: 257–258
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

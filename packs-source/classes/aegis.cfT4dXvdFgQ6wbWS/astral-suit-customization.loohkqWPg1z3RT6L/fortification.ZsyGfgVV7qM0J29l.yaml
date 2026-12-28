@@ -1,0 +1,32 @@
+_id: ZsyGfgVV7qM0J29l
+_key: '!items!ZsyGfgVV7qM0J29l'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Fortification
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The aegis gains 25% chance to negate critical hits or sneak attacks (so
+      damage is rolled normally instead). This does not stack with armor with
+      the same special ability. This ability can be selected again starting at
+      8th level and at 12th level, increasing the chance to negate critical hits
+      or sneak attacks by an additional 25% for every additional time it is
+      taken.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: fortification
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

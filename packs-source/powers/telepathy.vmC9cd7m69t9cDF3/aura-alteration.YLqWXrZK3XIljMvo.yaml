@@ -1,7 +1,7 @@
 _id: YLqWXrZK3XIljMvo
 _key: '!items!YLqWXrZK3XIljMvo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Aura_Alteration
@@ -10,61 +10,89 @@ img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: Aura Alteration
 system:
   actions:
-    - _id: T45zNDmwy57tjNme
+    T45zNDmwy57tjNme:
+      _id: T45zNDmwy57tjNme
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        D4e5F6g7H8i9J0k1:
+          _id: D4e5F6g7H8i9J0k1
+          modifiers:
+            sdhmuuLusTBInuA6:
+              _id: sdhmuuLusTBInuA6
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
+        E5f6G7h8I9j0K1l2:
+          _id: E5f6G7h8I9j0K1l2
+          modifiers:
+            Zhqmtq8Hjiixj0eH:
+              _id: Zhqmtq8Hjiixj0eH
+              formula: 2 * @augments.alignmentShift
+              target: charges
+          name: Alignment Shift
+        F6g7H8i9J0k1L2m3:
+          _id: F6g7H8i9J0k1L2m3
+          modifiers:
+            aGQv9hG33XMGU8R0:
+              _id: aGQv9hG33XMGU8R0
+              formula: 3 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            D4e5F6g7H8i9J0k1:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Disguise duration increases by [[10 * @augments.duration]]
+                  minutes
+              maxUses: null
+              requiresFocus: false
+            E5f6G7h8I9j0K1l2:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  2 PP: alignment shifts one additional step; 4 PP: alignment
+                  changes to opposite
+              maxUses: 2
+              requiresFocus: false
+            F6g7H8i9J0k1L2m3:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.amplify]] bonus on the new save against the
+                  original compulsion
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer:
+          - >-
+            @Apply[Aura
+            Alteration;level=@cl;dFlags.augmentBonus=@augments.amplify]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      notes:
-        footer:
-          - '@PsionicApply[Aura Alteration;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       save:
         description: None
+      sort: 0
       target:
         value: One willing creature
-      augments:
-        - _id: D4e5F6g7H8i9J0k1
-          name: Duration
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Disguise duration increases by [[10 * @augments.duration]] minutes'
-        - _id: E5f6G7h8I9j0K1l2
-          name: Alignment Shift
-          cost: 2
-          maxUses: 2
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '2 PP: alignment shifts one additional step; 4 PP: alignment changes to opposite'
-        - _id: F6g7H8i9J0k1L2m3
-          name: Amplify
-          cost: 3
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.amplify]] bonus on the new save against the original compulsion'
   description:
     value: >-
       <p>You can use this power in one of two ways: to disguise the subject's
@@ -97,7 +125,7 @@ system:
       changes to its opposite.</li><li>For every 3 additional power points you
       spend, the bonus against the original save is increased by 1.</li></ol>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -105,12 +133,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 6
@@ -122,21 +144,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '79'
+    - pages: '79'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '163'
+    - pages: '163'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

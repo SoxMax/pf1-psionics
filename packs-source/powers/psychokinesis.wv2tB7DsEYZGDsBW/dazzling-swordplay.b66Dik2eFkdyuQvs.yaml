@@ -1,7 +1,7 @@
 _id: b66Dik2eFkdyuQvs
 _key: '!items!b66Dik2eFkdyuQvs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Dazzling_Swordplay
@@ -10,30 +10,39 @@ img: icons/skills/melee/sword-twirl-orange.webp
 name: Dazzling Swordplay
 system:
   actions:
-    - _id: EsR9ozMkboyAPlNR
+    EsR9ozMkboyAPlNR:
+      _id: EsR9ozMkboyAPlNR
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: zNyT8zQQ2603zqDC
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Manifest upon successful attack
-          img: icons/skills/melee/sword-twirl-orange.webp
-          maxUses: 1
+      conditionals:
+        zNyT8zQQ2603zqDC:
+          _id: zNyT8zQQ2603zqDC
+          modifiers:
+            zC3kEXXNlpWD2Q5s:
+              _id: zC3kEXXNlpWD2Q5s
+              formula: 6 * @augments.onAttack
+              target: charges
           name: On Attack
-          requiresFocus: false
       duration:
         units: spec
         value: 1 round; see text
+      flags:
+        pf1-psionics:
+          augments:
+            zNyT8zQQ2603zqDC:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Manifest upon successful attack
+              maxUses: 1
+              requiresFocus: false
       img: icons/skills/melee/sword-twirl-orange.webp
       name: Use
       notes:
@@ -44,10 +53,11 @@ system:
         critMultiplier: 1
         damageBonus: 2
       range:
-        units: ft
+        units: melee
         value: Melee
       save:
         description: None
+      sort: 0
       target:
         value: One creature
   description:
@@ -79,35 +89,28 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      psychic warrior: 1
+      psychicWarrior: 1
       voyager: 1
   level: 1
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 24–25
+    - pages: 24–25
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '154'
+    - pages: '154'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 179–180
+    - pages: 179–180
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

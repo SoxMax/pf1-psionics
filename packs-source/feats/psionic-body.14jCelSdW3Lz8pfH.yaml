@@ -1,25 +1,14 @@
 _id: 14jCelSdW3Lz8pfH
 _key: '!items!14jCelSdW3Lz8pfH'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Body
 img: icons/magic/life/heart-glowing-red.webp
 name: Psionic Body
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>Your mind reinforces your body.
@@ -36,44 +25,16 @@ system:
       hit points.
 
       </p>
-
-      <p><br /></p>
-
-      <p>Your psionic training and mythic power toughen your physical form.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Psionic Body.
-
-      </p>
-
-      <p><strong>Benefit:</strong> The number of hit points gained from Psionic
-      Body for each psionic feat you possess increases to 6 per feat. 
-
-      </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

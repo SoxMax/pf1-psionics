@@ -1,12 +1,12 @@
 _id: Qt1HPXFIOndN1BAb
 _key: '!items!Qt1HPXFIOndN1BAb'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: R7AoIomzfNGuWBKp
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Eternity Awaits
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Voyager
@@ -22,21 +22,23 @@ system:
       maximum hit points, the same amount of power points as the voyager had
       when she passed, and 20 points of momentum that do not disappear at the
       start of her first turn. Should this future self die, their body vanishes
-      and they cannot be raised from the dead.
-
-      </p><p>The voyager's future self carries on with the voyager's tasks as
-      she would have. After a night's rest, the future self is able to reverse
-      the voyager's death and restore her body and soul to life. After doing so,
-      she departs to her own time with a stern warning to her past self.
-
-      </p>
-
-      <div class="mw-heading mw-heading2"></p>
+      and they cannot be raised from the dead.</p><p>The voyager's future self
+      carries on with the voyager's tasks as she would have. After a night's
+      rest, the future self is able to reverse the voyager's death and restore
+      her body and soul to life. After doing so, she departs to her own time
+      with a stern warning to her past self.</p><table><caption>Voyagers and
+      Prestige Classes</caption><tr><td>Prestige classes that advance
+      manifesting can advance voyager momentum. At each level where a class
+      would progress a voyager's manifester level by one, treat her as if she
+      had gained a class level for the purposes of the maximum damage dice and
+      momentum points of her momentum class feature. She does not gain any other
+      benefits she may have gained from an increased level (such as speed
+      increases or parallel actions).</td></tr></table>
   sources:
-    - date: '2010-01-01'
-      pages: 2–8
+    - pages: 2–8
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: classFeat
-  tag: eternity-awaits
+  tag: eternityAwaits
 type: feat

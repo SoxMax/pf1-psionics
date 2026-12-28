@@ -1,0 +1,37 @@
+_id: sw3bzsNAtYrADkuX
+_key: '!items!sw3bzsNAtYrADkuX'
+_stats:
+  coreVersion: '14.371'
+folder: 3nTUlQKGd4eDVPqX
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Point-Blank Shot
+system:
+  associations:
+    classes:
+      - Marksman
+  changes:
+    jcHZbkYK:
+      _id: jcHZbkYK
+      formula: '1'
+      operator: add
+      priority: 0
+      target: bonusFeats
+      type: untyped
+  description:
+    value: >-
+      <p>At 1st level, a Marksman gains the <a rel="nofollow" class="external
+      text"
+      href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Point-Blank%20Shot">Point-Blank
+      Shot</a> feat as a bonus feat.</p>
+  sources:
+    - pages: 47–50
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 44–46
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: pointblankShot
+type: feat

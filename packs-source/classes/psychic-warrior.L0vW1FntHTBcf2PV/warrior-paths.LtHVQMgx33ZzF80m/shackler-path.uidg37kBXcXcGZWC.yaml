@@ -1,0 +1,61 @@
+_id: uidg37kBXcXcGZWC
+_key: '!items!uidg37kBXcXcGZWC'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Shackler Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>The focus of shackler is on dominance and power, exploiting the
+      spirit world for personal gain.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.PD7OkLtRdkeE6kIU]{breath of
+      thanatos}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.Iil0LcUtefyy79Zp]{ward the
+      mind}</em></p>
+
+      <p><strong>Skills: </strong>Autohypnosis, Intimidate, Knowledge
+      (religion)</p>
+
+      <p><strong>Bonus Class Skill: </strong>Knowledge (religion)</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, the shackler may, as a free action once per round, attempt
+      to use Intimidate to demoralize any creature he successfully hits,
+      ignoring any immunity. At 4th level, he gains a +2 bonus on checks made to
+      demoralize incorporeal creatures. This bonus increases by 1 for every four
+      shackler levels thereafter. If the shackler successfully demoralizes an
+      incorporeal creature, he may ignore its incorporeal ability for as long as
+      it is affected.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, the shackler can
+      attach spiritual shackles to an enemy. As a free action, when he
+      successfully hits an enemy with a melee attack, the shackler can expend
+      his psionic focus to cause the enemy to suffer a -2 penalty on attack
+      rolls and be unable to move more than 10 feet from the shackler for a
+      number of rounds equal to the shackler's class level. The creature may
+      attempt to escape as a standard action on its turn by succeeding at a Will
+      save (DC 10 + 1/2 the shackler's class level + the shackler's Charisma
+      modifier). While this effect is active, spectral shackles and chains
+      appear, visibly connecting the shackler and his target. A shackler may
+      attempt to use Intimidate to demoralize a creature shackled to him in this
+      way as a swift action. The shackler may only have one creature shackled to
+      him in this way at a time. At 8th level and every four shackler levels
+      thereafter, the shackler may shackle one additional target, affecting a
+      maximum of five creatures at the same time at 20th level.</p>
+  sources:
+    - pages: '13'
+      publisher: Dreamscarred Press
+      release: '2015-06-23'
+      title: 'Psionics Augmented: Seventh Path'
+  subType: classFeat
+  tag: shacklerPath
+  tags:
+    - Warrior Path
+type: feat

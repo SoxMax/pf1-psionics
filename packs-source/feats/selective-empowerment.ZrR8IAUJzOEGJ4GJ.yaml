@@ -1,32 +1,20 @@
 _id: ZrR8IAUJzOEGJ4GJ
 _key: '!items!ZrR8IAUJzOEGJ4GJ'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Selective_Empowerment
 img: icons/magic/symbols/runes-triangle-orange.webp
 name: Selective Empowerment
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your powers become more effective by excluding allies in the
       affected area.</em></p>
 
-      <p><strong>Prerequisites:</strong> Spellcraft 10 ranks, <a
-      href="/wiki/Selective_Power" title="Selective Power">Selective Power</a>.
+      <p><strong>Prerequisites:</strong> Spellcraft 10 ranks, @UUID[Compendium.pf1-psionics.feats.Item.zSaD5FVo2hV7ajZ4]{Selective Power}.
 
       </p>
 
@@ -38,14 +26,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

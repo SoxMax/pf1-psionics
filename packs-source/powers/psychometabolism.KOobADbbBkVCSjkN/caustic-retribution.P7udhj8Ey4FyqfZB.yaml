@@ -1,7 +1,7 @@
 _id: P7udhj8Ey4FyqfZB
 _key: '!items!P7udhj8Ey4FyqfZB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Caustic_Retribution
@@ -10,45 +10,64 @@ img: icons/magic/unholy/projectile-missile-green.webp
 name: Caustic Retribution
 system:
   actions:
-    - _id: bJqCBgJBbiwZGDvF
+    bJqCBgJBbiwZGDvF:
+      _id: bJqCBgJBbiwZGDvF
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Vh9eExK7rA2oOy8h:
+          _id: Vh9eExK7rA2oOy8h
+          modifiers:
+            mvchv6qHjKg9qRQ1:
+              _id: mvchv6qHjKg9qRQ1
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
+        Wj0fFyL8sB3pPz9i:
+          _id: Wj0fFyL8sB3pPz9i
+          modifiers:
+            lyHDVHIVAUStDXDA:
+              _id: lyHDVHIVAUStDXDA
+              formula: 4 * @augments.blind
+              target: charges
+          name: Blind
       damage:
         parts:
-          - formula: 3d6
-      augments:
-        - _id: Vh9eExK7rA2oOy8h
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-          footerNotes: []
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: Wj0fFyL8sB3pPz9i
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Creatures that fail save are also @Condition[blinded] until beginning of their next turn'
-          img: icons/magic/unholy/projectile-missile-green.webp
-          maxUses: 1
-          name: Blind
-          requiresFocus: false
+          - formula: 3d6 + (@augments.damage)d6
+            types:
+              - acid
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Vh9eExK7rA2oOy8h:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            Wj0fFyL8sB3pPz9i:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Creatures that fail save are also @Condition[blinded] until
+                  beginning of their next turn
+              maxUses: 1
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Caustic Retribution;level=@cl;dFlags.augmentBonus=@augments.damage]'
+          - >-
+            @Apply[Caustic
+            Retribution;level=@cl;dFlags.augmentBonus=@augments.damage]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -59,6 +78,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: One creature
   description:
@@ -93,17 +113,11 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 3
       psion: 3
-      psychic warrior: 3
+      psychicWarrior: 3
       thug: 3
       vitalist: 3
       wilder: 3
@@ -111,17 +125,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '52'
+    - pages: '52'
       publisher: Dreamscarred Press
+      release: '2015-05-05'
       title: Lords of the Night
-    - date: '2010-01-01'
-      pages: '66'
+    - pages: '66'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

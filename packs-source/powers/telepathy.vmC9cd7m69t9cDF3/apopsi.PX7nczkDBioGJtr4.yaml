@@ -1,7 +1,7 @@
 _id: PX7nczkDBioGJtr4
 _key: '!items!PX7nczkDBioGJtr4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Apopsi
@@ -10,14 +10,15 @@ img: icons/magic/unholy/strike-hand-glow-pink.webp
 name: Apopsi
 system:
   actions:
-    - _id: pf2ycHDK8tzOSPOG
+    pf2ycHDK8tzOSPOG:
+      _id: pf2ycHDK8tzOSPOG
       actionType: spellsave
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       duration:
         units: inst
       name: Use
@@ -31,6 +32,7 @@ system:
         description: Fortitude negates; see text
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One living psionic creature
   description:
@@ -53,7 +55,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: true
@@ -61,12 +63,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 9
@@ -75,21 +71,20 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '76'
+    - pages: '76'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '160'
+    - pages: '160'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '28'
+    - pages: '28'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

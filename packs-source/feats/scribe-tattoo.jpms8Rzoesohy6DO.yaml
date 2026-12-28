@@ -1,63 +1,49 @@
 _id: jpms8Rzoesohy6DO
 _key: '!items!jpms8Rzoesohy6DO'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Scribe_Tattoo_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Scribe_Tattoo
 img: icons/sundries/books/book-embossed-blue.webp
 name: Scribe Tattoo
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>You have mastered the art of scribing psionic tattoos.</em></p>
+      <p><em>You can create psionic tattoos, which store powers within their
+      designs.</em></p>
 
-      <p><strong>Prerequisites:</strong><a href="/wiki/Scribe_Tattoo"
-      title="Scribe Tattoo">Scribe Tattoo</a>, manifester level 3rd.
+      <p><strong>Prerequisite:</strong> Manifester level 3rd.</p>
 
-      </p>
+      <p><strong>Benefit:</strong> You can create a psionic tattoo of any power
+      of 3rd level or lower that you know and that targets one or more
+      creatures. Scribing a psionic tattoo takes one day. When you create a
+      psionic tattoo, you set the manifester level. The manifester level must be
+      sufficient to manifest the power in question and no higher than your own
+      level. The base price of a psionic tattoo is its power level x its
+      manifester level x 50 gp. To scribe a tattoo, you must use up raw
+      materials (special inks, masterwork needles, and so on) costing one-half
+      of this base price.</p>
 
-      <p><strong>Benefit:</strong> At the beginning of each day when you regain
-      your uses of mythic power, you can expend one use of mythic power to
-      accomplish eight hours of work on one psionic tattoo you are scribing. You
-      can only do this once per day per tattoo you are scribing, though you may
-      also add an actual eighthour work day toward the scribing of such a
-      tattoo.
+      <p>When you create a psionic tattoo, you make any choices that you would
+      normally make when manifesting the power.</p>
 
-      </p>
-
-      <p>Unlike normal tattoo scribing, work accomplished by expending a use of
-      mythic power does not require any special work space or quiet (though the
-      cost of making magic items created this way is normal).
-
-      </p>
-
-      <p>Additionally, there is no limit to the level of power you can imbue
-      into a tattoo.
-
-      </p>
+      <p>When its wearer physically activates the tattoo, the wearer is the
+      target of the power.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '22'
+    - pages: '116'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2013-12-24'
+      title: Ultimate Psionics
+    - pages: '58'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
   subType: feat
   summons: false
   tags:

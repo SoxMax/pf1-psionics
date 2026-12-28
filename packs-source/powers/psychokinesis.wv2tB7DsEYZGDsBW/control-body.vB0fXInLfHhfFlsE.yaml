@@ -1,7 +1,7 @@
 _id: vB0fXInLfHhfFlsE
 _key: '!items!vB0fXInLfHhfFlsE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Body
@@ -10,18 +10,55 @@ img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
 name: Control Body
 system:
   actions:
-    - _id: 27PavaLBKaj9gLE8
+    27PavaLBKaj9gLE8:
+      _id: 27PavaLBKaj9gLE8
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Xm4yA0bC6gD3hI8j:
+          _id: Xm4yA0bC6gD3hI8j
+          modifiers:
+            HWzRoc4WvKfAyuCv:
+              _id: HWzRoc4WvKfAyuCv
+              formula: 2 * @augments.sizeIncrease
+              target: charges
+          name: Size Increase
+        Yn5zA1cD7hE4iJ9k:
+          _id: Yn5zA1cD7hE4iJ9k
+          modifiers:
+            NOMm08nPzme0YRcE:
+              _id: NOMm08nPzme0YRcE
+              formula: 4 * @augments.unstaggered
+              target: charges
+          name: Unstaggered
       duration:
         concentration: true
-        units: conc
-        value: up to 1 min./level
+        units: minute
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Xm4yA0bC6gD3hI8j:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.sizeIncrease]] size categories larger target
+                  allowed
+              maxUses: null
+              requiresFocus: false
+            Yn5zA1cD7hE4iJ9k:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Controlled target is no longer treated as staggered
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -29,31 +66,11 @@ system:
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Xm4yA0bC6gD3hI8j
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.sizeIncrease]] size categories larger target allowed'
-          img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
-          maxUses: null
-          name: Size Increase
-          requiresFocus: false
-        - _id: Yn5zA1cD7hE4iJ9k
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Controlled target is no longer treated as staggered'
-          img: icons/magic/control/hypnosis-mesmerism-eye-tan.webp
-          maxUses: 1
-          name: Unstaggered
-          requiresFocus: false
       save:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 0
       target:
         value: One Medium or smaller creature with humanoid physiology
   description:
@@ -110,12 +127,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 4
@@ -125,21 +136,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '88'
+    - pages: '88'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '175'
+    - pages: '175'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 33–34
+    - pages: 33–34
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

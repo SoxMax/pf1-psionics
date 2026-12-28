@@ -1,7 +1,7 @@
 _id: W1lcwwGBevlThXJx
 _key: '!items!W1lcwwGBevlThXJx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ability_as_One
@@ -10,17 +10,54 @@ img: icons/magic/symbols/runes-star-pentagon-orange-purple.webp
 name: Ability as One
 system:
   actions:
-    - _id: fLhDbPPo8y2YTnFA
+    fLhDbPPo8y2YTnFA:
+      _id: fLhDbPPo8y2YTnFA
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        A1b2C3d4E5f6G7h8:
+          _id: A1b2C3d4E5f6G7h8
+          modifiers:
+            du4AmbQm7PJSZb4e:
+              _id: du4AmbQm7PJSZb4e
+              formula: 2 * @augments.hostileShare
+              target: charges
+          name: Hostile Share
+        B2c3D4e5F6g7H8i9:
+          _id: B2c3D4e5F6g7H8i9
+          modifiers:
+            rb0QueMYY3mZjUAQ:
+              _id: rb0QueMYY3mZjUAQ
+              formula: 2 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            A1b2C3d4E5f6G7h8:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Share lowest base ability score amongst all targets; unwilling
+                  targets may Will save each round to ignore
+              maxUses: 1
+              requiresFocus: false
+            B2c3D4e5F6g7H8i9:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.amplify]] additional ability score(s) affected
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -29,34 +66,13 @@ system:
         units: close
         value: Close (25 ft. + 5 ft./2 levels)
       save:
+        dc: 1 * @augments.hostileShare + 1 * @augments.amplify
         description: Will negates (harmless, see text)
         harmless: true
         type: will
+      sort: 0
       target:
         value: You plus one creature
-      augments:
-        - _id: A1b2C3d4E5f6G7h8
-          name: Hostile Share
-          cost: 2
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Share lowest base ability score amongst all targets; unwilling targets may Will save each round to ignore'
-        - _id: B2c3D4e5F6g7H8i9
-          name: Amplify
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - '+[[@augments.amplify]] additional ability score(s) affected'
   description:
     value: >-
       <p>This power reflects the pinnacle of the network abilities — the
@@ -94,7 +110,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
     - shared
   discipline: telepathy
@@ -104,12 +120,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       tactician: 8
@@ -117,21 +127,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2011-12-27'
       title: 'Psionics Expanded: Pawns and Powers'
-    - date: '2012-07-23'
-      pages: 148–149
+    - pages: 148–149
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '158'
+    - pages: '158'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

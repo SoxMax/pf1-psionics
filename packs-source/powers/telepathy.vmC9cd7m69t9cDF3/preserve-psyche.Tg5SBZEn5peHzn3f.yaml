@@ -1,7 +1,7 @@
 _id: Tg5SBZEn5peHzn3f
 _key: '!items!Tg5SBZEn5peHzn3f'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Preserve_Psyche
@@ -10,17 +10,39 @@ img: icons/magic/unholy/orb-glowing-yellow-purple.webp
 name: Preserve Psyche
 system:
   actions:
-    - _id: ZgqHsb1hdDdtkPm1
+    ZgqHsb1hdDdtkPm1:
+      _id: ZgqHsb1hdDdtkPm1
       actionType: spellsave
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
+      conditionals:
+        B5c6D7e8F9g0H1i2:
+          _id: B5c6D7e8F9g0H1i2
+          modifiers:
+            CWuja6yxzbZDz6Gq:
+              _id: CWuja6yxzbZDz6Gq
+              formula: 6 * @augments.extendedWindow
+              target: charges
+          name: Extended Window
       duration:
         units: day
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            B5c6D7e8F9g0H1i2:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Affect a creature that was in your collective when it died for
+                  up to 24 hours after its death
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -32,19 +54,9 @@ system:
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One slain creature
-      augments:
-        - _id: B5c6D7e8F9g0H1i2
-          name: Extended Window
-          cost: 6
-          maxUses: 1
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Affect a creature that was in your collective when it died for up to 24 hours after its death'
   description:
     value: >-
       <p>You preserve the mind of the slain creature, keeping it from
@@ -66,7 +78,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
     - network
   discipline: telepathy
   display:
@@ -75,12 +87,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       vitalist: 2
@@ -88,21 +94,20 @@ system:
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '39'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2012-05-21'
       title: 'Psionics Expanded: Hidden Intentions'
-    - date: '2012-07-23'
-      pages: '173'
+    - pages: '173'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '231'
+    - pages: '231'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,0 +1,54 @@
+_id: AK9rGnjn4dr3ilRP
+_key: '!items!AK9rGnjn4dr3ilRP'
+_stats:
+  coreVersion: '14.371'
+folder: LtHVQMgx33ZzF80m
+img: icons/svg/book.svg
+name: Ancestral Path
+system:
+  associations:
+    classes:
+      - Psychic Warrior
+  description:
+    value: >-
+      <p><em>The focus of those that follow the ancestral path is on the spirits
+      of those that came before. They listen to their whispers and draw guidance
+      from them.</em></p>
+
+      <p><strong>Powers:</strong>
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.2ApfJMnHQlu69OXz]{guidance
+      of the ancestors}</em>,
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.Iil0LcUtefyy79Zp]{ward the
+      mind}</em></p>
+
+      <p><strong>Skills: </strong>Autohypnosis, Heal, Knowledge (history)</p>
+
+      <p><strong>Bonus Class Skill: </strong>Knowledge (history)</p>
+
+      <p><strong>Trance: </strong>Beginning at 3rd level, while maintaining
+      psionic focus, you gain a +1 insight bonus to Armor Class against
+      incorporeal attacks, a +2 competence bonus on Knowledge checks, and a +1
+      competence bonus on manifester level checks. These bonuses increase by 1
+      for every four psychic warrior levels thereafter.</p>
+
+      <p><strong>Maneuver: </strong>Beginning at 3rd level, you can expend your
+      psionic focus as a free action when making a skill check or Will save to
+      roll two dice, choosing either result. At 13th level, you may instead roll
+      three dice and choose one.</p><table><tr><td><strong>Editor's
+      Note:</strong> The Ancestral Path originally listed "<em>weaken
+      bonds</em>" as a path power, but that power does not exist. According to a
+      <a rel="nofollow" class="external text"
+      href="http://dreamscarred.com/topic/7th-path-weaken-bonds/">dev
+      comment</a>, it is supposed to be replaced with the "<em>ward the
+      mind</em>" power instead. I have applied this change to the
+      path.</td></tr></table>
+  sources:
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2015-06-23'
+      title: 'Psionics Augmented: Seventh Path'
+  subType: classFeat
+  tag: ancestralPath
+  tags:
+    - Warrior Path
+type: feat

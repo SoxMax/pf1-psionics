@@ -1,7 +1,7 @@
 _id: 0FnL5S4H6MPd2F8l
 _key: '!items!0FnL5S4H6MPd2F8l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Crystalline_Bonds
@@ -10,60 +10,77 @@ img: icons/commodities/gems/gem-cluster-purple.webp
 name: Crystalline Bonds
 system:
   actions:
-    - _id: FAClrDu0pc01x5xP
+    FAClrDu0pc01x5xP:
+      _id: FAClrDu0pc01x5xP
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Pq2mRsT6vXwNk8cD:
+          _id: Pq2mRsT6vXwNk8cD
+          modifiers:
+            c95c8ScaX66N55IQ:
+              _id: c95c8ScaX66N55IQ
+              formula: 2 * @augments.size
+              target: charges
+          name: Size
+        Wf9hJkL3mQvBn5xY:
+          _id: Wf9hJkL3mQvBn5xY
+          modifiers:
+            TcMexpsOlakWbgId:
+              _id: TcMexpsOlakWbgId
+              formula: 2 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
-          - formula: 3d6
+          - formula: 3d6 + (@augments.damage)d6
+            types:
+              - untyped
       duration:
         dismiss: true
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Pq2mRsT6vXwNk8cD:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Target size category increases by [[@augments.size]] (also
+                  +[[@augments.size]] to save DC and break-free DCs)
+              maxUses: null
+              requiresFocus: false
+            Wf9hJkL3mQvBn5xY:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.damage]]d6 continuous damage (also
+                  +[[@augments.damage]] to save DC and break-free DCs)
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: medium
         value: Medium (100 ft. + 10 ft./level)
-      augments:
-        - _id: Pq2mRsT6vXwNk8cD
-          cost: 2
-          effectNotes: []
-          effects:
-            dcBonus: 1
-          footerNotes:
-            - 'Target size category increases by [[@augments.size]] (also +[[@augments.size]]
-              to save DC and break-free DCs)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Size
-          requiresFocus: false
-        - _id: Wf9hJkL3mQvBn5xY
-          cost: 2
-          effectNotes: []
-          effects:
-            damageBonus: 1d6
-            dcBonus: 1
-          footerNotes:
-            - '+[[@augments.damage]]d6 continuous damage (also +[[@augments.damage]] to save DC
-              and break-free DCs)'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-      notes:
-        footer: []
       save:
+        dc: 1 * @augments.size + 1 * @augments.damage
         description: Reflex negates
         harmless: false
         type: ref
+      sort: 0
       target:
         value: One Medium or smaller creature
   description:
@@ -103,12 +120,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       shaper: 4
@@ -116,27 +127,26 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '22'
+    - pages: '22'
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '154'
+    - pages: '154'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '179'
+    - pages: '179'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '35'
+    - pages: '35'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

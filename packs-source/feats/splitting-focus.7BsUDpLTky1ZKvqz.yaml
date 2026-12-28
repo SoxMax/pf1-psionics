@@ -1,31 +1,19 @@
 _id: 7BsUDpLTky1ZKvqz
 _key: '!items!7BsUDpLTky1ZKvqz'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Splitting_Focus
 img: icons/magic/perception/third-eye-blue-red.webp
 name: Splitting Focus
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your rays strike better at the same target.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Split_Psionic_Ray"
-      title="Split Psionic Ray">Split Psionic Ray</a>.
+      <p><strong>Prerequisite:</strong>@UUID[Compendium.pf1-psionics.feats.Item.cKKvKfczpRuqBf2c]{Split Psionic Ray}.
 
       </p>
 
@@ -34,14 +22,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '6'
+    - pages: '6'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
   subType: feat
   summons: false

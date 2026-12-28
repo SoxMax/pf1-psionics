@@ -1,0 +1,76 @@
+_id: BbjcmhZJn9AM9Ol5
+_key: '!items!BbjcmhZJn9AM9Ol5'
+_stats:
+  coreVersion: '14.371'
+folder: zyni6U6KxC5KJE3T
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Telepath (Telepathy)
+system:
+  associations:
+    classes:
+      - Psion
+  classSkills:
+    - bluff
+    - diplomacy
+    - senseMotive
+  description:
+    value: >-
+      <p><strong>Class Skills:</strong> Bluff (Cha), Diplomacy (Cha), and Sense
+      Motive (Wis).</p>
+
+      <p><em>A psion who chooses the discipline of telepathy is known as a
+      telepath. He is the master of powers that allow mental contact and control
+      of other sentient creatures. A telepath can deceive or destroy the minds
+      of his enemies with ease.</em></p>
+
+      <p><strong>Mental Intrusion (Ex):</strong> At 2nd level, as long as you
+      maintain psionic focus, increase the save DC of any mind-affecting power
+      you manifest by 1 for every 2 power points you spend augmenting the power,
+      provided the augmentation does not already increase the power's save DC.
+      For the purpose of this ability, you may spend additional power points
+      augmenting a mind-affecting power's save DC even on a power that normally
+      does not have any augment options.</p>
+
+      <p><strong>Telepathy (Su):</strong> At 8th level, you gain telepathy out
+      to 400 ft. and can communicate with any creature, regardless of
+      intelligence, so long as they have an Intelligence of 1 or higher. The
+      range of your telepathy increases by 10 ft. every psion level
+      thereafter.</p>
+
+      <p>Additionally, as long as you maintain psionic focus, you can detect
+      other creatures within 30 ft. using telepathy to communicate, although you
+      cannot determine the content of the communication.</p>
+
+      <p><strong>Last Respite (Su):</strong> At 14th level, once per day, if you
+      are about to suffer damage that would result in your death, as an
+      immediate action, you can shunt your mind into the body of a creature
+      within 30 ft., effectively granting you the benefits of <em>mind
+      switch</em> (Will save negates DC 10 + half psion level + Intelligence
+      modifier) and your original body is left stable, but its hit point total
+      is left one point of damage away from death. This ability lasts a number
+      of rounds equal to your psion level. You must secure a permanent body for
+      your mind, either by healing your original body, through the use of a
+      power such as <em>true mind switch</em>, or some other means to
+      permanently inhabit a body, by the end of the effect's duration or die.
+      This is considered a mind-affecting effect. You can take this action even
+      if you are unconscious. This ability cannot be used against effects that
+      outright kill or that deal ability damage, only against effects that deal
+      hit point damage.</p>
+
+      <p><strong>Guarded Thoughts (Su):</strong> At 20th level, you gain
+      increased protection from mind-affecting effects, granting you a +10 bonus
+      on saves against mind-affecting effects</p>
+  sources:
+    - pages: '29'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '52'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: telepathTelepathy
+  tags:
+    - Discipline
+type: feat

@@ -1,0 +1,40 @@
+_id: ee9uR772ZSh95R6J
+_key: '!items!ee9uR772ZSh95R6J'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Endowed_Mind
+img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+name: Endowed Mind
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can make your powers more difficult to resist.</em></p>
+      <p><strong>Benefit:</strong> As long as you maintain psionic focus, increase the save DC of any power you manifest by 1 for every 2 power points you spend augmenting the power, provided the augmentation does not already increase the power's save DC. You may even spend 2 power points to increase a power's save DC even if the power does not have any augment options.
+      </p>
+      <p><strong>Special:</strong> Unlike most metapsionic feats, you do not need to expend your psionic focus to use this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '45'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '51'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '98'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

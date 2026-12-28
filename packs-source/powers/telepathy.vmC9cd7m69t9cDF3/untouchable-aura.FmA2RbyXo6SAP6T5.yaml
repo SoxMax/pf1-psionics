@@ -1,7 +1,7 @@
 _id: FmA2RbyXo6SAP6T5
 _key: '!items!FmA2RbyXo6SAP6T5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Untouchable_Aura
@@ -10,52 +10,71 @@ img: icons/magic/unholy/strike-body-explode-disintegrate.webp
 name: Untouchable Aura
 system:
   actions:
-    - _id: 5ffNKPkdm2TwPSVt
+    5ffNKPkdm2TwPSVt:
+      _id: 5ffNKPkdm2TwPSVt
       ability:
         critMult: 2
         critRange: 20
       actionType: spellsave
       activation:
         cost: 1
-        type: standard
+        type: move
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: wglpbRHLlB44chen
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Immediate'
-          img: icons/magic/unholy/strike-body-explode-disintegrate.webp
-          maxUses: 1
-          name: Immediate
-          requiresFocus: true
-        - _id: e46m5Q8U4M2cFRyb
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/unholy/strike-body-explode-disintegrate.webp
-          maxUses: null
-          name: Duration
-          requiresFocus: false
-        - _id: Mgj5rvRVkcGUqPGV
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Affect ranged attacks/spells
-          img: icons/magic/unholy/strike-body-explode-disintegrate.webp
-          maxUses: 1
+      conditionals:
+        Mgj5rvRVkcGUqPGV:
+          _id: Mgj5rvRVkcGUqPGV
+          modifiers:
+            uVTN9NcBbTrhh0Jl:
+              _id: uVTN9NcBbTrhh0Jl
+              formula: 4 * @augments.ranged
+              target: charges
           name: Ranged
-          requiresFocus: false
+        e46m5Q8U4M2cFRyb:
+          _id: e46m5Q8U4M2cFRyb
+          modifiers:
+            Xo1BPbohQvHapL58:
+              _id: Xo1BPbohQvHapL58
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
+        wglpbRHLlB44chen:
+          _id: wglpbRHLlB44chen
+          modifiers:
+            8YOQbSnGNaCv81iP:
+              _id: 8YOQbSnGNaCv81iP
+              formula: 0 * @augments.immediate
+              target: charges
+          name: Immediate
       duration:
         units: round
         value: '@cl +@augments.duration'
+      flags:
+        pf1-psionics:
+          augments:
+            Mgj5rvRVkcGUqPGV:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - Affect ranged attacks/spells
+              maxUses: 1
+              requiresFocus: false
+            e46m5Q8U4M2cFRyb:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            wglpbRHLlB44chen:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Immediate'
+              maxUses: 1
+              requiresFocus: true
       img: icons/magic/unholy/strike-body-explode-disintegrate.webp
       name: Use
       powerAttack:
@@ -69,6 +88,7 @@ system:
         description: Will save (see text)
         harmless: false
         type: will
+      sort: 0
       target:
         value: You
   description:
@@ -103,7 +123,7 @@ system:
       </p>
   descriptors:
     - fear
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -111,35 +131,28 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 1
       thug: 1
   level: 1
   manifestTime:
-    units: standard
+    units: move
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2012-03-20'
       title: 'Psionics Expanded: Master the Battle'
-    - date: '2012-07-23'
-      pages: '184'
+    - pages: '184'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 255–256
+    - pages: 255–256
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

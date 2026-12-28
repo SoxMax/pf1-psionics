@@ -1,7 +1,7 @@
 _id: fvnJihliiJRzfGdj
 _key: '!items!fvnJihliiJRzfGdj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Heal_Injuries
@@ -10,37 +10,51 @@ img: icons/magic/life/heart-cross-strong-blue.webp
 name: Heal Injuries
 system:
   actions:
-    - _id: vCQjQS55csrP3P4Z
+    vCQjQS55csrP3P4Z:
+      _id: vCQjQS55csrP3P4Z
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Yl8hHaN6vD2rRb7k
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+10 total HP healed per augment'
-          img: icons/magic/life/heart-cross-strong-blue.webp
-          maxUses: null
+          cost: 2
+          type: action
+      conditionals:
+        Yl8hHaN6vD2rRb7k:
+          _id: Yl8hHaN6vD2rRb7k
+          modifiers:
+            FbXrnaDxuBOUfqdv:
+              _id: FbXrnaDxuBOUfqdv
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
-        - _id: Zm9iIbO7wE3sSc8l
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Heals all living creatures within 20 ft. of you'
-          img: icons/magic/life/heart-cross-strong-blue.webp
-          maxUses: 1
+        Zm9iIbO7wE3sSc8l:
+          _id: Zm9iIbO7wE3sSc8l
+          modifiers:
+            fSkp0Xz5nJ825Ibz:
+              _id: fSkp0Xz5nJ825Ibz
+              formula: 6 * @augments.area
+              target: charges
           name: Area
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Yl8hHaN6vD2rRb7k:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +10 total HP healed per augment
+              maxUses: null
+              requiresFocus: false
+            Zm9iIbO7wE3sSc8l:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Heals all living creatures within 20 ft. of you
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -51,6 +65,8 @@ system:
       save:
         description: Fort negates (harmless)
         harmless: true
+        type: fort
+      sort: 0
       target:
         value: Living creature touched
   description:
@@ -75,12 +91,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       vitalist: 6
@@ -88,23 +98,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: 16–16
+    - pages: 16–16
       publisher: Dreamscarred Press
+      release: '2011-05-16'
       title: 'Psionics Expanded: Mind Over Body'
-    - date: '2012-07-23'
-      pages: '166'
+    - pages: '166'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '210'
+    - pages: '210'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

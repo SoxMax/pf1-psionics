@@ -1,0 +1,46 @@
+_id: gdzvikhqysVS5LmQ
+_key: '!items!gdzvikhqysVS5LmQ'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Aura
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.sjAquihypYf3dURG]{Clairsentience}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the alter the waves and seeing the connections abilities
+      of the clairsentience discipline.</p>
+
+      <p><strong>Aura Sight (Su):</strong> Starting at 8th level, so long as you
+      maintain psionic focus, you can tell the alignment of any creature you can
+      see. If you expend psionic focus as a swift action, you can tell the
+      strength of the alignment aura of all creatures you can see.</p>
+
+      <p><strong>Smiting Ideals (Su):</strong> Starting at 14th level, once per
+      day, you may expend psionic focus as a swift action to use the Smite Evil
+      ability as a Paladin of half your class level, except it targets any one
+      creature who has a different alignment than you, and all references to
+      Charisma instead use Intelligence. At 16th level, and again at 18th level
+      and 20th level, you may do so once more each day.</p>
+  sources:
+    - pages: '2'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '4'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: aura
+  tags:
+    - Advanced Discipline
+    - Clairsentience
+type: feat

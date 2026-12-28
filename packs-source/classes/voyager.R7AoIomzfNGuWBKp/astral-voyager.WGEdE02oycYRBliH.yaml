@@ -1,24 +1,26 @@
 _id: WGEdE02oycYRBliH
 _key: '!items!WGEdE02oycYRBliH'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: R7AoIomzfNGuWBKp
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Astral Voyager
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Voyager
   description:
     value: >-
       <p>At 5th level, a voyager's journey can extend to the Astral Plane and
-      beyond. The voyager gains <a href="/wiki/Astral_Traveler" title="Astral
-      Traveler">astral traveler</a> as a bonus power known, if she does not know
-      it already. In addition, voyager can use <a href="/wiki/Astral_Caravan"
-      title="Astral Caravan">astral caravan</a> at will as a psi-like ability.
-      Unlike a normal psi-like ability, the manifesting time for this effect is
-      1 hour (like a normal <i>astral caravan</i> power).
+      beyond. The voyager gains
+      @UUID[Compendium.pf1-psionics.powers.Item.oQkE1yy703zGusPb]{astral
+      traveler} as a bonus power known, if she does not know it already. In
+      addition, voyager can use
+      @UUID[Compendium.pf1-psionics.powers.Item.SDSD4F2xWypM8VKu]{astral
+      caravan} at will as a psi-like ability. Unlike a normal psi-like ability,
+      the manifesting time for this effect is 1 hour (like a normal <i>astral
+      caravan</i> power).
 
       </p><p>Unlike with a normal astral caravan, the voyager can start and lead
       a caravan even if her companions are not maintaining hand to hand contact.
@@ -44,10 +46,10 @@ system:
 
       </p>
   sources:
-    - date: '2010-01-01'
-      pages: 2–8
+    - pages: 2–8
       publisher: Dreamscarred Press
+      release: '2018-04-02'
       title: 'Psionics Augmented: Voyager'
   subType: classFeat
-  tag: astral-voyager
+  tag: astralVoyager
 type: feat

@@ -1,7 +1,7 @@
 _id: qwEXe6TMDLanNDd0
 _key: '!items!qwEXe6TMDLanNDd0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Control_Sound
@@ -10,18 +10,19 @@ img: icons/magic/sonic/projectile-sound-rings-wave.webp
 name: Control Sound
 system:
   actions:
-    - _id: Qnry4dsgznArawNg
+    Qnry4dsgznArawNg:
+      _id: Qnry4dsgznArawNg
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         concentration: true
-        units: conc
-        value: up to 1 min./level; see text
+        units: spec
+        value: concentration, up to 1 min./level; see text
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -31,6 +32,7 @@ system:
         value: Medium (100 ft. + 10 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: One sound or mixture of related sounds
   description:
@@ -70,12 +72,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -87,21 +83,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '90'
+    - pages: '90'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '176'
+    - pages: '176'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

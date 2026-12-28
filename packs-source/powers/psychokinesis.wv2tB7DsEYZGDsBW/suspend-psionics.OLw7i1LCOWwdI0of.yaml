@@ -1,7 +1,7 @@
 _id: OLw7i1LCOWwdI0of
 _key: '!items!OLw7i1LCOWwdI0of'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Suspend_Psionics
@@ -10,17 +10,19 @@ img: icons/magic/control/debuff-energy-hold-yellow.webp
 name: Suspend Psionics
 system:
   actions:
-    - _id: RN60eqSvsFDdSiG4
+    RN60eqSvsFDdSiG4:
+      _id: RN60eqSvsFDdSiG4
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       duration:
         concentration: true
-        units: conc
+        units: spec
+        value: concentration
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,6 +32,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -57,12 +60,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -74,17 +71,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '83'
+    - pages: '83'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

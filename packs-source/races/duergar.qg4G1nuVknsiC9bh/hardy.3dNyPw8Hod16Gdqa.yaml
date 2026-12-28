@@ -1,8 +1,7 @@
 _id: 3dNyPw8Hod16Gdqa
 _key: '!items!3dNyPw8Hod16Gdqa'
-_raceName: Duergar (Psionic)
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     fromRace: Duergar (Psionic)
@@ -12,60 +11,14 @@ name: Hardy
 system:
   abilityType: na
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
+  contextNotes:
+    hRdy3dNy:
+      target: allSavingThrows
+      text: +2 racial bonus vs. poison, spells, and spell-like abilities
   description:
     value: >-
-      <p>This bonus increases by 2 and applies against psionic powers and
-      psi-like abilities.</p>
+      <p>Duergar receive a +2 racial bonus on saving throws against poison,
+      spells, and spell-like abilities.</p>
   subType: racial
-  traitCategory: alternate
+  traitCategory: defense
 type: feat

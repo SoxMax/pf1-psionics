@@ -1,7 +1,7 @@
 _id: OMyPNP901k8Mow3I
 _key: '!items!OMyPNP901k8Mow3I'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Compression
@@ -10,55 +10,74 @@ img: icons/magic/control/silhouette-grow-shrink-blue.webp
 name: Compression
 system:
   actions:
-    - _id: Wc47TTDt9lZ2RwQN
+    Wc47TTDt9lZ2RwQN:
+      _id: Wc47TTDt9lZ2RwQN
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: n5ldrlVGCWKZq6i7
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/silhouette-grow-shrink-blue.webp
-          maxUses: 1
-          name: Amplify
-          requiresFocus: false
-        - _id: AAPaqbBroqQYA5aT
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/magic/control/silhouette-grow-shrink-blue.webp
-          maxUses: 1
-          name: Swift
-          requiresFocus: false
-        - _id: 7YcbNpNAG1LC7IEC
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/control/silhouette-grow-shrink-blue.webp
-          maxUses: 1
+      conditionals:
+        7YcbNpNAG1LC7IEC:
+          _id: 7YcbNpNAG1LC7IEC
+          modifiers:
+            cTMnZWmLjCbij3hk:
+              _id: cTMnZWmLjCbij3hk
+              formula: 2 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+        AAPaqbBroqQYA5aT:
+          _id: AAPaqbBroqQYA5aT
+          modifiers:
+            V48KQMTAXHfh4VhY:
+              _id: V48KQMTAXHfh4VhY
+              formula: 6 * @augments.swift
+              target: charges
+          name: Swift
+        n5ldrlVGCWKZq6i7:
+          _id: n5ldrlVGCWKZq6i7
+          modifiers:
+            sooMZWiIEpa9C179:
+              _id: sooMZWiIEpa9C179
+              formula: 6 * @augments.amplify
+              target: charges
+          name: Amplify
       duration:
         dismiss: true
         units: minute
         value: '@cl * ifelse(@augments.duration, 10, 1)'
+      flags:
+        pf1-psionics:
+          augments:
+            7YcbNpNAG1LC7IEC:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
+            AAPaqbBroqQYA5aT:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
+            n5ldrlVGCWKZq6i7:
+              cost: 6
+              effectNotes: []
+              footerNotes: []
+              maxUses: 1
+              requiresFocus: false
       img: icons/magic/control/silhouette-grow-shrink-blue.webp
       name: Use
       notes:
         footer:
           - >-
-            @PsionicApply[Compression;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration,
+            @Apply[Compression;level=@cl;dFlags.augmentBonus=@augments.amplify;dFlags.augmentDuration=ifelse(@augments.duration,
             10, 1)]
       powerAttack:
         critMultiplier: 1
@@ -68,6 +87,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -119,36 +139,29 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '87'
+    - pages: '87'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '173'
+    - pages: '173'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '33'
+    - pages: '33'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

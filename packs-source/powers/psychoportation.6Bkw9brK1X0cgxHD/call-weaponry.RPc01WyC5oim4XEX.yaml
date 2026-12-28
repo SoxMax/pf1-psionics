@@ -1,7 +1,7 @@
 _id: RPc01WyC5oim4XEX
 _key: '!items!RPc01WyC5oim4XEX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Call_Weaponry
@@ -10,32 +10,41 @@ img: icons/weapons/swords/sword-winged-pink.webp
 name: Call Weaponry
 system:
   actions:
-    - _id: dCXjVy7NmShgkER9
+    dCXjVy7NmShgkER9:
+      _id: dCXjVy7NmShgkER9
       actionType: other
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: XBMg0Ho8ruTp2bqA
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.enhance]] weapon enhancement bonus
-          img: icons/weapons/swords/sword-winged-pink.webp
-          maxUses: null
+      conditionals:
+        XBMg0Ho8ruTp2bqA:
+          _id: XBMg0Ho8ruTp2bqA
+          modifiers:
+            2CYfb8VY0qa8ei8e:
+              _id: 2CYfb8VY0qa8ei8e
+              formula: 4 * @augments.enhance
+              target: charges
           name: Enhance
-          requiresFocus: false
       duration:
         dismiss: true
         units: minute
         value: '@cl'
       effect: One weapon; see text
+      flags:
+        pf1-psionics:
+          augments:
+            XBMg0Ho8ruTp2bqA:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.enhance]] weapon enhancement bonus
+              maxUses: null
+              requiresFocus: false
       img: icons/weapons/swords/sword-winged-pink.webp
       name: Use
       powerAttack:
@@ -46,6 +55,7 @@ system:
         value: '0'
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You call a weapon "from thin air" into your waiting hand (actually, it
@@ -69,38 +79,31 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
-      psychic warrior: 1
-      sighted seeker: 1
+      giftedBlade: 1
+      psychicWarrior: 1
+      sightedSeeker: 1
   level: 1
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '83'
+    - pages: '83'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '169'
+    - pages: '169'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - teleportation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

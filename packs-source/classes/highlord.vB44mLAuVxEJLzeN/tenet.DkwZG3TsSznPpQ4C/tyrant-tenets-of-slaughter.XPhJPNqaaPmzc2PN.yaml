@@ -1,0 +1,61 @@
+_id: XPhJPNqaaPmzc2PN
+_key: '!items!XPhJPNqaaPmzc2PN'
+_stats:
+  coreVersion: '14.371'
+folder: DkwZG3TsSznPpQ4C
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Tyrant (Tenets of Slaughter)
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Highlord
+  description:
+    value: >-
+      <p><i>A highlord who follows the tenets of slaughter is known as a tyrant.
+      A tyrant draws power from those who fall while within his collective.
+      Tyrants are masters of escalating conflicts, freely gambling with lives
+      for temporary advantages. The tyrant demands blood: be it from friend or
+      foe.</i></p><p><b>Tenet Power: </b>At 1st level, a tyrant gains <i><a
+      href="https://metzo.miraheze.org/wiki/Lifeblood_brand">lifeblood brand</a>
+      </i>as a bonus power known.</p><p><b>Bloodbath (Su): </b>A tyrant's
+      lifeblood resonance drives his collective to kill or be killed. The first
+      time in a round that each collective member deals damage to another member
+      of the collective, they deal the tyrant's lifeblood resonance as extra
+      damage. If they deal damage to multiple members of the collective at once,
+      they choose one of the damaged creatures to take the additional
+      damage.</p><p><b>Join the Slaughter (Su): </b>Once per round, whenever a
+      member of the collective dies or is destroyed, the tyrant can immediately
+      attempt to force another creature within range into the collective as a
+      free action that can be made at any time.</p><p><b>First Command (Su):
+      </b>A tyrant gains expanded grasp as his decree at 1st
+      level.</p><p><b>Talents (Su): </b>A tyrant gains
+      <i>@UUID[Compendium.pf1-psionics.powers.Item.QfSpyE3InO0g3ksS]{telekinetic
+      punch} </i>as a psionic talent at 1st level.</p><p><b>Affinity for
+      Slaughter (Su): </b>Starting at 2nd level, a tyrant gains a bonus on
+      Intimidate checks equal to 1/2 his class level. In addition, the tyrant
+      doubles this bonus to Intimidate checks for a number of rounds equal to
+      his Charisma modifier (minimum 1 round) after a creature in his collective
+      dies. This effect does not stack with itself.</p><p><b>Siphon the
+      Slaughtered (Su): </b>In addition to his normal siphon ability, the tyrant
+      can siphon energy from the fallen. When a member of the highlord's
+      collective dies or is destroyed, the tyrant can create a psychic imprint
+      on the space where the creature died as a free action, even if it isn't
+      his turn. The imprint simply denotes the space where the creature died,
+      but the tyrant can select it as his target when he uses lifeblood siphon.
+      If he does so, the imprint disappears, and the highlord gains temporary
+      power points equal to half the Hit Dice of the creature the mark
+      represented, in addition to the normal power point refund of lifeblood
+      siphon.</p><p>These temporary power points last a number of rounds equal
+      to the tyrant's Charisma modifier (minimum 1 round) and do not stack with
+      each other or other temporary power points. The duration of any power
+      manifested with these power points is equal to the remaining time on the
+      power points, or that power's original duration, whichever is shorter.</p>
+  sources:
+    - pages: 11–12
+      publisher: Dreamscarred Press
+      release: '2017-09-12'
+      title: 'Psionics Augmented: Highlord II'
+  subType: classFeat
+  tag: tyrantTenetsOfSlaughter
+type: feat

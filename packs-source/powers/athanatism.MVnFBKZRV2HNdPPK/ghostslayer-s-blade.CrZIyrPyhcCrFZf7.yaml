@@ -1,7 +1,7 @@
 _id: CrZIyrPyhcCrFZf7
 _key: '!items!CrZIyrPyhcCrFZf7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ghostslayer's_Blade
@@ -10,7 +10,8 @@ img: icons/magic/death/weapon-sword-skull-purple.webp
 name: Ghostslayer's Blade
 system:
   actions:
-    - _id: 9DiWhc1tNnIqZ9a5
+    9DiWhc1tNnIqZ9a5:
+      _id: 9DiWhc1tNnIqZ9a5
       ability:
         critMult: 2
         critRange: 20
@@ -19,36 +20,55 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Kx2NcPmRsT7vBq4W
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Critical hits with this weapon cause target to lose incorporeal trait for 1 minute'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 1
+          cost: 2
+          type: action
+      conditionals:
+        Kx2NcPmRsT7vBq4W:
+          _id: Kx2NcPmRsT7vBq4W
+          modifiers:
+            FJ2yPrhzrak50bNj:
+              _id: FJ2yPrhzrak50bNj
+              formula: 6 * @augments.corporealCrit
+              target: charges
           name: Corporeal Crit
-          requiresFocus: false
-        - _id: Ly9FdGnKwA3tEp5X
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.weapons]] additional weapon(s) or natural weapon(s) affected'
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: null
+        Ly9FdGnKwA3tEp5X:
+          _id: Ly9FdGnKwA3tEp5X
+          modifiers:
+            FeUxxsepc5Qs2Z54:
+              _id: FeUxxsepc5Qs2Z54
+              formula: 4 * @augments.weapons
+              target: charges
           name: Weapons
-          requiresFocus: false
       duration:
         units: minute
-        value: '1'
+        value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Kx2NcPmRsT7vBq4W:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Critical hits with this weapon cause target to lose
+                  incorporeal trait for 1 minute
+              maxUses: 1
+              requiresFocus: false
+            Ly9FdGnKwA3tEp5X:
+              cost: 4
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.weapons]] additional weapon(s) or natural
+                  weapon(s) affected
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Ghostslayer''s Blade;level=@cl;dFlags.augmentBonus=@augments.weapons]'
+          - >-
+            @Apply[Ghostslayer's
+            Blade;level=@cl;dFlags.augmentBonus=@augments.weapons]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -59,6 +79,7 @@ system:
         description: Will negates (harmless)
         harmless: true
         type: will
+      sort: 0
       target:
         value: Weapon touched
   description:
@@ -83,28 +104,21 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 3
+      giftedBlade: 3
       marksman: 3
-      psychic warrior: 4
+      psychicWarrior: 4
   level: 3
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

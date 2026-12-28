@@ -1,25 +1,14 @@
 _id: ezMDGA3Z85rQUldI
 _key: '!items!ezMDGA3Z85rQUldI'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Talented
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Talented
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p>You can overchannel powers with less cost to yourself.
@@ -39,45 +28,16 @@ system:
       you do not take damage from overchanneling.
 
       </p>
-
-      <p><br /></p>
-
-      <p>You are incredibly skilled at pushing yourself beyond normal limits.
-
-      </p>
-
-      <p><strong>Prerequisite:</strong> Talented.
-
-      </p>
-
-      <p><strong>Benefit:</strong> Add half your tier (minimum 1) to the maximum
-      power level you can use Talented on to not take damage from when
-      overchanneling. 
-
-      </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
-    - date: ''
-      errata: ''
-      id: ''
-      pages: ''
-      publisher: Dreamscarred Press
+    - publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
   subType: feat
   summons: false

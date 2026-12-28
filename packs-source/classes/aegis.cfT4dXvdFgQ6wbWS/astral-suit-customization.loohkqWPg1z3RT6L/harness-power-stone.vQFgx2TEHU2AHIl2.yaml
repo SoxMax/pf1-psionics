@@ -1,0 +1,48 @@
+_id: vQFgx2TEHU2AHIl2
+_key: '!items!vQFgx2TEHU2AHIl2'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Harness Power Stone
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 1 customization point.</p>
+
+      <p>The aegis can manifest a single 1st-level power from a <a
+      href="https://metzo.miraheze.org/wiki/Power_Stone">power stone</a> stored
+      in his power stone repository as if it were a known power, with an
+      effective manifester level of 1. This effective manifester level does not
+      make an aegis eligible for feats and prestige classes requiring a
+      manifester level, nor does it allow him to activate other power stones
+      without a Use Magic Device check. The aegis may manifest the chosen power
+      as many times as his power point pool will allow, but changing to a
+      different power (either within the same power stone, or within another
+      power stone in the repository) requires a move action and flushes the old
+      power from the power stone (so power stones with multiple powers lose one
+      power, but the rest are unaffected; power stones with only a single power
+      are flushed and dissolved). If this customization is lost or removed, any
+      applicable attuned power is flushed from the power stone. The aegis must
+      be at least 3rd level and have the Power Stone Repository customization to
+      select this customization. This customization may be selected a second
+      time beginning at 5th level; doing so allows the aegis to manifest a
+      second 1st-level power from a power stone (either a second stone, or a
+      second power in an already-selected stone). The aegis may freely alternate
+      between these two powers (or any others gained via Harness Power Stone
+      customizations) when manifesting, but trading out either power for a new
+      power flushes out the sacrificed power as usual.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: harnessPowerStone
+  tags:
+    - Astral Suit Customization
+    - 1 Point Customization
+type: feat

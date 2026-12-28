@@ -1,0 +1,33 @@
+_id: toFd3eqjfazxPp1N
+_key: '!items!toFd3eqjfazxPp1N'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Energy Blast
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 2 customization points.</p>
+
+      <p>The ranged attack gained from the ranged attack customization becomes
+      imbued with psionic energy. The attack is now treated as a ranged touch
+      attack and instead deals 1d6 points of damage of your active energy type,
+      but requires a standard action to use and cannot be used as part of a full
+      attack. This effect can be turned on or off as a move action. The aegis
+      must be at least 4th level and have the ranged attack customization before
+      selecting this customization.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: energyBlast
+  tags:
+    - Astral Suit Customization
+    - 2 Point Customization
+type: feat

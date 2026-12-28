@@ -1,7 +1,7 @@
 _id: HZGoRgspJQNFBxmL
 _key: '!items!HZGoRgspJQNFBxmL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Shambler
@@ -10,14 +10,15 @@ img: icons/magic/nature/elemental-plant-humanoid.webp
 name: Ectoplasmic Shambler
 system:
   actions:
-    - _id: eNZKvwmGKHICgFB5
+    eNZKvwmGKHICgFB5:
+      _id: eNZKvwmGKHICgFB5
       actionType: other
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       duration:
         units: minute
         value: '@cl'
@@ -30,6 +31,7 @@ system:
         value: Long (400 ft. + 40 ft./level)
       save:
         description: None
+      sort: 0
       target:
         value: One ectoplasmic manifestation of a size equal to ten 10-ft. cubes (S)
   description:
@@ -69,12 +71,6 @@ system:
     mental: false
     olfactory: true
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 5
@@ -84,23 +80,22 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: 100–101
+    - pages: 100–101
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '190'
+    - pages: '190'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '37'
+    - pages: '37'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   subdiscipline:
     - creation
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

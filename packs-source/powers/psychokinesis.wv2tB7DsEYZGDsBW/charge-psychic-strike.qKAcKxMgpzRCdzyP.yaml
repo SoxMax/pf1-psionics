@@ -1,7 +1,7 @@
 _id: qKAcKxMgpzRCdzyP
 _key: '!items!qKAcKxMgpzRCdzyP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Charge_Psychic_Strike
@@ -10,42 +10,58 @@ img: icons/weapons/hammers/hammer-double-glowing-yellow.webp
 name: Charge Psychic Strike
 system:
   actions:
-    - _id: pQMHLldqE07m3Wuq
+    pQMHLldqE07m3Wuq:
+      _id: pQMHLldqE07m3Wuq
       actionType: other
       activation:
         cost: 1
         type: move
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: Ulep0px3c6fEQvGv
-          cost: 4
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/weapons/hammers/hammer-double-glowing-yellow.webp
-          maxUses: null
-          name: Damage
-          requiresFocus: false
-        - _id: OwE8LmiepGJD4kaw
-          cost: 8
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Casting Time: Swift'
-          img: icons/weapons/hammers/hammer-double-glowing-yellow.webp
-          maxUses: 1
+      conditionals:
+        OwE8LmiepGJD4kaw:
+          _id: OwE8LmiepGJD4kaw
+          modifiers:
+            HYSZCdl10i9xzIMQ:
+              _id: HYSZCdl10i9xzIMQ
+              formula: 8 * @augments.swiftDamage
+              target: charges
           name: Swift Damage
-          requiresFocus: false
+        Ulep0px3c6fEQvGv:
+          _id: Ulep0px3c6fEQvGv
+          modifiers:
+            gO5VKPvaeP8Q39rP:
+              _id: gO5VKPvaeP8Q39rP
+              formula: 4 * @augments.damage
+              target: charges
+          name: Damage
       damage:
         parts:
           - formula: (1+@augments.damage+2*@augments.swiftDamage)d8
+            types:
+              - untyped
       duration:
         units: inst
         value: Instant
+      flags:
+        pf1-psionics:
+          augments:
+            OwE8LmiepGJD4kaw:
+              cost: 8
+              effectNotes: []
+              footerNotes:
+                - 'Casting Time: Swift'
+              maxUses: 1
+              requiresFocus: false
+            Ulep0px3c6fEQvGv:
+              cost: 4
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/weapons/hammers/hammer-double-glowing-yellow.webp
       name: Use
       powerAttack:
@@ -56,6 +72,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
   description:
     value: >-
       <p>You quickly channel energy from your power pool into your mind blade to
@@ -80,30 +97,23 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
-      gifted blade: 1
+      giftedBlade: 1
   level: 1
   manifestTime:
-    units: standard
+    units: move
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '12'
+    - pages: '12'
       publisher: Dreamscarred Press
+      release: '2016-08-09'
       title: 'Psionics Augmented: Soulknives II'
-    - date: '2010-01-01'
-      pages: '67'
+    - pages: '67'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

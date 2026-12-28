@@ -1,0 +1,42 @@
+_id: cKKvKfczpRuqBf2c
+_key: '!items!cKKvKfczpRuqBf2c'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Split_Psionic_Ray
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Split Psionic Ray
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You can affect two targets with a single ray.</em></p>
+      <p><strong>Prerequisite:</strong> Any other <a href="https://metzo.miraheze.org/wiki/Metapsionic_feat">metapsionic feat</a>.
+      </p>
+      <p><strong>Benefit:</strong> To use this feat, you must expend your psionic focus. You can split psionic rays you manifest. The split ray affects any two targets that are both within the power's range and within 30 feet of each other. If the ray deals damage, each target takes as much damage as a single target would take. You may choose to have both rays strike the same target.
+      </p>
+      <p>Using this feat increases the power point cost of the power by 2.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '52'
+      publisher: Dreamscarred Press
+      release: '2010-12-16'
+      title: Psionics Unleashed
+    - pages: '58'
+      publisher: Dreamscarred Press
+      release: '2015-06-01'
+      title: 'Psionics Unleashed: Revised'
+    - pages: '117'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

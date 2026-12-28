@@ -1,7 +1,7 @@
 _id: cYq8ZqglUwBUr1K2
 _key: '!items!cYq8ZqglUwBUr1K2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Telepathic_Lash
@@ -10,7 +10,8 @@ img: icons/magic/control/energy-stream-link-large-blue.webp
 name: Telepathic Lash
 system:
   actions:
-    - _id: NNgpfhF2c8xRSAlh
+    NNgpfhF2c8xRSAlh:
+      _id: NNgpfhF2c8xRSAlh
       ability:
         critMult: 2
         critRange: 20
@@ -19,42 +20,60 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: jMBk7SBq5aW3QXH6
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
-          name: Hit Dice
-          requiresFocus: false
-        - _id: jH34MZHYPenOjNl9
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: null
-          name: Duration
-          requiresFocus: false
-        - _id: MB1g6ANvDIYLB6Dv
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '@Condition[stunned;duration=1+@augments.duration]'
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          maxUses: 1
+      conditionals:
+        MB1g6ANvDIYLB6Dv:
+          _id: MB1g6ANvDIYLB6Dv
+          modifiers:
+            XtdyhGYqd3TB7brF:
+              _id: XtdyhGYqd3TB7brF
+              formula: 6 * @augments.stunned
+              target: charges
           name: Stunned
-          requiresFocus: false
+        jH34MZHYPenOjNl9:
+          _id: jH34MZHYPenOjNl9
+          modifiers:
+            sKd3jm4Xe34IYLAt:
+              _id: sKd3jm4Xe34IYLAt
+              formula: 1 * @augments.duration
+              target: charges
+          name: Duration
+        jMBk7SBq5aW3QXH6:
+          _id: jMBk7SBq5aW3QXH6
+          modifiers:
+            R5KvDjSDdU0f4feD:
+              _id: R5KvDjSDdU0f4feD
+              formula: 1 * @augments.hitDice
+              target: charges
+          name: Hit Dice
       duration:
         units: round
         value: 1+@augments.duration
+      flags:
+        pf1-psionics:
+          augments:
+            MB1g6ANvDIYLB6Dv:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - '@Condition[stunned;duration=1+@augments.duration]'
+              maxUses: 1
+              requiresFocus: false
+            jH34MZHYPenOjNl9:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            jMBk7SBq5aW3QXH6:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/magic/control/energy-stream-link-large-blue.webp
       name: Use
       notes:
@@ -69,10 +88,11 @@ system:
       save:
         dc: >-
           floor((@augments.hitDice + @augments.duration)/2) + (3 *
-          @augment.stunned)
+          @augments.stunned)
         description: Will negates
         harmless: false
         type: will
+      sort: 0
       target:
         value: One humanoid creature that has [[4 + @augments.hitDice]] HD or less
   description:
@@ -101,7 +121,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -109,12 +129,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 0
@@ -128,23 +142,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '149'
+    - pages: '149'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2012-07-23'
-      pages: '182'
+    - pages: '182'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '250'
+    - pages: '250'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

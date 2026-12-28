@@ -1,7 +1,7 @@
 _id: F1nNfsfgbRPY9tH7
 _key: '!items!F1nNfsfgbRPY9tH7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Insight_of_the_Dead
@@ -10,28 +10,37 @@ img: icons/magic/death/skull-energy-light-purple.webp
 name: Insight of the Dead
 system:
   actions:
-    - _id: 29eoLCRog2JEIgOD
+    29eoLCRog2JEIgOD:
+      _id: 29eoLCRog2JEIgOD
       actionType: other
       activation:
         cost: 1
         type: round
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 3
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: N0cCUE29siwt3fKf
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/death/skull-energy-light-purple.webp
-          maxUses: 4
+      conditionals:
+        N0cCUE29siwt3fKf:
+          _id: N0cCUE29siwt3fKf
+          modifiers:
+            pmkVlM1LYzw91YN8:
+              _id: pmkVlM1LYzw91YN8
+              formula: 1 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            N0cCUE29siwt3fKf:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: 4
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -41,6 +50,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One corpse
   description:
@@ -64,12 +74,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       conduit: 1
@@ -77,13 +81,12 @@ system:
   manifestTime:
     units: round
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '34'
+    - pages: '34'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,0 +1,51 @@
+_id: XFRXXgNEZ9ppElGb
+_key: '!items!XFRXXgNEZ9ppElGb'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Reading
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.sjAquihypYf3dURG]{Clairsentience}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the alter the waves and seeing the connections abilities
+      of the clairsentience discipline.</p>
+
+      <p><strong>Hindsight (Su):</strong> Starting at 8th level, you may expend
+      psionic focus once per day as a free action after you fail an attack roll
+      or saving throw and the result is stated. This provides you with a
+      retroactive +2 bonus to the roll, which can change the result of the roll.
+      At 10th level and every two levels thereafter, you can use this ability
+      once more per day and the bonus increases by +1. At 14th level, you may
+      expend two uses of this ability at once to provide its benefits to an ally
+      within 30 feet.</p>
+
+      <p><strong>Who Are You? (Su):</strong> Starting at 14th level, you may,
+      once per day, learn what a single creature that you can see's alignment
+      is, as well as what its lowest and highest ability scores are and what
+      classes it has levels in, if any. You may expend psionic focus as you do
+      this to also learn the three skills it has the most ranks in and how many
+      hit dice it has. If more than three skills are tied for having the most
+      ranks, the GM selects which ones to list.</p>
+  sources:
+    - pages: '3'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: 4–5
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: reading
+  tags:
+    - Advanced Discipline
+    - Clairsentience
+type: feat

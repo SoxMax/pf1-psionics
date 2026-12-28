@@ -1,7 +1,7 @@
 _id: n0SzRLwvLg2H0IO7
 _key: '!items!n0SzRLwvLg2H0IO7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Body_Equilibrium
@@ -10,14 +10,15 @@ img: icons/commodities/materials/glass-orb-blue.webp
 name: Body Equilibrium
 system:
   actions:
-    - _id: XA7HZyPA3SmQ8xpE
+    XA7HZyPA3SmQ8xpE:
+      _id: XA7HZyPA3SmQ8xpE
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       duration:
@@ -34,6 +35,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -58,20 +60,14 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
       gambler: 2
-      gifted blade: 2
+      giftedBlade: 2
       marksman: 2
       psion: 2
-      psychic warrior: 2
+      psychicWarrior: 2
       thug: 2
       vitalist: 2
       voyager: 2
@@ -80,21 +76,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '81'
+    - pages: '81'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '167'
+    - pages: '167'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '30'
+    - pages: '30'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

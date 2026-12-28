@@ -1,7 +1,7 @@
 _id: ZjUtvBEfR7h3VfKr
 _key: '!items!ZjUtvBEfR7h3VfKr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Trick_Shot
@@ -10,49 +10,68 @@ img: icons/magic/movement/trail-streak-zigzag-yellow.webp
 name: Trick Shot
 system:
   actions:
-    - _id: GF3Ivc1TsDuDWfA1
+    GF3Ivc1TsDuDWfA1:
+      _id: GF3Ivc1TsDuDWfA1
       actionType: other
       activation:
         cost: 1
         type: immediate
         unchained:
           cost: 1
-          type: nonaction
+          type: reaction
       ammo:
         type: none
-      augments:
-        - _id: 0b0dL351L17FcY24
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.objects]] objects affected
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+      conditionals:
+        0b0dL351L17FcY24:
+          _id: 0b0dL351L17FcY24
+          modifiers:
+            2waYvjbf5R4oILpu:
+              _id: 2waYvjbf5R4oILpu
+              formula: 1 * @augments.objects
+              target: charges
           name: Objects
-          requiresFocus: false
-        - _id: xkUnE3Idup0Dr5he
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.size]] size category objects
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
-          name: Size
-          requiresFocus: false
-        - _id: 99TlJq2SHtacOIT5
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/movement/trail-streak-zigzag-yellow.webp
-          maxUses: null
+        99TlJq2SHtacOIT5:
+          _id: 99TlJq2SHtacOIT5
+          modifiers:
+            z305WaYr3LxG9bm5:
+              _id: z305WaYr3LxG9bm5
+              formula: 1 * @augments.duration
+              target: charges
           name: Duration
-          requiresFocus: false
+        xkUnE3Idup0Dr5he:
+          _id: xkUnE3Idup0Dr5he
+          modifiers:
+            eZxNwphUzlmh2TZ2:
+              _id: eZxNwphUzlmh2TZ2
+              formula: 2 * @augments.size
+              target: charges
+          name: Size
       duration:
         units: round
         value: 1 + @augments.duration
+      flags:
+        pf1-psionics:
+          augments:
+            0b0dL351L17FcY24:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.objects]] objects affected
+              maxUses: null
+              requiresFocus: false
+            99TlJq2SHtacOIT5:
+              cost: 1
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            xkUnE3Idup0Dr5he:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.size]] size category objects
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
@@ -67,6 +86,7 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One Tiny or smaller object in motion
   description:
@@ -137,35 +157,29 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       marksman: 0
       thug: 0
+      voyager: 0
   level: 0
   manifestTime:
     units: immediate
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: 25–26
+    - pages: 25–26
       publisher: Dreamscarred Press
+      release: '2011-09-26'
       title: 'Psionics Expanded: Unlimited Possibilities'
-    - date: '2012-07-23'
-      pages: '183'
+    - pages: '183'
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: '253'
+    - pages: '253'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

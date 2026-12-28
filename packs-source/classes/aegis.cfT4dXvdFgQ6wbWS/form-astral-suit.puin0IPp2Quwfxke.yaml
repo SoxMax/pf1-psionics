@@ -1,12 +1,12 @@
 _id: puin0IPp2Quwfxke
 _key: '!items!puin0IPp2Quwfxke'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: cfT4dXvdFgQ6wbWS
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Form Astral Suit
 system:
-  abilityType: ex
+  abilityType: su
   associations:
     classes:
       - Aegis
@@ -20,15 +20,24 @@ system:
       suit takes depends on the type of suit being formed. Different astral suit
       forms grant different free customizations. These free customizations never
       count against the aegis's total number of customization points spent on
-      his astral suit.</p><p>The aegis chooses the appearance of his astral
-      suit, although its shape must reflect the selections the aegis has chosen:
-      astral skin would cover the aegis like a psychoactive skin, astral
-      juggernaut would appear to cover the aegis like plate armor, etc. An
-      astral suit can be dismissed as a free action.</p><p>An astral suit does
-      not function in areas where psionics do not work, such as a null psionics
-      field. Dismiss ectoplasm can be used against an astral suit; treat the
-      manifester level as the aegis's class level, although the aegis can simply
-      form his astral suit again on his next turn.</p><p>Suit Types:</p> <ul>
+      his astral suit.</p>
+
+      <p>The aegis chooses the appearance of his astral suit, although its shape
+      must reflect the selections the aegis has chosen: astral skin would cover
+      the aegis like a psychoactive skin, astral juggernaut would appear to
+      cover the aegis like plate armor, etc. An astral suit can be dismissed as
+      a free action.</p>
+
+      <p>An astral suit does not function in areas where psionics do not work,
+      such as a
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.G9KtDlfFUXilRGKW]{null
+      psionics field}</em>.
+      <em>@UUID[Compendium.pf1-psionics.powers.Item.wz0oTAGDAZrRNf0k]{dismiss
+      ectoplasm}</em> can be used against an astral suit; treat the manifester
+      level as the aegis's class level, although the aegis can simply form his
+      astral suit again on his next turn.</p>
+
+      <p>Suit Types:</p> <ul>
       <li><p>@UUID[Compendium.pf1-psionics.classes.Item.Pz8qrJIPlfrDOjnE]{Astral
       Skin}</p></li>
       <li><p>@UUID[Compendium.pf1-psionics.classes.Item.VG2cMmBUMQ3yTYxK]{Astral
@@ -41,13 +50,13 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-07-23'
-      pages: 27–31
+    - pages: 27–31
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 28–30
+    - pages: 28–30
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false

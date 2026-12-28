@@ -1,0 +1,45 @@
+_id: UlAliY8gvWvWCHZf
+_key: '!items!UlAliY8gvWvWCHZf'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Informant
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.BbjcmhZJn9AM9Ol5]{Telepathy}.</p>
+
+      <p><strong>Replacement Abilities: </strong>The following discipline
+      abilities replace the telepathy and last respite abilities of the
+      telepathy discipline.</p>
+
+      <p><strong>In the Know (Su):</strong> Starting at 8th level, you're always
+      in the know, So long as you're psionically focused, you add half psion
+      level to all Knowledge and Diplomacy checks.</p>
+
+      <p><strong>I Was Never Here (Su):</strong> Starting at 14th level, you can
+      erase any memory of your being there from those who would be suspicious of
+      you. When you fail a Stealth check you may immediately expend your psionic
+      focus as a free action to reroll the check with a bonus equal to half your
+      Psion level, with the DC determined by a Will save instead of by a
+      Perception check.</p>
+  sources:
+    - pages: '7'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '8'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: informant
+  tags:
+    - Advanced Discipline
+    - Telepathy
+type: feat

@@ -1,30 +1,21 @@
 _id: nW4xTqBmLgKpFsRd
 _key: '!items!nW4xTqBmLgKpFsRd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 folder: 9ybKxaq2jUL8O8NW
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Concealing Amorpha
 system:
   active: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   contextNotes:
-    - target: misc
+    Elfz5sHK:
+      target: ac
       text: 20% miss chance (concealment) from Concealing Amorpha
   description:
     value: >-
       <p>@UUID[Compendium.pf1-psionics.powers.Item.AJEWr4a4ThDCpB1B]{Concealing
-      Amorpha}</p>
-      <p>Opponents have a 20% miss chance against you (concealment).</p>
+      Amorpha}</p> <p>Opponents have a 20% miss chance against you
+      (concealment).</p>
   duration:
     end: turnStart
     units: minute

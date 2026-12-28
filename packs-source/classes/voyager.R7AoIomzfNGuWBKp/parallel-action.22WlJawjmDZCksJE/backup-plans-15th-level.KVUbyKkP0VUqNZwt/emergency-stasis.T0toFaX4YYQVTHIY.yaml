@@ -1,0 +1,38 @@
+_id: T0toFaX4YYQVTHIY
+_key: '!items!T0toFaX4YYQVTHIY'
+_stats:
+  coreVersion: '14.371'
+folder: KVUbyKkP0VUqNZwt
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Emergency Stasis
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's partners set up a safety net for the voyager or a
+      creature adjacent to her. The voyager can expend her psionic focus to use
+      this parallel action as an immediate action. For one round after this
+      parallel action is used, if the target of this parallel action would die,
+      they do not die and instead enter a state of temporal stasis for a number
+      of rounds up to the voyager's Intelligence modifier (minimum 1).</p><p>Any
+      hit point damage taken is retained, but effects that would kill them are
+      removed. While in this state, the creature cannot be harmed but cannot
+      act. At the end of each of the creature's turns in this state, they regain
+      hit points equal to their character level and heal 1 point of ability
+      damage (if they have currently taken any).</p><p>The voyager can choose to
+      end this effect on other creatures as a free action. If it is the voyager
+      undergoing this effect, she maintains faint awareness of her surroundings
+      but cannot act or use her parallel actions. Each turn, she can decide to
+      either maintain the effect and end her turn, or to end the effect and take
+      her actions.</p>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: emergencyStasis
+type: feat

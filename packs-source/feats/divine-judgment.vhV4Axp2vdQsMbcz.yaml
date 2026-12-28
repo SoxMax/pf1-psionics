@@ -1,33 +1,22 @@
 _id: vhV4Axp2vdQsMbcz
 _key: '!items!vhV4Axp2vdQsMbcz'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Divine_Judgment
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Divine Judgment
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>Your words can cause fear and hope in even the dead, promising
       peace or judgment.</em></p>
 
       <p><strong>Prerequisite:</strong><a
-      href="/wiki/Athanatism_(Psion_Discipline)" title="Athanatism (Psion
-      Discipline)">Conduit</a> level 5th.
+      href="https://metzo.miraheze.org/wiki/Athanatism_(Psion_Discipline)">Conduit</a>
+      level 5th.
 
       </p>
 
@@ -46,14 +35,13 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '15'
+    - pages: '15'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
   subType: feat
   summons: false

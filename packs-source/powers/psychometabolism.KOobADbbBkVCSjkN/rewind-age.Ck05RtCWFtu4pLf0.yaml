@@ -1,7 +1,7 @@
 _id: Ck05RtCWFtu4pLf0
 _key: '!items!Ck05RtCWFtu4pLf0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Rewind_Age
@@ -10,7 +10,8 @@ img: icons/magic/nature/seed-acorn-glowing-green.webp
 name: Rewind Age
 system:
   actions:
-    - _id: xj8EgHPizexZ1XiB
+    xj8EgHPizexZ1XiB:
+      _id: xj8EgHPizexZ1XiB
       ability:
         critMult: 2
         critRange: 20
@@ -19,42 +20,62 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Er5nNgT3aJ9xXh4q
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Ignore penalties of one additional higher age category (old, venerable) per augment'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 2
-          name: Age Category
-          requiresFocus: false
-        - _id: Fs6oOhU4bK0yYi5r
-          cost: 3
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration becomes 1 day/level'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
-          name: Duration
-          requiresFocus: false
-        - _id: Gt7pPiV5cL1zZj6s
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range becomes Touch; target becomes one living creature'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Er5nNgT3aJ9xXh4q:
+          _id: Er5nNgT3aJ9xXh4q
+          modifiers:
+            yy5nScNNkLl9Iret:
+              _id: yy5nScNNkLl9Iret
+              formula: 3 * @augments.ageCategory
+              target: charges
+          name: Age Category
+        Fs6oOhU4bK0yYi5r:
+          _id: Fs6oOhU4bK0yYi5r
+          modifiers:
+            d5fEDjJFVjC8Jggx:
+              _id: d5fEDjJFVjC8Jggx
+              formula: 3 * @augments.duration
+              target: charges
+          name: Duration
+        Gt7pPiV5cL1zZj6s:
+          _id: Gt7pPiV5cL1zZj6s
+          modifiers:
+            4S7zxUfU9IdnQgwx:
+              _id: 4S7zxUfU9IdnQgwx
+              formula: 2 * @augments.range
+              target: charges
           name: Range
-          requiresFocus: false
       duration:
         units: hour
         value: '24'
+      flags:
+        pf1-psionics:
+          augments:
+            Er5nNgT3aJ9xXh4q:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Ignore penalties of one additional higher age category (old,
+                  venerable) per augment
+              maxUses: 2
+              requiresFocus: false
+            Fs6oOhU4bK0yYi5r:
+              cost: 3
+              effectNotes: []
+              footerNotes:
+                - Duration becomes 1 day/level
+              maxUses: 1
+              requiresFocus: false
+            Gt7pPiV5cL1zZj6s:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Range becomes Touch; target becomes one living creature
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -64,6 +85,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -93,12 +115,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 4
@@ -108,13 +124,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '13'
+    - pages: '13'
       publisher: Dreamscarred Press
+      release: '2018-01-01'
       title: 'Psionics Augmented: Feats and Powers'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: EKHWcs23iYBQ0iaU
 _key: '!items!EKHWcs23iYBQ0iaU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Remote_View_Trap
@@ -10,17 +10,20 @@ img: icons/magic/lightning/bolt-strike-blue-white.webp
 name: Remote View Trap
 system:
   actions:
-    - _id: EB25w1RL6BBAjAFT
+    EB25w1RL6BBAjAFT:
+      _id: EB25w1RL6BBAjAFT
       actionType: spellsave
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       damage:
         parts:
           - formula: 8d6
+            types:
+              - electric
       duration:
         units: hour
         value: '@cl'
@@ -35,6 +38,7 @@ system:
         description: Will half; see text
         harmless: false
         type: will
+      sort: 0
       target:
         value: You
   description:
@@ -60,12 +64,6 @@ system:
     mental: true
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 6
@@ -75,21 +73,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '142'
+    - pages: '142'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '239'
+    - pages: '239'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '54'
+    - pages: '54'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,25 +1,14 @@
 _id: whahP6kDHeBIIs1g
 _key: '!items!whahP6kDHeBIIs1g'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Metapsionic_Knife
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Metapsionic Knife
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
       <p><em>You have learned to blend your ability to manifest powers with your
@@ -40,18 +29,17 @@ system:
 
       </p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '5'
+    - pages: '5'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Soulknives 2'
-    - date: '2010-01-01'
-      pages: '39'
+      release: '2016-08-09'
+      title: 'Psionics Augmented: Soulknives II'
+    - pages: '39'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
   subType: feat
   summons: false

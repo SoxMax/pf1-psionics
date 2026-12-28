@@ -1,7 +1,7 @@
 _id: sKDaSqBafgFDmViM
 _key: '!items!sKDaSqBafgFDmViM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Broker
@@ -10,35 +10,43 @@ img: icons/skills/social/diplomacy-handshake-yellow.webp
 name: Broker
 system:
   actions:
-    - _id: IQYu3eYJ8VHWYmFU
+    IQYu3eYJ8VHWYmFU:
+      _id: IQYu3eYJ8VHWYmFU
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: swift
         unchained:
           cost: 1
-          type: nonaction
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: KVYPVOcTbp5MKl3o
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/skills/social/diplomacy-handshake-yellow.webp
-          maxUses: null
+      conditionals:
+        KVYPVOcTbp5MKl3o:
+          _id: KVYPVOcTbp5MKl3o
+          modifiers:
+            JWQBbLfWfp9zSz3T:
+              _id: JWQBbLfWfp9zSz3T
+              formula: 2 * @augments.amplify
+              target: charges
           name: Amplify
-          requiresFocus: false
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            KVYPVOcTbp5MKl3o:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
       img: icons/skills/social/diplomacy-handshake-yellow.webp
       name: Use
       notes:
         footer:
-          - >-
-            @PsionicApply[Broker;level=@cl;dFlags.augmentBonus=@augments.amplify]
+          - '@Apply[Broker;level=@cl;dFlags.augmentBonus=@augments.amplify]'
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -47,6 +55,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -67,35 +76,28 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 1
       wilder: 1
   level: 1
   manifestTime:
-    units: standard
+    units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '83'
+    - pages: '83'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '169'
+    - pages: '169'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '31'
+    - pages: '31'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

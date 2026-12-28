@@ -1,7 +1,7 @@
 _id: z6yoFpJscU3m9YUe
 _key: '!items!z6yoFpJscU3m9YUe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Microcosm_(power)
@@ -10,17 +10,39 @@ img: icons/magic/unholy/orb-swirling-teal.webp
 name: Microcosm
 system:
   actions:
-    - _id: nhzfeIWt8CgPxwWs
+    nhzfeIWt8CgPxwWs:
+      _id: nhzfeIWt8CgPxwWs
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      area: 'One creature; or one or more creatures within a 15-ft.-radius sphere'
+          cost: 2
+          type: action
+      area: One creature; or one or more creatures within a 15-ft.-radius sphere
+      conditionals:
+        D1e2F3g4H5i6J7k8:
+          _id: D1e2F3g4H5i6J7k8
+          modifiers:
+            u81IqGCTIFN3ymfM:
+              _id: u81IqGCTIFN3ymfM
+              formula: 1 * @augments.increasedHpThreshold
+              target: charges
+          name: Increased HP Threshold
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            D1e2F3g4H5i6J7k8:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Per PP spent: single target threshold +10 HP; area max total
+                  +30 HP; area per-creature threshold +3 HP
+              maxUses: null
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -30,19 +52,9 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         description: None
+      sort: 0
       target:
         value: One creature; or one or more creatures within a 15-ft.-radius sphere
-      augments:
-        - _id: D1e2F3g4H5i6J7k8
-          name: Increased HP Threshold
-          cost: 1
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Per PP spent: single target threshold +10 HP; area max total +30 HP; area per-creature threshold +3 HP'
   description:
     value: >-
       <p>This power enables you to warp the consciousness and senses of one or
@@ -98,7 +110,7 @@ system:
 
       </p>
   descriptors:
-    - mind-affecting
+    - mindAffecting
   discipline: telepathy
   display:
     auditory: false
@@ -106,12 +118,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       psion: 9
@@ -120,23 +126,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: '126'
+    - pages: '126'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '221'
+    - pages: '221'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: 47–48
+    - pages: 47–48
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - compulsion
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

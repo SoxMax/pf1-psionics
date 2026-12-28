@@ -1,0 +1,50 @@
+_id: S2bg20r5mFZsu5MJ
+_key: '!items!S2bg20r5mFZsu5MJ'
+_stats:
+  coreVersion: '14.371'
+folder: hY4QNkp0Q8ADJQGk
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Terror
+system:
+  associations:
+    classes:
+      - Psion
+  description:
+    value: >-
+      <p><strong>Associated Discipline:</strong>
+      @UUID[Compendium.pf1-psionics.classes.Item.sjAquihypYf3dURG]{Clairsentience}.</p>
+
+      <p><strong>Replacement Ability: </strong>The following discipline
+      abilities replace the recovered information and seeing the connections
+      abilities of the clairsentience discipline.</p>
+
+      <p><strong>Fright Factor (Su):</strong> Starting at 2nd level, so long as
+      you maintain psionic focus, any creature that fails a Will save against a
+      Clairsentience power you manifest also becomes shaken for 2 rounds. You
+      may expend psionic focus as a swift action when you would activate this
+      ability to instead cause that creature to be frightened for an equal
+      number of rounds. At 6th level and every four levels thereafter, this
+      ability lasts for an additional round (3 at 6th level, 4 at 10th level,
+      and so on).</p>
+
+      <p><strong>Terrifying Presence (Su):</strong> Starting at 14th level, so
+      long as you maintain psionic focus, any hostile creature that comes within
+      10 feet of you must make a Will save against a DC of 10 + half your psion
+      level + your Intelligence modifier. On a successful save, they are shaken
+      for 1d4 rounds and become immune to this ability for 24 hours. On a failed
+      save, they are panicked for 1d4 rounds.</p>
+  sources:
+    - pages: '3'
+      publisher: Dreamscarred Press
+      release: '2015-12-01'
+      title: 'Psionics Augmented: Focused Disciplines'
+    - pages: '5'
+      publisher: Dreamscarred Press
+      release: '2018-06-04'
+      title: 'Psionics Augmented: Compilation II'
+  subType: classFeat
+  tag: terror
+  tags:
+    - Advanced Discipline
+    - Clairsentience
+type: feat

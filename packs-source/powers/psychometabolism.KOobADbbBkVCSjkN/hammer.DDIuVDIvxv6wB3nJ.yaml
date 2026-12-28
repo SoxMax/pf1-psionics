@@ -1,7 +1,7 @@
 _id: DDIuVDIvxv6wB3nJ
 _key: '!items!DDIuVDIvxv6wB3nJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Hammer
@@ -10,7 +10,8 @@ img: icons/magic/earth/strike-fist-stone-gray.webp
 name: Hammer
 system:
   actions:
-    - _id: 43KEJL91g3xHqZ76
+    43KEJL91g3xHqZ76:
+      _id: 43KEJL91g3xHqZ76
       ability:
         attack: _default
         critMult: 2
@@ -20,35 +21,50 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
-      augments:
-        - _id: WEZNnRHwDtUifbrl
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - +[[@augments.attacks]] uses
-          img: icons/magic/earth/strike-fist-stone-gray.webp
-          maxUses: null
-          name: Attacks
-          requiresFocus: false
-        - _id: 6N9Bww7LSx0bKpTd
-          cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes: []
-          img: icons/magic/earth/strike-fist-stone-gray.webp
-          maxUses: null
+      conditionals:
+        6N9Bww7LSx0bKpTd:
+          _id: 6N9Bww7LSx0bKpTd
+          modifiers:
+            QQBU0WeJsBQT5gi8:
+              _id: QQBU0WeJsBQT5gi8
+              formula: 2 * @augments.damage
+              target: charges
           name: Damage
-          requiresFocus: false
+        WEZNnRHwDtUifbrl:
+          _id: WEZNnRHwDtUifbrl
+          modifiers:
+            9eF1ZmJVeGeCCSmv:
+              _id: 9eF1ZmJVeGeCCSmv
+              formula: 1 * @augments.attacks
+              target: charges
+          name: Attacks
       damage:
         parts:
           - formula: (1+@augments.damage)d8
+            types:
+              - bludgeoning
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            6N9Bww7LSx0bKpTd:
+              cost: 2
+              effectNotes: []
+              footerNotes: []
+              maxUses: null
+              requiresFocus: false
+            WEZNnRHwDtUifbrl:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - +[[@augments.attacks]] uses
+              maxUses: null
+              requiresFocus: false
       held: 1h
       img: icons/magic/earth/strike-fist-stone-gray.webp
       name: Use
@@ -64,6 +80,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Creature or creatures touched (see text)
       touch: true
@@ -88,37 +105,30 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       gambler: 1
       psion: 1
-      psychic warrior: 1
+      psychicWarrior: 1
       wilder: 1
   level: 1
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 117–118
+    - pages: 117–118
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '210'
+    - pages: '210'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '44'
+    - pages: '44'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

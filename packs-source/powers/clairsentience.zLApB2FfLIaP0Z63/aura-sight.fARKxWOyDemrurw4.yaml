@@ -1,7 +1,7 @@
 _id: fARKxWOyDemrurw4
 _key: '!items!fARKxWOyDemrurw4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Aura_Sight
@@ -10,40 +10,52 @@ img: icons/magic/light/explosion-glow-spiral-teal.webp
 name: Aura Sight
 system:
   actions:
-    - _id: EV6KXZ5McdHLhdnj
+    EV6KXZ5McdHLhdnj:
+      _id: EV6KXZ5McdHLhdnj
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Hn4wBjGpR8cXvK3m:
+          _id: Hn4wBjGpR8cXvK3m
+          modifiers:
+            vBRTXHG0kS18bZRN:
+              _id: vBRTXHG0kS18bZRN
+              formula: 2 * @augments.range
+              target: charges
+          name: Range
       duration:
         concentration: true
-        units: conc
-        value: up to 10 min./level
+        units: minute
+        value: 10 * @cl
+      flags:
+        pf1-psionics:
+          augments:
+            Hn4wBjGpR8cXvK3m:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Range: [[@augments.range * 5]] additional feet
+                  (+[[@augments.range * 5]] ft. total increase)
+              maxUses: null
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: ft
         value: 60
-      augments:
-        - _id: Hn4wBjGpR8cXvK3m
-          name: Range
-          cost: 2
-          maxUses: null
-          requiresFocus: false
-          img: icons/magic/perception/third-eye-blue-red.webp
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Range: [[@augments.range * 5]] additional feet (+[[@augments.range * 5]] ft. total increase)'
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: Cone-shaped emanation centered on you
   description:
@@ -81,12 +93,6 @@ system:
     mental: false
     olfactory: false
     visual: true
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 4
@@ -94,7 +100,7 @@ system:
       gambler: 4
       marksman: 4
       psion: 4
-      sighted seeker: 4
+      sightedSeeker: 4
       thug: 4
       voyager: 4
       wilder: 4
@@ -102,21 +108,20 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '79'
+    - pages: '79'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 163–164
+    - pages: 163–164
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '29'
+    - pages: '29'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

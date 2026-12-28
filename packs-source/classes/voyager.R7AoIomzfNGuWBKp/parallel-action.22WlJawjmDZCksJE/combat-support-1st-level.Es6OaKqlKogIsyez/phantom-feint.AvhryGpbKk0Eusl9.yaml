@@ -1,0 +1,36 @@
+_id: AvhryGpbKk0Eusl9
+_key: '!items!AvhryGpbKk0Eusl9'
+_stats:
+  coreVersion: '14.371'
+folder: Es6OaKqlKogIsyez
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Phantom Feint
+system:
+  abilityType: su
+  associations:
+    classes:
+      - Voyager
+  description:
+    value: >-
+      <p>The voyager's temporal allies show a pseudo-real set of the voyager's
+      actions, letting her fake out her enemies. The voyager chooses an empty
+      square adjacent to her to generate a temporary image of herself. She then
+      determines its action from the following list:</p><ul><li>The image seems
+      to make a misstep. Any creature that threatens that square must succeed at
+      a Will save or make an attack of opportunity against it. Afterwards, they
+      cannot make additional attacks of opportunity for 1 round.</li><li>The
+      image seems to strike out at a creature adjacent to it, forcing their
+      attention from the voyager to it. The voyager can immediately make a feint
+      against this creature, using her Intelligence modifier instead of her
+      Charisma modifier on any applicable Bluff checks. Unlike a normal feint, a
+      successful feint from this parallel action affects all of the voyager's
+      melee or ranged attacks against the target until the end of her next
+      turn.</li></ul>
+  sources:
+    - pages: 8–11
+      publisher: Dreamscarred Press
+      release: '2018-04-02'
+      title: 'Psionics Augmented: Voyager'
+  subType: classFeat
+  tag: phantomFeint
+type: feat

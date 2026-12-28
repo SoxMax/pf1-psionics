@@ -1,7 +1,7 @@
 _id: hCEb5OhGt8ph780v
 _key: '!items!hCEb5OhGt8ph780v'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Revivify
@@ -10,27 +10,36 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Psionic Revivify
 system:
   actions:
-    - _id: yYGwUcGcrjzBDKPY
+    yYGwUcGcrjzBDKPY:
+      _id: yYGwUcGcrjzBDKPY
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
-      augments:
-        - _id: Wj2fFyL5tC0pPz7i
           cost: 2
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Power may also affect outsiders'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: 1
+          type: action
+      conditionals:
+        Wj2fFyL5tC0pPz7i:
+          _id: Wj2fFyL5tC0pPz7i
+          modifiers:
+            38UU7GVe6LyYnEYU:
+              _id: 38UU7GVe6LyYnEYU
+              formula: 2 * @augments.outsiders
+              target: charges
           name: Outsiders
-          requiresFocus: false
       duration:
         units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Wj2fFyL5tC0pPz7i:
+              cost: 2
+              effectNotes: []
+              footerNotes:
+                - Power may also affect outsiders
+              maxUses: 1
+              requiresFocus: false
       name: Use
       powerAttack:
         critMultiplier: 1
@@ -40,6 +49,7 @@ system:
         value: Touch
       save:
         description: None
+      sort: 0
       target:
         value: Dead creature touched
   description:
@@ -82,12 +92,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       egoist: 5
@@ -97,23 +101,22 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-08-01'
-      pages: 135–136
+    - pages: 135–136
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: 232–233
+    - pages: 232–233
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: true
   subdiscipline:
     - healing
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

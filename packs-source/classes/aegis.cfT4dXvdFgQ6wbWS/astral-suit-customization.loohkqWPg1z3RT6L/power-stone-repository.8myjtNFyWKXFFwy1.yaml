@@ -1,0 +1,40 @@
+_id: 8myjtNFyWKXFFwy1
+_key: '!items!8myjtNFyWKXFFwy1'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Power Stone Repository
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 1 customization point.</p>
+
+      <p>The aegis may absorb power stones into his astral suit, causing them to
+      appear and disappear whenever the suit does. The aegis may choose to have
+      the absorbed power stones visible (much like embedded gems), or may decide
+      to keep any or all of them concealed. The aegis may store one power stone
+      per class level in this fashion; adding or removing a power stone takes 1
+      minute per stone (any power stone that is completely flushed and powerless
+      dissolves immediately and is not counted against the aegis's limit). The
+      aegis may activate any power stone stored in his repository as if he were
+      holding it in hand; this follows all of the standard rules for using power
+      stones, except the aegis gets a bonus equal to the number of stored power
+      stones to any Use Magic Device checks he makes for this purpose. If the
+      aegis loses this customization for any reason, any power stones stored in
+      the astral suit are inert but unharmed until removed or this customization
+      is regained.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: powerStoneRepository
+  tags:
+    - Astral Suit Customization
+    - 1 Point Customization
+type: feat

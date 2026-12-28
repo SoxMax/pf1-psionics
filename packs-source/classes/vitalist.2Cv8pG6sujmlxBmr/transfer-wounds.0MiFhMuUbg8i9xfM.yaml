@@ -1,15 +1,16 @@
 _id: 0MiFhMuUbg8i9xfM
 _key: '!items!0MiFhMuUbg8i9xfM'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 folder: 2Cv8pG6sujmlxBmr
 img: icons/magic/symbols/runes-star-magenta.webp
 name: Transfer Wounds
 system:
-  abilityType: ex
+  abilityType: su
   acquired: false
   actions:
-    - _id: AdgubjwDhOdjtbDk
+    AdgubjwDhOdjtbDk:
+      _id: AdgubjwDhOdjtbDk
       ability:
         critMult: 2
         critRange: 20
@@ -18,13 +19,15 @@ system:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
       ammo:
         type: none
       damage:
         parts:
-          - formula: (1 + floor((@class.level - 1) / 3), 0)d6
+          - formula: (1 + floor((@class.level - 1) / 3))d6
+            types:
+              - untyped
       duration:
         units: inst
       name: Use
@@ -33,62 +36,13 @@ system:
         damageBonus: 2
       range:
         units: touch
+      sort: 0
       target:
         value: one target not self
       touch: true
   associations:
     classes:
       - Vitalist
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
-  classSkills:
-    acr: false
-    ahp: false
-    apr: false
-    art: false
-    blf: false
-    clm: false
-    crf: false
-    dev: false
-    dip: false
-    dis: false
-    esc: false
-    fly: false
-    han: false
-    hea: false
-    int: false
-    kar: false
-    kdu: false
-    ken: false
-    kge: false
-    khi: false
-    klo: false
-    kna: false
-    kno: false
-    kpl: false
-    kps: false
-    kre: false
-    lin: false
-    lor: false
-    per: false
-    prf: false
-    pro: false
-    rid: false
-    sen: false
-    slt: false
-    spl: false
-    ste: false
-    sur: false
-    swm: false
-    umd: false
   description:
     value: >-
       <p>All vitalists learn how to transfer wounds with but a touch. As a
@@ -108,19 +62,19 @@ system:
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2012-07-23'
-      pages: 57–61
+    - pages: 57–61
       publisher: Dreamscarred Press
+      release: '2012-07-23'
       title: Psionics Expanded
-    - date: '2013-12-24'
-      pages: 69–72
+    - pages: 69–72
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
   subType: classFeat
   summons: false
   tag: transferwounds
   uses:
     maxFormula: 3 + @abilities.wis.mod
-    per: charges
+    per: day
     value: 3
 type: feat

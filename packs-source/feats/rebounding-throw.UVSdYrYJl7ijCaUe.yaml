@@ -1,56 +1,42 @@
 _id: UVSdYrYJl7ijCaUe
 _key: '!items!UVSdYrYJl7ijCaUe'
 _stats:
-  coreVersion: '13.350'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
-    sourceUrl: https://metzo.miraheze.org/wiki/Rebounding_Throw_(Mythic)
+    sourceUrl: https://metzo.miraheze.org/wiki/Rebounding_Throw
 img: icons/weapons/thrown/bomb-fuse-black.webp
 name: Rebounding Throw
 system:
-  abilityType: none
   acquired: false
-  changeFlags:
-    heavyArmorFullSpeed: false
-    immuneToMorale: false
-    loseDexToAC: false
-    lowLightVision: false
-    mediumArmorFullSpeed: false
-    noHeavyEncumbrance: false
-    noMediumEncumbrance: false
-    seeInDarkness: false
-    seeInvisibility: false
   description:
     value: >-
-      <p><em>Your thrown attacks are capable of mowing down multiple enemies
-      with a single throw.</em></p>
+      <p><em>Your thrown attacks are capable of striking multiple
+      targets.</em></p>
 
-      <p><strong>Prerequisite:</strong><a href="/wiki/Rebounding_Throw"
-      title="Rebounding Throw">Rebounding Throw</a>.
+      <p><strong>Prerequisites:</strong>
+      @UUID[Compendium.pf1.feats.Item.8rsFtye3PwM6CKli]{Point-Blank Shot}, base
+      attack bonus +1.</p>
 
-      </p>
-
-      <p><strong>Benefit:</strong> When you use Rebounding Throw, you may
-      rebound the attack to a number of additional targets equal to half your
-      mythic tier (minimum 1.) Each rebound adds a cumulative -2 penalty to the
-      next attack. You cannot strike the same creature twice when using
-      Rebounding Throw. If you expend one use of mythic power while using
-      Rebounding Throw, the additional attacks are made at the full attack bonus
-      and there are no penalties for range increments. 
-
-      </p>
+      <p><strong>Benefit:</strong> You may expend your psionic focus as a free
+      action when one of your thrown attacks successfully hits to rebound the
+      attack at another enemy within one range increment of the original target.
+      This second attack is made at a -4 penalty.</p>
   disabled: false
-  featType: feat
   inherited: false
   showInQuickbar: false
   simple: false
   sources:
-    - date: '2010-01-01'
-      pages: '22'
+    - pages: '120'
       publisher: Dreamscarred Press
-      title: 'Psionics Augmented: Mythic Psionics'
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: 114–115
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
   subType: feat
   summons: false
   tags:
-    - feat
+    - psionic
 type: feat

@@ -1,0 +1,32 @@
+_id: zql2WcknaAhN0n1Q
+_key: '!items!zql2WcknaAhN0n1Q'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Psychomachy
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Psychomachy
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>You are adept at assaulting the minds of your victims.</em></p>
+      <p><strong>Prerequisite:</strong> One or more <a href="https://metzo.miraheze.org/wiki/Metapsionic_feat">metapsionic feats</a>.
+      </p>
+      <p><strong>Benefit: </strong>If a power you manifest deals damage to a mental ability score (such as ego whip's damage to Charisma), you may expend your psionic focus as part of manifesting that power. If you do, it instead deals damage to the mental ability score of your choice.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '36'
+      publisher: Dreamscarred Press
+      release: '2015-05-05'
+      title: Lords of the Night
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

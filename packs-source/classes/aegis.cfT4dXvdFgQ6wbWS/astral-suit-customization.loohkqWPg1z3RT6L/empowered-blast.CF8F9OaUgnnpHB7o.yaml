@@ -1,0 +1,33 @@
+_id: CF8F9OaUgnnpHB7o
+_key: '!items!CF8F9OaUgnnpHB7o'
+_stats:
+  coreVersion: '14.371'
+folder: loohkqWPg1z3RT6L
+img: icons/magic/symbols/runes-star-magenta.webp
+name: Empowered Blast
+system:
+  associations:
+    classes:
+      - Aegis
+  description:
+    value: >-
+      <p><strong>Cost:</strong> 1 customization point.</p>
+
+      <p>The aegis can spend power points to increase the damage of his energy
+      blast attack. Once per round, before making an attack using the energy
+      blast customization, the aegis can spend up to his class level in power
+      points as a free action, to gain +1d6 damage for every 1 power point
+      spent. An attack that misses is wasted. The aegis must be at least 4th
+      level and have the energy blast and ranged attack customizations before
+      selecting this customization.</p>
+  sources:
+    - pages: 30–34
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: classFeat
+  tag: empoweredBlast
+  tags:
+    - Astral Suit Customization
+    - 1 Point Customization
+type: feat

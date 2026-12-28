@@ -1,7 +1,7 @@
 _id: Ue4ZRBZZitOoU0Oh
 _key: '!items!Ue4ZRBZZitOoU0Oh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Ectoplasmic_Obelisk
@@ -10,60 +10,82 @@ img: icons/magic/earth/barrier-stone-pillar-purple.webp
 name: Ectoplasmic Obelisk
 system:
   actions:
-    - _id: X9FgslbUTJWqm6pl
+    X9FgslbUTJWqm6pl:
+      _id: X9FgslbUTJWqm6pl
       actionType: other
       activation:
         cost: 1
         type: standard
         unchained:
-          cost: 1
-          type: nonaction
+          cost: 2
+          type: action
+      conditionals:
+        Hm3wPkT6nLqXv9rB:
+          _id: Hm3wPkT6nLqXv9rB
+          modifiers:
+            MV49wTtpahhsLDsj:
+              _id: MV49wTtpahhsLDsj
+              formula: 1 * @augments.reinforce
+              target: charges
+          name: Reinforce
+        Jq5tNcD8vWmBf2kA:
+          _id: Jq5tNcD8vWmBf2kA
+          modifiers:
+            65bz3FmT1emBqhJf:
+              _id: 65bz3FmT1emBqhJf
+              formula: 6 * @augments.largeSize
+              target: charges
+          name: Large Size
+        Sz7rFgL4pXwKm1hV:
+          _id: Sz7rFgL4pXwKm1hV
+          modifiers:
+            awcEC9tAO1x506uv:
+              _id: awcEC9tAO1x506uv
+              formula: 10 * @augments.permanent
+              target: charges
+          name: Permanent
       duration:
         units: round
         value: '@cl'
+      flags:
+        pf1-psionics:
+          augments:
+            Hm3wPkT6nLqXv9rB:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  Obelisk hardness [[10+@augments.reinforce]], hp
+                  [[30+2*@augments.reinforce]], push DC
+                  [[16+@augments.reinforce]]
+              maxUses: null
+              requiresFocus: false
+            Jq5tNcD8vWmBf2kA:
+              cost: 6
+              effectNotes: []
+              footerNotes:
+                - Obelisk size increases to 10-ft. square
+              maxUses: 1
+              requiresFocus: false
+            Sz7rFgL4pXwKm1hV:
+              cost: 10
+              effectNotes: []
+              footerNotes:
+                - Duration becomes Permanent
+              maxUses: 1
+              requiresFocus: false
       name: Use
+      notes:
+        footer: []
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
       range:
         units: close
         value: Close (25 ft. + 5 ft./level)
-      augments:
-        - _id: Hm3wPkT6nLqXv9rB
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Obelisk hardness [[10+@augments.reinforce]], hp [[30+2*@augments.reinforce]],
-              push DC [[16+@augments.reinforce]]'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: null
-          name: Reinforce
-          requiresFocus: false
-        - _id: Jq5tNcD8vWmBf2kA
-          cost: 6
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Obelisk size increases to 10-ft. square'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Large Size
-          requiresFocus: false
-        - _id: Sz7rFgL4pXwKm1hV
-          cost: 10
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - 'Duration becomes Permanent'
-          img: icons/magic/symbols/runes-star-magenta.webp
-          maxUses: 1
-          name: Permanent
-          requiresFocus: false
-      notes:
-        footer: []
       save:
         description: None
+      sort: 0
       target:
         value: Temporarily real statue up to 5-ft. square
   description:
@@ -97,12 +119,6 @@ system:
     mental: false
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       cryptic: 2
@@ -114,17 +130,16 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-01-01'
-      pages: '10'
+    - pages: '10'
       publisher: Dreamscarred Press
+      release: '2017-01-01'
       title: 'Psionics Augmented: Powers'
-    - date: '2010-01-01'
-      pages: '70'
+    - pages: '70'
       publisher: Dreamscarred Press
+      release: '2018-06-04'
       title: 'Psionics Augmented: Compilation II'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

@@ -1,7 +1,7 @@
 _id: bPEhpJEh3YYM1YOY
 _key: '!items!bPEhpJEh3YYM1YOY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Guide_the_Willing
@@ -10,29 +10,74 @@ img: icons/magic/holy/barrier-shield-winged-cross.webp
 name: Guide the Willing
 system:
   actions:
-    - _id: EWTVG66izSxPCLyg
+    CvrgJBAUlS4w83T8:
+      _id: CvrgJBAUlS4w83T8
       actionType: other
       activation:
         cost: 1
-        type: standard
+        type: nonaction
         unchained:
           cost: 1
           type: nonaction
       ammo:
         type: none
-      augments:
-        - _id: Mik0pi4dXWH8Vv1g
-          cost: 0
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - Only effects of your choice trigger when the target dies
-          img: icons/magic/holy/barrier-shield-winged-cross.webp
-          maxUses: null
-          name: Selective
-          requiresFocus: true
+      description: >-
+        <p>The target can be a willing undead creature. The target is completely
+        destroyed, releasing its soul to be raised as normal.</p>
       duration:
         units: inst
+      name: Undead Target
+      naturalAttack:
+        primary: true
+        secondary:
+          damageMult: 0.5
+      powerAttack:
+        critMultiplier: 1
+        damageBonus: 2
+      range:
+        units: close
+      save:
+        dc: '2'
+        description: Fortitude negates
+        harmless: false
+        type: fort
+      sort: 200000
+      target:
+        value: One conscious, willing, and undead target
+      uses:
+        cost: max(0, @sl * 2 - 1) + 4
+    EWTVG66izSxPCLyg:
+      _id: EWTVG66izSxPCLyg
+      actionType: other
+      activation:
+        cost: 1
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      ammo:
+        type: none
+      conditionals:
+        Mik0pi4dXWH8Vv1g:
+          _id: Mik0pi4dXWH8Vv1g
+          modifiers:
+            JyrGU29p1juxRusK:
+              _id: JyrGU29p1juxRusK
+              formula: 0 * @augments.selective
+              target: charges
+          name: Selective
+      duration:
+        units: inst
+      flags:
+        pf1-psionics:
+          augments:
+            Mik0pi4dXWH8Vv1g:
+              cost: 0
+              effectNotes: []
+              footerNotes:
+                - Only effects of your choice trigger when the target dies
+              maxUses: 1
+              requiresFocus: true
       img: icons/magic/holy/barrier-shield-winged-cross.webp
       name: Willing Target
       naturalAttack:
@@ -47,9 +92,11 @@ system:
         value: Close (25 ft. + 5 ft./2 levels)
       save:
         harmless: true
+      sort: 0
       target:
         value: One conscious, willing, and living target
-    - _id: S7ETkURta7k81gYO
+    S7ETkURta7k81gYO:
+      _id: S7ETkURta7k81gYO
       ability:
         attack: _default
         critMult: 2
@@ -85,45 +132,12 @@ system:
         description: Fortitude negates
         harmless: false
         type: fort
+      sort: 100000
       target:
         value: One living target
       touch: true
       uses:
-        autoDeductChargesCost: max(0, @sl * 2 - 1) + 10
-    - _id: CvrgJBAUlS4w83T8
-      actionType: other
-      activation:
-        cost: 1
-        type: nonaction
-        unchained:
-          cost: 1
-          type: nonaction
-      ammo:
-        type: none
-      description: >-
-        <p>The target can be a willing undead creature. The target is completely
-        destroyed, releasing its soul to be raised as normal.</p>
-      duration:
-        units: inst
-      name: Undead Target
-      naturalAttack:
-        primary: true
-        secondary:
-          damageMult: 0.5
-      powerAttack:
-        critMultiplier: 1
-        damageBonus: 2
-      range:
-        units: close
-      save:
-        dc: '2'
-        description: Fortitude negates
-        harmless: false
-        type: fort
-      target:
-        value: One conscious, willing, and undead target
-      uses:
-        autoDeductChargesCost: max(0, @sl * 2 - 1) + 4
+        cost: max(0, @sl * 2 - 1) + 10
   description:
     value: >-
       <p>Your powers can grant the final mercy to those suffering. The target
@@ -160,12 +174,6 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       dread: 2
@@ -177,13 +185,12 @@ system:
   manifestTime:
     units: standard
     value: 1
-  prepared: false
+  pr: true
   sources:
-    - date: '2010-01-01'
-      pages: '32'
+    - pages: '32'
       publisher: Dreamscarred Press
+      release: '2015-06-23'
       title: 'Psionics Augmented: Seventh Path'
-  sr: true
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power

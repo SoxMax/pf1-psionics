@@ -1,0 +1,40 @@
+_id: 8VFLoNNuwbATfuTa
+_key: '!items!8VFLoNNuwbATfuTa'
+_stats:
+  coreVersion: '14.371'
+flags:
+  pf1-psionics:
+    sourceUrl: https://metzo.miraheze.org/wiki/Merciful_Power
+img: icons/magic/symbols/runes-carved-stone-purple.webp
+name: Merciful Power
+system:
+  acquired: false
+  description:
+    value: |-
+      <p><em>Your damaging powers subdue rather than kill.</em></p>
+      <p><strong>Benefit:</strong> To use this feat, you must maintain your psionic focus, rather than expend it. You can alter powers that inflict hit point damage to inflict nonlethal damage instead. Powers that inflict hit point damage of a particular type (such as fire) inflict nonlethal damage of that same type. Using this feat does not increase the power point cost of the power.
+      </p>
+      <p>Powers that do not deal hit point damage cannot be used with this feat.
+      </p>
+  disabled: false
+  inherited: false
+  showInQuickbar: false
+  simple: false
+  sources:
+    - pages: '16'
+      publisher: Dreamscarred Press
+      release: '2011-09-26'
+      title: 'Psionics Expanded: Unlimited Possibilities'
+    - pages: '116'
+      publisher: Dreamscarred Press
+      release: '2012-07-23'
+      title: Psionics Expanded
+    - pages: '106'
+      publisher: Dreamscarred Press
+      release: '2013-12-24'
+      title: Ultimate Psionics
+  subType: feat
+  summons: false
+  tags:
+    - metapsionic
+type: feat

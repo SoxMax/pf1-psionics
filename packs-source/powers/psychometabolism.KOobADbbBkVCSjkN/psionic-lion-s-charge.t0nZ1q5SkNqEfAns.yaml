@@ -1,7 +1,7 @@
 _id: t0nZ1q5SkNqEfAns
 _key: '!items!t0nZ1q5SkNqEfAns'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.371'
 flags:
   pf1-psionics:
     sourceUrl: https://metzo.miraheze.org/wiki/Psionic_Lion's_Charge
@@ -10,32 +10,45 @@ img: icons/creatures/abilities/lion-roar-yellow.webp
 name: Psionic Lion's Charge
 system:
   actions:
-    - _id: CuHcEDAtMmGXhPLX
+    CuHcEDAtMmGXhPLX:
+      _id: CuHcEDAtMmGXhPLX
       actionType: other
       activation:
         cost: 1
         type: swift
         unchained:
           cost: 1
-          type: nonaction
-      augments:
-        - _id: Vi1eExK4sB9oOy6h
-          cost: 1
-          effectNotes: []
-          effects: {}
-          footerNotes:
-            - '+[[@augments.bonus]] cumulative circumstance bonus on damage per augment for each attack after a charge'
-          img: icons/magic/life/heart-glowing-red.webp
-          maxUses: null
+          type: action
+      conditionals:
+        Vi1eExK4sB9oOy6h:
+          _id: Vi1eExK4sB9oOy6h
+          modifiers:
+            8kMiIAtRM0R2p9Ll:
+              _id: 8kMiIAtRM0R2p9Ll
+              formula: 1 * @augments.damageBonus
+              target: charges
           name: Damage Bonus
-          requiresFocus: false
       duration:
         units: round
         value: '1'
+      flags:
+        pf1-psionics:
+          augments:
+            Vi1eExK4sB9oOy6h:
+              cost: 1
+              effectNotes: []
+              footerNotes:
+                - >-
+                  +[[@augments.damageBonus]] cumulative circumstance bonus on
+                  damage per augment for each attack after a charge
+              maxUses: null
+              requiresFocus: false
       name: Use
       notes:
         footer:
-          - '@PsionicApply[Psionic Lion''s Charge;level=@cl;dFlags.augmentBonus=@augments.damageBonus]'
+          - >-
+            @Apply[Psionic Lion's
+            Charge;level=@cl;dFlags.augmentBonus=@augments.damageBonus]
       powerAttack:
         critMultiplier: 1
         damageBonus: 2
@@ -44,6 +57,7 @@ system:
         value: Personal
       save:
         description: None
+      sort: 0
       target:
         value: You
   description:
@@ -70,36 +84,29 @@ system:
     mental: true
     olfactory: false
     visual: false
-  filePathFields:
-    img:
-      - IMAGE
-  htmlFields:
-    - description.value
-  known: false
   learnedAt:
     class:
       empath: 3
-      gifted blade: 3
-      psychic warrior: 2
+      giftedBlade: 3
+      psychicWarrior: 2
   level: 2
   manifestTime:
     units: swift
     value: 1
-  prepared: false
+  pr: false
   sources:
-    - date: '2010-08-01'
-      pages: '135'
+    - pages: '135'
       publisher: Dreamscarred Press
+      release: '2010-12-16'
       title: Psionics Unleashed
-    - date: '2013-12-24'
-      pages: '232'
+    - pages: '232'
       publisher: Dreamscarred Press
+      release: '2013-12-24'
       title: Ultimate Psionics
-    - date: '2010-01-01'
-      pages: '51'
+    - pages: '51'
       publisher: Dreamscarred Press
+      release: '2015-04-30'
       title: 'Psionics Augmented: Mythic Psionics'
-  sr: false
   uses:
-    autoDeductChargesCost: max(0, @sl * 2 - 1)
+    cost: max(0, @sl * 2 - 1)
 type: pf1-psionics.power
