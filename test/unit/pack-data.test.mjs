@@ -123,6 +123,13 @@ describe("pack data is valid PF1 v12 data", () => {
     expect(itemDocs.length).toBeGreaterThan(500);
   });
 
+  it("the classes pack indexes a class first, or PF1 leaves it out of its class name cache", () => {
+    // Foundry indexes a pack in document id order and PF1 checks only the first entry's type.
+    const inPack = itemDocs.filter(({ file }) => file.startsWith("classes/"));
+    const first = inPack.map(({ doc }) => doc).sort((a, b) => (a._id < b._id ? -1 : 1))[0];
+    expect(first.type).toBe("class");
+  });
+
   it("actions, changes and action conditionals are id-keyed records, not arrays (v12 blocks updates otherwise)", () => {
     expectNoProblems((doc) => {
       const problems = [];

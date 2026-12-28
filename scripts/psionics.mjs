@@ -4,6 +4,8 @@ import { definePowerModel, registerPowerDC, preloadPowerTemplates, onActionMessa
 import { defineManifesterModel } from "./models/manifester-model.mjs";
 import { registerManifesterSheet } from "./sheets/manifester-sheet.mjs";
 import { registerPowerSheet } from "./sheets/power-sheet.mjs";
+import { registerOtherClassNames } from "./class-names.mjs";
+import { registerClassSheetHooks, preloadClassSheetTemplates } from "./sheets/class-manifesting.mjs";
 import { registerActorPsionicsTab } from "./sheets/actor-psionics-tab.mjs";
 import { registerActorPsionics } from "./actor/psionics-actor.mjs";
 import { registerActionUseHooks } from "./action/action-use.mjs";
@@ -35,10 +37,11 @@ Hooks.once("init", () => {
   registerActionUseHooks();
   registerActionDialogHooks();
   registerActionSheetHooks();
+  registerClassSheetHooks();
   registerEnrichers();
   // PF1's synchronous `renderCachedTemplate` (power header, augment counter) reads these from
   // Handlebars' cache; they load in the background during init, long before any use or chat card.
-  Promise.all([preloadPowerTemplates(), preloadActionDialogTemplates(), preloadActionSheetTemplates()])
+  Promise.all([preloadPowerTemplates(), preloadActionDialogTemplates(), preloadActionSheetTemplates(), preloadClassSheetTemplates()])
     .catch((err) => console.error(`${MODULE_ID} | Failed to preload templates`, err));
   /** @type {any} */ (CONFIG.Item.dataModels)[`${MODULE_ID}.power`] = PowerModel;
 
@@ -50,6 +53,10 @@ Hooks.once("init", () => {
   registerActorPsionicsTab();
   registerPsionicBrowser();
   registerSkillsPack();
+
+  Hooks.once("ready", () => {
+    registerOtherClassNames().catch((err) => console.error(`${MODULE_ID} | Class names failed`, err));
+  });
 
   // Quench test registration (only when Quench is installed and active)
   if (game.modules.get("quench")?.active) {

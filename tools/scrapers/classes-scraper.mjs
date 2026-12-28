@@ -3,7 +3,7 @@
  *
  * This script scrapes psionic class and class ability data from metzo.miraheze.org
  * and outputs YAML files to packs-source/classes/ (classes at the root, class features in a
- * folder per class, manifester items in the Manifesters folder).
+ * folder per class, each manifester item in its class's folder).
  *
  * Usage:
  *   node classes-scraper.mjs                    # Scrape all classes
@@ -890,14 +890,15 @@ function buildClassFromHtml(html, className, rootDir = null) {
 }
 
 /**
- * Write manifester items into the classes pack's Manifesters folder.
+ * Write manifester items into their class's folder (the one the class features use).
  * @param {object[]} manifesters - v12 manifester items
+ * @param {object[]} classItems - the scraped classes, to find a manifester's class name
  * @param {string} rootDir - Module root
  */
-function writeManifesters(manifesters, rootDir) {
+function writeManifesters(manifesters, classItems, rootDir) {
   if (manifesters.length === 0) return;
   const stats = writeItemsWithDeduplication("classes", manifesters, rootDir, {
-    getSubdirectoryName: () => "Manifesters"
+    getSubdirectoryName: (item) => classItems.find((c) => c.system.tag === item.system.class)?.name
   });
   console.log(`Manifesters: written=${stats.written}, updated=${stats.updated}, errors=${stats.errors.length}`);
 }
@@ -937,7 +938,7 @@ async function scrapeAllClasses(systemURL = "https://metzo.miraheze.org/wiki/Psi
   const abilityStats = writeItemsWithDeduplication("classes", allAbilities, rootDir, {
     getSubdirectoryName: (item) => item.system.associations?.classes?.[0] || "unknown"
   });
-  writeManifesters(allManifesters, rootDir);
+  writeManifesters(allManifesters, allClassItems, rootDir);
 
   console.log(`\nClasses: written=${classStats.written}, updated=${classStats.updated}, skipped=${classStats.skipped}, errors=${classStats.errors.length}`);
   console.log(`Abilities: written=${abilityStats.written}, updated=${abilityStats.updated}, skipped=${abilityStats.skipped}, errors=${abilityStats.errors.length}`);

@@ -1,5 +1,4 @@
 import { MODULE_ID } from "../const.mjs";
-import { classLabel } from "../data/class-labels.mjs";
 
 const POWER_TYPE = `${MODULE_ID}.power`;
 
@@ -121,7 +120,7 @@ export function defineFilters() {
       // Show class names instead of identifiers
       await pf1.utils.packs.generateClassCache();
       for (const [key, choice] of this.choices.entries()) {
-        this.choices.set(key, { key: choice.key, label: classLabel(choice.key) });
+        this.choices.set(key, { key: choice.key, label: pf1.utils.packs.classes[choice.key] || choice.key });
       }
     }
   }

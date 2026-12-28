@@ -1,0 +1,57 @@
+import { MODULE_ID } from "../../scripts/const.mjs";
+import { waitFor } from "./helpers.mjs";
+
+const classesPack = () => /** @type {any} */ (game.packs.get(`${MODULE_ID}.classes`));
+
+/** The psionic class with this tag, from our classes pack. */
+async function packClass(tag) {
+  const pack = classesPack();
+  const index = await pack.getIndex({ fields: ["system.tag"] });
+  const entry = index.find((e) => e.type === "class" && e.system?.tag === tag);
+  return pack.getDocument(entry._id);
+}
+
+export function registerClassSheetTests(quench) {
+  quench.registerBatch(
+    `${MODULE_ID}.class-sheet`,
+    ({ describe, it, assert }) => {
+      describe("Class sheet manifesting section", () => {
+        it("shows the linked manifester's progression, ability and talents", async () => {
+          const vitalist = /** @type {any} */ (await packClass("vitalist"));
+          try {
+            await vitalist.sheet.render(/** @type {any} */ ({ force: true }));
+            const section = await waitFor(() => /** @type {any} */ (vitalist.sheet.element)?.querySelector(".psionics-manifesting"));
+            const text = section.textContent;
+            assert.include(text, "Vitalist Manifesting");
+            assert.include(text, "High");
+            assert.include(text, pf1.config.abilities.wis);
+          }
+          finally { await vitalist.sheet.close(); }
+        });
+
+        it("is absent from a class without a manifester", async () => {
+          const soulknife = /** @type {any} */ (await packClass("soulknife"));
+          try {
+            await soulknife.sheet.render(/** @type {any} */ ({ force: true }));
+            await new Promise((resolve) => globalThis.setTimeout(resolve, 500));
+            assert.notExists(/** @type {any} */ (soulknife.sheet.element).querySelector(".psionics-manifesting"));
+          }
+          finally { await soulknife.sheet.close(); }
+        });
+
+        it("keeps each manifester in its class's folder", async () => {
+          const pack = classesPack();
+          const index = await pack.getIndex({ fields: ["system.class"] });
+          const manifesters = index.filter((e) => e.type === `${MODULE_ID}.manifester`);
+          assert.isAbove(manifesters.length, 0);
+          for (const entry of manifesters) {
+            const folder = pack.folders.get(entry.folder);
+            assert.exists(folder, `${entry.name} has a folder`);
+            assert.strictEqual(entry.name, `${folder.name} Manifesting`);
+          }
+        });
+      });
+    },
+    { displayName: "PF1 Psionics: class sheet" },
+  );
+}
